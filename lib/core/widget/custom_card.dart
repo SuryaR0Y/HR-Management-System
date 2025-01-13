@@ -1,23 +1,25 @@
 import 'package:flutter/material.dart';
-import 'package:hrmware/core/theme/color_palette.dart';
+import 'package:gap/gap.dart';
+import 'package:hrmware/core/theme/app_colors.dart';
 
 class CustomCard extends StatelessWidget {
-  const CustomCard({super.key});
+  const CustomCard({super.key, required this.title, required this.icons});
+  final String title;
+  final IconData icons;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: const BoxDecoration(
-          color: ColorPalette.backgroundColor,
-          boxShadow: [
-            BoxShadow(color: ColorPalette.backgroundColor, offset: Offset(1, 1))
-          ],
-          borderRadius: BorderRadius.all(Radius.circular(10))),
-      padding: const EdgeInsets.all(20),
-      child: const Column(
+    return Card(
+      color: AppColors.secondaryBackgroundColor,
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(Icons.newspaper),
-          Text('News & Tips'),
+          Icon(icons, size: 24),
+          const Gap(5),
+          Text(
+            title,
+            style: const TextStyle(fontSize: 12),
+          ),
         ],
       ),
     );
