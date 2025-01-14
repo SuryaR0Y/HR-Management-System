@@ -13,7 +13,7 @@ void main() {
     ],
     child: MaterialApp.router(
       theme: AppTheme.darkTheme,
-      // darkTheme: AppTheme.darkTheme,
+      darkTheme: AppTheme.darkTheme,
       debugShowCheckedModeBanner: false,
       routerConfig: router,
     ),
