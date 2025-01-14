@@ -1,11 +1,11 @@
 import 'package:bloc/bloc.dart';
 import 'package:meta/meta.dart';
 
-part 'dashboard_event.dart';
-part 'dashboard_state.dart';
+part 'root_event.dart';
+part 'root_state.dart';
 
-class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
-  DashboardBloc() : super(DashboardInitial()) {
+class RootBloc extends Bloc<RootEvent, RootState> {
+  RootBloc() : super(RootInitial()) {
     on<OnBottomTapChangeEvent>((event, emit) {
       emit(BottomActiveIndexState(event.activeIndex));
     });

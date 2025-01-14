@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:badges/badges.dart' as badges;
 import 'package:gap/gap.dart';
-import 'package:hrmware/core/theme/app_colors.dart';
+import 'package:go_router/go_router.dart';
+import 'package:hrmware/core/constants/extensions.dart';
+import 'package:hrmware/core/routes/app_route.dart';
 import 'package:hrmware/core/widget/custom_button.dart';
-import 'package:hrmware/features/dashboard/presentation/widgets/notification_item_widget.dart';
+import 'package:hrmware/core/widget/custom_circular_avatar.dart';
+import 'package:hrmware/features/root/presentation/widgets/notification_item_widget.dart';
 
 class AppBarActionWidget extends StatelessWidget {
   const AppBarActionWidget({super.key});
@@ -11,6 +14,7 @@ class AppBarActionWidget extends StatelessWidget {
   Widget _showNotification(BuildContext context) {
     return Dialog(
       alignment: Alignment.topRight,
+      backgroundColor: context.colorScheme.surface,
       shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.all(Radius.circular(5))),
       insetPadding: const EdgeInsets.only(right: 75, top: 55, left: 20),
@@ -37,12 +41,14 @@ class AppBarActionWidget extends StatelessWidget {
                 },
               ),
             ),
+            const Gap(10),
             CustomButton(
+              color: context.colorScheme.primary,
               onPressed: () {},
               title: 'Check All Notification',
             ),
             CustomButton(
-              color: AppColors.successColor,
+              color: context.colorScheme.secondary,
               onPressed: () {},
               title: 'Mark All Read',
             ),
@@ -57,28 +63,35 @@ class AppBarActionWidget extends StatelessWidget {
     return Row(
       children: [
         badges.Badge(
-          onTap: () => showDialog(
-            context: context,
-            builder: (context) => _showNotification(context),
+          onTap: null,
+          badgeStyle: badges.BadgeStyle(
+            badgeColor: context.colorScheme.primary,
           ),
-          badgeStyle: const badges.BadgeStyle(
-            badgeColor: AppColors.activeColor,
+          badgeContent: Text('10',
+              style: TextStyle(
+                  color: context.colorScheme.surfaceContainerLowest,
+                  fontSize: 8)),
+          child: InkWell(
+            onTap: () => showDialog(
+              context: context,
+              builder: (context) => _showNotification(context),
+            ),
+            child: Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: context.colorScheme.secondaryContainer),
+                child: Icon(
+                  Icons.notifications,
+                  size: 18,
+                  color: context.colorScheme.onSurfaceVariant,
+                )),
           ),
-          badgeContent: const Text('10',
-              style: TextStyle(color: AppColors.backgroundColor, fontSize: 8)),
-          child: Container(
-              padding: const EdgeInsets.all(8),
-              decoration: const BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: AppColors.secondaryBackgroundColor),
-              child: const Icon(Icons.notifications, size: 18)),
         ),
         const Gap(20),
-        const CircleAvatar(
-          radius: 24,
-          backgroundImage: NetworkImage(
-              'https://i.pinimg.com/236x/ee/c3/d3/eec3d30786e3270e6fd562453f3e7a12.jpg'),
-          backgroundColor: AppColors.activeColor,
+        InkWell(
+          onTap: () => context.push(AppRoute.profileScreen),
+          child: const CustomCircularAvatar(radius: 24),
         ),
         const Gap(10)
       ],

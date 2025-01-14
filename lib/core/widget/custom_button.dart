@@ -1,26 +1,28 @@
 import 'package:flutter/material.dart';
-import 'package:hrmware/core/theme/app_colors.dart';
+import 'package:hrmware/core/constants/extensions.dart';
 
 class CustomButton extends StatelessWidget {
   const CustomButton(
-      {super.key,
-      required this.onPressed,
-      required this.title,
-      this.color = AppColors.activeColor});
+      {super.key, required this.onPressed, required this.title, this.color});
   final void Function() onPressed;
   final String title;
-  final Color color;
+  final Color? color;
   @override
   Widget build(BuildContext context) {
     return SizedBox(
       width: double.infinity,
       child: ElevatedButton(
           onPressed: onPressed,
-          style: ButtonStyle(backgroundColor: WidgetStatePropertyAll(color)),
+          style: ButtonStyle(
+              backgroundColor: WidgetStatePropertyAll(color),
+              elevation: const WidgetStatePropertyAll(0),
+              shape: const WidgetStatePropertyAll(
+                  RoundedRectangleBorder(borderRadius: BorderRadius.zero))),
           child: Text(
             title,
-            style:
-                const TextStyle(color: AppColors.backgroundColor, fontSize: 12),
+            style: TextStyle(
+                color: context.colorScheme.surfaceContainerLowest,
+                fontSize: 12),
           )),
     );
   }

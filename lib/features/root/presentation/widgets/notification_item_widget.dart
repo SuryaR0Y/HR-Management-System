@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:hrmware/core/theme/app_colors.dart';
+import 'package:hrmware/core/constants/extensions.dart';
 
 class NotificationItemWidget extends StatelessWidget {
   const NotificationItemWidget(
@@ -20,7 +20,7 @@ class NotificationItemWidget extends StatelessWidget {
     return Card(
       shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.all(Radius.circular(5))),
-      color: AppColors.secondaryBackgroundColor,
+      color: context.colorScheme.primaryContainer,
       child: ListTile(
         leading: Icon(icon),
         title: Text(title,
@@ -34,10 +34,10 @@ class NotificationItemWidget extends StatelessWidget {
           children: [
             Text(date ?? '',
                 style:
-                    const TextStyle(fontSize: 8, color: AppColors.activeColor)),
+                    TextStyle(fontSize: 8, color: context.colorScheme.primary)),
             Text(time ?? '',
                 style:
-                    const TextStyle(fontSize: 8, color: AppColors.activeColor))
+                    TextStyle(fontSize: 8, color: context.colorScheme.primary))
           ],
         ),
       ),
