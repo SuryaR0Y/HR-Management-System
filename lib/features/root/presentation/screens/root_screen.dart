@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hrmware/core/constants/extensions.dart';
 import 'package:hrmware/core/routes/app_route.dart';
 import 'package:hrmware/features/root/presentation/bloc/root_bloc.dart';
-import 'package:hrmware/features/root/presentation/widgets/app_bar_action_widget.dart';
 import 'package:hrmware/features/root/presentation/widgets/bottom_bar_widget.dart';
 import 'package:hrmware/features/root/presentation/widgets/bottom_sheet_widget.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
@@ -32,11 +31,8 @@ class RootScreen extends StatelessWidget {
       }
 
       return Scaffold(
-        appBar: AppBar(
-          actions: const [
-            AppBarActionWidget(),
-          ],
-        ),
+        extendBody: true,
+        backgroundColor: context.colorScheme.surfaceContainerLowest,
         body: bottomBarRouter[activeIndex],
         floatingActionButton: FloatingActionButton(
           backgroundColor: context.colorScheme.primary,

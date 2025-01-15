@@ -70,9 +70,8 @@ class ProfileScreen extends StatelessWidget {
                 ],
               ),
               const Gap(20),
-              ...StringList.profileOptions.map((item) => QuickAccess(
-                    title: item,
-                  )),
+              ...StringList.profileOptions
+                  .map((item) => QuickAccess(title: item)),
               const Gap(20),
               CustomButton(
                 color: context.colorScheme.error,
