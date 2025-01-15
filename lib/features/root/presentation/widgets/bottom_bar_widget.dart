@@ -30,10 +30,10 @@ class BottomBarWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final RootBloc rootBloc = context.read<RootBloc>();
     return AnimatedBottomNavigationBar.builder(
-      backgroundColor: context.colorScheme.surfaceDim,
+      backgroundColor: context.colorScheme.surface,
       activeIndex: activeIndex,
       gapLocation: GapLocation.center,
-      notchSmoothness: NotchSmoothness.verySmoothEdge,
+      notchSmoothness: NotchSmoothness.softEdge,
       splashColor: context.colorScheme.tertiary,
       onTap: (index) => rootBloc.add(OnBottomTapChangeEvent(index)),
       itemCount: MenuIcons.bottomNavigationBarMenu.length,

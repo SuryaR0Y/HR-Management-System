@@ -6,12 +6,15 @@ import 'package:hrmware/core/constants/extensions.dart';
 import 'package:hrmware/core/routes/app_route.dart';
 import 'package:hrmware/core/widget/custom_button.dart';
 import 'package:hrmware/core/widget/custom_circular_avatar.dart';
-import 'package:hrmware/features/root/presentation/widgets/notification_item_widget.dart';
+import 'package:hrmware/core/widget/custom_list_tile.dart';
 
 class AppBarActionWidget extends StatelessWidget {
   const AppBarActionWidget({super.key});
 
   Widget _showNotification(BuildContext context) {
+    final TextStyle dateTimeStyle =
+        TextStyle(fontSize: 8, color: context.colorScheme.primary);
+
     return Dialog(
       alignment: Alignment.topRight,
       backgroundColor: context.colorScheme.surface,
@@ -30,13 +33,20 @@ class AppBarActionWidget extends StatelessWidget {
                 separatorBuilder: (context, index) => const Gap(2),
                 itemCount: 5,
                 itemBuilder: (context, index) {
-                  return const NotificationItemWidget(
-                    icon: Icons.newspaper,
+                  return CustomListTile.withCard(
+                    titleFontSize: 10,
+                    leading: const Icon(Icons.newspaper),
                     title: 'News Updated',
                     subtitle:
                         'Locker facility is now available at office space to store your belongings during working hours',
-                    date: '06-01-2025',
-                    time: '12:03',
+                    trailing: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        Text('06-01-2025', style: dateTimeStyle),
+                        Text('12:03', style: dateTimeStyle)
+                      ],
+                    ),
                   );
                 },
               ),
