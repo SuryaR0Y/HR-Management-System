@@ -31,6 +31,18 @@ class _OrganizationScreenState extends State<OrganizationScreen>
     super.dispose();
   }
 
+  Widget _buildSubInfo(String heading, String desc, BuildContext ctx) {
+    final TextStyle textStyle =
+        TextStyle(color: ctx.colorScheme.outline, fontSize: 12);
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Text(heading, style: textStyle),
+        Text(desc, style: textStyle),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -46,44 +58,51 @@ class _OrganizationScreenState extends State<OrganizationScreen>
         children: [
           Column(
             children: [
-              Gap(10),
+              const Gap(10),
               Container(
                   width: 300,
-                  padding: EdgeInsets.all(10),
-                  color: context.colorScheme.secondaryContainer,
-                  child: const Column(
+                  padding: const EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(10),
+                      color: context.colorScheme.secondaryContainer),
+                  child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          CustomBadges(title: 'Active'),
-                          Icon(Icons.file_copy_outlined)
+                          CustomBadges(
+                            title: 'Active',
+                            borderRadius: 5,
+                            isItalic: true,
+                            backGroundColor: context.colorScheme.primary,
+                          ),
+                          Icon(
+                            Icons.download_for_offline_outlined,
+                            color: context.colorScheme.secondary,
+                          )
                         ],
                       ),
-                      Text("Non Disclosure Agreement"),
-                      Text("PFA"),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text("Updated On"),
-                          Text("19/11/2016"),
-                        ],
+                      const Gap(10),
+                      Text(
+                        "Non Disclosure Agreement",
+                        style: TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.bold,
+                            color: context.colorScheme.onSurface),
                       ),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text("Updated By"),
-                          Text("Anand Kumar Singh"),
-                        ],
+                      Text(
+                        "PFA",
+                        maxLines: 2,
+                        style: TextStyle(
+                            fontSize: 12,
+                            overflow: TextOverflow.ellipsis,
+                            color: context.colorScheme.onSurfaceVariant),
                       ),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text("Departments"),
-                          Text("All Departments"),
-                        ],
-                      ),
+                      const Gap(10),
+                      _buildSubInfo('Updated On', '19/11/2016', context),
+                      _buildSubInfo("Updated By", "Anand Kumar Singh", context),
+                      _buildSubInfo("Departments", "All Departments", context),
                     ],
                   ))
             ],

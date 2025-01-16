@@ -12,13 +12,18 @@ import 'package:hrmware/core/widget/quick_access.dart';
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
 
-  Widget _buildUserDetailsView(List<String> list) {
+  Widget _buildUserDetailsView(List<String> list, BuildContext ctx) {
     return Expanded(
       child: Wrap(
         spacing: 5,
         runSpacing: 5,
         children: [
-          ...list.map((item) => CustomBadges(title: item)),
+          ...list.map((item) => CustomBadges(
+                title: item,
+                titleSize: 8,
+                backGroundColor: ctx.colorScheme.primary,
+                isItalic: true,
+              )),
         ],
       ),
     );
@@ -60,10 +65,10 @@ class ProfileScreen extends StatelessWidget {
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        _buildUserDetailsView(Dummy.profileDetails),
+                        _buildUserDetailsView(Dummy.profileDetails, context),
                         VerticalDivider(
                             thickness: 2, color: context.colorScheme.secondary),
-                        _buildUserDetailsView(Dummy.userSkills),
+                        _buildUserDetailsView(Dummy.userSkills, context),
                       ],
                     ),
                   ),
