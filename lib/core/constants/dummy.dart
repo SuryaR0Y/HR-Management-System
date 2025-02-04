@@ -12,4 +12,70 @@ class Dummy {
     "React Native",
     "Javascript",
   ];
+
+  static final yearDropdownValues = <String>['2025', '2024', '2023', '2022', '2021', '2020', '2019', '2018'];
+
+  static final termsAndConditionsData = [
+    {
+      'title': 'Non Disclosure Agreement',
+      'description': 'PFA',
+      'statusBadge': 'Active',
+      'updatedOn': '19/11/2016',
+      'updatedBy': 'Anand Kumar Singh',
+      'departments': 'All Departments'
+    },
+    {
+      'title': 'Late Entry Policy',
+      'description': 'PFA',
+      'statusBadge': 'Active',
+      'updatedOn': '8/11/2018',
+      'updatedBy': 'Deblina Singh',
+      'departments': 'All Departments'
+    },
+    {
+      'title': 'Employee Referral Policy 2022-2023',
+      'description':
+          'Job Opportunities at Vyrazu Labs Pvt. Ltd. Refer Freshers as well as Experienced Candidates. Email resume to hr@vyrazu.com / Contact HR Dept. Please find the Attachment.',
+      'statusBadge': 'Active',
+      'updatedOn': '21/05/2022',
+      'updatedBy': 'Puja Ghosh',
+      'departments': 'All Departments'
+    },
+    {
+      'title': 'Policy on Working Hours',
+      'description':
+          'Please find enclosed herewith the updated Policy on Working Hours. This policy shall be applicable for all the employees of Vyrazu Labs Pvt. Ltd.. Please note this policy shall be in effect from 19th December 2022.',
+      'statusBadge': 'Active',
+      'updatedOn': '16/12/2022',
+      'updatedBy': 'Puja Ghosh',
+      'departments': 'All Departments'
+    },
+    {
+      'title': 'Disciplinary Action Policy',
+      'description':
+          'Dear All, Greetings! Please find enclosed herewith the Policy on Disciplinary Actions. This policy shall be applicable for all the employees of Vyrazu Labs Pvt. Ltd.. Please note this policy shall be in effect from 27th July 2023.',
+      'statusBadge': 'Active',
+      'updatedOn': '27/07/2023',
+      'updatedBy': 'Puja Ghosh',
+      'departments': 'All Departments'
+    },
+    {
+      'title': 'AI Usage Policy',
+      'description':
+          'Dear All, Greetings! Please find enclosed herewith the Policy on AI Usage. This policy shall be applicable for all the employees of Vyrazu Labs Pvt. Ltd.. Please note this policy shall be in effect from 27th October 2023.',
+      'statusBadge': 'Active',
+      'updatedOn': '27/10/2023',
+      'updatedBy': 'Puja Ghosh',
+      'departments': 'All Departments'
+    },
+    {
+      'title': 'Updated Policy on Break Timings',
+      'description':
+          'Dear All, Greetings! Please find enclosed herewith the updated Policy on Break Timings. This policy shall be applicable for all the employees of Vyrazu Labs Pvt. Ltd.. Please note this policy shall be in effect from 26th November 2024. Regards.',
+      'statusBadge': 'Active',
+      'updatedOn': '25/11/2024',
+      'updatedBy': 'Puja Ghosh',
+      'departments': 'All Departments'
+    },
+  ];
 }

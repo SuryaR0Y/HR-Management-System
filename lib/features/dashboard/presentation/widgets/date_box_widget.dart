@@ -7,7 +7,7 @@ class DateBoxWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 5),
+      padding: const EdgeInsets.symmetric(horizontal: 15),
       decoration: BoxDecoration(
         color: context.colorScheme.tertiary,
         borderRadius: const BorderRadius.all(
@@ -17,14 +17,8 @@ class DateBoxWidget extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Text('JAN',
-              style:
-                  TextStyle(color: context.colorScheme.surfaceContainerLowest)),
-          Text('25',
-              style: TextStyle(
-                  fontSize: 18,
-                  color: context.colorScheme.surfaceContainerLowest,
-                  fontWeight: FontWeight.bold))
+          Text('JAN', style: TextStyle(color: context.colorScheme.surfaceContainerLowest)),
+          Text('25', style: TextStyle(fontSize: 18, color: context.colorScheme.surfaceContainerLowest, fontWeight: FontWeight.bold))
         ],
       ),
     );

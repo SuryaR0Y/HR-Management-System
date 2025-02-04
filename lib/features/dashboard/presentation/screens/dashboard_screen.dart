@@ -12,6 +12,7 @@ class DashboardScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        forceMaterialTransparency: true,
         actions: const [
           AppBarActionWidget(),
         ],
@@ -31,7 +32,7 @@ class DashboardScreen extends StatelessWidget {
               ),
               child: Column(children: [
                 const Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 15),
+                  padding: EdgeInsets.symmetric(horizontal: 15, vertical: 5),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -44,8 +45,7 @@ class DashboardScreen extends StatelessWidget {
                           Gap(5),
                           Text(
                             'Organization News',
-                            style: TextStyle(
-                                fontSize: 16, fontWeight: FontWeight.bold),
+                            style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                           )
                         ],
                       ),
@@ -62,10 +62,8 @@ class DashboardScreen extends StatelessWidget {
                     titleFontSize: 13,
                     subTitleFontSize: 11,
                     leading: DateBoxWidget(),
-                    title:
-                        'Locker facility is now available at office space to store your belongings during working hours',
-                    subtitle:
-                        'Hello,We have arranged lockers at office premise where you can keep your bags and related belongings',
+                    title: 'Locker facility is now available at office space to store your belongings during working hours',
+                    subtitle: 'Hello,We have arranged lockers at office premise where you can keep your bags and related belongings',
                   ),
                 ),
               ]),
@@ -82,7 +80,7 @@ class DashboardScreen extends StatelessWidget {
               ),
               child: Column(mainAxisSize: MainAxisSize.min, children: [
                 const Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 15),
+                  padding: EdgeInsets.symmetric(horizontal: 15, vertical: 5),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -95,8 +93,7 @@ class DashboardScreen extends StatelessWidget {
                           Gap(5),
                           Text(
                             'Tips for you',
-                            style: TextStyle(
-                                fontSize: 16, fontWeight: FontWeight.bold),
+                            style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                           )
                         ],
                       ),
@@ -113,10 +110,8 @@ class DashboardScreen extends StatelessWidget {
                     titleFontSize: 13,
                     subTitleFontSize: 11,
                     leading: DateBoxWidget(),
-                    title:
-                        'WHO - Coronavirus disease (COVID-19) advice for the public',
-                    subtitle:
-                        'Stay aware of the latest information on the COVID-19 outbreak',
+                    title: 'WHO - Coronavirus disease (COVID-19) advice for the public',
+                    subtitle: 'Stay aware of the latest information on the COVID-19 outbreak',
                   ),
                 ),
               ]),
