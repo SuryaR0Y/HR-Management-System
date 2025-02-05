@@ -17,8 +17,17 @@ class DateBoxWidget extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Text('JAN', style: TextStyle(color: context.colorScheme.surfaceContainerLowest)),
-          Text('25', style: TextStyle(fontSize: 18, color: context.colorScheme.surfaceContainerLowest, fontWeight: FontWeight.bold))
+          Text('JAN',
+              style: context.textTheme.bodyMedium!.copyWith(
+                color: context.colorScheme.surfaceContainerLowest,
+              )),
+          Text(
+            '25',
+            style: context.textTheme.bodyLarge!.copyWith(
+                fontSize: 18,
+                color: context.colorScheme.surfaceContainerLowest,
+                fontWeight: FontWeight.bold),
+          )
         ],
       ),
     );

@@ -1,10 +1,10 @@
 import 'package:go_router/go_router.dart';
-import 'package:hrmware/features/attendance/presentation/screens/attendance_screen.dart';
-import 'package:hrmware/features/dashboard/presentation/screens/dashboard_screen.dart';
-import 'package:hrmware/features/organization/presentation/screens/organization_screen.dart';
-import 'package:hrmware/features/root/presentation/screens/root_screen.dart';
-import 'package:hrmware/features/profile/presentation/screens/profile_screen.dart';
-import 'package:hrmware/features/salary/presentation/screens/salary_screen.dart';
+import 'package:hrmware/features/attendance/screens/attendance_screen.dart';
+import 'package:hrmware/features/dashboard/screens/dashboard_screen.dart';
+import 'package:hrmware/features/organization/screens/organization_screen.dart';
+import 'package:hrmware/features/root/screens/root_screen.dart';
+import 'package:hrmware/features/profile/screens/profile_screen.dart';
+import 'package:hrmware/features/salary/screens/salary_screen.dart';
 
 class AppRoute {
   static const root = '/';

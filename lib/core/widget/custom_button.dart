@@ -20,9 +20,8 @@ class CustomButton extends StatelessWidget {
                   RoundedRectangleBorder(borderRadius: BorderRadius.zero))),
           child: Text(
             title,
-            style: TextStyle(
-                color: context.colorScheme.surfaceContainerLowest,
-                fontSize: 12),
+            style: context.textTheme.bodySmall!
+                .copyWith(color: context.colorScheme.surfaceContainerLowest),
           )),
     );
   }

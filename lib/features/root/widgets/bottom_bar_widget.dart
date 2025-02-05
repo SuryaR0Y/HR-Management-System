@@ -5,7 +5,7 @@ import 'package:gap/gap.dart';
 import 'package:hrmware/core/constants/extensions.dart';
 import 'package:hrmware/core/constants/menu_icons.dart';
 import 'package:hrmware/core/model/menu_icon.dart';
-import 'package:hrmware/features/root/presentation/bloc/root_bloc.dart';
+import 'package:hrmware/features/root/bloc/root_bloc.dart';
 
 class BottomBarWidget extends StatelessWidget {
   const BottomBarWidget({super.key, required this.activeIndex});

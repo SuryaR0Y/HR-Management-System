@@ -13,7 +13,16 @@ class Dummy {
     "Javascript",
   ];
 
-  static final yearDropdownValues = <String>['2025', '2024', '2023', '2022', '2021', '2020', '2019', '2018'];
+  static final yearDropdownValues = <String>[
+    '2025',
+    '2024',
+    '2023',
+    '2022',
+    '2021',
+    '2020',
+    '2019',
+    '2018'
+  ];
 
   static final termsAndConditionsData = [
     {
@@ -78,4 +87,16 @@ class Dummy {
       'departments': 'All Departments'
     },
   ];
+
+  static final organizationNews = {
+    "title":
+        'Locker facility is now available at office space to store your belongings during working hours',
+    "subtitle":
+        'Hello,We have arranged lockers at office premise where you can keep your bags and related belongings',
+  };
+
+  static final tipsForYou = {
+    "title": 'WHO - Coronavirus disease (COVID-19) advice for the public',
+    "subtitle": 'Stay aware of the latest information on the COVID-19 outbreak',
+  };
 }

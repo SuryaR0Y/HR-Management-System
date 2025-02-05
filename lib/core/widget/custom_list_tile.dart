@@ -8,9 +8,9 @@ class CustomListTile extends StatelessWidget {
       required this.title,
       this.subtitle = '',
       this.trailing,
-      this.titleFontSize = 14,
+      this.titleFontSize,
       this.titleFontWeight = FontWeight.bold,
-      this.subTitleFontSize = 8,
+      this.subTitleFontSize,
       this.useCard = true});
 
   const CustomListTile(
@@ -19,9 +19,9 @@ class CustomListTile extends StatelessWidget {
       required this.title,
       this.subtitle = '',
       this.trailing,
-      this.titleFontSize = 14,
+      this.titleFontSize,
       this.titleFontWeight = FontWeight.bold,
-      this.subTitleFontSize = 12,
+      this.subTitleFontSize,
       this.useCard = false});
 
   final Widget leading;
@@ -34,19 +34,24 @@ class CustomListTile extends StatelessWidget {
   final bool useCard;
 
   Widget _buildListTitle() {
-    return ListTile(
-      leading: leading,
-      title: Text(title,
+    return Builder(builder: (context) {
+      return ListTile(
+        leading: leading,
+        title: Text(
+          title,
           maxLines: 2,
-          style: TextStyle(
+          style: context.textTheme.bodyMedium!.copyWith(
               fontSize: titleFontSize,
               fontWeight: titleFontWeight,
-              overflow: TextOverflow.ellipsis)),
-      subtitle: Text(subtitle,
-          style: TextStyle(
-              fontSize: subTitleFontSize, overflow: TextOverflow.ellipsis)),
-      trailing: trailing,
-    );
+              overflow: TextOverflow.ellipsis),
+        ),
+        subtitle: Text(
+          subtitle,
+          style: context.textTheme.bodySmall!.copyWith(
+              fontSize: subTitleFontSize, overflow: TextOverflow.ellipsis),
+        ),
+      );
+    });
   }
 
   @override

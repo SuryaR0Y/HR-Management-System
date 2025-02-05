@@ -18,7 +18,7 @@ class CustomCard extends StatelessWidget {
           const Gap(5),
           Text(
             title,
-            style: const TextStyle(fontSize: 12),
+            style: context.textTheme.bodySmall,
           ),
         ],
       ),

@@ -1,18 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:hrmware/core/constants/extensions.dart';
 
 class CustomBadges extends StatelessWidget {
   const CustomBadges({
     super.key,
     required this.title,
     this.borderRadius = 20,
-    this.titleSize = 10,
+    this.titleSize,
     this.isItalic = false,
     this.isBold = false,
     this.textColor = Colors.white,
     this.backGroundColor = Colors.black,
   });
   final String title;
-  final double titleSize;
+  final double? titleSize;
   final double borderRadius;
   final bool isItalic;
   final bool isBold;
@@ -26,14 +27,13 @@ class CustomBadges extends StatelessWidget {
           color: backGroundColor,
           borderRadius: BorderRadius.all(Radius.circular(borderRadius))),
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-      child: Text(
-        title,
-        style: TextStyle(
+      child: Text(title,
+          style: context.textTheme.labelSmall!.copyWith(
             fontSize: titleSize,
             fontWeight: isBold ? FontWeight.bold : FontWeight.normal,
             fontStyle: isItalic ? FontStyle.italic : FontStyle.normal,
-            color: textColor),
-      ),
+            color: textColor,
+          )),
     );
   }
 }

@@ -22,7 +22,8 @@ class DataCard extends StatelessWidget {
   final String departments;
 
   Widget _buildSubInfo(String heading, String desc, BuildContext ctx) {
-    final TextStyle textStyle = TextStyle(color: ctx.colorScheme.outline, fontSize: 12);
+    final TextStyle textStyle =
+        ctx.textTheme.bodySmall!.copyWith(color: ctx.colorScheme.outline);
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -38,7 +39,9 @@ class DataCard extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 24),
       child: Container(
           padding: const EdgeInsets.all(10),
-          decoration: BoxDecoration(borderRadius: BorderRadius.circular(10), color: context.colorScheme.secondaryContainer),
+          decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(10),
+              color: context.colorScheme.secondaryContainer),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -60,13 +63,17 @@ class DataCard extends StatelessWidget {
               const Gap(10),
               Text(
                 cardTitle,
-                style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: context.colorScheme.onSurface),
+                style: context.textTheme.labelMedium!.copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: context.colorScheme.onSurface),
               ),
               const Gap(2),
               Text(
                 description,
                 maxLines: 2,
-                style: TextStyle(fontSize: 11, overflow: TextOverflow.ellipsis, color: context.colorScheme.onSurfaceVariant),
+                style: context.textTheme.labelSmall!.copyWith(
+                    overflow: TextOverflow.ellipsis,
+                    color: context.colorScheme.onSurfaceVariant),
               ),
               const Gap(10),
               _buildSubInfo('Updated On', '19/11/2016', context),

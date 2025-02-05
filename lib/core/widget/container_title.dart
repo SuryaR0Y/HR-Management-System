@@ -1,0 +1,57 @@
+import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
+import 'package:hrmware/core/constants/extensions.dart';
+
+class ContainerTitle extends StatelessWidget {
+  const ContainerTitle({
+    super.key,
+    this.iconName,
+    this.title,
+    required this.child,
+  });
+
+  final IconData? iconName;
+  final String? title;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 15),
+      padding: const EdgeInsets.symmetric(vertical: 10),
+      decoration: BoxDecoration(
+        color: context.colorScheme.primaryContainer,
+        borderRadius: const BorderRadius.all(
+          Radius.circular(8),
+        ),
+      ),
+      child: Column(children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 5),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Row(
+                children: [
+                  Icon(
+                    iconName,
+                    size: 20,
+                  ),
+                  const Gap(5),
+                  Text(
+                    title ?? '',
+                    style: context.textTheme.bodyMedium!
+                        .copyWith(fontWeight: FontWeight.bold),
+                  )
+                ],
+              ),
+              Text('Read All', style: context.textTheme.bodySmall)
+            ],
+          ),
+        ),
+        const Divider(),
+        child,
+      ]),
+    );
+  }
+}

@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hrmware/core/constants/extensions.dart';
 import 'package:hrmware/core/routes/app_route.dart';
-import 'package:hrmware/features/root/presentation/bloc/root_bloc.dart';
-import 'package:hrmware/features/root/presentation/widgets/bottom_bar_widget.dart';
-import 'package:hrmware/features/root/presentation/widgets/bottom_sheet_widget.dart';
+import 'package:hrmware/features/root/bloc/root_bloc.dart';
+import 'package:hrmware/features/root/widgets/bottom_bar_widget.dart';
+import 'package:hrmware/features/root/widgets/bottom_sheet_widget.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 
 class RootScreen extends StatelessWidget {

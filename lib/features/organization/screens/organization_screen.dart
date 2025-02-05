@@ -4,7 +4,7 @@ import 'package:hrmware/core/constants/dummy.dart';
 import 'package:hrmware/core/widget/custom_dropdown.dart';
 import 'package:hrmware/core/widget/data_card.dart';
 import 'package:hrmware/core/widget/icon_box.dart';
-import 'package:hrmware/features/root/presentation/widgets/app_bar_action_widget.dart';
+import 'package:hrmware/features/root/widgets/app_bar_action_widget.dart';
 
 class OrganizationScreen extends StatefulWidget {
   const OrganizationScreen({super.key});
@@ -13,9 +13,13 @@ class OrganizationScreen extends StatefulWidget {
   State<OrganizationScreen> createState() => _OrganizationScreenState();
 }
 
-class _OrganizationScreenState extends State<OrganizationScreen> with SingleTickerProviderStateMixin {
+class _OrganizationScreenState extends State<OrganizationScreen>
+    with SingleTickerProviderStateMixin {
   late TabController _tabController;
-  final List<Tab> myTabs = const [Tab(text: 'Terms & Conditions'), Tab(text: 'Holiday List')];
+  final List<Tab> myTabs = const [
+    Tab(text: 'Terms & Conditions'),
+    Tab(text: 'Holiday List')
+  ];
 
   @override
   void initState() {
@@ -74,7 +78,7 @@ class _OrganizationScreenState extends State<OrganizationScreen> with SingleTick
                         list: Dummy.yearDropdownValues,
                         onChange: (value) {},
                       ),
-                      IconBox(icon: Icon(Icons.search))
+                      const IconBox(icon: Icon(Icons.search))
                     ],
                   )
                 ],
