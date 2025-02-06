@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hrmware/core/routes/app_route.dart';
-import 'package:hrmware/core/theme/app_theme.dart';
-import 'package:hrmware/features/root/presentation/bloc/root_bloc.dart';
+import 'package:hrmware/core/app_route.dart';
+import 'package:hrmware/core/app_theme.dart';
+import 'package:hrmware/features/root/bloc/root_bloc.dart';
 
 void main() {
   runApp(MultiBlocProvider(
@@ -12,6 +12,7 @@ void main() {
     child: MaterialApp.router(
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
+      themeMode: ThemeMode.system,
       debugShowCheckedModeBanner: false,
       routerConfig: router,
     ),
