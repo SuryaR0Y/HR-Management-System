@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hrmware/core/constants/dummy.dart';
-import 'package:hrmware/core/constants/extensions.dart';
-import 'package:hrmware/core/constants/string_list.dart';
-import 'package:hrmware/core/widget/custom_badges.dart';
-import 'package:hrmware/core/widget/custom_button.dart';
-import 'package:hrmware/core/widget/custom_circular_avatar.dart';
-import 'package:hrmware/core/widget/quick_access.dart';
+import 'package:hrmware/core/constants/list_constants.dart';
+import 'package:hrmware/core/utils/extensions.dart';
+import 'package:hrmware/widget/custom_badges.dart';
+import 'package:hrmware/widget/custom_button.dart';
+import 'package:hrmware/widget/custom_circular_avatar.dart';
+import 'package:hrmware/widget/quick_access.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -75,7 +75,7 @@ class ProfileScreen extends StatelessWidget {
                 ],
               ),
               const Gap(20),
-              ...StringList.profileOptions
+              ...ListConstants.profileOptions
                   .map((item) => QuickAccess(title: item)),
               const Gap(20),
               CustomButton(

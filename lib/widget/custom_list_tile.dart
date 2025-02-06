@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:hrmware/core/constants/extensions.dart';
+import 'package:hrmware/core/constants/app_constants.dart';
+import 'package:hrmware/core/utils/extensions.dart';
 
 class CustomListTile extends StatelessWidget {
   const CustomListTile.withCard(
@@ -11,7 +12,8 @@ class CustomListTile extends StatelessWidget {
       this.titleFontSize,
       this.titleFontWeight = FontWeight.bold,
       this.subTitleFontSize,
-      this.useCard = true});
+      this.useCard = true,
+      this.background});
 
   const CustomListTile(
       {super.key,
@@ -22,7 +24,8 @@ class CustomListTile extends StatelessWidget {
       this.titleFontSize,
       this.titleFontWeight = FontWeight.bold,
       this.subTitleFontSize,
-      this.useCard = false});
+      this.useCard = false,
+      this.background});
 
   final Widget leading;
   final String title;
@@ -32,6 +35,7 @@ class CustomListTile extends StatelessWidget {
   final double? subTitleFontSize;
   final FontWeight? titleFontWeight;
   final bool useCard;
+  final Color? background;
 
   Widget _buildListTitle() {
     return Builder(builder: (context) {
@@ -50,6 +54,10 @@ class CustomListTile extends StatelessWidget {
           style: context.textTheme.bodySmall!.copyWith(
               fontSize: subTitleFontSize, overflow: TextOverflow.ellipsis),
         ),
+        trailing: trailing,
+        shape: RoundedRectangleBorder(
+            side: BorderSide(color: context.colorScheme.tertiary),
+            borderRadius: BorderRadius.circular(AppConstants.spacingSmall)),
       );
     });
   }
@@ -58,9 +66,10 @@ class CustomListTile extends StatelessWidget {
   Widget build(BuildContext context) {
     if (useCard) {
       return Card(
-        shape: const RoundedRectangleBorder(
-            borderRadius: BorderRadius.all(Radius.circular(5))),
-        color: context.colorScheme.primaryContainer,
+        shape: RoundedRectangleBorder(
+            borderRadius:
+                BorderRadius.all(Radius.circular(AppConstants.spacingSmall))),
+        color: background,
         child: _buildListTitle(),
       );
     } else {

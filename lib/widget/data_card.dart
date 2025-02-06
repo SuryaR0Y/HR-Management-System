@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
-import 'package:hrmware/core/constants/extensions.dart';
+import 'package:hrmware/core/constants/app_constants.dart';
+import 'package:hrmware/core/utils/extensions.dart';
 
 import 'custom_badges.dart';
 
@@ -40,7 +41,7 @@ class DataCard extends StatelessWidget {
       child: Container(
           padding: const EdgeInsets.all(10),
           decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(10),
+              borderRadius: BorderRadius.circular(AppConstants.radiusMedium),
               color: context.colorScheme.secondaryContainer),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

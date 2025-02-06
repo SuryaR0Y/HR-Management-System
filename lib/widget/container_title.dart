@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
-import 'package:hrmware/core/constants/extensions.dart';
+import 'package:hrmware/core/constants/app_constants.dart';
+import 'package:hrmware/core/utils/extensions.dart';
 
 class ContainerTitle extends StatelessWidget {
   const ContainerTitle({
@@ -21,8 +22,8 @@ class ContainerTitle extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 10),
       decoration: BoxDecoration(
         color: context.colorScheme.primaryContainer,
-        borderRadius: const BorderRadius.all(
-          Radius.circular(8),
+        borderRadius: BorderRadius.all(
+          Radius.circular(AppConstants.spacingSmall),
         ),
       ),
       child: Column(children: [

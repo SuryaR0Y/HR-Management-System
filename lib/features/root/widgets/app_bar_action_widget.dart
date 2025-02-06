@@ -2,11 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:badges/badges.dart' as badges;
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
-import 'package:hrmware/core/constants/extensions.dart';
-import 'package:hrmware/core/routes/app_route.dart';
-import 'package:hrmware/core/widget/custom_button.dart';
-import 'package:hrmware/core/widget/custom_circular_avatar.dart';
-import 'package:hrmware/core/widget/custom_list_tile.dart';
+import 'package:hrmware/core/constants/app_constants.dart';
+import 'package:hrmware/core/utils/extensions.dart';
+import 'package:hrmware/core/app_route.dart';
+import 'package:hrmware/widget/custom_button.dart';
+import 'package:hrmware/widget/custom_circular_avatar.dart';
+import 'package:hrmware/widget/custom_list_tile.dart';
 
 class AppBarActionWidget extends StatelessWidget {
   const AppBarActionWidget({super.key});
@@ -18,8 +19,9 @@ class AppBarActionWidget extends StatelessWidget {
     return Dialog(
       alignment: Alignment.topRight,
       backgroundColor: context.colorScheme.surface,
-      shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.all(Radius.circular(5))),
+      shape: RoundedRectangleBorder(
+          borderRadius:
+              BorderRadius.all(Radius.circular(AppConstants.spacingSmall))),
       insetPadding: const EdgeInsets.only(right: 75, top: 55, left: 20),
       child: Padding(
         padding: const EdgeInsets.all(10),

@@ -99,4 +99,67 @@ class Dummy {
     "title": 'WHO - Coronavirus disease (COVID-19) advice for the public',
     "subtitle": 'Stay aware of the latest information on the COVID-19 outbreak',
   };
+
+  static final holidayList = {
+    "2025": [
+      {
+        "month": "JAN",
+        "date": 01,
+        "type": "New Year",
+        "day": "Sunday",
+        "isPassed": true
+      },
+      {
+        "month": "JAN",
+        "date": 23,
+        "type": "Netaji Birthday",
+        "day": "Sunday",
+        "isPassed": true
+      },
+      {
+        "month": "JAN",
+        "date": 26,
+        "type": "Republic Day",
+        "day": "Sunday",
+        "isPassed": true
+      },
+      {
+        "month": "FEB",
+        "date": 2,
+        "type": "Saraswati Puja",
+        "day": "Sunday",
+        "isPassed": false
+      },
+    ],
+    "2024": [
+      {
+        "month": "JAN",
+        "date": 01,
+        "type": "New Year",
+        "day": "Monday",
+        "isPassed": false
+      },
+      {
+        "month": "JAN",
+        "date": 23,
+        "type": "Netaji Birthday",
+        "day": "Monday",
+        "isPassed": false
+      },
+      {
+        "month": "JAN",
+        "date": 26,
+        "type": "Republic Day",
+        "day": "Monday",
+        "isPassed": false
+      },
+      {
+        "month": "FEB",
+        "date": 14,
+        "type": "Saraswati Puja",
+        "day": "Monday",
+        "isPassed": false
+      },
+    ],
+  };
 }

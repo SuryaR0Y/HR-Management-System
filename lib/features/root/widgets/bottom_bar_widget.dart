@@ -2,8 +2,8 @@ import 'package:animated_bottom_navigation_bar/animated_bottom_navigation_bar.da
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
-import 'package:hrmware/core/constants/extensions.dart';
-import 'package:hrmware/core/constants/menu_icons.dart';
+import 'package:hrmware/core/utils/extensions.dart';
+import 'package:hrmware/core/constants/list_constants.dart';
 import 'package:hrmware/core/model/menu_icon.dart';
 import 'package:hrmware/features/root/bloc/root_bloc.dart';
 
@@ -15,7 +15,7 @@ class BottomBarWidget extends StatelessWidget {
     final Color color = isActive
         ? context.colorScheme.primary
         : context.colorScheme.onSurfaceVariant;
-    final MenuIcon item = MenuIcons.bottomNavigationBarMenu[index];
+    final MenuIcon item = ListConstants.bottomNavigationBarMenu[index];
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
@@ -31,12 +31,13 @@ class BottomBarWidget extends StatelessWidget {
     final RootBloc rootBloc = context.read<RootBloc>();
     return AnimatedBottomNavigationBar.builder(
       backgroundColor: context.colorScheme.surface,
+      splashRadius: 0,
       activeIndex: activeIndex,
       gapLocation: GapLocation.center,
       notchSmoothness: NotchSmoothness.softEdge,
       splashColor: context.colorScheme.tertiary,
       onTap: (index) => rootBloc.add(OnBottomTapChangeEvent(index)),
-      itemCount: MenuIcons.bottomNavigationBarMenu.length,
+      itemCount: ListConstants.bottomNavigationBarMenu.length,
       tabBuilder: (int index, bool isActive) {
         return _tabBuilder(index, isActive, context);
       },

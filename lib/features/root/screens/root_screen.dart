@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hrmware/core/constants/extensions.dart';
-import 'package:hrmware/core/routes/app_route.dart';
+import 'package:hrmware/core/constants/app_constants.dart';
+import 'package:hrmware/core/utils/extensions.dart';
+import 'package:hrmware/core/app_route.dart';
 import 'package:hrmware/features/root/bloc/root_bloc.dart';
 import 'package:hrmware/features/root/widgets/bottom_bar_widget.dart';
 import 'package:hrmware/features/root/widgets/bottom_sheet_widget.dart';
@@ -13,9 +14,10 @@ class RootScreen extends StatelessWidget {
   void _showBottomBar(BuildContext context) {
     showMaterialModalBottomSheet(
       backgroundColor: context.colorScheme.surface,
-      shape: const RoundedRectangleBorder(
+      shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.only(
-              topLeft: Radius.circular(20), topRight: Radius.circular(20))),
+              topLeft: Radius.circular(AppConstants.spacingLarge),
+              topRight: Radius.circular(AppConstants.spacingLarge))),
       context: context,
       builder: (context) => const BottomSheetWidget(),
     );

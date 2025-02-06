@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hrmware/core/model/menu_icon.dart';
 
-class MenuIcons {
+class ListConstants {
   static final List<MenuIcon> bottomNavigationBarMenu = [
     MenuIcon(title: "Dashboard", icon: Icons.dashboard),
     MenuIcon(title: "Organization", icon: Icons.business),
@@ -15,5 +15,15 @@ class MenuIcons {
     MenuIcon(title: "Leaves", icon: Icons.calendar_today_sharp),
     MenuIcon(title: "News & Tips", icon: Icons.newspaper),
     MenuIcon(title: "Contact", icon: Icons.call),
+  ];
+
+  static final profileOptions = [
+    "Information",
+    "Education",
+    "Experience",
+    "Bank",
+    "Documents",
+    "Help",
+    "Change Password",
   ];
 }

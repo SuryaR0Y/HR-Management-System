@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:hrmware/core/constants/extensions.dart';
+import 'package:hrmware/core/utils/extensions.dart';
 
 class CustomBadges extends StatelessWidget {
   const CustomBadges({
@@ -9,7 +9,7 @@ class CustomBadges extends StatelessWidget {
     this.titleSize,
     this.isItalic = false,
     this.isBold = false,
-    this.textColor = Colors.white,
+    this.textColor,
     this.backGroundColor = Colors.black,
   });
   final String title;
@@ -17,7 +17,7 @@ class CustomBadges extends StatelessWidget {
   final double borderRadius;
   final bool isItalic;
   final bool isBold;
-  final Color textColor;
+  final Color? textColor;
   final Color backGroundColor;
 
   @override
@@ -32,7 +32,7 @@ class CustomBadges extends StatelessWidget {
             fontSize: titleSize,
             fontWeight: isBold ? FontWeight.bold : FontWeight.normal,
             fontStyle: isItalic ? FontStyle.italic : FontStyle.normal,
-            color: textColor,
+            color: textColor ?? context.colorScheme.surfaceContainerLowest,
           )),
     );
   }
