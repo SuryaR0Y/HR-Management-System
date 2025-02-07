@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
 import 'package:hrmware/core/constants/dummy.dart';
+import 'package:hrmware/core/utils/extensions.dart';
 import 'package:hrmware/widget/container_title.dart';
 import 'package:hrmware/widget/custom_list_tile.dart';
 import 'package:hrmware/widget/date_box_widget.dart';
@@ -22,12 +23,15 @@ class DashboardScreen extends StatelessWidget {
       body: SingleChildScrollView(
         child: SafeArea(
           child: Padding(
-            padding: EdgeInsets.symmetric(vertical: AppConstants.spacingLarge),
+            padding:
+                const EdgeInsets.symmetric(vertical: AppConstants.spacingLarge),
             child: Column(
               children: [
                 ContainerTitle(
                   iconName: Icons.newspaper,
                   title: 'Organization News',
+                  actionWidget:
+                      Text('Read All', style: context.textTheme.bodySmall),
                   child: ListView.builder(
                     itemCount: 5,
                     physics: const NeverScrollableScrollPhysics(),
@@ -42,9 +46,11 @@ class DashboardScreen extends StatelessWidget {
                     ),
                   ),
                 ),
-                Gap(AppConstants.spacingLarge),
+                const Gap(AppConstants.spacingLarge),
                 ContainerTitle(
                   iconName: Icons.speaker_notes_outlined,
+                  actionWidget:
+                      Text('Read All', style: context.textTheme.bodySmall),
                   title: 'Tips for you',
                   child: ListView.builder(
                     itemCount: 5,
