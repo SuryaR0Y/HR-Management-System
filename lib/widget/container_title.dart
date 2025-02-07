@@ -9,11 +9,15 @@ class ContainerTitle extends StatelessWidget {
     this.iconName,
     this.title,
     required this.child,
+    this.showIcon = true,
+    this.actionWidget,
   });
 
   final IconData? iconName;
   final String? title;
   final Widget child;
+  final bool showIcon;
+  final Widget? actionWidget;
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +26,7 @@ class ContainerTitle extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 10),
       decoration: BoxDecoration(
         color: context.colorScheme.primaryContainer,
-        borderRadius: BorderRadius.all(
+        borderRadius: const BorderRadius.all(
           Radius.circular(AppConstants.spacingSmall),
         ),
       ),
@@ -34,10 +38,12 @@ class ContainerTitle extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  Icon(
-                    iconName,
-                    size: 20,
-                  ),
+                  showIcon
+                      ? Icon(
+                          iconName,
+                          size: 20,
+                        )
+                      : Container(),
                   const Gap(5),
                   Text(
                     title ?? '',
@@ -46,11 +52,14 @@ class ContainerTitle extends StatelessWidget {
                   )
                 ],
               ),
-              Text('Read All', style: context.textTheme.bodySmall)
+              actionWidget ?? Container()
             ],
           ),
         ),
-        const Divider(),
+        const Padding(
+          padding: EdgeInsets.symmetric(horizontal: 10),
+          child: Divider(),
+        ),
         child,
       ]),
     );
