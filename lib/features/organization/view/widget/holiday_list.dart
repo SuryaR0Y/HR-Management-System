@@ -13,55 +13,53 @@ class HolidayList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final list = Dummy.holidayList;
-    return Container(
-      padding: EdgeInsets.symmetric(
-          vertical: AppConstants.spacingLarge,
-          horizontal: AppConstants.spacingLarge),
-      child: ListView.builder(
-        itemCount: list.length,
-        itemBuilder: (context, index) {
-          final year = list.keys.toList()[index];
-          final holidays = list[year]!;
+    return ListView.builder(
+      padding: const EdgeInsets.symmetric(
+          vertical: AppConstants.spacingSmall,
+          horizontal: AppConstants.spacingMedium),
+      itemCount: list.length,
+      itemBuilder: (context, index) {
+        final year = list.keys.toList()[index];
+        final holidays = list[year]!;
 
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Padding(
-                padding:
-                    EdgeInsets.symmetric(vertical: AppConstants.spacingSmall),
-                child: Text(
-                  year,
-                  style: context.textTheme.titleLarge!
-                      .copyWith(color: context.colorScheme.primary),
-                ),
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                  vertical: AppConstants.spacingSmall),
+              child: Text(
+                year,
+                style: context.textTheme.titleLarge!
+                    .copyWith(color: context.colorScheme.primary),
               ),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: holidays.map((holiday) {
-                  return Column(
-                    children: [
-                      CustomListTile(
-                        leading: DateBoxWidget(
-                            month: "${holiday['month']}",
-                            date: "${holiday['date']}"),
-                        title: "${holiday['type']}",
-                        subtitle: "${holiday['day']}",
-                        trailing: holiday['isPassed'] == true
-                            ? CustomBadges(
-                                title: 'Upcoming',
-                                backGroundColor: context.colorScheme.primary,
-                              )
-                            : null,
-                      ),
-                      Gap(AppConstants.spacingSmall)
-                    ],
-                  );
-                }).toList(),
-              ),
-            ],
-          );
-        },
-      ),
+            ),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: holidays.map((holiday) {
+                return Column(
+                  children: [
+                    CustomListTile(
+                      leading: DateBoxWidget(
+                          month: "${holiday['month']}",
+                          date: "${holiday['date']}"),
+                      title: "${holiday['type']}",
+                      subtitle: "${holiday['day']}",
+                      trailing: holiday['isPassed'] == true
+                          ? CustomBadges(
+                              title: 'Upcoming',
+                              backGroundColor: context.colorScheme.primary,
+                            )
+                          : null,
+                    ),
+                    Gap(AppConstants.spacingSmall)
+                  ],
+                );
+              }).toList(),
+            ),
+          ],
+        );
+      },
     );
   }
 }

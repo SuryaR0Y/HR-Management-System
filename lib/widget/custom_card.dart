@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:hrmware/core/constants/app_constants.dart';
 import 'package:hrmware/core/utils/extensions.dart';
 
 class CustomCard extends StatelessWidget {
@@ -14,7 +15,7 @@ class CustomCard extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(icons, size: 24),
+          Icon(icons, size: AppConstants.iconSizeSmall),
           const Gap(5),
           Text(
             title,

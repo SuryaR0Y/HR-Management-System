@@ -2,6 +2,7 @@ import 'package:animated_bottom_navigation_bar/animated_bottom_navigation_bar.da
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
+import 'package:hrmware/core/constants/app_constants.dart';
 import 'package:hrmware/core/utils/extensions.dart';
 import 'package:hrmware/core/constants/list_constants.dart';
 import 'package:hrmware/core/model/menu_icon.dart';
@@ -19,7 +20,7 @@ class BottomBarWidget extends StatelessWidget {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Icon(item.icon, size: 22, color: color),
+        Icon(item.icon, size: AppConstants.iconSizeSmall, color: color),
         const Gap(2),
         Text(item.title, style: TextStyle(color: color, fontSize: 10))
       ],

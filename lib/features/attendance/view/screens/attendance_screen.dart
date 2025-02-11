@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:hrmware/features/attendance/view/widget/give_attendance.dart';
+import 'package:hrmware/features/attendance/view/widget/punch_in.dart';
+import 'package:hrmware/features/attendance/view/widget/punch_out.dart';
 import 'package:hrmware/features/root/widgets/app_bar_action_widget.dart';
 
 class AttendanceScreen extends StatefulWidget {
@@ -13,8 +14,9 @@ class _AttendanceScreenState extends State<AttendanceScreen>
     with SingleTickerProviderStateMixin {
   late TabController _tabController;
   final List<Tab> myTabs = const [
-    Tab(text: 'Give Attendance'),
-    Tab(text: 'My Timesheet'),
+    Tab(text: 'Punch In'),
+    Tab(text: 'Punch Out'),
+    Tab(text: 'My TimeSheet'),
   ];
 
   @override
@@ -37,13 +39,15 @@ class _AttendanceScreenState extends State<AttendanceScreen>
         bottom: TabBar(
           controller: _tabController,
           tabs: myTabs,
+          labelPadding: EdgeInsets.zero,
         ),
       ),
       body: SafeArea(
           child: TabBarView(
         controller: _tabController,
         children: const [
-          GiveAttendance(),
+          PunchIn(),
+          PunchOut(),
           Text("My Timesheet"),
         ],
       )),

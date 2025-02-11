@@ -95,7 +95,7 @@ class AppBarActionWidget extends StatelessWidget {
                     color: context.colorScheme.secondaryContainer),
                 child: Icon(
                   Icons.notifications,
-                  size: 18,
+                  size: AppConstants.iconSizeSmall,
                   color: context.colorScheme.onSurfaceVariant,
                 )),
           ),
