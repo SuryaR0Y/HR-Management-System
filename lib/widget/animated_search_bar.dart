@@ -67,7 +67,8 @@ class _AnimatedSearchBarState extends State<AnimatedSearchBar> {
             ? Row(
                 children: [
                   IconButton(
-                    icon: const Icon(Icons.arrow_back_rounded, size: 18),
+                    icon: const Icon(Icons.arrow_back_rounded,
+                        size: AppConstants.iconSizeMedium),
                     onPressed: _onTap,
                   ),
                   Expanded(
@@ -83,7 +84,8 @@ class _AnimatedSearchBarState extends State<AnimatedSearchBar> {
                   ),
                   if (_controller.text.isNotEmpty)
                     IconButton(
-                      icon: const Icon(Icons.clear, size: 18),
+                      icon: const Icon(Icons.clear,
+                          size: AppConstants.iconSizeSmall),
                       onPressed: () {
                         _controller.clear();
                         if (widget.onSearch != null) {

@@ -36,52 +36,49 @@ class DataCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 24),
-      child: Container(
-          padding: const EdgeInsets.all(10),
-          decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(AppConstants.radiusMedium),
-              color: context.colorScheme.secondaryContainer),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  CustomBadges(
-                    title: statusBadge,
-                    borderRadius: 5,
-                    isItalic: true,
-                    backGroundColor: context.colorScheme.primary,
-                  ),
-                  Icon(
-                    Icons.download_for_offline_outlined,
-                    color: context.colorScheme.secondary,
-                  )
-                ],
-              ),
-              const Gap(10),
-              Text(
-                cardTitle,
-                style: context.textTheme.labelMedium!.copyWith(
-                    fontWeight: FontWeight.bold,
-                    color: context.colorScheme.onSurface),
-              ),
-              const Gap(2),
-              Text(
-                description,
-                maxLines: 2,
-                style: context.textTheme.labelSmall!.copyWith(
-                    overflow: TextOverflow.ellipsis,
-                    color: context.colorScheme.onSurfaceVariant),
-              ),
-              const Gap(10),
-              _buildSubInfo('Updated On', '19/11/2016', context),
-              _buildSubInfo("Updated By", "Anand Kumar Singh", context),
-              _buildSubInfo("Departments", "All Departments", context),
-            ],
-          )),
-    );
+    return Container(
+        padding: const EdgeInsets.all(10),
+        decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(AppConstants.radiusMedium),
+            color: context.colorScheme.secondaryContainer),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                CustomBadges(
+                  title: statusBadge,
+                  borderRadius: 5,
+                  isItalic: true,
+                  backGroundColor: context.colorScheme.primary,
+                ),
+                Icon(
+                  Icons.download_for_offline_outlined,
+                  color: context.colorScheme.secondary,
+                )
+              ],
+            ),
+            const Gap(10),
+            Text(
+              cardTitle,
+              style: context.textTheme.labelMedium!.copyWith(
+                  fontWeight: FontWeight.bold,
+                  color: context.colorScheme.onSurface),
+            ),
+            const Gap(2),
+            Text(
+              description,
+              maxLines: 2,
+              style: context.textTheme.labelSmall!.copyWith(
+                  overflow: TextOverflow.ellipsis,
+                  color: context.colorScheme.onSurfaceVariant),
+            ),
+            const Gap(10),
+            _buildSubInfo('Updated On', '19/11/2016', context),
+            _buildSubInfo("Updated By", "Anand Kumar Singh", context),
+            _buildSubInfo("Departments", "All Departments", context),
+          ],
+        ));
   }
 }

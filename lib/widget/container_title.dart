@@ -41,7 +41,7 @@ class ContainerTitle extends StatelessWidget {
                   showIcon
                       ? Icon(
                           iconName,
-                          size: 20,
+                          size: AppConstants.iconSizeMedium,
                         )
                       : Container(),
                   const Gap(5),

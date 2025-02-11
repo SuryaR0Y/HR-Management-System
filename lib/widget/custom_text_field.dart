@@ -27,7 +27,7 @@ class CustomTextField extends StatelessWidget {
                     TextSpan(
                       text: "  *",
                       style: context.textTheme.titleMedium!
-                          .copyWith(color: Colors.red),
+                          .copyWith(color: context.colorScheme.error),
                     )
                   ]
                 : [],
@@ -37,14 +37,13 @@ class CustomTextField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TextFormField(
-      maxLines: maxLines,
-      controller: textEditingController,
-      style: context.textTheme.bodyMedium,
-      decoration: const InputDecoration().copyWith(
-          label: _labelBuilder(label),
-          enabled: isEnabled,
-          filled: !isEnabled,
-          fillColor: context.colorScheme.surfaceContainerLow),
-    );
+        maxLines: maxLines,
+        controller: textEditingController,
+        style: context.textTheme.bodyMedium,
+        decoration: const InputDecoration().copyWith(
+            label: _labelBuilder(label),
+            enabled: isEnabled,
+            filled: !isEnabled,
+            fillColor: context.colorScheme.surfaceContainerHigh));
   }
 }

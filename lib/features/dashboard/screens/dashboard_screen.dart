@@ -24,7 +24,7 @@ class DashboardScreen extends StatelessWidget {
         child: SafeArea(
           child: Padding(
             padding:
-                const EdgeInsets.symmetric(vertical: AppConstants.spacingLarge),
+                const EdgeInsets.symmetric(vertical: AppConstants.spacingSmall),
             child: Column(
               children: [
                 ContainerTitle(

@@ -79,10 +79,12 @@ class ProfileScreen extends StatelessWidget {
                   .map((item) => QuickAccess(title: item)),
               const Gap(20),
               CustomButton(
+                width: double.infinity,
                 color: context.colorScheme.error,
                 onPressed: () {},
                 title: "Log Out",
-              )
+              ),
+              const Gap(20),
             ],
           ),
         ),
