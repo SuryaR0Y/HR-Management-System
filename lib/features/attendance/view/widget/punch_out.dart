@@ -4,6 +4,7 @@ import 'package:hrmware/core/constants/app_constants.dart';
 import 'package:hrmware/core/constants/string_constants.dart';
 import 'package:hrmware/core/utils/extensions.dart';
 import 'package:hrmware/core/utils/helper.dart';
+import 'package:hrmware/widget/animated_tab_bar.dart';
 import 'package:hrmware/widget/custom_button.dart';
 import 'package:hrmware/widget/custom_text_field.dart';
 
@@ -34,7 +35,7 @@ class _PunchOutState extends State<PunchOut> {
         padding:
             const EdgeInsets.symmetric(horizontal: AppConstants.spacingMedium),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.end,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Gap(AppConstants.spacingMedium),
             CustomTextField(
@@ -51,11 +52,16 @@ class _PunchOutState extends State<PunchOut> {
               isEnabled: false,
             ),
             const Gap(AppConstants.spacingMedium),
-            CustomButton(
-              radius: AppConstants.radiusSmall,
-              title: StringConstants.addTask,
-              onPressed: () {},
+            Align(
+              alignment: Alignment.centerRight,
+              child: CustomButton(
+                radius: AppConstants.radiusSmall,
+                title: StringConstants.addTask,
+                onPressed: () {},
+              ),
             ),
+            const Gap(AppConstants.spacingMedium),
+            const AnimatedTabBar(),
             const Gap(AppConstants.spacingMedium),
             CustomTextField(
               textEditingController: _commentsEditingController,

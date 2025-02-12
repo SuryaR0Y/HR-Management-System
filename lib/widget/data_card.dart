@@ -1,35 +1,35 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
+import 'package:hrmware/core/model/key_value.dart';
 import 'package:hrmware/core/utils/extensions.dart';
 
 import 'custom_badges.dart';
 
 class DataCard extends StatelessWidget {
-  const DataCard(
-      {super.key,
-      required this.cardTitle,
-      required this.description,
-      required this.statusBadge,
-      required this.updatedOn,
-      required this.updatedBy,
-      required this.departments});
+  const DataCard({
+    super.key,
+    required this.cardTitle,
+    required this.description,
+    required this.statusBadge,
+    required this.data,
+    this.color,
+  });
 
   final String cardTitle;
   final String description;
   final String statusBadge;
-  final String updatedOn;
-  final String updatedBy;
-  final String departments;
+  final List<KeyValue> data;
+  final Color? color;
 
-  Widget _buildSubInfo(String heading, String desc, BuildContext ctx) {
+  Widget _buildSubInfo(String? heading, String? desc, BuildContext ctx) {
     final TextStyle textStyle =
         ctx.textTheme.bodySmall!.copyWith(color: ctx.colorScheme.outline);
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(heading, style: textStyle),
-        Text(desc, style: textStyle),
+        Text(heading ?? 'N/A', style: textStyle),
+        Text(desc ?? 'N/A', style: textStyle),
       ],
     );
   }
@@ -40,7 +40,7 @@ class DataCard extends StatelessWidget {
         padding: const EdgeInsets.all(10),
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(AppConstants.radiusMedium),
-            color: context.colorScheme.secondaryContainer),
+            color: color ?? context.colorScheme.secondaryContainer),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -75,9 +75,9 @@ class DataCard extends StatelessWidget {
                   color: context.colorScheme.onSurfaceVariant),
             ),
             const Gap(10),
-            _buildSubInfo('Updated On', '19/11/2016', context),
-            _buildSubInfo("Updated By", "Anand Kumar Singh", context),
-            _buildSubInfo("Departments", "All Departments", context),
+            ...data.map(
+              (item) => _buildSubInfo(item.key, item.value, context),
+            ),
           ],
         ));
   }
