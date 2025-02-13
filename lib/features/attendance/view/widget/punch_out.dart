@@ -1,11 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
+import 'package:hrmware/core/constants/dummy.dart';
 import 'package:hrmware/core/constants/string_constants.dart';
+import 'package:hrmware/core/model/key_value.dart';
 import 'package:hrmware/core/utils/extensions.dart';
 import 'package:hrmware/core/utils/helper.dart';
+import 'package:hrmware/features/attendance/view/widget/add_tasks.dart';
+import 'package:hrmware/widget/animated_tab_bar.dart';
 import 'package:hrmware/widget/custom_button.dart';
 import 'package:hrmware/widget/custom_text_field.dart';
+import 'package:hrmware/widget/data_card.dart';
 
 class PunchOut extends StatefulWidget {
   const PunchOut({super.key});
@@ -27,6 +32,10 @@ class _PunchOutState extends State<PunchOut> {
     super.initState();
   }
 
+  void _showBottomBar(BuildContext context) {
+    Helper.showBottomModal(context, const AddTasks());
+  }
+
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
@@ -34,7 +43,7 @@ class _PunchOutState extends State<PunchOut> {
         padding:
             const EdgeInsets.symmetric(horizontal: AppConstants.spacingMedium),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.end,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Gap(AppConstants.spacingMedium),
             CustomTextField(
@@ -51,11 +60,39 @@ class _PunchOutState extends State<PunchOut> {
               isEnabled: false,
             ),
             const Gap(AppConstants.spacingMedium),
-            CustomButton(
-              radius: AppConstants.radiusSmall,
-              title: StringConstants.addTask,
-              onPressed: () {},
+            Align(
+              alignment: Alignment.centerRight,
+              child: CustomButton(
+                radius: AppConstants.radiusSmall,
+                title: StringConstants.addTask,
+                onPressed: () => _showBottomBar(context),
+              ),
             ),
+            const Gap(AppConstants.spacingMedium),
+            AnimatedTabBar(
+                colors: Helper.generateTaskColor(
+                    Dummy.tasks, context.colorScheme.primary),
+                children: [
+                  ...Dummy.tasks.map(
+                    (item) => DataCard(
+                      color: context.colorScheme.surfaceContainerLowest,
+                      statusBadgeColor:
+                          Helper.statusBackgroundColor(item['taskStatus']),
+                      cardTitle: item['projectTitle'],
+                      description: item['projectDescription'],
+                      statusBadge: item['taskStatus'],
+                      action: Icon(
+                        Icons.edit_outlined,
+                        color: context.colorScheme.secondary,
+                        size: AppConstants.iconSizeSmall,
+                      ),
+                      data: [
+                        KeyValue(key: "Assigned By", value: item['assignedBy']),
+                        KeyValue(key: "Hours Taken", value: item['hoursTaken']),
+                      ],
+                    ),
+                  )
+                ]),
             const Gap(AppConstants.spacingMedium),
             CustomTextField(
               textEditingController: _commentsEditingController,

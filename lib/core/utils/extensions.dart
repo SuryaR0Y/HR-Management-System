@@ -5,4 +5,5 @@ extension BuildExtensions on BuildContext {
   TextTheme get textTheme => Theme.of(this).textTheme;
   double get height => MediaQuery.sizeOf(this).height;
   double get width => MediaQuery.sizeOf(this).width;
+  bool get isKeyboardOpened => MediaQuery.of(this).viewInsets.bottom != 0.0;
 }
