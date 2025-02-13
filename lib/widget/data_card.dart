@@ -14,6 +14,8 @@ class DataCard extends StatelessWidget {
     required this.statusBadge,
     required this.data,
     this.color,
+    this.statusBadgeColor,
+    this.action,
   });
 
   final String cardTitle;
@@ -21,10 +23,12 @@ class DataCard extends StatelessWidget {
   final String statusBadge;
   final List<KeyValue> data;
   final Color? color;
+  final Color? statusBadgeColor;
+  final Widget? action;
 
   Widget _buildSubInfo(String? heading, String? desc, BuildContext ctx) {
     final TextStyle textStyle =
-        ctx.textTheme.bodySmall!.copyWith(color: ctx.colorScheme.outline);
+        ctx.textTheme.labelSmall!.copyWith(color: ctx.colorScheme.outline);
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -50,13 +54,10 @@ class DataCard extends StatelessWidget {
                 CustomBadges(
                   title: statusBadge,
                   borderRadius: 5,
-                  isItalic: true,
-                  backGroundColor: context.colorScheme.primary,
+                  backGroundColor:
+                      statusBadgeColor ?? context.colorScheme.primary,
                 ),
-                Icon(
-                  Icons.download_for_offline_outlined,
-                  color: context.colorScheme.secondary,
-                )
+                action ?? Container()
               ],
             ),
             const Gap(10),

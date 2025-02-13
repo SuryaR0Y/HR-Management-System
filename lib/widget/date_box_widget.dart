@@ -16,7 +16,7 @@ class DateBoxWidget extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 14),
       decoration: BoxDecoration(
         color: color ?? context.colorScheme.tertiary,
-        borderRadius: BorderRadius.all(
+        borderRadius: const BorderRadius.all(
           Radius.circular(AppConstants.spacingSmall),
         ),
       ),

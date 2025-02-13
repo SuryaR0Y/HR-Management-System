@@ -10,13 +10,13 @@ AppBarTheme _appBar(Color color) =>
 
 class AppTheme {
   static final lightTheme = ThemeData(
+    appBarTheme: _appBar(Colors.white),
     inputDecorationTheme: InputDecorationTheme(
       border: _border,
       errorBorder: _border,
       disabledBorder: _border,
       enabledBorder: _border,
     ),
-    appBarTheme: _appBar(Colors.white),
     useMaterial3: true,
     brightness: Brightness.light,
     colorSchemeSeed: const Color(0xff009ef6),
@@ -24,6 +24,12 @@ class AppTheme {
 
   static final darkTheme = ThemeData(
       appBarTheme: _appBar(Colors.black),
+      inputDecorationTheme: InputDecorationTheme(
+        border: _border,
+        errorBorder: _border,
+        disabledBorder: _border,
+        enabledBorder: _border,
+      ),
       useMaterial3: true,
       brightness: Brightness.dark,
       colorSchemeSeed: const Color(0xff009ef6));

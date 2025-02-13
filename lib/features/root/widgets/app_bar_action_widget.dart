@@ -19,7 +19,7 @@ class AppBarActionWidget extends StatelessWidget {
     return Dialog(
       alignment: Alignment.topRight,
       backgroundColor: context.colorScheme.surface,
-      shape: RoundedRectangleBorder(
+      shape: const RoundedRectangleBorder(
           borderRadius:
               BorderRadius.all(Radius.circular(AppConstants.spacingSmall))),
       insetPadding: const EdgeInsets.only(right: 75, top: 55, left: 20),
@@ -37,6 +37,7 @@ class AppBarActionWidget extends StatelessWidget {
                 itemBuilder: (context, index) {
                   return CustomListTile.withCard(
                     titleFontSize: 10,
+                    subTitleFontSize: 9,
                     leading: const Icon(Icons.newspaper),
                     title: 'News Updated',
                     subtitle:
@@ -53,13 +54,16 @@ class AppBarActionWidget extends StatelessWidget {
                 },
               ),
             ),
-            const Gap(10),
+            const Gap(AppConstants.spacingSmall),
             CustomButton(
+              width: double.infinity,
               color: context.colorScheme.primary,
               onPressed: () {},
               title: 'Check All Notification',
             ),
+            const Gap(AppConstants.spacingSmall),
             CustomButton(
+              width: double.infinity,
               color: context.colorScheme.secondary,
               onPressed: () {},
               title: 'Mark All Read',

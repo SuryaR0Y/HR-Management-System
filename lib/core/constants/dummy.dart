@@ -162,4 +162,52 @@ class Dummy {
       },
     ],
   };
+  static List<Map<String, dynamic>> tasks = [
+    {
+      'projectTitle': 'E-Commerce App',
+      'projectDescription': 'Develop a mobile app for online shopping',
+      'taskStatus': 'In Progress',
+      'assignedBy': 'John Doe',
+      'hoursTaken': '2 h 30 mins',
+    },
+    {
+      'projectTitle': 'Fitness Tracker',
+      'projectDescription': 'Create a fitness tracking app with health metrics',
+      'taskStatus': 'Completed',
+      'assignedBy': 'Jane Smith',
+      'hoursTaken': '2 h 30 mins',
+    },
+    {
+      'projectTitle': 'Task Management Tool',
+      'projectDescription':
+          'Build a tool for managing team tasks and deadlines',
+      'taskStatus': 'Not Started',
+      'assignedBy': 'Alice Johnson',
+      'hoursTaken': '2 h 30 mins',
+    },
+    {
+      'projectTitle': 'Weather App',
+      'projectDescription':
+          'Develop an app to display real-time weather updates',
+      'taskStatus': 'In Progress',
+      'assignedBy': 'Bob Brown',
+      'hoursTaken': '2 h 30 mins',
+    },
+    {
+      'projectTitle': 'Recipe Finder',
+      'projectDescription':
+          'Create an app to find recipes based on ingredients',
+      'taskStatus': 'Completed',
+      'assignedBy': 'Charlie Davis',
+      'hoursTaken': '2 h 30 mins',
+    },
+  ];
+
+  static List<Map<String, dynamic>> employees = [
+    {'id': 1, 'name': 'John Doe'},
+    {'id': 2, 'name': 'Jane Smith'},
+    {'id': 3, 'name': 'Alice Johnson'},
+    {'id': 4, 'name': 'Bob Brown'},
+    {'id': 5, 'name': 'Charlie Davis'},
+  ];
 }

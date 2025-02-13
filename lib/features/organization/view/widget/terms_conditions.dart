@@ -3,6 +3,7 @@ import 'package:gap/gap.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
 import 'package:hrmware/core/constants/dummy.dart';
 import 'package:hrmware/core/model/key_value.dart';
+import 'package:hrmware/core/utils/extensions.dart';
 import 'package:hrmware/widget/data_card.dart';
 
 class TermsConditions extends StatelessWidget {
@@ -25,6 +26,8 @@ class TermsConditions extends StatelessWidget {
             cardTitle: item['title']!,
             description: item['description']!,
             statusBadge: item['statusBadge']!,
+            action: Icon(Icons.download_for_offline_outlined,
+                color: context.colorScheme.secondary),
             data: [
               KeyValue(key: "Updated On", value: item['updatedOn']),
               KeyValue(key: "Updated On", value: item['updatedOn']),
