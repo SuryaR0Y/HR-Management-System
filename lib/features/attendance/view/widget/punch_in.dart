@@ -36,41 +36,39 @@ class _PunchInState extends State<PunchIn> {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      child: Padding(
-        padding: const EdgeInsets.all(AppConstants.spacingMedium),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Gap(AppConstants.spacingMedium),
-            CustomTextField(
-              textEditingController: _dateEditingController,
-              label: StringConstants.date,
-              isRequired: true,
-              isEnabled: false,
-            ),
-            const Gap(AppConstants.spacingMedium),
-            CustomTextField(
-              textEditingController: _timeEditingController,
-              label: StringConstants.time,
-              isRequired: true,
-              isEnabled: false,
-            ),
-            const Gap(AppConstants.spacingMedium),
-            CustomTextField(
-              textEditingController: _commentsEditingController,
-              label: StringConstants.comments,
-              maxLines: 5,
-            ),
-            const Gap(AppConstants.spacingMedium),
-            CustomButton(
-              width: double.infinity,
-              radius: AppConstants.radiusSmall,
-              title: StringConstants.submit,
-              onPressed: () {},
-            )
-          ],
-        ),
+    return Padding(
+      padding: const EdgeInsets.all(AppConstants.spacingMedium),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Gap(AppConstants.spacingMedium),
+          CustomTextField(
+            textEditingController: _dateEditingController,
+            label: StringConstants.date,
+            isRequired: true,
+            isEnabled: false,
+          ),
+          const Gap(AppConstants.spacingMedium),
+          CustomTextField(
+            textEditingController: _timeEditingController,
+            label: StringConstants.time,
+            isRequired: true,
+            isEnabled: false,
+          ),
+          const Gap(AppConstants.spacingMedium),
+          CustomTextField(
+            textEditingController: _commentsEditingController,
+            label: StringConstants.comments,
+            maxLines: 5,
+          ),
+          const Gap(AppConstants.spacingMedium),
+          CustomButton(
+            width: double.infinity,
+            radius: AppConstants.radiusSmall,
+            title: StringConstants.submit,
+            onPressed: () {},
+          )
+        ],
       ),
     );
   }

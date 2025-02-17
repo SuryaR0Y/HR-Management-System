@@ -12,6 +12,7 @@ class AppTheme {
   static final lightTheme = ThemeData(
     appBarTheme: _appBar(Colors.white),
     inputDecorationTheme: InputDecorationTheme(
+      floatingLabelBehavior: FloatingLabelBehavior.never,
       border: _border,
       errorBorder: _border,
       disabledBorder: _border,

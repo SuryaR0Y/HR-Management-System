@@ -47,7 +47,7 @@ class AppBarActionWidget extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
                         Text('06-01-2025', style: dateTimeStyle),
-                        Text('12:03', style: dateTimeStyle)
+                        Text('12:03 AM', style: dateTimeStyle)
                       ],
                     ),
                   );
