@@ -24,7 +24,6 @@ class RootScreen extends StatelessWidget {
       }
 
       return Scaffold(
-        extendBody: true,
         backgroundColor: context.colorScheme.surfaceContainerLowest,
         body: bottomBarRouter[activeIndex],
         floatingActionButton: context.isKeyboardOpened

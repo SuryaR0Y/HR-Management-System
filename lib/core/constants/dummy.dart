@@ -210,4 +210,9 @@ class Dummy {
     {'id': 4, 'name': 'Bob Brown'},
     {'id': 5, 'name': 'Charlie Davis'},
   ];
+  static List<Map<String, dynamic>> status = [
+    {'id': 1, 'type': 'Started Working'},
+    {'id': 2, 'type': 'In Progress'},
+    {'id': 3, 'type': 'Completed'},
+  ];
 }

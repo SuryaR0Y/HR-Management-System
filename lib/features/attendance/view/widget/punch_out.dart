@@ -38,12 +38,13 @@ class _PunchOutState extends State<PunchOut> {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      child: Padding(
-        padding:
-            const EdgeInsets.symmetric(horizontal: AppConstants.spacingMedium),
+    return Padding(
+      padding:
+          const EdgeInsets.symmetric(horizontal: AppConstants.spacingMedium),
+      child: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             const Gap(AppConstants.spacingMedium),
             CustomTextField(
@@ -105,7 +106,8 @@ class _PunchOutState extends State<PunchOut> {
               radius: AppConstants.radiusSmall,
               title: StringConstants.submit,
               onPressed: () {},
-            )
+            ),
+            const Gap(AppConstants.spacingMassive),
           ],
         ),
       ),
