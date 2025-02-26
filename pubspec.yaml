@@ -47,6 +47,7 @@ dependencies:
   equatable: ^2.0.7
   tab_container: ^3.5.3
   dropdown_textfield: ^1.2.0
+  table_calendar: ^3.2.0
 
 dev_dependencies:
   flutter_test:
