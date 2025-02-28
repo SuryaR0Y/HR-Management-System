@@ -26,4 +26,7 @@ class AppConstants {
   static const double iconSizeLarge = 32;
   static const double iconSizeExtraLarge = 48;
   static const double iconSizeHuge = 64;
+
+  // Font Size Constants
+  static const double verySmallFontSize = 6;
 }
