@@ -3,6 +3,7 @@ import 'package:gap/gap.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
 import 'package:hrmware/core/model/key_value.dart';
 import 'package:hrmware/core/utils/extensions.dart';
+import 'package:hrmware/widget/card_small_info_view.dart';
 
 import 'custom_badges.dart';
 
@@ -25,18 +26,6 @@ class DataCard extends StatelessWidget {
   final Color? color;
   final Color? statusBadgeColor;
   final Widget? action;
-
-  Widget _buildSubInfo(String? heading, String? desc, BuildContext ctx) {
-    final TextStyle textStyle =
-        ctx.textTheme.labelSmall!.copyWith(color: ctx.colorScheme.outline);
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Text(heading ?? 'N/A', style: textStyle),
-        Text(desc ?? 'N/A', style: textStyle),
-      ],
-    );
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -77,7 +66,8 @@ class DataCard extends StatelessWidget {
             ),
             const Gap(10),
             ...data.map(
-              (item) => _buildSubInfo(item.key, item.value, context),
+              (item) => CardSmallInfoView(
+                  heading: item.key, desc: item.value, showDivider: false),
             ),
           ],
         ));
