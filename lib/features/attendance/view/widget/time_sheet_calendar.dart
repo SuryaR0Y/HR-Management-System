@@ -6,7 +6,9 @@ import 'package:hrmware/core/utils/extensions.dart';
 import 'package:table_calendar/table_calendar.dart';
 
 class TimeSheetCalendar extends StatefulWidget {
-  const TimeSheetCalendar({super.key});
+  const TimeSheetCalendar({super.key, required this.onDaySelected});
+
+  final void Function() onDaySelected;
 
   @override
   State<TimeSheetCalendar> createState() => _TimeSheetCalendarState();
@@ -26,6 +28,7 @@ class _TimeSheetCalendarState extends State<TimeSheetCalendar> {
           return isSameDay(_selectedDay, day);
         },
         onDaySelected: (selectedDay, focusedDay) {
+          widget.onDaySelected();
           setState(() {
             _selectedDay = selectedDay;
             _focusedDay = focusedDay;

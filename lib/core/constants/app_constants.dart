@@ -29,4 +29,8 @@ class AppConstants {
 
   // Font Size Constants
   static const double verySmallFontSize = 6;
+
+  // Static Height and Width
+  static const double smallLength = 8;
+  static const double largeLength = 80;
 }
