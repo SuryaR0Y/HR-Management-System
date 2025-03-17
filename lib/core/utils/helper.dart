@@ -16,7 +16,12 @@ class Helper {
           return Colors.deepOrangeAccent;
         } else if (item['taskStatus'] == "Completed") {
           return Colors.green;
-        } else {
+        }else if(item['taskStatus'] == "Not Started"){
+          return Colors.lightBlue;
+        }else if(item['taskStatus'] == "Started working"){
+          return Colors.amber;
+        } 
+        else {
           return defaultColor;
         }
       }).toList();
@@ -26,7 +31,12 @@ class Helper {
       return Colors.deepOrangeAccent;
     } else if (status == "Completed") {
       return Colors.green;
-    } else {
+    } else if(status == "Not Started") {
+       return Colors.lightBlue;
+    }else if(status == "Started working"){
+      return Colors.amber;
+    }
+    else {
       return null;
     }
   }

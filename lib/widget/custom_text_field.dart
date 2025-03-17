@@ -27,17 +27,44 @@ class CustomTextField extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        CustomLabel(label: label, isRequired: isRequired),
+        CustomLabel(label: label, isRequired: isRequired,),
         const Gap(AppConstants.spacingVerySmall),
-        TextFormField(
-            maxLines: maxLines,
-            controller: textEditingController,
-            style: context.textTheme.bodyMedium,
-            decoration: const InputDecoration().copyWith(
-              enabled: isEnabled,
-              filled: !isEnabled,
-              fillColor: fillColor ?? context.colorScheme.surfaceContainerHigh,
-            )),
+        Container(
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(13),
+            boxShadow: [
+              BoxShadow(
+              color: context.colorScheme.secondary.withAlpha(25), 
+              spreadRadius: 3,
+              blurRadius: 5,   
+              offset: Offset(0, 3), 
+            ),
+            ]
+          ),
+          child: TextFormField(
+              maxLines: maxLines,
+              controller: textEditingController,
+              
+              style: context.textTheme.bodyMedium!.copyWith(color: context.colorScheme.secondary),
+              cursorColor: context.colorScheme.secondary,
+              decoration: const InputDecoration().copyWith(
+                border: InputBorder.none,
+                enabledBorder: InputBorder.none,
+                contentPadding: const EdgeInsets.all(AppConstants.spacingMedium),
+               // focusedBorder: InputBorder.none,
+                disabledBorder: InputBorder.none,
+                enabled: isEnabled,
+                filled: !isEnabled,
+                //fillColor: fillColor ?? context.colorScheme.primary,
+                // focusedBorder: OutlineInputBorder(
+                //   borderSide:BorderSide(color: context.colorScheme.secondary)
+                // )
+                
+              ),
+               
+              ),
+        ),
       ],
     );
   }

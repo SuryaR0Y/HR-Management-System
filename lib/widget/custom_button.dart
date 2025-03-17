@@ -23,7 +23,7 @@ class CustomButton extends StatelessWidget {
           onPressed: onPressed,
           style: ButtonStyle(
               backgroundColor:
-                  WidgetStatePropertyAll(color ?? context.colorScheme.primary),
+                  WidgetStatePropertyAll(color ?? context.colorScheme.secondary),
               elevation: const WidgetStatePropertyAll(0),
               shape: WidgetStatePropertyAll(RoundedRectangleBorder(
                   borderRadius:

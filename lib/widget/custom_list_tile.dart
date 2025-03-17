@@ -47,16 +47,18 @@ class CustomListTile extends StatelessWidget {
           style: context.textTheme.bodyMedium!.copyWith(
               fontSize: titleFontSize,
               fontWeight: titleFontWeight,
-              overflow: TextOverflow.ellipsis),
+              overflow: TextOverflow.ellipsis,
+              color: Colors.black),
         ),
         subtitle: Text(
           subtitle,
           style: context.textTheme.bodySmall!.copyWith(
-              fontSize: subTitleFontSize, overflow: TextOverflow.ellipsis),
+              fontSize: subTitleFontSize, overflow: TextOverflow.ellipsis,
+              color: Colors.black),
         ),
         trailing: trailing,
         shape: RoundedRectangleBorder(
-            side: BorderSide(color: context.colorScheme.tertiary),
+            side: BorderSide(color: context.colorScheme.secondary),
             borderRadius: BorderRadius.circular(AppConstants.spacingSmall)),
       );
     });

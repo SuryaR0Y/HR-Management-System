@@ -33,7 +33,7 @@ class RootScreen extends StatelessWidget {
                 shape: const CircleBorder(),
                 onPressed: () => _showBottomBar(context),
                 child: Icon(Icons.list,
-                    color: context.colorScheme.surfaceContainerLowest),
+                    color: context.colorScheme.secondary),
               ),
         floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
         bottomNavigationBar: BottomBarWidget(activeIndex: activeIndex),

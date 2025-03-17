@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
 import 'package:hrmware/core/constants/string_constants.dart';
+import 'package:hrmware/core/utils/extensions.dart';
 import 'package:hrmware/core/utils/helper.dart';
 import 'package:hrmware/widget/custom_button.dart';
+import 'package:hrmware/widget/custom_label.dart';
 import 'package:hrmware/widget/custom_text_field.dart';
 
 class PunchIn extends StatefulWidget {
@@ -45,13 +47,16 @@ class _PunchInState extends State<PunchIn> {
           CustomTextField(
             textEditingController: _dateEditingController,
             label: StringConstants.date,
+            
             isRequired: true,
             isEnabled: false,
+            //fillColor: context.colorScheme.secondary,
           ),
           const Gap(AppConstants.spacingMedium),
           CustomTextField(
             textEditingController: _timeEditingController,
             label: StringConstants.time,
+            //fillColor: context.colorScheme.secondary,
             isRequired: true,
             isEnabled: false,
           ),
@@ -60,13 +65,16 @@ class _PunchInState extends State<PunchIn> {
             textEditingController: _commentsEditingController,
             label: StringConstants.comments,
             maxLines: 5,
+            
           ),
           const Gap(AppConstants.spacingMedium),
           CustomButton(
             width: double.infinity,
             radius: AppConstants.radiusSmall,
             title: StringConstants.submit,
-            onPressed: () {},
+            color: context.colorScheme.secondary,
+          
+            onPressed: () {}, 
           )
         ],
       ),

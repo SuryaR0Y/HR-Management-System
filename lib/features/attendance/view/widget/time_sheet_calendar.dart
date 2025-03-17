@@ -38,32 +38,41 @@ class _TimeSheetCalendarState extends State<TimeSheetCalendar> {
           markerBuilder: (context, day, events) => Container(
             padding: const EdgeInsets.all(4),
             decoration: BoxDecoration(
-                color: context.colorScheme.tertiaryContainer,
-                shape: BoxShape.circle),
+                color: context.colorScheme.primary,
+                shape: BoxShape.circle
+                ),
             child: Text(
               " 9H\n${random.nextInt(50) + 10}M",
               style: TextStyle(
                   fontSize: AppConstants.verySmallFontSize,
-                  color: context.colorScheme.scrim,
-                  fontWeight: FontWeight.bold),
+                  color: context.colorScheme.secondary,
+                  fontWeight: FontWeight.bold
+                  ),
             ),
           ),
         ),
         calendarStyle: CalendarStyle(
           isTodayHighlighted: _selectedDay == null ? true : false,
+          defaultTextStyle: TextStyle(
+            color: context.colorScheme.secondary
+          ),
           todayDecoration: BoxDecoration(
-              shape: BoxShape.circle, color: context.colorScheme.primary),
+              shape: BoxShape.circle, color: context.colorScheme.secondary),
           selectedDecoration: BoxDecoration(
               shape: BoxShape.circle, color: context.colorScheme.secondary),
           markersAlignment: Alignment.bottomRight,
-          weekNumberTextStyle: context.textTheme.bodyMedium!,
+          weekNumberTextStyle: context.textTheme.bodyMedium!.copyWith(
+            color: context.colorScheme.primary
+          ),
           weekendTextStyle: context.textTheme.bodyMedium!
               .copyWith(color: context.colorScheme.error),
         ),
         headerStyle: HeaderStyle(
             formatButtonVisible: false,
             titleCentered: true,
-            titleTextStyle: context.textTheme.titleMedium!),
+            titleTextStyle: context.textTheme.bodyMedium!.copyWith(
+              color:context.colorScheme.secondary
+            )),
         focusedDay: _focusedDay,
         firstDay: DateTime.utc(2020),
         lastDay: DateTime.utc(2030));

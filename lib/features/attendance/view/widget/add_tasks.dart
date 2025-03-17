@@ -43,12 +43,16 @@ class _AddTasksState extends State<AddTasks> {
             CustomTextField(
               textEditingController: _titleController,
               label: StringConstants.title,
+              
+              //fillColor: Colors.amber,
             ),
             const Gap(AppConstants.spacingMedium),
             DropdownSearch(
               label: StringConstants.assignedBy,
+              
               dropDownList: _employees,
             ),
+           
             const Gap(AppConstants.spacingMedium),
             CustomTextField(
               textEditingController: _descriptionController,
@@ -59,6 +63,7 @@ class _AddTasksState extends State<AddTasks> {
             DropdownSearch(
               label: StringConstants.status,
               dropDownList: _status,
+              
             ),
             const Gap(AppConstants.spacingMedium),
             CustomTimePicker(
@@ -71,11 +76,14 @@ class _AddTasksState extends State<AddTasks> {
               label: StringConstants.endTime,
             ),
             const Gap(AppConstants.spacingMedium),
-            CustomButton(
-              width: context.width,
-              radius: AppConstants.radiusSmall,
-              title: StringConstants.save,
-              onPressed: () {},
+            Padding(
+              padding: const EdgeInsets.only(bottom: 25),
+              child: CustomButton(
+                width: context.width,
+                radius: AppConstants.radiusSmall,
+                title: StringConstants.save,
+                onPressed: () {},
+              ),
             )
           ],
         ),

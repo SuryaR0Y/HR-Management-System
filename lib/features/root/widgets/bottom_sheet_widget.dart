@@ -9,7 +9,7 @@ class BottomSheetWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: MediaQuery.sizeOf(context).height * .50,
+      height: MediaQuery.sizeOf(context).height * .70,
       child: GridView.builder(
         padding: const EdgeInsets.symmetric(vertical: 25, horizontal: 15),
         shrinkWrap: true,

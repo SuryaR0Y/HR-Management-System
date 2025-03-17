@@ -33,7 +33,7 @@ class DataCard extends StatelessWidget {
         padding: const EdgeInsets.all(10),
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(AppConstants.radiusMedium),
-            color: color ?? context.colorScheme.secondaryContainer),
+            color: color ?? context.colorScheme.primaryContainer),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -44,7 +44,7 @@ class DataCard extends StatelessWidget {
                   title: statusBadge,
                   borderRadius: 5,
                   backGroundColor:
-                      statusBadgeColor ?? context.colorScheme.primary,
+                      statusBadgeColor ?? context.colorScheme.secondary,
                 ),
                 action ?? Container()
               ],
@@ -54,7 +54,7 @@ class DataCard extends StatelessWidget {
               cardTitle,
               style: context.textTheme.labelMedium!.copyWith(
                   fontWeight: FontWeight.bold,
-                  color: context.colorScheme.onSurface),
+                  color: context.colorScheme.secondary),
             ),
             const Gap(2),
             Text(
@@ -62,7 +62,7 @@ class DataCard extends StatelessWidget {
               maxLines: 2,
               style: context.textTheme.labelSmall!.copyWith(
                   overflow: TextOverflow.ellipsis,
-                  color: context.colorScheme.onSurfaceVariant),
+                  color: context.colorScheme.secondary),
             ),
             const Gap(10),
             ...data.map(

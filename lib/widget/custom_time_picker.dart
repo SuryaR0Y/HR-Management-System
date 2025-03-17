@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:hrmware/core/utils/extensions.dart';
 import 'package:hrmware/widget/custom_text_field.dart';
 
 class CustomTimePicker extends StatefulWidget {
@@ -16,12 +17,38 @@ class CustomTimePicker extends StatefulWidget {
 
 class _CustomTimePickerState extends State<CustomTimePicker> {
   Future<void> _selectTime() async {
+
     final TimeOfDay? pickedTime = await showTimePicker(
       context: context,
       initialTime: TimeOfDay.now(),
-    );
+      builder: (BuildContext context, Widget? child) {
+        final colorScheme = Theme.of(context).colorScheme;
 
-    // Ensure the widget is still mounted before using the context
+      return Theme(
+        data: ThemeData(  
+          colorScheme: ColorScheme.light(
+            primary: colorScheme.primary, 
+            onPrimary: Colors.black, 
+            secondary: colorScheme.primary,
+            onSecondary: Colors.black 
+          ),
+          primaryColor: Colors.black, 
+          buttonTheme: const ButtonThemeData(
+            textTheme: ButtonTextTheme.accent,
+            
+          ),
+          textButtonTheme: TextButtonThemeData(
+            style: TextButton.styleFrom(
+              foregroundColor: context.colorScheme.secondary
+            )
+          )
+        ),
+        child: child!,
+      );
+    },
+  );
+
+
     if (!mounted) return;
 
     if (pickedTime != null) {
@@ -38,7 +65,7 @@ class _CustomTimePickerState extends State<CustomTimePicker> {
         label: widget.label,
         fillColor: Colors.transparent,
         isEnabled: false,
-      ),
+      ), 
     );
   }
 }

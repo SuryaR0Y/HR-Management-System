@@ -11,7 +11,7 @@ class CustomLabel extends StatelessWidget {
     return RichText(
       text: TextSpan(
         text: label,
-        style: context.textTheme.bodySmall,
+        style: context.textTheme.bodySmall!.copyWith(color: context.colorScheme.secondary),
         children: isRequired
             ? [
                 TextSpan(

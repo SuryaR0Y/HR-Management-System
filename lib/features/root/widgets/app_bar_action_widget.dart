@@ -14,11 +14,11 @@ class AppBarActionWidget extends StatelessWidget {
 
   Widget _showNotification(BuildContext context) {
     final TextStyle dateTimeStyle =
-        TextStyle(fontSize: 8, color: context.colorScheme.primary);
+        TextStyle(fontSize: 8, color: context.colorScheme.secondary);
 
     return Dialog(
       alignment: Alignment.topRight,
-      backgroundColor: context.colorScheme.surface,
+      backgroundColor: context.colorScheme.primary,
       shape: const RoundedRectangleBorder(
           borderRadius:
               BorderRadius.all(Radius.circular(AppConstants.spacingSmall))),
@@ -38,7 +38,7 @@ class AppBarActionWidget extends StatelessWidget {
                   return CustomListTile.withCard(
                     titleFontSize: 10,
                     subTitleFontSize: 9,
-                    leading: const Icon(Icons.newspaper),
+                    leading: const Icon(Icons.newspaper,color: Colors.black,),
                     title: 'News Updated',
                     subtitle:
                         'Locker facility is now available at office space to store your belongings during working hours',
@@ -57,7 +57,7 @@ class AppBarActionWidget extends StatelessWidget {
             const Gap(AppConstants.spacingSmall),
             CustomButton(
               width: double.infinity,
-              color: context.colorScheme.primary,
+              color: context.colorScheme.secondary,
               onPressed: () {},
               title: 'Check All Notification',
             ),
@@ -68,7 +68,7 @@ class AppBarActionWidget extends StatelessWidget {
               onPressed: () {},
               title: 'Mark All Read',
             ),
-          ],
+          ],  
         ),
       ),
     );
@@ -77,16 +77,17 @@ class AppBarActionWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
+      // mainAxisAlignment: MainAxisAlignment.start,
       children: [
         badges.Badge(
           onTap: null,
           badgeStyle: badges.BadgeStyle(
-            badgeColor: context.colorScheme.primary,
+            badgeColor: context.colorScheme.secondary,
           ),
           badgeContent: Text('10',
               style: TextStyle(
                   color: context.colorScheme.surfaceContainerLowest,
-                  fontSize: 8)),
+                  fontSize: 9)),
           child: InkWell(
             onTap: () => showDialog(
               context: context,

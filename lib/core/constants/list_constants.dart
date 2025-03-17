@@ -3,10 +3,10 @@ import 'package:hrmware/core/model/menu_icon.dart';
 
 class ListConstants {
   static final List<MenuIcon> bottomNavigationBarMenu = [
-    MenuIcon(title: "Dashboard", icon: Icons.dashboard),
-    MenuIcon(title: "Organization", icon: Icons.business),
-    MenuIcon(title: "Attendance", icon: Icons.calendar_month),
-    MenuIcon(title: "Salary", icon: Icons.currency_rupee_outlined),
+    MenuIcon(title: "", icon: Icons.dashboard),
+    MenuIcon(title: "", icon: Icons.business),
+    MenuIcon(title: "", icon: Icons.calendar_month),
+    MenuIcon(title: "", icon: Icons.currency_rupee_outlined),
   ];
 
   static final List<MenuIcon> mainMenu = [

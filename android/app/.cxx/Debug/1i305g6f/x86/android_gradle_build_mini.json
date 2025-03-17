@@ -1,0 +1,20 @@
+{
+  "buildFiles": [
+    "/home/vyrazu68/Downloads/development/flutter/packages/flutter_tools/gradle/src/main/groovy/CMakeLists.txt"
+  ],
+  "cleanCommandsComponents": [
+    [
+      "/home/vyrazu68/Android/Sdk/cmake/3.22.1/bin/ninja",
+      "-C",
+      "/home/vyrazu68/VyrazuProjects/HrmWare/hrmware-mobile-app/android/app/.cxx/Debug/1i305g6f/x86",
+      "clean"
+    ]
+  ],
+  "buildTargetsCommandComponents": [
+    "/home/vyrazu68/Android/Sdk/cmake/3.22.1/bin/ninja",
+    "-C",
+    "/home/vyrazu68/VyrazuProjects/HrmWare/hrmware-mobile-app/android/app/.cxx/Debug/1i305g6f/x86",
+    "{LIST_OF_TARGETS_TO_BUILD}"
+  ],
+  "libraries": {}
+}

@@ -4,7 +4,7 @@ import 'package:hrmware/core/utils/extensions.dart';
 
 class CardSmallInfoView extends StatelessWidget {
   const CardSmallInfoView(
-      {super.key, this.heading, this.desc, this.showDivider = true});
+      {super.key, this.heading, this.desc, this.showDivider = true, });
   final String? heading;
   final String? desc;
   final bool showDivider;
@@ -12,7 +12,7 @@ class CardSmallInfoView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final TextStyle textStyle = context.textTheme.labelSmall!
-        .copyWith(color: context.colorScheme.outline);
+        .copyWith(color: context.colorScheme.secondary);
     return Column(
       children: [
         Row(
@@ -20,7 +20,7 @@ class CardSmallInfoView extends StatelessWidget {
           children: [
             Text(heading ?? 'N/A',
                 style: context.textTheme.labelSmall!
-                    .copyWith(color: context.colorScheme.primary)),
+                    .copyWith(color: context.colorScheme.secondary)),
             Text(desc ?? 'N/A', style: textStyle),
           ],
         ),

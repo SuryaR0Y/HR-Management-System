@@ -25,7 +25,7 @@ class TimeSheetDayView extends StatelessWidget {
             padding: const EdgeInsets.all(10),
             decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(AppConstants.radiusMedium),
-                color: context.colorScheme.secondaryContainer),
+                color: context.colorScheme.primary),
             child: const Column(
               children: [
                 CardSmallInfoView(

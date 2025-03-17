@@ -19,13 +19,16 @@ class CustomDropdown extends StatelessWidget {
             constraints: const BoxConstraints(maxHeight: 50),
             border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(AppConstants.radiusMedium),
-                borderSide: BorderSide(color: context.colorScheme.surfaceDim))),
+                borderSide: BorderSide(color: context.colorScheme.primary),
+                )
+                ),
         dropdownMenuEntries:
             list.map<DropdownMenuEntry<String>>((String value) {
           return DropdownMenuEntry<String>(
               labelWidget: Text(value, style: context.textTheme.bodyMedium),
               value: value,
               label: value.toString());
-        }).toList());
+        }).toList()
+        );
   }
 }

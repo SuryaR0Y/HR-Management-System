@@ -39,7 +39,8 @@ class _AnimatedTabBarState extends State<AnimatedTabBar>
       unselectedTextStyle: context.textTheme.bodySmall!
           .copyWith(color: context.colorScheme.onSurface),
       colors: widget.colors,
-      tabs: List.generate(childrenLen, (index) => Text("Task ${index + 1}")),
+      tabs: List.generate(childrenLen, (index) => Text("Task ${index + 1}",
+          style: context.textTheme.bodySmall!.copyWith(color: context.colorScheme.secondary))),
       children: widget.children,
     );
   }

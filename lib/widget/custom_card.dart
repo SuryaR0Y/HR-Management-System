@@ -17,7 +17,7 @@ class CustomCard extends StatelessWidget {
         children: [
           Icon(icons, size: AppConstants.iconSizeSmall),
           const Gap(5),
-          Text(title, style: context.textTheme.bodySmall),
+          Text(title, style: context.textTheme.bodySmall!.copyWith(color: context.colorScheme.secondary)),
         ],
       ),
     );

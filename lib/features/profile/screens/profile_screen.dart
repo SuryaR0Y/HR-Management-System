@@ -21,7 +21,7 @@ class ProfileScreen extends StatelessWidget {
           ...list.map((item) => CustomBadges(
                 title: item,
                 titleSize: 8,
-                backGroundColor: ctx.colorScheme.primary,
+                backGroundColor: ctx.colorScheme.secondary,
                 isItalic: true,
               )),
         ],
@@ -49,7 +49,7 @@ class ProfileScreen extends StatelessWidget {
                     decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         border: Border.all(
-                            color: context.colorScheme.primary, width: 4)),
+                            color: context.colorScheme.secondary, width: 4)),
                     child: const CustomCircularAvatar(radius: 50),
                   ),
                   const Gap(10),
@@ -58,7 +58,7 @@ class ProfileScreen extends StatelessWidget {
                     style: TextStyle(
                         fontSize: 24,
                         fontWeight: FontWeight.bold,
-                        color: context.colorScheme.inverseSurface),
+                        color: context.colorScheme.secondary),
                   ),
                   const Gap(10),
                   IntrinsicHeight(

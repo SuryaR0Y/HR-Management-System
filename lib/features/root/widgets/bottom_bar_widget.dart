@@ -14,34 +14,42 @@ class BottomBarWidget extends StatelessWidget {
 
   Widget _tabBuilder(int index, bool isActive, BuildContext context) {
     final Color color = isActive
-        ? context.colorScheme.primary
-        : context.colorScheme.onSurfaceVariant;
+        ? context.colorScheme.secondary
+        : context.colorScheme.secondary.withOpacity(0.5);
     final MenuIcon item = ListConstants.bottomNavigationBarMenu[index];
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        Icon(item.icon, size: AppConstants.iconSizeSmall, color: color),
-        const Gap(2),
-        Text(item.title, style: TextStyle(color: color, fontSize: 10))
-      ],
+    return Expanded(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Icon(item.icon, size: AppConstants.iconSizeMedium, color: color),
+          const Gap(2),
+          Text(item.title, style: TextStyle(color: color, fontSize: 10))
+        ],
+      ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
     final RootBloc rootBloc = context.read<RootBloc>();
-    return AnimatedBottomNavigationBar.builder(
-      backgroundColor: context.colorScheme.surface,
-      splashRadius: 0,
-      activeIndex: activeIndex,
-      gapLocation: GapLocation.center,
-      notchSmoothness: NotchSmoothness.softEdge,
-      splashColor: context.colorScheme.tertiary,
-      onTap: (index) => rootBloc.add(OnBottomTapChangeEvent(index)),
-      itemCount: ListConstants.bottomNavigationBarMenu.length,
-      tabBuilder: (int index, bool isActive) {
-        return _tabBuilder(index, isActive, context);
-      },
+    return Material(
+      elevation: 8,
+     color: context.colorScheme.primary.withOpacity(0.7),
+      child: AnimatedBottomNavigationBar.builder(
+        backgroundColor: context.colorScheme.surface,
+        splashRadius: 0,
+        activeIndex: activeIndex,
+        gapLocation: GapLocation.center,
+        notchMargin: 10,
+        notchSmoothness: NotchSmoothness.softEdge,
+        splashColor: context.colorScheme.tertiary,
+        onTap: (index) => rootBloc.add(OnBottomTapChangeEvent(index)),
+        itemCount: ListConstants.bottomNavigationBarMenu.length,
+        tabBuilder: (int index, bool isActive) {
+          return _tabBuilder(index, isActive, context);
+        },
+      ),
     );
   }
 }

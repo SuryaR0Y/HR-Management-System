@@ -32,7 +32,9 @@ class DashboardScreen extends StatelessWidget {
                   iconName: Icons.newspaper,
                   title: 'Organization News',
                   actionWidget:
-                      Text('Read All', style: context.textTheme.bodySmall),
+                      Text('Read All', style: context.textTheme.bodySmall!.copyWith(
+                        color: context.colorScheme.secondary
+                      )),
                   child: ListView.builder(
                     itemCount: 5,
                     physics: const NeverScrollableScrollPhysics(),
@@ -41,9 +43,13 @@ class DashboardScreen extends StatelessWidget {
                       leading: const DateBoxWidget(
                         month: 'JAN',
                         date: '01',
+                        color: Colors.black,
                       ),
                       title: Dummy.organizationNews['title'] ?? '',
+                      
+                      
                       subtitle: Dummy.organizationNews['subtitle'] ?? '',
+                      
                     ),
                   ),
                 ),
@@ -51,14 +57,18 @@ class DashboardScreen extends StatelessWidget {
                 ContainerTitle(
                   iconName: Icons.speaker_notes_outlined,
                   actionWidget:
-                      Text('Read All', style: context.textTheme.bodySmall),
+                      Text('Read All',style: context.textTheme.bodySmall!.copyWith(
+                        color: context.colorScheme.secondary
+                      )),
                   title: 'Tips for you',
+                
                   child: ListView.builder(
                     itemCount: 5,
                     physics: const NeverScrollableScrollPhysics(),
                     shrinkWrap: true,
                     itemBuilder: (context, index) => CustomListTile(
                       leading: const DateBoxWidget(
+                        //color: Colors.amber,
                         month: 'JAN',
                         date: '01',
                       ),

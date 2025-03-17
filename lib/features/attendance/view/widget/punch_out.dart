@@ -72,7 +72,7 @@ class _PunchOutState extends State<PunchOut> {
             const Gap(AppConstants.spacingMedium),
             AnimatedTabBar(
                 colors: Helper.generateTaskColor(
-                    Dummy.tasks, context.colorScheme.primary),
+                    Dummy.tasks, context.colorScheme.secondary),
                 children: [
                   ...Dummy.tasks.map(
                     (item) => DataCard(

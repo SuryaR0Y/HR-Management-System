@@ -22,18 +22,45 @@ class DropdownSearch extends StatelessWidget {
       children: [
         CustomLabel(label: label, isRequired: isRequired),
         const Gap(AppConstants.spacingVerySmall),
-        DropDownTextField(
-          enableSearch: true,
-          searchTextStyle: context.textTheme.labelSmall,
-          clearOption: false,
-          dropDownIconProperty:
-              IconProperty(icon: Icons.keyboard_arrow_down_outlined),
-          textStyle: context.textTheme.bodyMedium,
-          listTextStyle: context.textTheme.labelSmall,
-          searchDecoration: const InputDecoration().copyWith(
-              contentPadding:
-                  const EdgeInsets.all(AppConstants.spacingVerySmall)),
-          dropDownList: dropDownList,
+        Container(
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(13),
+            boxShadow: [
+
+              BoxShadow(
+                color: Colors.black.withAlpha(25), 
+                spreadRadius: 3,
+                blurRadius: 5,   
+                offset: Offset(0, 3), 
+              ),
+            ]
+          ),
+          child: DropDownTextField(
+            textFieldDecoration: const InputDecoration(border: InputBorder.none),
+            enableSearch: true,
+            searchTextStyle: context.textTheme.labelSmall!.copyWith(color: context.colorScheme.secondary),
+            clearOption: false,
+            dropDownIconProperty:
+              
+                IconProperty(icon: Icons.keyboard_arrow_down_outlined,color: context.colorScheme.secondary,),
+            textStyle: context.textTheme.bodyMedium!.copyWith(
+              color: context.colorScheme.secondary,
+              
+            ),
+            
+            listTextStyle: context.textTheme.labelSmall!.copyWith(color: context.colorScheme.secondary),
+            searchDecoration: const InputDecoration().copyWith(
+              focusedBorder: OutlineInputBorder(
+                borderSide: BorderSide(
+                  color: context.colorScheme.surface
+                )
+              ),
+                contentPadding:
+                    const EdgeInsets.all(AppConstants.spacingVerySmall)),
+            dropDownList: dropDownList,
+            
+          ),
         ),
       ],
     );

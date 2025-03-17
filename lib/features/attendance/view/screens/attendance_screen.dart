@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:hrmware/core/utils/extensions.dart';
 import 'package:hrmware/features/attendance/view/widget/punch_in.dart';
 import 'package:hrmware/features/attendance/view/widget/punch_out.dart';
 import 'package:hrmware/features/attendance/view/widget/time_sheet.dart';
@@ -38,14 +39,19 @@ class _AttendanceScreenState extends State<AttendanceScreen>
       appBar: AppBar(
         actions: const [AppBarActionWidget()],
         bottom: TabBar(
+          labelColor: context.colorScheme.secondary,
+          unselectedLabelColor: context.colorScheme.secondary,
           controller: _tabController,
+          indicatorColor: context.colorScheme.secondary,
           tabs: myTabs,
           labelPadding: EdgeInsets.zero,
         ),
       ),
       body: SafeArea(
-          child: TabBarView(
+        child: TabBarView(
+            
         controller: _tabController,
+        
         children: const [
           PunchIn(),
           PunchOut(),

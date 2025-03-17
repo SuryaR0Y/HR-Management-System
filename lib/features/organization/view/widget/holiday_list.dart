@@ -31,7 +31,7 @@ class HolidayList extends StatelessWidget {
               child: Text(
                 year,
                 style: context.textTheme.titleLarge!
-                    .copyWith(color: context.colorScheme.primary),
+                    .copyWith(color: context.colorScheme.secondary),
               ),
             ),
             Column(
@@ -48,7 +48,7 @@ class HolidayList extends StatelessWidget {
                       trailing: holiday['isPassed'] == true
                           ? CustomBadges(
                               title: 'Upcoming',
-                              backGroundColor: context.colorScheme.primary,
+                              backGroundColor: context.colorScheme.secondary,
                             )
                           : null,
                     ),

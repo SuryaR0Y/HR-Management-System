@@ -47,7 +47,7 @@ class ContainerTitle extends StatelessWidget {
                   Text(
                     title ?? '',
                     style: context.textTheme.bodyMedium!
-                        .copyWith(fontWeight: FontWeight.bold),
+                        .copyWith(fontWeight: FontWeight.bold,color: Colors.black),
                   )
                 ],
               ),

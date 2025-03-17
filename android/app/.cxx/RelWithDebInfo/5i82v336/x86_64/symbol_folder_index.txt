@@ -1,0 +1,1 @@
+/home/vyrazu68/VyrazuProjects/HrmWare/hrmware-mobile-app/build/app/intermediates/cxx/RelWithDebInfo/5i82v336/obj/x86_64
