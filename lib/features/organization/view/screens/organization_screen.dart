@@ -37,6 +37,7 @@ class _OrganizationScreenState extends State<OrganizationScreen>
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+      
         actions: const [AppBarActionWidget()],
         bottom: TabBar(
                   

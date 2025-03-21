@@ -52,7 +52,7 @@ class HolidayList extends StatelessWidget {
                             )
                           : null,
                     ),
-                    Gap(AppConstants.spacingSmall)
+                    const Gap(AppConstants.spacingLarge)
                   ],
                 );
               }).toList(),

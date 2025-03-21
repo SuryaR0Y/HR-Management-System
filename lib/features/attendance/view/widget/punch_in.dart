@@ -19,6 +19,7 @@ class _PunchInState extends State<PunchIn> {
   final _dateEditingController = TextEditingController();
   final _timeEditingController = TextEditingController();
   final _commentsEditingController = TextEditingController();
+  final FocusNode _commentsFocusNode = FocusNode(); 
 
   @override
   void initState() {
@@ -33,6 +34,7 @@ class _PunchInState extends State<PunchIn> {
     _dateEditingController.dispose();
     _timeEditingController.dispose();
     _commentsEditingController.dispose();
+   _commentsFocusNode.dispose();
     super.dispose();
   }
 

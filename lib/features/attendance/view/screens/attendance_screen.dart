@@ -24,6 +24,9 @@ class _AttendanceScreenState extends State<AttendanceScreen>
   @override
   void initState() {
     _tabController = TabController(length: myTabs.length, vsync: this);
+    _tabController.addListener(() {
+    FocusScope.of(context).unfocus(); // Close the keyboard
+  });
     super.initState();
   }
 

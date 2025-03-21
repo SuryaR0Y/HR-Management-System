@@ -48,6 +48,7 @@ dependencies:
   tab_container: ^3.5.3
   dropdown_textfield: ^1.2.0
   table_calendar: ^3.2.0
+  flutter_svg: ^1.0.0
 
 dev_dependencies:
   flutter_test:
@@ -107,6 +108,7 @@ flutter:
         - asset: assets/fonts/Poppins-SemiBoldItalic.ttf
         - asset: assets/fonts/Poppins-Thin.ttf
         - asset: assets/fonts/Poppins-ThinItalic.ttf
+        - asset: assets/images/notification.svg
           style: italic
   #   - family: Trajan Pro
   #     fonts:

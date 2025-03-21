@@ -16,9 +16,19 @@ class DashboardScreen extends StatelessWidget {
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: AppBar(
+        
         actions: const [
           AppBarActionWidget(),
         ],
+        // title: const Column(
+        //   crossAxisAlignment: CrossAxisAlignment.center,
+          
+        //   children: [
+        //     Text('Suva Giri',style: TextStyle(color:Colors.black),),
+        //     Text('welcome back',style: TextStyle(color: Colors.black),)
+        //   ],
+        // ),
+        titleTextStyle: const TextStyle(fontSize: 20,color: Colors.black),
       ),
       body: SingleChildScrollView(
         child: SafeArea(
@@ -53,7 +63,7 @@ class DashboardScreen extends StatelessWidget {
                     ),
                   ),
                 ),
-                const Gap(AppConstants.spacingLarge),
+                const Gap(AppConstants.spacingHuge),
                 ContainerTitle(
                   iconName: Icons.speaker_notes_outlined,
                   actionWidget:

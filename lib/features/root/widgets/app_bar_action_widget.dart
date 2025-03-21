@@ -8,6 +8,7 @@ import 'package:hrmware/core/app_route.dart';
 import 'package:hrmware/widget/custom_button.dart';
 import 'package:hrmware/widget/custom_circular_avatar.dart';
 import 'package:hrmware/widget/custom_list_tile.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 class AppBarActionWidget extends StatelessWidget {
   const AppBarActionWidget({super.key});
@@ -58,6 +59,7 @@ class AppBarActionWidget extends StatelessWidget {
             CustomButton(
               width: double.infinity,
               color: context.colorScheme.secondary,
+              radius: AppConstants.radiusSmall,
               onPressed: () {},
               title: 'Check All Notification',
             ),
@@ -65,6 +67,7 @@ class AppBarActionWidget extends StatelessWidget {
             CustomButton(
               width: double.infinity,
               color: context.colorScheme.secondary,
+              radius: AppConstants.radiusSmall,
               onPressed: () {},
               title: 'Mark All Read',
             ),
@@ -75,43 +78,90 @@ class AppBarActionWidget extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) {
-    return Row(
-      // mainAxisAlignment: MainAxisAlignment.start,
+@override
+Widget build(BuildContext context) {
+  return Expanded( // Ensure the Row has enough space
+    child: Row(
+      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: [
-        badges.Badge(
-          onTap: null,
-          badgeStyle: badges.BadgeStyle(
-            badgeColor: context.colorScheme.secondary,
-          ),
-          badgeContent: Text('10',
-              style: TextStyle(
-                  color: context.colorScheme.surfaceContainerLowest,
-                  fontSize: 9)),
+        // Profile Avatar
+        Padding(
+          padding: const EdgeInsets.only(left: 16.0),
           child: InkWell(
-            onTap: () => showDialog(
-              context: context,
-              builder: (context) => _showNotification(context),
+            onTap: () => context.push(AppRoute.profileScreen),
+            child: const CustomCircularAvatar(
+              radius: 30,
             ),
-            child: Container(
-                padding: const EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: context.colorScheme.secondaryContainer),
-                child: Icon(
-                  Icons.notifications,
-                  size: AppConstants.iconSizeSmall,
-                  color: context.colorScheme.onSurfaceVariant,
-                )),
           ),
         ),
-        const Gap(20),
-        InkWell(
-          onTap: () => context.push(AppRoute.profileScreen),
-          child: const CustomCircularAvatar(radius: 24),
+
+        const Gap(AppConstants.spacingSmall), 
+
+        const Flexible(
+          fit: FlexFit.loose, 
+          child: Padding(
+            padding: EdgeInsets.only(right: AppConstants.spacingMassive),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.center, 
+              children: [
+                Text(
+                  'Hey, Suva',
+                  style: TextStyle(
+                    color: Colors.black,
+                    fontSize: 15, 
+                    fontWeight: FontWeight.bold,
+                    fontFamily: "Poppins",
+                  ),
+                ),
+                Text(
+                  'Welcome back',
+                  style: TextStyle(
+                    color: Colors.black,
+                    fontSize: 11, 
+                    fontWeight: FontWeight.w500,
+                    fontFamily: "Poppins",
+                  ),
+                ),
+              ],
+            ),
+          ),
         ),
-        const Gap(10)
+
+        const Spacer(), 
+
+        Padding(
+          padding: const EdgeInsets.only(left: AppConstants.spacingMassive),
+          child: badges.Badge(
+            onTap: null,
+            badgeStyle: badges.BadgeStyle(
+              badgeColor: context.colorScheme.secondary,
+            ),
+            badgeContent: Text(
+              '10',
+              style: TextStyle(
+                color: context.colorScheme.surfaceContainerLowest,
+                fontSize: 9,
+              ),
+            ),
+            child: InkWell(
+              onTap: () => showDialog(
+                context: context,
+                builder: (context) => _showNotification(context),
+              ),
+              child: SvgPicture.asset(
+                'assets/images/notification.svg',
+                width: AppConstants.iconSizeMedium,
+                height: AppConstants.iconSizeMedium,
+                color: context.colorScheme.secondary,
+              ),
+            ),
+          ),
+        ),
+
+        const Gap(AppConstants.spacingSmall),
       ],
-    );
-  }
+    ),
+  );
+}
 }

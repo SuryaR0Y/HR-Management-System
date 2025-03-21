@@ -44,7 +44,7 @@ class Helper {
   static showBottomModal(BuildContext ctx, Widget widget) =>
       showMaterialModalBottomSheet(
         backgroundColor: ctx.colorScheme.surface,
-        duration: const Duration(seconds: 1),
+        duration: const Duration(milliseconds: 300 ),
         shape: const RoundedRectangleBorder(
             borderRadius: BorderRadius.only(
                 topLeft: Radius.circular(AppConstants.radiusLarge),
@@ -55,3 +55,5 @@ class Helper {
             child: widget),
       );
 }
+
+

@@ -14,7 +14,8 @@ class QuickAccess extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(title),
+            Text(title,style: const TextStyle(color: Colors.black),),
+            
             const Icon(Icons.arrow_right_alt_rounded),
           ],
         ),

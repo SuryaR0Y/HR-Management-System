@@ -22,18 +22,21 @@ class CustomBadges extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-          color: backGroundColor,
-          borderRadius: BorderRadius.all(Radius.circular(borderRadius))),
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-      child: Text(title,
-          style: context.textTheme.labelSmall!.copyWith(
-            fontSize: titleSize,
-            fontWeight: isBold ? FontWeight.bold : FontWeight.normal,
-            fontStyle: isItalic ? FontStyle.italic : FontStyle.normal,
-            color: textColor ?? context.colorScheme.surfaceContainerLowest,
-          )),
+    return Padding(
+      padding: const EdgeInsets.only(right: 8.0),
+      child: Container(
+        decoration: BoxDecoration(
+            color: backGroundColor,
+            borderRadius: BorderRadius.all(Radius.circular(borderRadius))),
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+        child: Text(title,
+            style: context.textTheme.labelSmall!.copyWith(
+              fontSize: titleSize,
+              fontWeight: isBold ? FontWeight.bold : FontWeight.normal,
+              fontStyle: isItalic ? FontStyle.italic : FontStyle.normal,
+              color: textColor ?? context.colorScheme.surfaceContainerLowest,
+            )),
+      ),
     );
   }
 }

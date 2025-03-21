@@ -9,13 +9,14 @@ class BottomSheetWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: MediaQuery.sizeOf(context).height * .70,
+      height: MediaQuery.sizeOf(context).height * 0.58,
       child: GridView.builder(
         padding: const EdgeInsets.symmetric(vertical: 25, horizontal: 15),
         shrinkWrap: true,
         itemCount: ListConstants.mainMenu.length,
         gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: 3, crossAxisSpacing: 10, mainAxisSpacing: 10),
+    
         itemBuilder: (context, index) {
           final MenuIcon item = ListConstants.mainMenu[index];
           return CustomCard(title: item.title, icons: item.icon);

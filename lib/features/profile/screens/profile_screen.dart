@@ -81,6 +81,7 @@ class ProfileScreen extends StatelessWidget {
               CustomButton(
                 width: double.infinity,
                 color: context.colorScheme.error,
+                radius: 16,
                 onPressed: () {},
                 title: "Log Out",
               ),
