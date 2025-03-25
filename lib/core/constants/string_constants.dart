@@ -12,4 +12,6 @@ class StringConstants {
   static const String endTime = 'End Time';
   static const String assignedBy = 'Assigned By';
   static const String status = 'Status';
+  static const String email = 'Email Address';
+  static const String password = 'Password';
 }

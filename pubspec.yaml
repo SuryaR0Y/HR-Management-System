@@ -109,6 +109,7 @@ flutter:
         - asset: assets/fonts/Poppins-Thin.ttf
         - asset: assets/fonts/Poppins-ThinItalic.ttf
         - asset: assets/images/notification.svg
+        - asset: assets/images/hrmware-logo.svg
           style: italic
   #   - family: Trajan Pro
   #     fonts:

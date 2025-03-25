@@ -16,7 +16,6 @@ class _OrganizationScreenState extends State<OrganizationScreen>
   late TabController _tabController;
   final List<Tab> myTabs = const [
     Tab(text: 'Terms & Conditions',
-        
     ),
     Tab(text: 'Holiday List'),
   ];
@@ -41,7 +40,6 @@ class _OrganizationScreenState extends State<OrganizationScreen>
         actions: const [AppBarActionWidget()],
         bottom: TabBar(
                   
-      //   dividerColor: context.colorScheme.secondary,
           controller: _tabController,
           tabs: myTabs,
           labelColor: context.colorScheme.secondary,

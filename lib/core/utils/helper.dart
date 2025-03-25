@@ -20,8 +20,7 @@ class Helper {
           return Colors.lightBlue;
         }else if(item['taskStatus'] == "Started working"){
           return Colors.amber;
-        } 
-        else {
+        } else {
           return defaultColor;
         }
       }).toList();
@@ -35,8 +34,7 @@ class Helper {
        return Colors.lightBlue;
     }else if(status == "Started working"){
       return Colors.amber;
-    }
-    else {
+    } else {
       return null;
     }
   }
@@ -44,6 +42,7 @@ class Helper {
   static showBottomModal(BuildContext ctx, Widget widget) =>
       showMaterialModalBottomSheet(
         backgroundColor: ctx.colorScheme.surface,
+        useRootNavigator: true,
         duration: const Duration(milliseconds: 300 ),
         shape: const RoundedRectangleBorder(
             borderRadius: BorderRadius.only(

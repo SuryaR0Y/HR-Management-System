@@ -17,10 +17,8 @@ void main() {
       darkTheme: AppTheme.darkTheme,
       themeMode: ThemeMode.light,
       debugShowCheckedModeBanner: false,
-
-    
-    
       routerConfig: router,
+      
     ),
   ));
 }

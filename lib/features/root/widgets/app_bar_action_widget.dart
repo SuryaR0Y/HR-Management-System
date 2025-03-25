@@ -77,12 +77,97 @@ class AppBarActionWidget extends StatelessWidget {
     );
   }
 
-  @override
+// Widget build(BuildContext context) {
+//   return Expanded( // Ensure the Row has enough space
+//     child: Row(
+//       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+//       children: [
+//         // Profile Avatar
+//         Padding(
+//           padding: const EdgeInsets.only(left: 16.0),
+//           child: InkWell(
+//             onTap: () => context.push(AppRoute.profileScreen),
+//             child: const CustomCircularAvatar(
+//               radius: 30,
+//             ),
+//           ),
+//         ),
+
+//         const Gap(AppConstants.spacingSmall), 
+
+//         const Flexible(
+//           fit: FlexFit.loose, 
+//           child: Padding(
+//             padding: EdgeInsets.only(right: AppConstants.spacingMassive),
+//             child: Column(
+//               crossAxisAlignment: CrossAxisAlignment.start,
+//               mainAxisAlignment: MainAxisAlignment.center, 
+//               children: [
+//                 Text(
+//                   'Hey, Suva',
+//                   style: TextStyle(
+//                     color: Colors.black,
+//                     fontSize: 15, 
+//                     fontWeight: FontWeight.bold,
+//                     fontFamily: "Poppins",
+//                   ),
+//                 ),
+//                 Text(
+//                   'Welcome back',
+//                   style: TextStyle(
+//                     color: Colors.black,
+//                     fontSize: 11, 
+//                     fontWeight: FontWeight.w500,
+//                     fontFamily: "Poppins",
+//                   ),
+//                 ),
+//               ],
+//             ),
+//           ),
+//         ),
+
+//         const Spacer(), 
+
+//         Padding(
+//           padding: const EdgeInsets.only(left: AppConstants.spacingMassive),
+//           child: badges.Badge(
+//             onTap: null,
+//             badgeStyle: badges.BadgeStyle(
+//               badgeColor: context.colorScheme.secondary,
+//             ),
+//             badgeContent: Text(
+//               '10',
+//               style: TextStyle(
+//                 color: context.colorScheme.surfaceContainerLowest,
+//                 fontSize: 9,
+//               ),
+//             ),
+//             child: InkWell(
+//               onTap: () => showDialog(
+//                 context: context,
+//                 builder: (context) => _showNotification(context),
+//               ),
+//               child: SvgPicture.asset(
+//                 'assets/images/notification.svg',
+//                 width: AppConstants.iconSizeMedium,
+//                 height: AppConstants.iconSizeMedium,
+//                 color: context.colorScheme.secondary,
+//               ),
+//             ),
+//           ),
+//         ),
+
+//         const Gap(AppConstants.spacingSmall),
+//       ],
+//     ),
+//   );
+// }
+// }
 @override
 Widget build(BuildContext context) {
-  return Expanded( // Ensure the Row has enough space
+  return Expanded(
     child: Row(
-      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+      mainAxisAlignment: MainAxisAlignment.spaceBetween, 
       children: [
         // Profile Avatar
         Padding(
@@ -97,41 +182,49 @@ Widget build(BuildContext context) {
 
         const Gap(AppConstants.spacingSmall), 
 
-        const Flexible(
+        
+        Flexible(
           fit: FlexFit.loose, 
           child: Padding(
             padding: EdgeInsets.only(right: AppConstants.spacingMassive),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.center, 
-              children: [
-                Text(
-                  'Hey, Suva',
-                  style: TextStyle(
-                    color: Colors.black,
-                    fontSize: 15, 
-                    fontWeight: FontWeight.bold,
-                    fontFamily: "Poppins",
-                  ),
-                ),
-                Text(
-                  'Welcome back',
-                  style: TextStyle(
-                    color: Colors.black,
-                    fontSize: 11, 
-                    fontWeight: FontWeight.w500,
-                    fontFamily: "Poppins",
-                  ),
-                ),
-              ],
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                double fontSize = constraints.maxWidth > 600 ? 15 : 13; 
+                
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center, 
+                  children: [
+                    Text(
+                      'Hey, Suva',
+                      style: TextStyle(
+                        color: Colors.black,
+                        fontSize: fontSize, 
+                        fontWeight: FontWeight.bold,
+                        fontFamily: "Poppins",
+                      ),
+                    ),
+                    Text(
+                      'Welcome back',
+                      style: TextStyle(
+                        color: Colors.black,
+                        fontSize: fontSize - 5, 
+                        fontWeight: FontWeight.w500,
+                        fontFamily: "Poppins",
+                      ),
+                    ),
+                  ],
+                );
+              },
             ),
           ),
         ),
 
         const Spacer(), 
 
+      
         Padding(
-          padding: const EdgeInsets.only(left: AppConstants.spacingMassive),
+          padding: const EdgeInsets.only(left: AppConstants.spacingMassive,right: AppConstants.spacingMedium),
           child: badges.Badge(
             onTap: null,
             badgeStyle: badges.BadgeStyle(
@@ -158,10 +251,10 @@ Widget build(BuildContext context) {
             ),
           ),
         ),
-
-        const Gap(AppConstants.spacingSmall),
+//   const Gap(AppConstants.spacingExtraSmall),
       ],
     ),
   );
 }
+
 }
