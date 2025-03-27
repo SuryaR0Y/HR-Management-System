@@ -15,8 +15,7 @@ class HolidayList extends StatelessWidget {
     final list = Dummy.holidayList;
     return ListView.builder(
       padding: const EdgeInsets.symmetric(
-          vertical: AppConstants.spacingSmall,
-          horizontal: AppConstants.spacingMedium),
+          vertical: AppConstants.spacing10, horizontal: AppConstants.spacing15),
       itemCount: list.length,
       itemBuilder: (context, index) {
         final year = list.keys.toList()[index];
@@ -26,8 +25,8 @@ class HolidayList extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Padding(
-              padding: const EdgeInsets.symmetric(
-                  vertical: AppConstants.spacingSmall),
+              padding:
+                  const EdgeInsets.symmetric(vertical: AppConstants.spacing10),
               child: Text(
                 year,
                 style: context.textTheme.titleLarge!
@@ -52,7 +51,7 @@ class HolidayList extends StatelessWidget {
                             )
                           : null,
                     ),
-                    const Gap(AppConstants.spacingLarge)
+                    const Gap(AppConstants.spacing20)
                   ],
                 );
               }).toList(),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:hrmware/core/utils/extensions.dart';
+import 'package:hrmware/core/constants/app_constants.dart';
+import 'package:hrmware/core/constants/app_text_style.dart';
 
 class CustomButton extends StatelessWidget {
   const CustomButton(
@@ -18,21 +19,10 @@ class CustomButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return SizedBox(
       width: width,
-      height: 45,
+      height: AppConstants.buttonHeight,
       child: ElevatedButton(
           onPressed: onPressed,
-          style: ButtonStyle(
-              backgroundColor:
-                  WidgetStatePropertyAll(color ?? context.colorScheme.secondary),
-              elevation: const WidgetStatePropertyAll(0),
-              shape: WidgetStatePropertyAll(RoundedRectangleBorder(
-                  borderRadius:
-                      BorderRadius.all(Radius.circular(radius ?? 0))))),
-          child: Text(
-            title,
-            style: context.textTheme.bodyMedium!
-                .copyWith(color: context.colorScheme.surfaceContainerLowest),
-          )),
+          child: Text(title, style: AppTextStyle.buttonText)),
     );
   }
 }

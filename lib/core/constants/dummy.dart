@@ -1,5 +1,3 @@
-import 'package:flutter/material.dart';
-
 class Dummy {
   static final profileDetails = [
     "VYA0180",
@@ -95,7 +93,6 @@ class Dummy {
         'Locker facility is now available at office space to store your belongings during working hours',
     "subtitle":
         'Hello,We have arranged lockers at office premise where you can keep your bags and related belongings',
-      
   };
 
   static final tipsForYou = {

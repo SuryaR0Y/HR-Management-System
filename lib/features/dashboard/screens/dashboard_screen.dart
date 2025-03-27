@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
+import 'package:hrmware/core/constants/color_palette.dart';
 import 'package:hrmware/core/constants/dummy.dart';
 import 'package:hrmware/core/utils/extensions.dart';
 import 'package:hrmware/widget/container_title.dart';
@@ -16,35 +17,34 @@ class DashboardScreen extends StatelessWidget {
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: AppBar(
-        
         actions: const [
           AppBarActionWidget(),
         ],
         // title: const Column(
         //   crossAxisAlignment: CrossAxisAlignment.center,
-          
+
         //   children: [
-        //     Text('Suva Giri',style: TextStyle(color:Colors.black),),
-        //     Text('welcome back',style: TextStyle(color: Colors.black),)
+        //     Text('Suva Giri',style: TextStyle(color:ColorPalette.appBlack),),
+        //     Text('welcome back',style: TextStyle(color: ColorPalette.appBlack),)
         //   ],
         // ),
-        titleTextStyle: const TextStyle(fontSize: 20,color: Colors.black),
+        titleTextStyle:
+            const TextStyle(fontSize: 20, color: ColorPalette.appBlack),
       ),
       body: SingleChildScrollView(
         child: SafeArea(
           child: Padding(
             padding: const EdgeInsets.symmetric(
-                vertical: AppConstants.spacingSmall,
-                horizontal: AppConstants.spacingMedium),
+                vertical: AppConstants.spacing10,
+                horizontal: AppConstants.spacing15),
             child: Column(
               children: [
                 ContainerTitle(
                   iconName: Icons.newspaper,
                   title: 'Organization News',
-                  actionWidget:
-                      Text('Read All', style: context.textTheme.bodySmall!.copyWith(
-                        color: context.colorScheme.secondary
-                      )),
+                  actionWidget: Text('Read All',
+                      style: context.textTheme.bodySmall!
+                          .copyWith(color: context.colorScheme.secondary)),
                   child: ListView.builder(
                     itemCount: 5,
                     physics: const NeverScrollableScrollPhysics(),
@@ -53,25 +53,20 @@ class DashboardScreen extends StatelessWidget {
                       leading: const DateBoxWidget(
                         month: 'JAN',
                         date: '01',
-                        color: Colors.black,
+                        color: ColorPalette.appBlack,
                       ),
                       title: Dummy.organizationNews['title'] ?? '',
-                      
-                      
                       subtitle: Dummy.organizationNews['subtitle'] ?? '',
-                      
                     ),
                   ),
                 ),
-                const Gap(AppConstants.spacingHuge),
+                const Gap(AppConstants.spacing30),
                 ContainerTitle(
                   iconName: Icons.speaker_notes_outlined,
-                  actionWidget:
-                      Text('Read All',style: context.textTheme.bodySmall!.copyWith(
-                        color: context.colorScheme.secondary
-                      )),
+                  actionWidget: Text('Read All',
+                      style: context.textTheme.bodySmall!
+                          .copyWith(color: context.colorScheme.secondary)),
                   title: 'Tips for you',
-                
                   child: ListView.builder(
                     itemCount: 5,
                     physics: const NeverScrollableScrollPhysics(),

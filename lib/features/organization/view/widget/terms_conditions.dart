@@ -13,15 +13,15 @@ class TermsConditions extends StatelessWidget {
   Widget build(BuildContext context) {
     final list = Dummy.termsAndConditionsData;
     return ListView.separated(
-      padding: const EdgeInsets.symmetric(vertical: AppConstants.spacingSmall),
+      padding: const EdgeInsets.symmetric(vertical: AppConstants.spacing10),
       itemCount: list.length,
       shrinkWrap: true,
       separatorBuilder: (context, index) => const Gap(10),
       itemBuilder: (context, index) {
         final item = list[index];
         return Padding(
-          padding: const EdgeInsets.symmetric(
-              horizontal: AppConstants.spacingMedium),
+          padding:
+              const EdgeInsets.symmetric(horizontal: AppConstants.spacing15),
           child: DataCard(
             cardTitle: item['title']!,
             description: item['description']!,

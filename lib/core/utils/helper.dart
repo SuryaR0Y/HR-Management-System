@@ -16,9 +16,9 @@ class Helper {
           return Colors.deepOrangeAccent;
         } else if (item['taskStatus'] == "Completed") {
           return Colors.green;
-        }else if(item['taskStatus'] == "Not Started"){
+        } else if (item['taskStatus'] == "Not Started") {
           return Colors.lightBlue;
-        }else if(item['taskStatus'] == "Started working"){
+        } else if (item['taskStatus'] == "Started working") {
           return Colors.amber;
         } else {
           return defaultColor;
@@ -30,9 +30,9 @@ class Helper {
       return Colors.deepOrangeAccent;
     } else if (status == "Completed") {
       return Colors.green;
-    } else if(status == "Not Started") {
-       return Colors.lightBlue;
-    }else if(status == "Started working"){
+    } else if (status == "Not Started") {
+      return Colors.lightBlue;
+    } else if (status == "Started working") {
       return Colors.amber;
     } else {
       return null;
@@ -43,16 +43,14 @@ class Helper {
       showMaterialModalBottomSheet(
         backgroundColor: ctx.colorScheme.surface,
         useRootNavigator: true,
-        duration: const Duration(milliseconds: 300 ),
+        duration: const Duration(milliseconds: 300),
         shape: const RoundedRectangleBorder(
             borderRadius: BorderRadius.only(
-                topLeft: Radius.circular(AppConstants.radiusLarge),
-                topRight: Radius.circular(AppConstants.radiusLarge))),
+                topLeft: Radius.circular(AppConstants.radius20),
+                topRight: Radius.circular(AppConstants.radius20))),
         context: ctx,
         builder: (context) => Container(
             constraints: BoxConstraints(maxHeight: context.height * .85),
             child: widget),
       );
 }
-
-

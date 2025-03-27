@@ -15,8 +15,7 @@ class TimeSheetDayView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding:
-          const EdgeInsets.symmetric(horizontal: AppConstants.spacingMedium),
+      padding: const EdgeInsets.symmetric(horizontal: AppConstants.spacing15),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -24,7 +23,7 @@ class TimeSheetDayView extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(10),
             decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(AppConstants.radiusMedium),
+                borderRadius: BorderRadius.circular(AppConstants.radius10),
                 color: context.colorScheme.primary),
             child: const Column(
               children: [

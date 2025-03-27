@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:hrmware/core/constants/color_palette.dart';
 
 class QuickAccess extends StatelessWidget {
   const QuickAccess({
@@ -14,8 +15,10 @@ class QuickAccess extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(title,style: const TextStyle(color: Colors.black),),
-            
+            Text(
+              title,
+              style: const TextStyle(color: ColorPalette.appBlack),
+            ),
             const Icon(Icons.arrow_right_alt_rounded),
           ],
         ),

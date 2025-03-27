@@ -13,8 +13,7 @@ class TimeSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding:
-          const EdgeInsets.symmetric(horizontal: AppConstants.spacingMedium),
+      padding: const EdgeInsets.symmetric(horizontal: AppConstants.spacing15),
       child: Column(
         children: [
           TimeSheetCalendar(

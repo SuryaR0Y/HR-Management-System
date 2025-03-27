@@ -37,50 +37,47 @@ class _AddTasksState extends State<AddTasks> {
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       child: Padding(
-        padding: const EdgeInsets.all(AppConstants.spacingLarge),
+        padding: const EdgeInsets.all(AppConstants.spacing20),
         child: Column(
           children: [
             CustomTextField(
               textEditingController: _titleController,
               label: StringConstants.title,
-              
+
               //fillColor: Colors.amber,
             ),
-            const Gap(AppConstants.spacingMedium),
+            const Gap(AppConstants.spacing15),
             DropdownSearch(
               label: StringConstants.assignedBy,
-              
               dropDownList: _employees,
             ),
-           
-            const Gap(AppConstants.spacingMedium),
+            const Gap(AppConstants.spacing15),
             CustomTextField(
               textEditingController: _descriptionController,
               label: StringConstants.description,
               maxLines: 5,
             ),
-            const Gap(AppConstants.spacingMedium),
+            const Gap(AppConstants.spacing15),
             DropdownSearch(
               label: StringConstants.status,
               dropDownList: _status,
-              
             ),
-            const Gap(AppConstants.spacingMedium),
+            const Gap(AppConstants.spacing15),
             CustomTimePicker(
               textEditingController: _startTimeController,
               label: StringConstants.startTime,
             ),
-            const Gap(AppConstants.spacingMedium),
+            const Gap(AppConstants.spacing15),
             CustomTimePicker(
               textEditingController: _endTimeController,
               label: StringConstants.endTime,
             ),
-            const Gap(AppConstants.spacingMedium),
+            const Gap(AppConstants.spacing15),
             Padding(
               padding: const EdgeInsets.only(bottom: 25),
               child: CustomButton(
                 width: context.width,
-                radius: AppConstants.radiusSmall,
+                radius: AppConstants.radius10,
                 title: StringConstants.save,
                 onPressed: () {},
               ),

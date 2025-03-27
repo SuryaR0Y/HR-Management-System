@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:hrmware/core/constants/color_palette.dart';
 import 'package:hrmware/core/utils/extensions.dart';
 
 class CustomBadges extends StatelessWidget {
@@ -10,7 +11,7 @@ class CustomBadges extends StatelessWidget {
     this.isItalic = false,
     this.isBold = false,
     this.textColor,
-    this.backGroundColor = Colors.black,
+    this.backGroundColor = ColorPalette.appBlack,
   });
   final String title;
   final double? titleSize;

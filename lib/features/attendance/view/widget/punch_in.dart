@@ -19,7 +19,7 @@ class _PunchInState extends State<PunchIn> {
   final _dateEditingController = TextEditingController();
   final _timeEditingController = TextEditingController();
   final _commentsEditingController = TextEditingController();
-  final FocusNode _commentsFocusNode = FocusNode(); 
+  final FocusNode _commentsFocusNode = FocusNode();
 
   @override
   void initState() {
@@ -34,27 +34,27 @@ class _PunchInState extends State<PunchIn> {
     _dateEditingController.dispose();
     _timeEditingController.dispose();
     _commentsEditingController.dispose();
-   _commentsFocusNode.dispose();
+    _commentsFocusNode.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.all(AppConstants.spacingMedium),
+      padding: const EdgeInsets.all(AppConstants.spacing15),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Gap(AppConstants.spacingMedium),
+          const Gap(AppConstants.spacing15),
           CustomTextField(
             textEditingController: _dateEditingController,
             label: StringConstants.date,
-            
+
             isRequired: true,
             isEnabled: false,
             //fillColor: context.colorScheme.secondary,
           ),
-          const Gap(AppConstants.spacingMedium),
+          const Gap(AppConstants.spacing15),
           CustomTextField(
             textEditingController: _timeEditingController,
             label: StringConstants.time,
@@ -62,21 +62,19 @@ class _PunchInState extends State<PunchIn> {
             isRequired: true,
             isEnabled: false,
           ),
-          const Gap(AppConstants.spacingMedium),
+          const Gap(AppConstants.spacing15),
           CustomTextField(
             textEditingController: _commentsEditingController,
             label: StringConstants.comments,
             maxLines: 5,
-            
           ),
-          const Gap(AppConstants.spacingMedium),
+          const Gap(AppConstants.spacing15),
           CustomButton(
             width: double.infinity,
-            radius: AppConstants.radiusSmall,
+            radius: AppConstants.radius10,
             title: StringConstants.submit,
             color: context.colorScheme.secondary,
-          
-            onPressed: () {}, 
+            onPressed: () {},
           )
         ],
       ),

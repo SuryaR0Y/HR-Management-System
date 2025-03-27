@@ -39,37 +39,36 @@ class _PunchOutState extends State<PunchOut> {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding:
-          const EdgeInsets.symmetric(horizontal: AppConstants.spacingMedium),
+      padding: const EdgeInsets.symmetric(horizontal: AppConstants.spacing15),
       child: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Gap(AppConstants.spacingMedium),
+            const Gap(AppConstants.spacing15),
             CustomTextField(
               textEditingController: _dateEditingController,
               label: StringConstants.date,
               isRequired: true,
               isEnabled: false,
             ),
-            const Gap(AppConstants.spacingMedium),
+            const Gap(AppConstants.spacing15),
             CustomTextField(
               textEditingController: _timeEditingController,
               label: StringConstants.time,
               isRequired: true,
               isEnabled: false,
             ),
-            const Gap(AppConstants.spacingMedium),
+            const Gap(AppConstants.spacing15),
             Align(
               alignment: Alignment.centerRight,
               child: CustomButton(
-                radius: AppConstants.radiusSmall,
+                radius: AppConstants.radius10,
                 title: StringConstants.addTask,
                 onPressed: () => _showBottomBar(context),
               ),
             ),
-            const Gap(AppConstants.spacingMedium),
+            const Gap(AppConstants.spacing15),
             AnimatedTabBar(
                 colors: Helper.generateTaskColor(
                     Dummy.tasks, context.colorScheme.secondary),
@@ -85,7 +84,7 @@ class _PunchOutState extends State<PunchOut> {
                       action: Icon(
                         Icons.edit_outlined,
                         color: context.colorScheme.secondary,
-                        size: AppConstants.iconSizeSmall,
+                        size: AppConstants.size16,
                       ),
                       data: [
                         KeyValue(key: "Assigned By", value: item['assignedBy']),
@@ -94,20 +93,20 @@ class _PunchOutState extends State<PunchOut> {
                     ),
                   )
                 ]),
-            const Gap(AppConstants.spacingMedium),
+            const Gap(AppConstants.spacing15),
             CustomTextField(
               textEditingController: _commentsEditingController,
               label: StringConstants.comments,
               maxLines: 5,
             ),
-            const Gap(AppConstants.spacingMedium),
+            const Gap(AppConstants.spacing15),
             CustomButton(
               width: context.width,
-              radius: AppConstants.radiusSmall,
+              radius: AppConstants.radius10,
               title: StringConstants.submit,
               onPressed: () {},
             ),
-            const Gap(AppConstants.spacingMassive),
+            const Gap(AppConstants.spacing40),
           ],
         ),
       ),

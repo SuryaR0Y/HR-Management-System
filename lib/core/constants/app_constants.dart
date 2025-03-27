@@ -1,36 +1,31 @@
 class AppConstants {
   // Spacing Constants
-  static const double spacingTiny = 2;
-  static const double spacingExtraSmall = 3;
-  static const double spacingVerySmall = 5;
-  static const double spacingSmall = 10;
-  static const double spacingMedium = 15;
-  static const double spacingLarge = 20;
-  static const double spacingExtraLarge = 25;
-  static const double spacingHuge = 30;
-  static const double spacingMassive = 40;
+  static const double spacing5 = 5;
+  static const double spacing10 = 10;
+  static const double spacing15 = 15;
+  static const double spacing20 = 20;
+  static const double spacing25 = 25;
+  static const double spacing30 = 30;
+  static const double spacing40 = 40;
 
   // Radius Constants
-  static const double radiusVerySmall = 4;
-  static const double radiusSmall = 8;
-  static const double radiusMedium = 10;
-  static const double radiusLarge = 20;
-  static const double radiusExtraLarge = 25;
-  static const double radiusHuge = 30;
-  static const double radiusMassive = 40;
+  static const double radius10 = 10;
+  static const double radius20 = 20;
+  static const double radius50 = 50;
 
-  // Icon Size Constants
-  static const double iconSizeVerySmall = 12;
-  static const double iconSizeSmall = 16;
-  static const double iconSizeMedium = 24;
-  static const double iconSizeLarge = 32;
-  static const double iconSizeExtraLarge = 48;
-  static const double iconSizeHuge = 64;
+  // Icon/Text Size Constants
+  static const double size16 = 16;
+  static const double size24 = 24;
 
-  // Font Size Constants
-  static const double verySmallFontSize = 6;
+  // Color Alpha Value
+  static const int alpha40 = 40;
 
-  // Static Height and Width
-  static const double smallLength = 8;
-  static const double largeLength = 80;
+  // Spread Radius
+  static const double spread3 = 3;
+  // Blur Radius
+  static const double blur3 = 3;
+  // Offset Value
+  static const double offset3 = 3;
+  //Elevated Button Height
+  static const double buttonHeight = 50;
 }

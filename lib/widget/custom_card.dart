@@ -18,9 +18,11 @@ class CustomCard extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Icon(icons, size: AppConstants.iconSizeMedium),
+            Icon(icons, size: AppConstants.size24),
             const Gap(5),
-            Text(title, style: context.textTheme.bodySmall!.copyWith(color: context.colorScheme.secondary)),
+            Text(title,
+                style: context.textTheme.bodySmall!
+                    .copyWith(color: context.colorScheme.secondary)),
           ],
         ),
       ),

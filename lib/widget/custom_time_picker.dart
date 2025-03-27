@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:hrmware/core/constants/color_palette.dart';
 import 'package:hrmware/core/utils/extensions.dart';
 import 'package:hrmware/widget/custom_text_field.dart';
 
@@ -17,37 +18,30 @@ class CustomTimePicker extends StatefulWidget {
 
 class _CustomTimePickerState extends State<CustomTimePicker> {
   Future<void> _selectTime() async {
-
     final TimeOfDay? pickedTime = await showTimePicker(
       context: context,
       initialTime: TimeOfDay.now(),
       builder: (BuildContext context, Widget? child) {
         final colorScheme = Theme.of(context).colorScheme;
 
-      return Theme(
-        data: ThemeData(  
-          colorScheme: ColorScheme.light(
-            primary: colorScheme.primary, 
-            onPrimary: Colors.black, 
-            secondary: colorScheme.primary,
-            onSecondary: Colors.black 
-          ),
-          primaryColor: Colors.black, 
-          buttonTheme: const ButtonThemeData(
-            textTheme: ButtonTextTheme.accent,
-            
-          ),
-          textButtonTheme: TextButtonThemeData(
-            style: TextButton.styleFrom(
-              foregroundColor: context.colorScheme.secondary
-            )
-          )
-        ),
-        child: child!,
-      );
-    },
-  );
-
+        return Theme(
+          data: ThemeData(
+              colorScheme: ColorScheme.light(
+                  primary: colorScheme.primary,
+                  onPrimary: ColorPalette.appBlack,
+                  secondary: colorScheme.primary,
+                  onSecondary: ColorPalette.appBlack),
+              primaryColor: ColorPalette.appBlack,
+              buttonTheme: const ButtonThemeData(
+                textTheme: ButtonTextTheme.accent,
+              ),
+              textButtonTheme: TextButtonThemeData(
+                  style: TextButton.styleFrom(
+                      foregroundColor: context.colorScheme.secondary))),
+          child: child!,
+        );
+      },
+    );
 
     if (!mounted) return;
 
@@ -65,7 +59,7 @@ class _CustomTimePickerState extends State<CustomTimePicker> {
         label: widget.label,
         fillColor: Colors.transparent,
         isEnabled: false,
-      ), 
+      ),
     );
   }
 }

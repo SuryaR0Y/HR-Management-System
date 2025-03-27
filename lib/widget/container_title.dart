@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
+import 'package:hrmware/core/constants/color_palette.dart';
 import 'package:hrmware/core/utils/extensions.dart';
 
 class ContainerTitle extends StatelessWidget {
@@ -26,7 +27,7 @@ class ContainerTitle extends StatelessWidget {
       decoration: BoxDecoration(
         color: context.colorScheme.primaryContainer,
         borderRadius: const BorderRadius.all(
-          Radius.circular(AppConstants.spacingSmall),
+          Radius.circular(AppConstants.spacing10),
         ),
       ),
       child: Column(children: [
@@ -40,14 +41,15 @@ class ContainerTitle extends StatelessWidget {
                   showIcon
                       ? Icon(
                           iconName,
-                          size: AppConstants.iconSizeMedium,
+                          size: AppConstants.size24,
                         )
                       : Container(),
                   const Gap(5),
                   Text(
                     title ?? '',
-                    style: context.textTheme.bodyMedium!
-                        .copyWith(fontWeight: FontWeight.bold,color: Colors.black),
+                    style: context.textTheme.bodyMedium!.copyWith(
+                        fontWeight: FontWeight.bold,
+                        color: ColorPalette.appBlack),
                   )
                 ],
               ),

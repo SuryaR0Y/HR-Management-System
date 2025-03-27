@@ -53,7 +53,7 @@ class _AnimatedSearchBarState extends State<AnimatedSearchBar> {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: _onTap,
-      borderRadius: BorderRadius.circular(AppConstants.spacingSmall),
+      borderRadius: BorderRadius.circular(AppConstants.spacing10),
       child: AnimatedContainer(
         width: _width,
         height: _height,
@@ -61,14 +61,14 @@ class _AnimatedSearchBarState extends State<AnimatedSearchBar> {
         curve: Curves.fastOutSlowIn,
         decoration: BoxDecoration(
           border: Border.all(color: context.colorScheme.surfaceDim),
-          borderRadius: BorderRadius.circular(AppConstants.spacingSmall),
+          borderRadius: BorderRadius.circular(AppConstants.spacing10),
         ),
         child: _showSearchBar
             ? Row(
                 children: [
                   IconButton(
                     icon: const Icon(Icons.arrow_back_rounded,
-                        size: AppConstants.iconSizeMedium),
+                        size: AppConstants.size24),
                     onPressed: _onTap,
                   ),
                   Expanded(
@@ -84,8 +84,7 @@ class _AnimatedSearchBarState extends State<AnimatedSearchBar> {
                   ),
                   if (_controller.text.isNotEmpty)
                     IconButton(
-                      icon: const Icon(Icons.clear,
-                          size: AppConstants.iconSizeSmall),
+                      icon: const Icon(Icons.clear, size: AppConstants.size16),
                       onPressed: () {
                         _controller.clear();
                         if (widget.onSearch != null) {

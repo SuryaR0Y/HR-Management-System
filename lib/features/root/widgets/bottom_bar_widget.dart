@@ -22,7 +22,7 @@ class BottomBarWidget extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Icon(item.icon, size: AppConstants.iconSizeMedium, color: color),
+          Icon(item.icon, size: AppConstants.size24, color: color),
           const Gap(2),
           Text(item.title, style: TextStyle(color: color, fontSize: 10))
         ],
@@ -35,7 +35,7 @@ class BottomBarWidget extends StatelessWidget {
     final RootBloc rootBloc = context.read<RootBloc>();
     return Material(
       elevation: 8,
-     color: context.colorScheme.primary.withOpacity(0.7),
+      color: context.colorScheme.primary.withOpacity(0.7),
       child: AnimatedBottomNavigationBar.builder(
         backgroundColor: context.colorScheme.surface,
         splashRadius: 0,

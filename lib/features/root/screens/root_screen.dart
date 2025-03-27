@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hrmware/core/utils/extensions.dart';
-import 'package:hrmware/core/app_route.dart';
+import 'package:hrmware/core/routes/app_route.dart';
 import 'package:hrmware/core/utils/helper.dart';
 import 'package:hrmware/features/root/bloc/root_bloc.dart';
 import 'package:hrmware/features/root/widgets/bottom_bar_widget.dart';
@@ -32,8 +32,7 @@ class RootScreen extends StatelessWidget {
                 backgroundColor: context.colorScheme.primary,
                 shape: const CircleBorder(),
                 onPressed: () => _showBottomBar(context),
-                child: Icon(Icons.list,
-                    color: context.colorScheme.secondary),
+                child: Icon(Icons.list, color: context.colorScheme.secondary),
               ),
         floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
         bottomNavigationBar: BottomBarWidget(activeIndex: activeIndex),
