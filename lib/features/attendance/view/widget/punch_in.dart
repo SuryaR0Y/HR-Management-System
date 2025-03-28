@@ -5,7 +5,6 @@ import 'package:hrmware/core/constants/string_constants.dart';
 import 'package:hrmware/core/utils/extensions.dart';
 import 'package:hrmware/core/utils/helper.dart';
 import 'package:hrmware/widget/custom_button.dart';
-import 'package:hrmware/widget/custom_label.dart';
 import 'package:hrmware/widget/custom_text_field.dart';
 
 class PunchIn extends StatefulWidget {

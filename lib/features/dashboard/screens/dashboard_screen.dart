@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
 import 'package:hrmware/core/constants/color_palette.dart';
 import 'package:hrmware/core/constants/dummy.dart';
+import 'package:hrmware/core/routes/app_route.dart';
 import 'package:hrmware/core/utils/extensions.dart';
 import 'package:hrmware/widget/container_title.dart';
+import 'package:hrmware/widget/custom_circular_avatar.dart';
 import 'package:hrmware/widget/custom_list_tile.dart';
 import 'package:hrmware/widget/date_box_widget.dart';
 import 'package:hrmware/features/root/widgets/app_bar_action_widget.dart';
@@ -17,17 +20,41 @@ class DashboardScreen extends StatelessWidget {
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: AppBar(
+        titleSpacing: 0,
+        leading: Container(
+          padding: EdgeInsets.all(10),
+          child: InkWell(
+            onTap: () => context.push(AppRoute.profileScreen),
+            child: const CustomCircularAvatar(
+              radius: 30,
+            ),
+          ),
+        ),
+        title: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Hey, Suva',
+              style: TextStyle(
+                color: ColorPalette.appBlack,
+                fontSize: 12,
+                fontWeight: FontWeight.bold,
+                fontFamily: "Poppins",
+              ),
+            ),
+            Text(
+              'Welcome back',
+              style: TextStyle(
+                color: ColorPalette.appBlack,
+                fontSize: 8,
+                fontFamily: "Poppins",
+              ),
+            ),
+          ],
+        ),
         actions: const [
-          AppBarActionWidget(),
+          // AppBarActionWidget(),
         ],
-        // title: const Column(
-        //   crossAxisAlignment: CrossAxisAlignment.center,
-
-        //   children: [
-        //     Text('Suva Giri',style: TextStyle(color:ColorPalette.appBlack),),
-        //     Text('welcome back',style: TextStyle(color: ColorPalette.appBlack),)
-        //   ],
-        // ),
         titleTextStyle:
             const TextStyle(fontSize: 20, color: ColorPalette.appBlack),
       ),
