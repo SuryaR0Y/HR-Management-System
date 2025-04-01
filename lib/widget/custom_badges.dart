@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:hrmware/core/constants/color_palette.dart';
 import 'package:hrmware/core/utils/extensions.dart';
 
 class CustomBadges extends StatelessWidget {
@@ -11,7 +10,7 @@ class CustomBadges extends StatelessWidget {
     this.isItalic = false,
     this.isBold = false,
     this.textColor,
-    this.backGroundColor = ColorPalette.appBlack,
+    this.backGroundColor,
   });
   final String title;
   final double? titleSize;
@@ -19,7 +18,7 @@ class CustomBadges extends StatelessWidget {
   final bool isItalic;
   final bool isBold;
   final Color? textColor;
-  final Color backGroundColor;
+  final Color? backGroundColor;
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +26,7 @@ class CustomBadges extends StatelessWidget {
       padding: const EdgeInsets.only(right: 8.0),
       child: Container(
         decoration: BoxDecoration(
-            color: backGroundColor,
+            color: backGroundColor ?? context.colorScheme.primary,
             borderRadius: BorderRadius.all(Radius.circular(borderRadius))),
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
         child: Text(title,

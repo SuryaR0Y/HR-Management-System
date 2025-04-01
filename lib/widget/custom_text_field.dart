@@ -1,24 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
-import 'package:hrmware/core/constants/app_text_style.dart';
-import 'package:hrmware/core/constants/color_palette.dart';
+
 import 'package:hrmware/core/utils/extensions.dart';
 import 'package:hrmware/widget/custom_label.dart';
 
 class CustomTextField extends StatefulWidget {
-  const CustomTextField({
-    super.key,
-    required this.label,
-    this.isRequired = false,
-    this.isEnabled = true,
-    required this.textEditingController,
-    this.maxLines = 1,
-    this.fillColor,
-    this.obscureText = false,
-    this.suffixIcon,
-  });
-
   final String label;
   final bool isRequired;
   final bool isEnabled;
@@ -27,6 +14,19 @@ class CustomTextField extends StatefulWidget {
   final Color? fillColor;
   final bool obscureText;
   final Widget? suffixIcon;
+  final String? Function(String?)? validator;
+
+  const CustomTextField(
+      {super.key,
+      required this.label,
+      this.isRequired = false,
+      this.isEnabled = true,
+      required this.textEditingController,
+      this.maxLines = 1,
+      this.fillColor,
+      this.obscureText = false,
+      this.suffixIcon,
+      this.validator});
 
   @override
   State<CustomTextField> createState() => _CustomTextFieldState();
@@ -42,11 +42,12 @@ class _CustomTextFieldState extends State<CustomTextField> {
         const Gap(AppConstants.spacing5),
         Container(
           decoration: BoxDecoration(
-            color: ColorPalette.appWhite,
+            color: context.colorScheme.onPrimary,
             borderRadius: BorderRadius.circular(AppConstants.radius10),
             boxShadow: [
               BoxShadow(
-                color: ColorPalette.appBlack.withAlpha(AppConstants.alpha40),
+                color:
+                    context.colorScheme.primary.withAlpha(AppConstants.alpha40),
                 spreadRadius: AppConstants.spread3,
                 blurRadius: AppConstants.blur3,
                 offset: const Offset(0, AppConstants.offset3),
@@ -57,8 +58,9 @@ class _CustomTextFieldState extends State<CustomTextField> {
             maxLines: widget.maxLines,
             controller: widget.textEditingController,
             obscureText: widget.obscureText,
-            style: AppTextStyle.font13,
+            style: context.textTheme.bodySmall,
             cursorColor: context.colorScheme.secondary,
+            validator: widget.validator,
             decoration: const InputDecoration().copyWith(
               enabled: widget.isEnabled,
               filled: !widget.isEnabled,

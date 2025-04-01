@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
-import 'package:hrmware/core/constants/color_palette.dart';
 import 'package:hrmware/core/constants/dummy.dart';
 import 'package:hrmware/core/routes/app_route.dart';
 import 'package:hrmware/core/utils/extensions.dart';
@@ -10,7 +9,6 @@ import 'package:hrmware/widget/container_title.dart';
 import 'package:hrmware/widget/custom_circular_avatar.dart';
 import 'package:hrmware/widget/custom_list_tile.dart';
 import 'package:hrmware/widget/date_box_widget.dart';
-import 'package:hrmware/features/root/widgets/app_bar_action_widget.dart';
 
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({super.key});
@@ -36,7 +34,7 @@ class DashboardScreen extends StatelessWidget {
             Text(
               'Hey, Suva',
               style: TextStyle(
-                color: ColorPalette.appBlack,
+                color: context.colorScheme.primary,
                 fontSize: 12,
                 fontWeight: FontWeight.bold,
                 fontFamily: "Poppins",
@@ -45,7 +43,7 @@ class DashboardScreen extends StatelessWidget {
             Text(
               'Welcome back',
               style: TextStyle(
-                color: ColorPalette.appBlack,
+                color: context.colorScheme.primary,
                 fontSize: 8,
                 fontFamily: "Poppins",
               ),
@@ -56,7 +54,7 @@ class DashboardScreen extends StatelessWidget {
           // AppBarActionWidget(),
         ],
         titleTextStyle:
-            const TextStyle(fontSize: 20, color: ColorPalette.appBlack),
+            TextStyle(fontSize: 20, color: context.colorScheme.primary),
       ),
       body: SingleChildScrollView(
         child: SafeArea(
@@ -77,10 +75,10 @@ class DashboardScreen extends StatelessWidget {
                     physics: const NeverScrollableScrollPhysics(),
                     shrinkWrap: true,
                     itemBuilder: (context, index) => CustomListTile(
-                      leading: const DateBoxWidget(
+                      leading: DateBoxWidget(
                         month: 'JAN',
                         date: '01',
-                        color: ColorPalette.appBlack,
+                        color: context.colorScheme.primary,
                       ),
                       title: Dummy.organizationNews['title'] ?? '',
                       subtitle: Dummy.organizationNews['subtitle'] ?? '',

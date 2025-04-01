@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
-import 'package:hrmware/core/constants/color_palette.dart';
 import 'package:hrmware/core/utils/extensions.dart';
 
 class CustomListTile extends StatelessWidget {
@@ -54,7 +53,7 @@ class CustomListTile extends StatelessWidget {
                 fontSize: titleFontSize,
                 fontWeight: titleFontWeight,
                 overflow: TextOverflow.ellipsis,
-                color: ColorPalette.appBlack),
+                color: context.colorScheme.primary),
           ),
           contentPadding: EdgeInsets.only(right: 6, left: 8),
           subtitle: Text(
@@ -62,7 +61,7 @@ class CustomListTile extends StatelessWidget {
             style: context.textTheme.bodySmall!.copyWith(
                 fontSize: subTitleFontSize,
                 overflow: TextOverflow.ellipsis,
-                color: ColorPalette.appBlack),
+                color: context.colorScheme.primary),
           ),
           trailing: trailing,
           // shape: RoundedRectangleBorder(

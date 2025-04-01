@@ -1,28 +1,47 @@
 import 'package:flutter/material.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
-import 'package:hrmware/core/constants/app_text_style.dart';
+import 'package:hrmware/core/utils/extensions.dart';
+import 'package:loading_animation_widget/loading_animation_widget.dart';
 
 class CustomButton extends StatelessWidget {
-  const CustomButton(
-      {super.key,
-      required this.onPressed,
-      required this.title,
-      this.color,
-      this.radius,
-      this.width});
+  const CustomButton({
+    super.key,
+    required this.onPressed,
+    required this.title,
+    this.color,
+    this.radius,
+    this.width,
+    this.isLoading = false,
+  });
   final void Function() onPressed;
   final String title;
   final Color? color;
   final double? radius;
   final double? width;
+  final bool isLoading;
   @override
   Widget build(BuildContext context) {
     return SizedBox(
       width: width,
       height: AppConstants.buttonHeight,
       child: ElevatedButton(
-          onPressed: onPressed,
-          child: Text(title, style: AppTextStyle.buttonText)),
+          onPressed: !isLoading ? onPressed : () {},
+          style: ButtonStyle(
+            backgroundColor: WidgetStatePropertyAll(
+                isLoading ? context.colorScheme.secondary : null),
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              isLoading
+                  ? LoadingAnimationWidget.inkDrop(
+                      color: context.colorScheme.onPrimary,
+                      size: AppConstants.size24)
+                  : Text(title,
+                      style: context.textTheme.bodyLarge
+                          ?.copyWith(color: context.colorScheme.onPrimary)),
+            ],
+          )),
     );
   }
 }

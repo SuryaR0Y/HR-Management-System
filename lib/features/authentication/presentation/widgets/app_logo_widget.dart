@@ -2,9 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
-import 'package:hrmware/core/constants/app_text_style.dart';
 import 'package:hrmware/core/constants/assets_path.dart';
-import 'package:hrmware/core/constants/color_palette.dart';
 import 'package:hrmware/core/constants/string_constants.dart';
 import 'package:hrmware/core/utils/extensions.dart';
 
@@ -14,12 +12,12 @@ class AppLogoWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: ColorPalette.appWhite,
+      color: context.colorScheme.onPrimary,
       child: Container(
         width: double.infinity,
-        decoration: const BoxDecoration(
-          color: ColorPalette.appBlack,
-          borderRadius: BorderRadius.only(
+        decoration: BoxDecoration(
+          color: context.colorScheme.primary,
+          borderRadius: const BorderRadius.only(
             bottomRight: Radius.circular(AppConstants.radius50),
           ),
         ),
@@ -30,7 +28,8 @@ class AppLogoWidget extends StatelessWidget {
                 width: context.width * 0.4, height: context.height * 0.25),
             Text(
               StringConstants.hrmware,
-              style: AppTextStyle.logoText,
+              style: context.textTheme.headlineMedium
+                  ?.copyWith(color: context.colorScheme.onPrimary),
             ),
             const Gap(AppConstants.spacing20),
           ],

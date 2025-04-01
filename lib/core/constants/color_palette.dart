@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 
 class ColorPalette {
-  static const appWhite = Colors.white;
-  static const appBlack = Colors.black;
-  static Color appBlack70 = Colors.black.withOpacity(.70);
-  static Color appBlue = Colors.blue;
+  static const Color white = Color(0xffffffff);
+  static const Color primary = Color(0xff000000);
+  static const Color secondary = Color(0xff5e5e5e);
+  static const Color error = Color(0xffba1a1a);
+  static const Color surface = Color(0xfff9f9f9);
+  static const Color onSurface = Color(0xff1b1b1b);
 }

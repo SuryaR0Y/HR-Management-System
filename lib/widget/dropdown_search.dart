@@ -2,7 +2,6 @@ import 'package:dropdown_textfield/dropdown_textfield.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
-import 'package:hrmware/core/constants/color_palette.dart';
 import 'package:hrmware/core/utils/extensions.dart';
 import 'package:hrmware/widget/custom_label.dart';
 
@@ -25,11 +24,11 @@ class DropdownSearch extends StatelessWidget {
         const Gap(AppConstants.spacing5),
         Container(
           decoration: BoxDecoration(
-              color: ColorPalette.appWhite,
+              color: context.colorScheme.onPrimary,
               borderRadius: BorderRadius.circular(13),
               boxShadow: [
                 BoxShadow(
-                  color: ColorPalette.appBlack.withAlpha(25),
+                  color: context.colorScheme.primary.withAlpha(25),
                   spreadRadius: 3,
                   blurRadius: 5,
                   offset: Offset(0, 3),

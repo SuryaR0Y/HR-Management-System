@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:badges/badges.dart' as badges;
 import 'package:gap/gap.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
-import 'package:hrmware/core/constants/color_palette.dart';
 import 'package:hrmware/core/utils/extensions.dart';
 import 'package:hrmware/widget/custom_button.dart';
 import 'package:hrmware/widget/custom_list_tile.dart';
@@ -37,9 +36,9 @@ class AppBarActionWidget extends StatelessWidget {
                   return CustomListTile.withCard(
                     titleFontSize: 10,
                     subTitleFontSize: 9,
-                    leading: const Icon(
+                    leading: Icon(
                       Icons.newspaper,
-                      color: ColorPalette.appBlack,
+                      color: context.colorScheme.primary,
                     ),
                     title: 'News Updated',
                     subtitle:
@@ -89,13 +88,13 @@ class AppBarActionWidget extends StatelessWidget {
                 left: AppConstants.spacing40, right: AppConstants.spacing15),
             child: badges.Badge(
               onTap: null,
-              badgeStyle: const badges.BadgeStyle(
-                badgeColor: ColorPalette.appBlack,
+              badgeStyle: badges.BadgeStyle(
+                badgeColor: context.colorScheme.primary,
               ),
-              badgeContent: const Text(
+              badgeContent: Text(
                 '10',
                 style: TextStyle(
-                  color: ColorPalette.appWhite,
+                  color: context.colorScheme.onPrimary,
                   fontSize: 9,
                 ),
               ),

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:hrmware/core/constants/color_palette.dart';
+import 'package:hrmware/core/utils/extensions.dart';
 
 class CustomCircularAvatar extends StatelessWidget {
   const CustomCircularAvatar({super.key, required this.radius});
@@ -16,7 +16,7 @@ class CustomCircularAvatar extends StatelessWidget {
       width: avatarWidth,
       height: avatarHeight,
       decoration: BoxDecoration(
-        color: ColorPalette.appWhite,
+        color: context.colorScheme.onPrimary,
         borderRadius: BorderRadius.circular(8.0),
         image: const DecorationImage(
           image: NetworkImage(

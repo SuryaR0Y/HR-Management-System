@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:hrmware/core/constants/color_palette.dart';
 import 'package:hrmware/core/utils/extensions.dart';
 import 'package:hrmware/widget/custom_text_field.dart';
 
@@ -28,10 +27,10 @@ class _CustomTimePickerState extends State<CustomTimePicker> {
           data: ThemeData(
               colorScheme: ColorScheme.light(
                   primary: colorScheme.primary,
-                  onPrimary: ColorPalette.appBlack,
+                  onPrimary: context.colorScheme.primary,
                   secondary: colorScheme.primary,
-                  onSecondary: ColorPalette.appBlack),
-              primaryColor: ColorPalette.appBlack,
+                  onSecondary: context.colorScheme.primary),
+              primaryColor: context.colorScheme.primary,
               buttonTheme: const ButtonThemeData(
                 textTheme: ButtonTextTheme.accent,
               ),

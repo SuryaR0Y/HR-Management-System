@@ -1,9 +1,9 @@
 import 'package:dartz/dartz.dart';
 import 'package:hrmware/core/error/failures.dart';
-import 'package:hrmware/features/authentication/domain/entities/login_entity.dart';
+import 'package:hrmware/features/authentication/domain/entities/user.dart';
 
 abstract class AuthRepository {
-  Future<Either<Failure, LoginEntity>> login({
+  Future<Either<Failure, User>> login({
     required String email,
     required String password,
   });

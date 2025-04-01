@@ -1,8 +1,9 @@
 import 'package:dio/dio.dart';
+import 'package:hrmware/core/constants/app_endpoints.dart';
 import 'package:hrmware/features/authentication/data/models/login_model.dart';
 
 abstract class AuthRemoteDataSource {
-  Future<LoginModel> login({
+  Future<UserModel> login({
     required String email,
     required String password,
   });
@@ -11,23 +12,19 @@ abstract class AuthRemoteDataSource {
 class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   final Dio dio;
 
-  AuthRemoteDataSourceImpl(this.dio);
+  AuthRemoteDataSourceImpl({required this.dio});
 
   @override
-  Future<LoginModel> login({
+  Future<UserModel> login({
     required String email,
     required String password,
   }) async {
     try {
       final response = await dio.post(
-        'http://192.168.0.140:8000/api/authentication/login',
-        data: {
-          'email': email,
-          'password': password,
-        },
+        AppEndpoints.login,
+        data: {'email': email, 'password': password},
       );
-
-      return LoginModel.fromJson(response.data);
+      return UserModel.fromJson(response.data['data']);
     } on DioException catch (err) {
       throw Exception(err.response?.data['message'] ?? 'Login failed');
     }

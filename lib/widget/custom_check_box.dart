@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:hrmware/core/constants/app_text_style.dart';
-import 'package:hrmware/core/constants/color_palette.dart';
+import 'package:gap/gap.dart';
+import 'package:hrmware/core/constants/app_constants.dart';
+
 import 'package:hrmware/core/constants/string_constants.dart';
+import 'package:hrmware/core/utils/extensions.dart';
 
 class CustomCheckBox extends StatelessWidget {
   const CustomCheckBox({super.key, required this.isRemember});
@@ -11,14 +13,19 @@ class CustomCheckBox extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Checkbox(
-          value: isRemember,
-          onChanged: (value) {},
-          checkColor: ColorPalette.appWhite,
-          side: const BorderSide(color: ColorPalette.appBlack, width: 1),
-          activeColor: ColorPalette.appBlack,
+        SizedBox(
+          height: 20,
+          width: 20,
+          child: Checkbox(
+            value: isRemember,
+            onChanged: (value) {},
+            checkColor: context.colorScheme.onPrimary,
+            side: BorderSide(color: context.colorScheme.primary, width: 1),
+            activeColor: context.colorScheme.primary,
+          ),
         ),
-        Text(StringConstants.rememberMe, style: AppTextStyle.font13),
+        const Gap(AppConstants.spacing5),
+        Text(StringConstants.rememberMe, style: context.textTheme.labelMedium),
       ],
     );
   }

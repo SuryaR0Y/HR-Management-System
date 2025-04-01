@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:hrmware/core/constants/app_text_style.dart';
+import 'package:hrmware/core/utils/extensions.dart';
 
 class CustomLabel extends StatelessWidget {
   const CustomLabel({super.key, required this.label, this.isRequired = false});
@@ -11,12 +11,12 @@ class CustomLabel extends StatelessWidget {
     return RichText(
       text: TextSpan(
         text: " $label",
-        style: AppTextStyle.font13,
+        style: context.textTheme.bodySmall,
         children: isRequired
             ? [
                 TextSpan(
                   text: " *",
-                  style: AppTextStyle.font13,
+                  style: context.textTheme.bodySmall,
                 )
               ]
             : [],

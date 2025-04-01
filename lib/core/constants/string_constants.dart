@@ -8,8 +8,8 @@ class StringConstants {
   static const String title = 'Title';
   static const String description = 'Description';
   static const String save = 'Save';
-  static const String startTime = 'Start Time';
-  static const String endTime = 'End Time';
+  static const String startTime = 'Start $time';
+  static const String endTime = 'End $time';
   static const String assignedBy = 'Assigned By';
   static const String status = 'Status';
   static const String email = 'Email Address';

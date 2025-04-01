@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
-import 'package:hrmware/core/constants/color_palette.dart';
 import 'package:hrmware/core/utils/extensions.dart';
 
 class ContainerTitle extends StatelessWidget {
@@ -49,7 +48,7 @@ class ContainerTitle extends StatelessWidget {
                     title ?? '',
                     style: context.textTheme.bodyMedium!.copyWith(
                         fontWeight: FontWeight.bold,
-                        color: ColorPalette.appBlack),
+                        color: context.colorScheme.primary),
                   )
                 ],
               ),

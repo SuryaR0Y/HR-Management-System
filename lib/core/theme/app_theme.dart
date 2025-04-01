@@ -6,10 +6,21 @@ class AppTheme {
   static final lightTheme = ThemeData(
     useMaterial3: true,
     brightness: Brightness.light,
-    scaffoldBackgroundColor: ColorPalette.appWhite,
+    scaffoldBackgroundColor: ColorPalette.white,
     appBarTheme: _appBar,
     inputDecorationTheme: _inputDecorationTheme,
     elevatedButtonTheme: _elevatedButtonThemeData,
+    colorScheme: const ColorScheme(
+      brightness: Brightness.light,
+      primary: ColorPalette.primary,
+      onPrimary: ColorPalette.white,
+      secondary: ColorPalette.secondary,
+      onSecondary: ColorPalette.white,
+      error: ColorPalette.error,
+      onError: ColorPalette.white,
+      surface: ColorPalette.surface,
+      onSurface: ColorPalette.onSurface,
+    ),
     fontFamily: "Poppins",
   );
 }
@@ -17,7 +28,7 @@ class AppTheme {
 InputBorder _border = InputBorder.none;
 
 AppBarTheme _appBar = const AppBarTheme(
-    scrolledUnderElevation: 0.0, backgroundColor: ColorPalette.appWhite);
+    scrolledUnderElevation: 0.0, backgroundColor: ColorPalette.white);
 
 InputDecorationTheme _inputDecorationTheme = InputDecorationTheme(
   floatingLabelBehavior: FloatingLabelBehavior.never,
@@ -31,7 +42,7 @@ InputDecorationTheme _inputDecorationTheme = InputDecorationTheme(
 ElevatedButtonThemeData _elevatedButtonThemeData =
     const ElevatedButtonThemeData(
   style: ButtonStyle(
-    backgroundColor: WidgetStatePropertyAll(ColorPalette.appBlack),
+    backgroundColor: WidgetStatePropertyAll(ColorPalette.primary),
     elevation: WidgetStatePropertyAll(0),
     shape: WidgetStatePropertyAll(
       RoundedRectangleBorder(

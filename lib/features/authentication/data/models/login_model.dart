@@ -1,13 +1,13 @@
-import 'package:hrmware/features/authentication/domain/entities/login_entity.dart';
+import 'package:hrmware/features/authentication/domain/entities/user.dart';
 
-class LoginModel extends LoginEntity {
-  const LoginModel({
+class UserModel extends User {
+  const UserModel({
     required super.accessToken,
     required super.refreshToken,
   });
 
-  factory LoginModel.fromJson(Map<String, dynamic> json) {
-    return LoginModel(
+  factory UserModel.fromJson(Map<String, dynamic> json) {
+    return UserModel(
       accessToken: json['access'],
       refreshToken: json['refresh'],
     );
