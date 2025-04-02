@@ -9,14 +9,12 @@ class CustomButton extends StatelessWidget {
     required this.onPressed,
     required this.title,
     this.color,
-    this.radius,
     this.width,
     this.isLoading = false,
   });
   final void Function() onPressed;
   final String title;
   final Color? color;
-  final double? radius;
   final double? width;
   final bool isLoading;
   @override

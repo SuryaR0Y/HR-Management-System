@@ -9,6 +9,7 @@ class AppConstants {
   static const double spacing40 = 40;
 
   // Radius Constants
+  static const double radius8 = 8;
   static const double radius10 = 10;
   static const double radius20 = 20;
   static const double radius50 = 50;

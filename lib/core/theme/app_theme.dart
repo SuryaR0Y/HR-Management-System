@@ -47,7 +47,7 @@ ElevatedButtonThemeData _elevatedButtonThemeData =
     shape: WidgetStatePropertyAll(
       RoundedRectangleBorder(
         borderRadius: BorderRadius.all(
-          Radius.circular(AppConstants.radius10),
+          Radius.circular(AppConstants.radius8),
         ),
       ),
     ),

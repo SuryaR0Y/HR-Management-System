@@ -77,7 +77,6 @@ class _AddTasksState extends State<AddTasks> {
               padding: const EdgeInsets.only(bottom: 25),
               child: CustomButton(
                 width: context.width,
-                radius: AppConstants.radius10,
                 title: StringConstants.save,
                 onPressed: () {},
               ),

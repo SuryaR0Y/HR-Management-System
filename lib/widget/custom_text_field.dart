@@ -14,7 +14,7 @@ class CustomTextField extends StatefulWidget {
   final Color? fillColor;
   final bool obscureText;
   final Widget? suffixIcon;
-  final String? Function(String?)? validator;
+  final String? initialValue;
 
   const CustomTextField(
       {super.key,
@@ -26,7 +26,7 @@ class CustomTextField extends StatefulWidget {
       this.fillColor,
       this.obscureText = false,
       this.suffixIcon,
-      this.validator});
+      this.initialValue});
 
   @override
   State<CustomTextField> createState() => _CustomTextFieldState();
@@ -43,7 +43,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
         Container(
           decoration: BoxDecoration(
             color: context.colorScheme.onPrimary,
-            borderRadius: BorderRadius.circular(AppConstants.radius10),
+            borderRadius: BorderRadius.circular(AppConstants.radius8),
             boxShadow: [
               BoxShadow(
                 color:
@@ -55,12 +55,12 @@ class _CustomTextFieldState extends State<CustomTextField> {
             ],
           ),
           child: TextFormField(
+            initialValue: widget.initialValue,
             maxLines: widget.maxLines,
             controller: widget.textEditingController,
             obscureText: widget.obscureText,
             style: context.textTheme.bodySmall,
             cursorColor: context.colorScheme.secondary,
-            validator: widget.validator,
             decoration: const InputDecoration().copyWith(
               enabled: widget.isEnabled,
               filled: !widget.isEnabled,

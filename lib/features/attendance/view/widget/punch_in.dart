@@ -70,7 +70,6 @@ class _PunchInState extends State<PunchIn> {
           const Gap(AppConstants.spacing15),
           CustomButton(
             width: double.infinity,
-            radius: AppConstants.radius10,
             title: StringConstants.submit,
             color: context.colorScheme.secondary,
             onPressed: () {},

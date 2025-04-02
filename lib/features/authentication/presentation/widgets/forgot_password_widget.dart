@@ -1,0 +1,56 @@
+import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
+import 'package:hrmware/core/constants/app_constants.dart';
+import 'package:hrmware/core/constants/string_constants.dart';
+import 'package:hrmware/widget/custom_button.dart';
+import 'package:hrmware/widget/custom_text_field.dart';
+
+class ForgotPasswordWidget extends StatefulWidget {
+  final String email;
+  const ForgotPasswordWidget({super.key, this.email = ''});
+
+  @override
+  State<ForgotPasswordWidget> createState() => _ForgotPasswordWidgetState();
+}
+
+class _ForgotPasswordWidgetState extends State<ForgotPasswordWidget> {
+  late TextEditingController _emailController;
+
+  @override
+  void initState() {
+    _emailController = TextEditingController(text: widget.email);
+    super.initState();
+  }
+
+  @override
+  void dispose() {
+    _emailController.clear();
+    super.dispose();
+  }
+
+  void _onSubmit() {}
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: AppConstants.spacing15),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Gap(AppConstants.spacing30),
+          CustomTextField(
+            textEditingController: _emailController,
+            label: StringConstants.email,
+            maxLines: 1,
+          ),
+          const Gap(AppConstants.spacing30),
+          CustomButton(
+              width: double.infinity,
+              title: StringConstants.submit,
+              onPressed: _onSubmit),
+          const Gap(AppConstants.spacing20),
+        ],
+      ),
+    );
+  }
+}

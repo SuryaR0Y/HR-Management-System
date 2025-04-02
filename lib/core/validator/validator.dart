@@ -1,18 +1,18 @@
 class Validators {
-  static String? validateEmail(String? value) {
+  static bool validateEmail(String? value) {
     if (value == null || value.isEmpty) {
-      return 'Email is required';
+      return false;
     }
     if (!RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$').hasMatch(value)) {
-      return 'Please enter a valid email';
+      return false;
     }
-    return null;
+    return true;
   }
 
-  static String? validatePassword(String? value) {
+  static bool validatePassword(String? value) {
     if (value == null || value.isEmpty) {
-      return 'Password is required';
+      return false;
     }
-    return null;
+    return true;
   }
 }

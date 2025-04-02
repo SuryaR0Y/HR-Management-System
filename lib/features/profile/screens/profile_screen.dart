@@ -82,7 +82,6 @@ class ProfileScreen extends StatelessWidget {
               CustomButton(
                 width: double.infinity,
                 color: context.colorScheme.error,
-                radius: 16,
                 onPressed: () {
                   GoRouter.of(context).pushReplacement(AppRoute.loginScreen);
                 },

@@ -63,7 +63,6 @@ class _PunchOutState extends State<PunchOut> {
             Align(
               alignment: Alignment.centerRight,
               child: CustomButton(
-                radius: AppConstants.radius10,
                 title: StringConstants.addTask,
                 onPressed: () => _showBottomBar(context),
               ),
@@ -102,7 +101,6 @@ class _PunchOutState extends State<PunchOut> {
             const Gap(AppConstants.spacing15),
             CustomButton(
               width: context.width,
-              radius: AppConstants.radius10,
               title: StringConstants.submit,
               onPressed: () {},
             ),

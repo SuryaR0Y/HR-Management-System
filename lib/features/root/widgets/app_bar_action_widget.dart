@@ -59,7 +59,6 @@ class AppBarActionWidget extends StatelessWidget {
             CustomButton(
               width: double.infinity,
               color: context.colorScheme.secondary,
-              radius: AppConstants.radius10,
               onPressed: () {},
               title: 'Check All Notification',
             ),
@@ -67,7 +66,6 @@ class AppBarActionWidget extends StatelessWidget {
             CustomButton(
               width: double.infinity,
               color: context.colorScheme.secondary,
-              radius: AppConstants.radius10,
               onPressed: () {},
               title: 'Mark All Read',
             ),

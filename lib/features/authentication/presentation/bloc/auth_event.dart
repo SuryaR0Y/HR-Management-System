@@ -15,3 +15,10 @@ class LoginEvent extends AuthEvent {
   @override
   List<Object> get props => [email, password];
 }
+
+class ForgotPasswordEvent extends AuthEvent {
+  final String email;
+  const ForgotPasswordEvent({required this.email});
+  @override
+  List<Object> get props => [email];
+}

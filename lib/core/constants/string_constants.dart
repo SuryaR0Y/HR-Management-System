@@ -15,7 +15,9 @@ class StringConstants {
   static const String email = 'Email Address';
   static const String password = 'Password';
   static const String hrmware = 'HRMWare';
-  static const String login = 'LOGIN';
+  static const String login = 'Login';
   static const String rememberMe = 'Remember Me';
   static const String forgot = 'Forgot';
+  static const String invalidCredential =
+      'Invalid email or password. Please try again.';
 }
