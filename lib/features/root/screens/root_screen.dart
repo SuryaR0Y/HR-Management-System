@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hrmware/core/utils/extensions.dart';
-import 'package:hrmware/core/routes/app_route.dart';
+import 'package:hrmware/config/routes/app_route.dart';
 import 'package:hrmware/core/utils/helper.dart';
 import 'package:hrmware/features/root/bloc/root_bloc.dart';
 import 'package:hrmware/features/root/widgets/bottom_bar_widget.dart';

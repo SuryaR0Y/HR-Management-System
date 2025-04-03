@@ -5,7 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
 
 import 'package:hrmware/core/constants/string_constants.dart';
-import 'package:hrmware/core/routes/app_route.dart';
+import 'package:hrmware/config/routes/app_route.dart';
 import 'package:hrmware/core/utils/extensions.dart';
 import 'package:hrmware/core/utils/helper.dart';
 import 'package:hrmware/features/authentication/presentation/bloc/auth_bloc.dart';

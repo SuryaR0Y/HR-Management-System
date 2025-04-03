@@ -22,4 +22,10 @@ class AuthRepositoryImpl implements AuthRepository {
       return Left(ServerFailure(err.toString()));
     }
   }
+
+  @override
+  Future<Either<Failure, void>> forgotPassword({required String email}) {
+    // TODO: implement forgotPassword
+    throw UnimplementedError();
+  }
 }

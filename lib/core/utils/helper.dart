@@ -52,14 +52,20 @@ class Helper {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
-              Container(
-                  decoration: BoxDecoration(
-                      color: context.colorScheme.surface,
-                      borderRadius: const BorderRadius.only(
-                          topLeft: Radius.circular(AppConstants.radius8),
-                          topRight: Radius.circular(AppConstants.radius8))),
-                  constraints: BoxConstraints(maxHeight: context.height * .85),
-                  child: widget),
+              SingleChildScrollView(
+                padding: EdgeInsets.only(
+                  bottom: MediaQuery.of(context).viewInsets.bottom,
+                ),
+                child: Container(
+                    decoration: BoxDecoration(
+                        color: context.colorScheme.surface,
+                        borderRadius: const BorderRadius.only(
+                            topLeft: Radius.circular(AppConstants.radius8),
+                            topRight: Radius.circular(AppConstants.radius8))),
+                    constraints:
+                        BoxConstraints(maxHeight: context.height * .85),
+                    child: widget),
+              ),
             ],
           ),
         ),

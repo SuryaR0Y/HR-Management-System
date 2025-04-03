@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
-import 'package:hrmware/core/routes/app_route.dart';
+import 'package:hrmware/config/routes/app_route.dart';
 import 'package:hrmware/core/constants/dummy.dart';
 import 'package:hrmware/core/constants/list_constants.dart';
 import 'package:hrmware/core/utils/extensions.dart';
