@@ -20,4 +20,6 @@ class StringConstants {
   static const String forgot = 'Forgot';
   static const String invalidCredential =
       'Invalid email or password. Please try again.';
+  static const String loginFailed = '$login failed';
+  static const String passwordResetFailed = '$password Reset failed';
 }

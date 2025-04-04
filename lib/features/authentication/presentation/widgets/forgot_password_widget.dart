@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
 import 'package:hrmware/core/constants/string_constants.dart';
+import 'package:hrmware/core/utils/extensions.dart';
+import 'package:hrmware/features/authentication/presentation/bloc/auth_bloc.dart';
 import 'package:hrmware/widget/custom_button.dart';
 import 'package:hrmware/widget/custom_text_field.dart';
 
@@ -28,28 +31,46 @@ class _ForgotPasswordWidgetState extends State<ForgotPasswordWidget> {
     super.dispose();
   }
 
-  void _onSubmit() {}
+  void _onSubmit() {
+    context.read<AuthBloc>().add(
+          ForgotPasswordEvent(
+            email: _emailController.text.trim(),
+          ),
+        );
+  }
 
   @override
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: AppConstants.spacing15),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const Gap(AppConstants.spacing30),
-          CustomTextField(
-            textEditingController: _emailController,
-            label: StringConstants.email,
-            maxLines: 1,
-          ),
-          const Gap(AppConstants.spacing30),
-          CustomButton(
-              width: double.infinity,
-              title: StringConstants.submit,
-              onPressed: _onSubmit),
-          const Gap(AppConstants.spacing20),
-        ],
+      child: BlocConsumer<AuthBloc, AuthState>(
+        listener: (context, state) {
+          if (state is AuthError) {
+            context.showSnackBar(state.message);
+          }
+        },
+        builder: (context, state) {
+          return Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Gap(AppConstants.spacing30),
+              CustomTextField(
+                textEditingController: _emailController,
+                label: StringConstants.email,
+                maxLines: 1,
+              ),
+              if (state is ForgotPasswordSuccess) const Text("Check Your Mail"),
+              if (state is AuthError) Text(state.message),
+              const Gap(AppConstants.spacing30),
+              CustomButton(
+                  isLoading: state is AuthLoading,
+                  width: double.infinity,
+                  title: StringConstants.submit,
+                  onPressed: _onSubmit),
+              const Gap(AppConstants.spacing20),
+            ],
+          );
+        },
       ),
     );
   }
