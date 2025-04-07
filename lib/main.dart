@@ -4,7 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:hrmware/config/routes/app_route.dart';
 import 'package:hrmware/config/theme/app_theme.dart';
-import 'package:hrmware/features/attendance/bloc/attendance_bloc.dart';
+import 'package:hrmware/features/attendance/presentation/bloc/attendance_bloc.dart';
 import 'package:hrmware/features/authentication/data/datasources/remote/auth_remote_datasource.dart';
 import 'package:hrmware/features/authentication/data/repositories/auth_repository_impl.dart';
 import 'package:hrmware/features/authentication/domain/repositories/auth_repository.dart';

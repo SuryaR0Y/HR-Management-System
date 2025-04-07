@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:hrmware/core/utils/extensions.dart';
-import 'package:hrmware/features/attendance/view/widget/punch_in.dart';
-import 'package:hrmware/features/attendance/view/widget/punch_out.dart';
-import 'package:hrmware/features/attendance/view/widget/time_sheet.dart';
+import 'package:hrmware/features/attendance/presentation/widget/punch_in.dart';
+import 'package:hrmware/features/attendance/presentation/widget/punch_out.dart';
+import 'package:hrmware/features/attendance/presentation/widget/time_sheet.dart';
 import 'package:hrmware/features/root/widgets/app_bar_action_widget.dart';
 
-class AttendanceScreen extends StatefulWidget {
-  const AttendanceScreen({super.key});
+class AttendancePage extends StatefulWidget {
+  const AttendancePage({super.key});
 
   @override
-  State<AttendanceScreen> createState() => _AttendanceScreenState();
+  State<AttendancePage> createState() => _AttendancePageState();
 }
 
-class _AttendanceScreenState extends State<AttendanceScreen>
+class _AttendancePageState extends State<AttendancePage>
     with SingleTickerProviderStateMixin {
   late TabController _tabController;
   final List<Tab> myTabs = const [
@@ -25,8 +25,8 @@ class _AttendanceScreenState extends State<AttendanceScreen>
   void initState() {
     _tabController = TabController(length: myTabs.length, vsync: this);
     _tabController.addListener(() {
-    FocusScope.of(context).unfocus(); // Close the keyboard
-  });
+      FocusScope.of(context).unfocus(); // Close the keyboard
+    });
     super.initState();
   }
 
@@ -51,10 +51,8 @@ class _AttendanceScreenState extends State<AttendanceScreen>
         ),
       ),
       body: SafeArea(
-        child: TabBarView(
-            
+          child: TabBarView(
         controller: _tabController,
-        
         children: const [
           PunchIn(),
           PunchOut(),
