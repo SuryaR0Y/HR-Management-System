@@ -1,13 +1,30 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
 import 'package:hrmware/core/constants/dummy.dart';
 import 'package:hrmware/core/model/key_value.dart';
 import 'package:hrmware/core/utils/extensions.dart';
+import 'package:hrmware/features/organization/presentation/bloc/organization_bloc.dart';
 import 'package:hrmware/widget/data_card.dart';
 
-class TermsConditions extends StatelessWidget {
+class TermsConditions extends StatefulWidget {
   const TermsConditions({super.key});
+
+  @override
+  State<TermsConditions> createState() => _TermsConditionsState();
+}
+
+class _TermsConditionsState extends State<TermsConditions> {
+  @override
+  void initState() {
+    _onInitialCall();
+    super.initState();
+  }
+
+  void _onInitialCall() {
+    context.read<OrganizationBloc>().add(TermsAndConditionEvent(10, 1));
+  }
 
   @override
   Widget build(BuildContext context) {

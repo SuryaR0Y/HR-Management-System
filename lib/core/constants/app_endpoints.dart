@@ -5,6 +5,8 @@ class AppEndpoints {
   static String get login => '$_baseUrl/authentication/login';
   static String get forgotPassword =>
       '$_baseUrl/authentication/password/forgot';
+  static String get termsconditions =>
+      '$_baseUrl/organization/terms-conditions';
 }
 
 

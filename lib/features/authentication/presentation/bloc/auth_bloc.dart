@@ -34,7 +34,6 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     emit(AuthLoading());
 
     final result = await forgotPasswordUseCase.execute(event.email);
-    print(result);
     result.fold(
       (failure) => emit(AuthError(failure.toString())),
       (success) => emit(ForgotPasswordSuccess()),

@@ -11,6 +11,11 @@ import 'package:hrmware/features/authentication/domain/repositories/auth_reposit
 import 'package:hrmware/features/authentication/domain/usecases/forgot_password_usecase.dart';
 import 'package:hrmware/features/authentication/domain/usecases/login_usecase.dart';
 import 'package:hrmware/features/authentication/presentation/bloc/auth_bloc.dart';
+import 'package:hrmware/features/organization/data/datasources/remote/organization_remote_datasource.dart';
+import 'package:hrmware/features/organization/data/repositories/organization_repository_impl.dart';
+import 'package:hrmware/features/organization/domain/repositories/organization_repository.dart';
+import 'package:hrmware/features/organization/domain/usecases/terms_condition_usecase.dart';
+import 'package:hrmware/features/organization/presentation/bloc/organization_bloc.dart';
 import 'package:hrmware/features/root/bloc/root_bloc.dart';
 
 final sl = GetIt.instance;
@@ -28,20 +33,27 @@ void initDependencies() {
   sl.registerLazySingleton<AuthRemoteDataSource>(
     () => AuthRemoteDataSourceImpl(dio: sl()),
   );
+  sl.registerLazySingleton<OrganizationRemoteDatasource>(
+    () => OrganizationRemoteDatasourceImpl(dio: sl()),
+  );
 
   // Repositories
   sl.registerLazySingleton<AuthRepository>(
     () => AuthRepositoryImpl(sl()),
   );
+  sl.registerLazySingleton<OrganizationRepository>(
+    () => OrganizationRepositoryImpl(sl()),
+  );
 
   // Use cases
   sl.registerLazySingleton(() => LoginUseCase(sl()));
   sl.registerLazySingleton(() => ForgotPasswordUseCase(sl()));
+  sl.registerLazySingleton(() => (TermsConditionUseCase(sl())));
 
   // BLoC
   sl.registerFactory(
-    () => AuthBloc(loginUseCase: sl(), forgotPasswordUseCase: sl()),
-  );
+      () => AuthBloc(loginUseCase: sl(), forgotPasswordUseCase: sl()));
+  sl.registerFactory(() => OrganizationBloc(sl()));
 }
 
 class MyApp extends StatelessWidget {
@@ -59,6 +71,9 @@ class MyApp extends StatelessWidget {
         ),
         BlocProvider<AttendanceBloc>(
           create: (BuildContext context) => AttendanceBloc(),
+        ),
+        BlocProvider<OrganizationBloc>(
+          create: (BuildContext context) => sl<OrganizationBloc>(),
         ),
       ],
       child: MaterialApp.router(

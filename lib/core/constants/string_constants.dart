@@ -22,4 +22,5 @@ class StringConstants {
       'Invalid email or password. Please try again.';
   static const String loginFailed = '$login failed';
   static const String passwordResetFailed = '$password Reset failed';
+  static const String wentWrong = 'Something went wrong';
 }
