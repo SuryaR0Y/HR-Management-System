@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart';
-import 'package:hrmware/core/constants/app_endpoints.dart';
+import 'package:hrmware/core/endpoints/app_endpoints.dart';
 import 'package:hrmware/core/constants/string_constants.dart';
 import 'package:hrmware/core/error/failures.dart';
 import 'package:hrmware/features/organization/data/models/policy_model.dart';

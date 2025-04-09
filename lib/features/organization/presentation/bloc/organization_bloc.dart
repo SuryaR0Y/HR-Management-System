@@ -19,7 +19,6 @@ class OrganizationBloc extends Bloc<OrganizationEvent, OrganizationState> {
 
     final result =
         await _termsConditionUseCase.execute(event.itemNo, event.pageNo);
-    print(result);
     result.fold(
       (failure) => emit(OrganizationError(failure.toString())),
       (success) => emit(TermsAndConditionSuccess(success)),

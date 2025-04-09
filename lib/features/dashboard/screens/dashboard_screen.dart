@@ -20,7 +20,7 @@ class DashboardScreen extends StatelessWidget {
       appBar: AppBar(
         titleSpacing: 0,
         leading: Container(
-          padding: EdgeInsets.all(10),
+          padding: const EdgeInsets.all(10),
           child: InkWell(
             onTap: () => context.push(AppRoute.profileScreen),
             child: const CustomCircularAvatar(
@@ -98,7 +98,6 @@ class DashboardScreen extends StatelessWidget {
                     shrinkWrap: true,
                     itemBuilder: (context, index) => CustomListTile(
                       leading: const DateBoxWidget(
-                        //color: Colors.amber,
                         month: 'JAN',
                         date: '01',
                       ),

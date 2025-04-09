@@ -4,6 +4,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:hrmware/config/routes/app_route.dart';
 import 'package:hrmware/config/theme/app_theme.dart';
+import 'package:hrmware/core/network/dio_client.dart';
+import 'package:hrmware/core/token_manager/token_manager.dart';
 import 'package:hrmware/features/attendance/presentation/bloc/attendance_bloc.dart';
 import 'package:hrmware/features/authentication/data/datasources/remote/auth_remote_datasource.dart';
 import 'package:hrmware/features/authentication/data/repositories/auth_repository_impl.dart';
@@ -28,10 +30,12 @@ void main() {
 void initDependencies() {
   // External
   sl.registerLazySingleton(() => Dio());
+  sl.registerLazySingleton(() => TokenManager());
+  sl.registerLazySingleton(() => DioClient(sl()));
 
   // Data sources
   sl.registerLazySingleton<AuthRemoteDataSource>(
-    () => AuthRemoteDataSourceImpl(dio: sl()),
+    () => AuthRemoteDataSourceImpl(client: sl(), tokenManager: sl()),
   );
   sl.registerLazySingleton<OrganizationRemoteDatasource>(
     () => OrganizationRemoteDatasourceImpl(dio: sl()),
