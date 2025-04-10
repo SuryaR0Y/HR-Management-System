@@ -23,4 +23,9 @@ class StringConstants {
   static const String loginFailed = '$login failed';
   static const String passwordResetFailed = '$password Reset failed';
   static const String wentWrong = 'Something went wrong';
+  static const String noDescription = 'No description available';
+  static const String active = 'Active';
+  static const String inactive = 'Inactive';
+  static const String noTermsAndConditions =
+      'Terms and Conditions are not available yet.';
 }

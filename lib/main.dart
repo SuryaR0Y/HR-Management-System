@@ -38,7 +38,7 @@ void initDependencies() {
     () => AuthRemoteDataSourceImpl(client: sl(), tokenManager: sl()),
   );
   sl.registerLazySingleton<OrganizationRemoteDatasource>(
-    () => OrganizationRemoteDatasourceImpl(dio: sl()),
+    () => OrganizationRemoteDatasourceImpl(client: sl()),
   );
 
   // Repositories

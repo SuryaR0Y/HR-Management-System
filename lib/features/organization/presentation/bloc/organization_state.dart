@@ -20,7 +20,6 @@ class OrganizationError extends OrganizationState {
 }
 
 class TermsAndConditionSuccess extends OrganizationState {
-  final Policy policy;
-
+  final List<Policy> policy;
   const TermsAndConditionSuccess(this.policy);
 }

@@ -1,3 +1,4 @@
+import 'package:hrmware/core/constants/string_constants.dart';
 import 'package:hrmware/features/organization/domain/entities/policy.dart';
 
 class PolicyModel extends Policy {
@@ -6,13 +7,13 @@ class PolicyModel extends Policy {
     required super.policyId,
     required super.name,
     required super.organizationId,
-    required super.policyDescription,
-    required super.files,
+    super.policyDescription,
+    super.files,
     required super.status,
     required super.department,
     required super.createdBy,
-    required super.notification,
-    required super.updatedAt,
+    super.notification,
+    super.updatedAt,
   });
 
   factory PolicyModel.fromJson(Map<String, dynamic> json) {
@@ -21,10 +22,13 @@ class PolicyModel extends Policy {
       policyId: json['policy_id'],
       name: json['name'],
       organizationId: json['organization_id'],
-      policyDescription: json['policy_description'],
+      policyDescription:
+          json['policy_description'] ?? StringConstants.noDescription,
       files: json['files'],
-      status: json['status'],
-      department: json['department'].cast<String>(),
+      status: json['status'] == 1
+          ? StringConstants.active
+          : StringConstants.inactive,
+      department: List<String>.from(json['department']),
       createdBy: json['created_by'],
       notification: json['notification'],
       updatedAt: json['updated_at'],

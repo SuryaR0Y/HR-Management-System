@@ -3,7 +3,6 @@ import 'package:gap/gap.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
 import 'package:hrmware/core/constants/dummy.dart';
 import 'package:hrmware/core/constants/string_constants.dart';
-import 'package:hrmware/core/model/key_value.dart';
 import 'package:hrmware/core/utils/extensions.dart';
 import 'package:hrmware/core/utils/helper.dart';
 import 'package:hrmware/features/attendance/presentation/widget/add_tasks.dart';
@@ -85,10 +84,10 @@ class _PunchOutState extends State<PunchOut> {
                         color: context.colorScheme.secondary,
                         size: AppConstants.size16,
                       ),
-                      data: [
-                        KeyValue(key: "Assigned By", value: item['assignedBy']),
-                        KeyValue(key: "Hours Taken", value: item['hoursTaken']),
-                      ],
+                      // data: [
+                      //   KeyValue(key: "Assigned By", value: item['assignedBy']),
+                      //   KeyValue(key: "Hours Taken", value: item['hoursTaken']),
+                      // ],
                     ),
                   )
                 ]),

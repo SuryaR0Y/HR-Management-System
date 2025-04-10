@@ -9,11 +9,12 @@ class OrganizationRepositoryImpl implements OrganizationRepository {
   OrganizationRepositoryImpl(this._organizationRemoteDatasource);
 
   @override
-  Future<Either<Failure, Policy>> getTermsCondition(
+  Future<Either<Failure, List<Policy>>> getTermsCondition(
       int itemNo, int pageNo) async {
     try {
-      final Policy policy =
+      final List<Policy> policy =
           await _organizationRemoteDatasource.getTermsCondition(itemNo, pageNo);
+
       return Right(policy);
     } catch (err) {
       return Left(ServerFailure(err.toString()));

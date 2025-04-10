@@ -8,7 +8,7 @@ class TermsConditionUseCase {
 
   TermsConditionUseCase(this.repository);
 
-  Future<Either<Failure, Policy>> execute(int itemNo, int pageNo) {
+  Future<Either<Failure, List<Policy>>> execute(int itemNo, int pageNo) {
     return repository.getTermsCondition(itemNo, pageNo);
   }
 }

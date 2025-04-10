@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
-import 'package:hrmware/core/model/key_value.dart';
 import 'package:hrmware/core/utils/extensions.dart';
-import 'package:hrmware/widget/card_small_info_view.dart';
 
 import 'custom_badges.dart';
 
@@ -13,7 +11,6 @@ class DataCard extends StatelessWidget {
     required this.cardTitle,
     required this.description,
     required this.statusBadge,
-    required this.data,
     this.color,
     this.statusBadgeColor,
     this.action,
@@ -22,7 +19,6 @@ class DataCard extends StatelessWidget {
   final String cardTitle;
   final String description;
   final String statusBadge;
-  final List<KeyValue> data;
   final Color? color;
   final Color? statusBadgeColor;
   final Widget? action;
@@ -65,10 +61,6 @@ class DataCard extends StatelessWidget {
                   color: context.colorScheme.secondary),
             ),
             const Gap(10),
-            ...data.map(
-              (item) => CardSmallInfoView(
-                  heading: item.key, desc: item.value, showDivider: false),
-            ),
           ],
         ));
   }

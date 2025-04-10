@@ -3,7 +3,7 @@ import 'package:hrmware/core/error/failures.dart';
 import 'package:hrmware/features/organization/domain/entities/policy.dart';
 
 abstract class OrganizationRepository {
-  Future<Either<Failure, Policy>> getTermsCondition(
+  Future<Either<Failure, List<Policy>>> getTermsCondition(
     int itemNo,
     int pageNo,
   );

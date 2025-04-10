@@ -2,9 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
-import 'package:hrmware/core/constants/dummy.dart';
-import 'package:hrmware/core/model/key_value.dart';
 import 'package:hrmware/core/utils/extensions.dart';
+import 'package:hrmware/features/organization/domain/entities/policy.dart';
 import 'package:hrmware/features/organization/presentation/bloc/organization_bloc.dart';
 import 'package:hrmware/widget/data_card.dart';
 
@@ -28,31 +27,38 @@ class _TermsConditionsState extends State<TermsConditions> {
 
   @override
   Widget build(BuildContext context) {
-    final list = Dummy.termsAndConditionsData;
-    return ListView.separated(
-      padding: const EdgeInsets.symmetric(vertical: AppConstants.spacing10),
-      itemCount: list.length,
-      shrinkWrap: true,
-      separatorBuilder: (context, index) => const Gap(10),
-      itemBuilder: (context, index) {
-        final item = list[index];
-        return Padding(
-          padding:
-              const EdgeInsets.symmetric(horizontal: AppConstants.spacing15),
-          child: DataCard(
-            cardTitle: item['title']!,
-            description: item['description']!,
-            statusBadge: item['statusBadge']!,
-            action: Icon(Icons.download_for_offline_outlined,
-                color: context.colorScheme.secondary),
-            data: [
-              KeyValue(key: "Updated On", value: item['updatedOn']),
-              KeyValue(key: "Updated On", value: item['updatedOn']),
-              KeyValue(key: "Departments", value: item['departments']),
-            ],
-          ),
+    return BlocBuilder<OrganizationBloc, OrganizationState>(
+        builder: (BuildContext context, state) {
+      if (state is OrganizationLoading) {
+        return const CircularProgressIndicator();
+      }
+      if (state is TermsAndConditionSuccess) {
+        final List<Policy> policy = state.policy;
+
+        return ListView.separated(
+          padding: const EdgeInsets.symmetric(vertical: AppConstants.spacing10),
+          itemCount: policy.length,
+          shrinkWrap: true,
+          separatorBuilder: (context, index) =>
+              const Gap(AppConstants.spacing10),
+          itemBuilder: (context, index) {
+            final item = policy[index];
+            return Padding(
+              padding: const EdgeInsets.symmetric(
+                  horizontal: AppConstants.spacing15),
+              child: DataCard(
+                cardTitle: item.name,
+                description: item.policyDescription!,
+                statusBadge: item.status,
+                action: Icon(Icons.download_for_offline_outlined,
+                    color: context.colorScheme.secondary),
+              ),
+            );
+          },
         );
-      },
-    );
+      } else {
+        return const Text('Terms and Conditions are not available yet.');
+      }
+    });
   }
 }
