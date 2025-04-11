@@ -26,6 +26,5 @@ class StringConstants {
   static const String noDescription = 'No description available';
   static const String active = 'Active';
   static const String inactive = 'Inactive';
-  static const String noTermsAndConditions =
-      'Terms and Conditions are not available yet.';
+  static const String noItem = 'Item not found.';
 }

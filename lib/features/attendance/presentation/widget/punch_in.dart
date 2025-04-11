@@ -22,7 +22,8 @@ class _PunchInState extends State<PunchIn> {
 
   @override
   void initState() {
-    _dateEditingController.text = Helper.todayDate;
+    _dateEditingController.text =
+        Helper.getFormattedDate(DateTime.now().toString());
     _timeEditingController.text = Helper.currentTime;
     _commentsEditingController.text = 'Key: 30';
     super.initState();

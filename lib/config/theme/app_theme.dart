@@ -20,6 +20,7 @@ class AppTheme {
       onError: ColorPalette.white,
       surface: ColorPalette.surface,
       onSurface: ColorPalette.onSurface,
+      primaryFixed: ColorPalette.primaryFixed,
     ),
     fontFamily: "Poppins",
   );

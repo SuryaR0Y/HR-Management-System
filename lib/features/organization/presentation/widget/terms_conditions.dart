@@ -2,10 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
+import 'package:hrmware/core/constants/string_constants.dart';
 import 'package:hrmware/core/utils/extensions.dart';
+import 'package:hrmware/core/utils/helper.dart';
 import 'package:hrmware/features/organization/domain/entities/policy.dart';
 import 'package:hrmware/features/organization/presentation/bloc/organization_bloc.dart';
 import 'package:hrmware/widget/data_card.dart';
+import 'package:hrmware/widget/loader.dart';
 
 class TermsConditions extends StatefulWidget {
   const TermsConditions({super.key});
@@ -30,7 +33,10 @@ class _TermsConditionsState extends State<TermsConditions> {
     return BlocBuilder<OrganizationBloc, OrganizationState>(
         builder: (BuildContext context, state) {
       if (state is OrganizationLoading) {
-        return const CircularProgressIndicator();
+        return const Loader();
+      }
+      if (state is OrganizationError) {
+        return const Center(child: Text(StringConstants.noItem));
       }
       if (state is TermsAndConditionSuccess) {
         final List<Policy> policy = state.policy;
@@ -50,15 +56,15 @@ class _TermsConditionsState extends State<TermsConditions> {
                 cardTitle: item.name,
                 description: item.policyDescription!,
                 statusBadge: item.status,
+                extra: Helper.getFormattedDate(item.updatedAt ?? ''),
                 action: Icon(Icons.download_for_offline_outlined,
-                    color: context.colorScheme.secondary),
+                    color: context.colorScheme.onPrimary),
               ),
             );
           },
         );
-      } else {
-        return const Text('Terms and Conditions are not available yet.');
       }
+      return Container();
     });
   }
 }

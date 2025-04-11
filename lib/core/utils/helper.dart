@@ -7,8 +7,15 @@ import 'package:intl/intl.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 
 class Helper {
-  static String get todayDate =>
-      DateFormat('dd-MM-yyyy').format(DateTime.now());
+  static String getFormattedDate(String date) {
+    final parsedDate = DateTime.tryParse(date);
+    if (parsedDate != null) {
+      return DateFormat('dd-MM-yyyy').format(parsedDate);
+    } else {
+      return 'Invalid Date';
+    }
+  }
+
   static String get currentTime => DateFormat('hh:mm a').format(DateTime.now());
 
   static List<Color>? generateTaskColor(

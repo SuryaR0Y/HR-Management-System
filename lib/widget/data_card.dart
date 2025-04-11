@@ -14,6 +14,7 @@ class DataCard extends StatelessWidget {
     this.color,
     this.statusBadgeColor,
     this.action,
+    this.extra = '',
   });
 
   final String cardTitle;
@@ -22,13 +23,14 @@ class DataCard extends StatelessWidget {
   final Color? color;
   final Color? statusBadgeColor;
   final Widget? action;
+  final String extra;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-        padding: const EdgeInsets.all(10),
+        padding: const EdgeInsets.all(AppConstants.spacing10),
         decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(AppConstants.radius10),
+            borderRadius: BorderRadius.circular(AppConstants.radius8),
             color: color ?? context.colorScheme.primaryContainer),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -36,31 +38,37 @@ class DataCard extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                CustomBadges(
-                  title: statusBadge,
-                  borderRadius: 5,
-                  backGroundColor:
-                      statusBadgeColor ?? context.colorScheme.secondary,
+                Text(
+                  cardTitle,
+                  style: context.textTheme.labelMedium!.copyWith(
+                      fontWeight: FontWeight.bold,
+                      color: context.colorScheme.onPrimary),
                 ),
                 action ?? Container()
               ],
             ),
-            const Gap(10),
-            Text(
-              cardTitle,
-              style: context.textTheme.labelMedium!.copyWith(
-                  fontWeight: FontWeight.bold,
-                  color: context.colorScheme.secondary),
-            ),
-            const Gap(2),
             Text(
               description,
               maxLines: 2,
               style: context.textTheme.labelSmall!.copyWith(
                   overflow: TextOverflow.ellipsis,
-                  color: context.colorScheme.secondary),
+                  color: context.colorScheme.onPrimary),
             ),
-            const Gap(10),
+            const Gap(AppConstants.spacing10),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                CustomBadges(
+                  title: statusBadge,
+                  borderRadius: AppConstants.radius8,
+                  backGroundColor:
+                      statusBadgeColor ?? context.colorScheme.primaryFixed,
+                ),
+                Text(extra,
+                    style: context.textTheme.labelSmall!
+                        .copyWith(color: context.colorScheme.onPrimary))
+              ],
+            ),
           ],
         ));
   }

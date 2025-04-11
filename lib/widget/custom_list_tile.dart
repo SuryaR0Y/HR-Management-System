@@ -55,7 +55,7 @@ class CustomListTile extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
                 color: context.colorScheme.primary),
           ),
-          contentPadding: EdgeInsets.only(right: 6, left: 8),
+          contentPadding: const EdgeInsets.only(right: 6, left: 8),
           subtitle: Text(
             subtitle,
             style: context.textTheme.bodySmall!.copyWith(

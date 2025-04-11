@@ -25,7 +25,8 @@ class _PunchOutState extends State<PunchOut> {
 
   @override
   void initState() {
-    _dateEditingController.text = Helper.todayDate;
+    _dateEditingController.text =
+        Helper.getFormattedDate(DateTime.now().toString());
     _timeEditingController.text = Helper.currentTime;
     _commentsEditingController.text = '';
     super.initState();
@@ -84,10 +85,6 @@ class _PunchOutState extends State<PunchOut> {
                         color: context.colorScheme.secondary,
                         size: AppConstants.size16,
                       ),
-                      // data: [
-                      //   KeyValue(key: "Assigned By", value: item['assignedBy']),
-                      //   KeyValue(key: "Hours Taken", value: item['hoursTaken']),
-                      // ],
                     ),
                   )
                 ]),

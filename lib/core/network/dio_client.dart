@@ -1,6 +1,8 @@
 import 'package:dio/dio.dart';
 import 'package:hrmware/core/endpoints/app_endpoints.dart';
 import 'package:hrmware/core/token_manager/token_manager.dart';
+import 'package:talker_dio_logger/talker_dio_logger_interceptor.dart';
+import 'package:talker_dio_logger/talker_dio_logger_settings.dart';
 
 class DioClient {
   final Dio dio;
@@ -12,9 +14,16 @@ class DioClient {
           receiveTimeout: const Duration(seconds: 30),
         )) {
     //Debug Interceptor
-    dio.interceptors.add(LogInterceptor());
-
-    //Logging Interceptor
+    dio.interceptors.add(
+      TalkerDioLogger(
+        settings: const TalkerDioLoggerSettings(
+          printRequestHeaders: true,
+          printResponseHeaders: true,
+          printResponseMessage: true,
+        ),
+      ),
+    );
+    //Set Header Interceptor
     dio.interceptors.add(InterceptorsWrapper(
       onRequest: (options, handler) async {
         final String? token = await tokenManager.token;
