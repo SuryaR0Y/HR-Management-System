@@ -6,6 +6,11 @@ import 'package:hrmware/config/routes/app_route.dart';
 import 'package:hrmware/config/theme/app_theme.dart';
 import 'package:hrmware/core/network/dio_client.dart';
 import 'package:hrmware/core/token_manager/token_manager.dart';
+import 'package:hrmware/features/attendance/data/datasources/attendance_remote_datasource.dart';
+import 'package:hrmware/features/attendance/data/repositories/attendance_repository_impl.dart';
+import 'package:hrmware/features/attendance/domain/repositories/attendance_repository.dart';
+import 'package:hrmware/features/attendance/domain/usecases/attendance_details_usecase.dart';
+import 'package:hrmware/features/attendance/domain/usecases/punch_inout_usecase.dart';
 import 'package:hrmware/features/attendance/presentation/bloc/attendance_bloc.dart';
 import 'package:hrmware/features/authentication/data/datasources/remote/auth_remote_datasource.dart';
 import 'package:hrmware/features/authentication/data/repositories/auth_repository_impl.dart';
@@ -40,6 +45,9 @@ void initDependencies() {
   sl.registerLazySingleton<OrganizationRemoteDatasource>(
     () => OrganizationRemoteDatasourceImpl(client: sl()),
   );
+  sl.registerLazySingleton<AttendanceRemoteDatasource>(
+    () => AttendanceRemoteDatasourceImpl(client: sl()),
+  );
 
   // Repositories
   sl.registerLazySingleton<AuthRepository>(
@@ -48,16 +56,23 @@ void initDependencies() {
   sl.registerLazySingleton<OrganizationRepository>(
     () => OrganizationRepositoryImpl(sl()),
   );
+  sl.registerLazySingleton<AttendanceRepository>(
+    () => AttendanceRepositoryImpl(sl()),
+  );
 
   // Use cases
   sl.registerLazySingleton(() => LoginUseCase(sl()));
   sl.registerLazySingleton(() => ForgotPasswordUseCase(sl()));
-  sl.registerLazySingleton(() => (TermsConditionUseCase(sl())));
+  sl.registerLazySingleton(() => TermsConditionUseCase(sl()));
+  sl.registerLazySingleton(() => PunchInoutUseCase(sl()));
+  sl.registerLazySingleton(() => AttendanceDetailsUseCase(sl()));
 
   // BLoC
   sl.registerFactory(
       () => AuthBloc(loginUseCase: sl(), forgotPasswordUseCase: sl()));
   sl.registerFactory(() => OrganizationBloc(sl()));
+  sl.registerFactory(() =>
+      AttendanceBloc(attendanceDetailsUseCase: sl(), punchInoutUseCase: sl()));
 }
 
 class MyApp extends StatelessWidget {
@@ -74,7 +89,7 @@ class MyApp extends StatelessWidget {
           create: (BuildContext context) => RootBloc(),
         ),
         BlocProvider<AttendanceBloc>(
-          create: (BuildContext context) => AttendanceBloc(),
+          create: (BuildContext context) => sl<AttendanceBloc>(),
         ),
         BlocProvider<OrganizationBloc>(
           create: (BuildContext context) => sl<OrganizationBloc>(),

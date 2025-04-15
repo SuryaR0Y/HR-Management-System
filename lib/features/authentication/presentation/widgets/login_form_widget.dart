@@ -106,7 +106,6 @@ class _LoginFormWidgetState extends State<LoginFormWidget> {
                 const Gap(AppConstants.spacing40),
                 CustomButton(
                     isLoading: state is AuthLoading,
-                    width: double.infinity,
                     title: StringConstants.login,
                     onPressed: _onLogIn),
               ],

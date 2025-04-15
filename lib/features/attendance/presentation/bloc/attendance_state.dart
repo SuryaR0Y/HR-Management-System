@@ -2,14 +2,27 @@ part of 'attendance_bloc.dart';
 
 @immutable
 class AttendanceState extends Equatable {
-  final bool isFront;
-
-  const AttendanceState({this.isFront = true});
-
-  AttendanceState copyWith({bool? isFront}) {
-    return AttendanceState(isFront: isFront ?? this.isFront);
-  }
+  const AttendanceState();
 
   @override
-  List<Object?> get props => [isFront];
+  List<Object?> get props => [];
+}
+
+class AttendanceInitialLoading extends AttendanceState {}
+
+class AttendanceLoading extends AttendanceState {}
+
+class AttendanceError extends AttendanceState {
+  final String message;
+  const AttendanceError(this.message);
+}
+
+class PunchInOutSuccess extends AttendanceState {
+  final String message;
+  const PunchInOutSuccess(this.message);
+}
+
+class AttendanceDetails extends AttendanceState {
+  final UserAttendance attendance;
+  const AttendanceDetails(this.attendance);
 }

@@ -57,14 +57,12 @@ class AppBarActionWidget extends StatelessWidget {
             ),
             const Gap(AppConstants.spacing10),
             CustomButton(
-              width: double.infinity,
               color: context.colorScheme.secondary,
               onPressed: () {},
               title: 'Check All Notification',
             ),
             const Gap(AppConstants.spacing10),
             CustomButton(
-              width: double.infinity,
               color: context.colorScheme.secondary,
               onPressed: () {},
               title: 'Mark All Read',

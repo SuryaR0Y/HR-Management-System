@@ -9,24 +9,27 @@ class CustomButton extends StatelessWidget {
     required this.onPressed,
     required this.title,
     this.color,
-    this.width,
+    this.width = double.infinity,
     this.isLoading = false,
+    this.isDisabled = false,
   });
   final void Function() onPressed;
   final String title;
   final Color? color;
-  final double? width;
+  final double width;
   final bool isLoading;
+  final bool isDisabled;
   @override
   Widget build(BuildContext context) {
     return SizedBox(
       width: width,
       height: AppConstants.buttonHeight,
       child: ElevatedButton(
-          onPressed: !isLoading ? onPressed : () {},
+          onPressed: (isLoading || isDisabled) ? null : onPressed,
           style: ButtonStyle(
-            backgroundColor: WidgetStatePropertyAll(
-                isLoading ? context.colorScheme.secondary : null),
+            backgroundColor: WidgetStatePropertyAll((isLoading || isDisabled)
+                ? context.colorScheme.secondary
+                : null),
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,

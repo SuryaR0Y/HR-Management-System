@@ -8,4 +8,14 @@ sealed class AttendanceEvent extends Equatable {
   List<Object> get props => [];
 }
 
-class FlipCardEvent extends AttendanceEvent {}
+class PunchInOutEvent extends AttendanceEvent {
+  final String inComment;
+  final String outComment;
+
+  const PunchInOutEvent(this.inComment, this.outComment);
+
+  @override
+  List<Object> get props => [inComment, outComment];
+}
+
+class GetAttendanceDetailsEvent extends AttendanceEvent {}

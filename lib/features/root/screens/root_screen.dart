@@ -24,12 +24,11 @@ class RootScreen extends StatelessWidget {
       }
 
       return Scaffold(
-        backgroundColor: context.colorScheme.surfaceContainerLowest,
         body: bottomBarRouter[activeIndex],
         floatingActionButton: context.isKeyboardOpened
             ? null
             : FloatingActionButton(
-                backgroundColor: context.colorScheme.primary,
+                backgroundColor: context.colorScheme.onPrimary,
                 shape: const CircleBorder(),
                 onPressed: () => _showBottomBar(context),
                 child: Icon(Icons.list, color: context.colorScheme.secondary),

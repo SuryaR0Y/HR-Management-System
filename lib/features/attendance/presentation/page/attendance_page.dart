@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:hrmware/core/utils/extensions.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hrmware/features/attendance/presentation/bloc/attendance_bloc.dart';
 import 'package:hrmware/features/attendance/presentation/widget/punch_in.dart';
 import 'package:hrmware/features/attendance/presentation/widget/punch_out.dart';
-import 'package:hrmware/features/attendance/presentation/widget/time_sheet.dart';
 import 'package:hrmware/features/root/widgets/app_bar_action_widget.dart';
 
 class AttendancePage extends StatefulWidget {
@@ -18,15 +18,17 @@ class _AttendancePageState extends State<AttendancePage>
   final List<Tab> myTabs = const [
     Tab(text: 'Punch In'),
     Tab(text: 'Punch Out'),
-    Tab(text: 'My TimeSheet'),
+    // Tab(text: 'My TimeSheet'),
   ];
 
   @override
   void initState() {
     _tabController = TabController(length: myTabs.length, vsync: this);
     _tabController.addListener(() {
-      FocusScope.of(context).unfocus(); // Close the keyboard
+      FocusScope.of(context).unfocus();
     });
+    //Getting user attendance details like tasks, punch in and punch out details etc..
+    context.read<AttendanceBloc>().add(GetAttendanceDetailsEvent());
     super.initState();
   }
 
@@ -41,14 +43,7 @@ class _AttendancePageState extends State<AttendancePage>
     return Scaffold(
       appBar: AppBar(
         actions: const [AppBarActionWidget()],
-        bottom: TabBar(
-          labelColor: context.colorScheme.secondary,
-          unselectedLabelColor: context.colorScheme.secondary,
-          controller: _tabController,
-          indicatorColor: context.colorScheme.secondary,
-          tabs: myTabs,
-          labelPadding: EdgeInsets.zero,
-        ),
+        bottom: TabBar(controller: _tabController, tabs: myTabs),
       ),
       body: SafeArea(
           child: TabBarView(
@@ -56,7 +51,7 @@ class _AttendancePageState extends State<AttendancePage>
         children: const [
           PunchIn(),
           PunchOut(),
-          TimeSheet(),
+          // TimeSheet(),
         ],
       )),
     );

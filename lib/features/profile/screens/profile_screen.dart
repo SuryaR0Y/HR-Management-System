@@ -40,7 +40,6 @@ class ProfileScreen extends StatelessWidget {
       ),
       body: Container(
         padding: const EdgeInsets.symmetric(horizontal: 15),
-        width: double.infinity,
         child: SingleChildScrollView(
           child: Column(
             children: [
@@ -80,7 +79,6 @@ class ProfileScreen extends StatelessWidget {
                   .map((item) => QuickAccess(title: item)),
               const Gap(20),
               CustomButton(
-                width: double.infinity,
                 color: context.colorScheme.error,
                 onPressed: () {
                   GoRouter.of(context).pushReplacement(AppRoute.loginScreen);

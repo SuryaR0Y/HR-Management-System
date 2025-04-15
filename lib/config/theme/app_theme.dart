@@ -9,6 +9,12 @@ class AppTheme {
     scaffoldBackgroundColor: ColorPalette.white,
     appBarTheme: _appBar,
     inputDecorationTheme: _inputDecorationTheme,
+    tabBarTheme: const TabBarTheme(
+      labelColor: ColorPalette.white,
+      unselectedLabelColor: ColorPalette.white,
+      indicatorColor: ColorPalette.primaryFixed,
+      labelPadding: EdgeInsets.zero,
+    ),
     elevatedButtonTheme: _elevatedButtonThemeData,
     colorScheme: const ColorScheme(
       brightness: Brightness.light,
@@ -29,7 +35,7 @@ class AppTheme {
 InputBorder _border = InputBorder.none;
 
 AppBarTheme _appBar = const AppBarTheme(
-    scrolledUnderElevation: 0.0, backgroundColor: ColorPalette.white);
+    scrolledUnderElevation: 0.0, backgroundColor: ColorPalette.primary);
 
 InputDecorationTheme _inputDecorationTheme = InputDecorationTheme(
   floatingLabelBehavior: FloatingLabelBehavior.never,

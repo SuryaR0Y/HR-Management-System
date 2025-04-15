@@ -64,7 +64,6 @@ class _ForgotPasswordWidgetState extends State<ForgotPasswordWidget> {
               const Gap(AppConstants.spacing30),
               CustomButton(
                   isLoading: state is AuthLoading,
-                  width: double.infinity,
                   title: StringConstants.submit,
                   onPressed: _onSubmit),
               const Gap(AppConstants.spacing20),

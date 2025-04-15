@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:hrmware/core/utils/extensions.dart';
 import 'package:hrmware/features/organization/presentation/widget/holiday_list.dart';
 import 'package:hrmware/features/organization/presentation/widget/terms_conditions.dart';
 import 'package:hrmware/features/root/widgets/app_bar_action_widget.dart';
@@ -38,14 +37,7 @@ class _OrganizationScreenState extends State<OrganizationScreen>
     return Scaffold(
       appBar: AppBar(
         actions: const [AppBarActionWidget()],
-        bottom: TabBar(
-          controller: _tabController,
-          tabs: myTabs,
-          labelColor: context.colorScheme.secondary,
-          unselectedLabelColor: context.colorScheme.secondary,
-          indicatorColor: context.colorScheme.secondary,
-          // dividerColor: Colors.transparent,
-        ),
+        bottom: TabBar(controller: _tabController, tabs: myTabs),
       ),
       body: SafeArea(
         child: TabBarView(
