@@ -1,5 +1,8 @@
 import 'package:hrmware/features/dashboard/domain/entities/news.dart';
+import 'package:json_annotation/json_annotation.dart';
+part 'news_model.g.dart';
 
+@JsonSerializable(fieldRename: FieldRename.snake)
 class NewsModel extends News {
   const NewsModel({
     super.id,
@@ -14,18 +17,6 @@ class NewsModel extends News {
     super.notification,
   });
 
-  factory NewsModel.fromJson(Map<String, dynamic> json) {
-    return NewsModel(
-      id: json['id'],
-      createdBy: json['created_by'],
-      organizationId: json['organization_id'],
-      newsId: json['news_id'],
-      newsTitle: json['news_title'],
-      newsDescription: json['news_description'],
-      status: json['status'],
-      createdAt: json['created_at'],
-      updatedAt: json['updated_at'],
-      notification: json['notification'],
-    );
-  }
+  factory NewsModel.fromJson(Map<String, dynamic> json) =>
+      _$NewsModelFromJson(json);
 }

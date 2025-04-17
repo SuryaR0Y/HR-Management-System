@@ -1,6 +1,8 @@
-import 'package:hrmware/core/constants/string_constants.dart';
 import 'package:hrmware/features/organization/domain/entities/policy.dart';
+import 'package:json_annotation/json_annotation.dart';
+part 'policy_model.g.dart';
 
+@JsonSerializable(fieldRename: FieldRename.snake)
 class PolicyModel extends Policy {
   const PolicyModel({
     required super.id,
@@ -16,22 +18,6 @@ class PolicyModel extends Policy {
     super.updatedAt,
   });
 
-  factory PolicyModel.fromJson(Map<String, dynamic> json) {
-    return PolicyModel(
-      id: json['id'],
-      policyId: json['policy_id'],
-      name: json['name'],
-      organizationId: json['organization_id'],
-      policyDescription:
-          json['policy_description'] ?? StringConstants.noDescription,
-      files: json['files'],
-      status: json['status'] == 1
-          ? StringConstants.active
-          : StringConstants.inactive,
-      department: List<String>.from(json['department']),
-      createdBy: json['created_by'],
-      notification: json['notification'],
-      updatedAt: json['updated_at'],
-    );
-  }
+  factory PolicyModel.fromJson(Map<String, dynamic> json) =>
+      _$PolicyModelFromJson(json);
 }

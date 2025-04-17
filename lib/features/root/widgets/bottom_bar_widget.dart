@@ -31,7 +31,7 @@ class BottomBarWidget extends StatelessWidget {
     final RootBloc rootBloc = context.read<RootBloc>();
     return Material(
       elevation: 8,
-      color: context.colorScheme.primary.withOpacity(0.7),
+      color: Colors.transparent,
       child: AnimatedBottomNavigationBar.builder(
         backgroundColor: context.colorScheme.surface,
         blurEffect: true,

@@ -24,7 +24,7 @@ import 'package:hrmware/features/dashboard/domain/repositories/dashboard_reposit
 import 'package:hrmware/features/dashboard/domain/usecases/news_usecase.dart';
 import 'package:hrmware/features/dashboard/domain/usecases/tips_usecase.dart';
 import 'package:hrmware/features/dashboard/presentation/bloc/dashboard_bloc.dart';
-import 'package:hrmware/features/organization/data/datasources/remote/organization_remote_datasource.dart';
+import 'package:hrmware/features/organization/data/datasources/organization_remote_datasource.dart';
 import 'package:hrmware/features/organization/data/repositories/organization_repository_impl.dart';
 import 'package:hrmware/features/organization/domain/repositories/organization_repository.dart';
 import 'package:hrmware/features/organization/domain/usecases/terms_condition_usecase.dart';

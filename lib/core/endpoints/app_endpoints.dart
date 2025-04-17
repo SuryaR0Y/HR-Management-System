@@ -7,6 +7,7 @@ class AppEndpoints {
 
   //Organization
   static String get termsconditions => 'organization/terms-conditions';
+  static String get holidayList => 'dashboard/holidays/list';
 
   //Attendance
   static String get attendance => 'attendance/save';

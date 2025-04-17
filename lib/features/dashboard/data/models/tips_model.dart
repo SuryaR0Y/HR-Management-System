@@ -1,5 +1,8 @@
 import 'package:hrmware/features/dashboard/domain/entities/tips.dart';
+import 'package:json_annotation/json_annotation.dart';
+part 'tips_model.g.dart';
 
+@JsonSerializable(fieldRename: FieldRename.snake)
 class TipsModel extends Tips {
   const TipsModel({
     super.id,
@@ -14,18 +17,6 @@ class TipsModel extends Tips {
     super.notification,
   });
 
-  factory TipsModel.fromJson(Map<String, dynamic> json) {
-    return TipsModel(
-      id: json['id'],
-      createdBy: json['created_by'],
-      organizationId: json['organization_id'],
-      tipsId: json['tips_id'],
-      tipsTitle: json['tips_title'],
-      tipsDescription: json['tips_description'],
-      status: json['status'],
-      createdAt: json['created_at'],
-      updatedAt: json['updated_at'],
-      notification: json['notification'],
-    );
-  }
+  factory TipsModel.fromJson(Map<String, dynamic> json) =>
+      _$TipsModelFromJson(json);
 }
