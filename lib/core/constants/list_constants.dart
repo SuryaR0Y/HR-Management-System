@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:hrmware/core/model/menu_icon.dart';
 
 class ListConstants {
-  static final List<MenuIcon> bottomNavigationBarMenu = [
-    MenuIcon(title: "Dashboard", icon: Icons.dashboard),
-    MenuIcon(title: "Organization", icon: Icons.business),
-    MenuIcon(title: "Attendance", icon: Icons.calendar_month),
-    MenuIcon(title: "Salary", icon: Icons.currency_rupee_outlined),
+  static final List<IconData> bottomNavigationBarMenu = [
+    Icons.dashboard,
+    Icons.business,
+    Icons.calendar_month,
+    Icons.currency_rupee_outlined,
   ];
 
   static final List<MenuIcon> mainMenu = [

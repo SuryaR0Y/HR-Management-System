@@ -1,0 +1,62 @@
+import 'package:flutter/material.dart';
+import 'package:hrmware/core/constants/app_constants.dart';
+import 'package:hrmware/core/constants/color_palette.dart';
+
+class AppTheme {
+  static final lightTheme = ThemeData(
+    useMaterial3: true,
+    brightness: Brightness.light,
+    scaffoldBackgroundColor: ColorPalette.white,
+    appBarTheme: _appBar,
+    inputDecorationTheme: _inputDecorationTheme,
+    tabBarTheme: const TabBarTheme(
+      labelColor: ColorPalette.white,
+      unselectedLabelColor: ColorPalette.white,
+      indicatorColor: ColorPalette.primaryFixed,
+      labelPadding: EdgeInsets.zero,
+    ),
+    elevatedButtonTheme: _elevatedButtonThemeData,
+    colorScheme: const ColorScheme(
+      brightness: Brightness.light,
+      primary: ColorPalette.primary,
+      onPrimary: ColorPalette.white,
+      secondary: ColorPalette.secondary,
+      onSecondary: ColorPalette.white,
+      error: ColorPalette.error,
+      onError: ColorPalette.white,
+      surface: ColorPalette.surface,
+      onSurface: ColorPalette.onSurface,
+      primaryFixed: ColorPalette.primaryFixed,
+    ),
+    fontFamily: "Poppins",
+  );
+}
+
+InputBorder _border = InputBorder.none;
+
+AppBarTheme _appBar = const AppBarTheme(
+    scrolledUnderElevation: 0.0, backgroundColor: ColorPalette.primary);
+
+InputDecorationTheme _inputDecorationTheme = InputDecorationTheme(
+  floatingLabelBehavior: FloatingLabelBehavior.never,
+  border: _border,
+  errorBorder: _border,
+  disabledBorder: _border,
+  enabledBorder: _border,
+  contentPadding: const EdgeInsets.all(AppConstants.spacing15),
+);
+
+ElevatedButtonThemeData _elevatedButtonThemeData =
+    const ElevatedButtonThemeData(
+  style: ButtonStyle(
+    backgroundColor: WidgetStatePropertyAll(ColorPalette.primary),
+    elevation: WidgetStatePropertyAll(0),
+    shape: WidgetStatePropertyAll(
+      RoundedRectangleBorder(
+        borderRadius: BorderRadius.all(
+          Radius.circular(AppConstants.radius8),
+        ),
+      ),
+    ),
+  ),
+);

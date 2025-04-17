@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
-import 'package:hrmware/core/model/key_value.dart';
 import 'package:hrmware/core/utils/extensions.dart';
-import 'package:hrmware/widget/card_small_info_view.dart';
 
 import 'custom_badges.dart';
 
@@ -13,61 +11,63 @@ class DataCard extends StatelessWidget {
     required this.cardTitle,
     required this.description,
     required this.statusBadge,
-    required this.data,
     this.color,
     this.statusBadgeColor,
     this.action,
+    this.extra = '',
   });
 
   final String cardTitle;
   final String description;
   final String statusBadge;
-  final List<KeyValue> data;
   final Color? color;
   final Color? statusBadgeColor;
   final Widget? action;
+  final String extra;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-        padding: const EdgeInsets.all(10),
+        padding: const EdgeInsets.all(AppConstants.spacing10),
         decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(AppConstants.radiusMedium),
-            color: color ?? context.colorScheme.secondaryContainer),
+            borderRadius: BorderRadius.circular(AppConstants.radius8),
+            color: color ?? context.colorScheme.primaryContainer),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                CustomBadges(
-                  title: statusBadge,
-                  borderRadius: 5,
-                  backGroundColor:
-                      statusBadgeColor ?? context.colorScheme.primary,
+                Text(
+                  cardTitle,
+                  style: context.textTheme.labelMedium!.copyWith(
+                      fontWeight: FontWeight.bold,
+                      color: context.colorScheme.onPrimary),
                 ),
                 action ?? Container()
               ],
             ),
-            const Gap(10),
-            Text(
-              cardTitle,
-              style: context.textTheme.labelMedium!.copyWith(
-                  fontWeight: FontWeight.bold,
-                  color: context.colorScheme.onSurface),
-            ),
-            const Gap(2),
             Text(
               description,
               maxLines: 2,
               style: context.textTheme.labelSmall!.copyWith(
                   overflow: TextOverflow.ellipsis,
-                  color: context.colorScheme.onSurfaceVariant),
+                  color: context.colorScheme.onPrimary),
             ),
-            const Gap(10),
-            ...data.map(
-              (item) => CardSmallInfoView(
-                  heading: item.key, desc: item.value, showDivider: false),
+            const Gap(AppConstants.spacing10),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                CustomBadges(
+                  title: statusBadge,
+                  borderRadius: AppConstants.radius8,
+                  backGroundColor:
+                      statusBadgeColor ?? context.colorScheme.primaryFixed,
+                ),
+                Text(extra,
+                    style: context.textTheme.labelSmall!
+                        .copyWith(color: context.colorScheme.onPrimary))
+              ],
             ),
           ],
         ));

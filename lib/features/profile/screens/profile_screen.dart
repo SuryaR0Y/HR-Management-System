@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hrmware/config/routes/app_route.dart';
 import 'package:hrmware/core/constants/dummy.dart';
 import 'package:hrmware/core/constants/list_constants.dart';
 import 'package:hrmware/core/utils/extensions.dart';
@@ -21,7 +22,7 @@ class ProfileScreen extends StatelessWidget {
           ...list.map((item) => CustomBadges(
                 title: item,
                 titleSize: 8,
-                backGroundColor: ctx.colorScheme.primary,
+                backGroundColor: ctx.colorScheme.secondary,
                 isItalic: true,
               )),
         ],
@@ -39,7 +40,6 @@ class ProfileScreen extends StatelessWidget {
       ),
       body: Container(
         padding: const EdgeInsets.symmetric(horizontal: 15),
-        width: double.infinity,
         child: SingleChildScrollView(
           child: Column(
             children: [
@@ -49,7 +49,7 @@ class ProfileScreen extends StatelessWidget {
                     decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         border: Border.all(
-                            color: context.colorScheme.primary, width: 4)),
+                            color: context.colorScheme.secondary, width: 4)),
                     child: const CustomCircularAvatar(radius: 50),
                   ),
                   const Gap(10),
@@ -58,7 +58,7 @@ class ProfileScreen extends StatelessWidget {
                     style: TextStyle(
                         fontSize: 24,
                         fontWeight: FontWeight.bold,
-                        color: context.colorScheme.inverseSurface),
+                        color: context.colorScheme.secondary),
                   ),
                   const Gap(10),
                   IntrinsicHeight(
@@ -79,9 +79,10 @@ class ProfileScreen extends StatelessWidget {
                   .map((item) => QuickAccess(title: item)),
               const Gap(20),
               CustomButton(
-                width: double.infinity,
                 color: context.colorScheme.error,
-                onPressed: () {},
+                onPressed: () {
+                  GoRouter.of(context).pushReplacement(AppRoute.loginScreen);
+                },
                 title: "Log Out",
               ),
               const Gap(20),

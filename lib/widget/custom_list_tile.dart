@@ -39,25 +39,36 @@ class CustomListTile extends StatelessWidget {
 
   Widget _buildListTitle() {
     return Builder(builder: (context) {
-      return ListTile(
-        leading: leading,
-        title: Text(
-          title,
-          maxLines: 2,
-          style: context.textTheme.bodyMedium!.copyWith(
-              fontSize: titleFontSize,
-              fontWeight: titleFontWeight,
-              overflow: TextOverflow.ellipsis),
+      return Container(
+        decoration: BoxDecoration(
+            color: context.colorScheme.surface,
+            borderRadius: BorderRadius.circular(AppConstants.spacing10)),
+        child: ListTile(
+          leading: leading,
+          title: Padding(
+            padding: const EdgeInsets.only(bottom: AppConstants.spacing3),
+            child: Text(
+              title,
+              maxLines: 1,
+              style: context.textTheme.bodyMedium!.copyWith(
+                  fontSize: titleFontSize,
+                  fontWeight: titleFontWeight,
+                  overflow: TextOverflow.ellipsis,
+                  color: context.colorScheme.primary),
+            ),
+          ),
+          contentPadding: const EdgeInsets.only(
+              right: AppConstants.spacing5, left: AppConstants.spacing5),
+          subtitle: Text(
+            subtitle,
+            maxLines: 1,
+            style: context.textTheme.bodySmall!.copyWith(
+                fontSize: subTitleFontSize,
+                overflow: TextOverflow.ellipsis,
+                color: context.colorScheme.primary),
+          ),
+          trailing: trailing,
         ),
-        subtitle: Text(
-          subtitle,
-          style: context.textTheme.bodySmall!.copyWith(
-              fontSize: subTitleFontSize, overflow: TextOverflow.ellipsis),
-        ),
-        trailing: trailing,
-        shape: RoundedRectangleBorder(
-            side: BorderSide(color: context.colorScheme.tertiary),
-            borderRadius: BorderRadius.circular(AppConstants.spacingSmall)),
       );
     });
   }
@@ -68,7 +79,7 @@ class CustomListTile extends StatelessWidget {
       return Card(
         shape: const RoundedRectangleBorder(
             borderRadius:
-                BorderRadius.all(Radius.circular(AppConstants.spacingSmall))),
+                BorderRadius.all(Radius.circular(AppConstants.spacing10))),
         color: background,
         child: _buildListTitle(),
       );

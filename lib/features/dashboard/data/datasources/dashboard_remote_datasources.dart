@@ -1,0 +1,52 @@
+import 'package:dio/dio.dart';
+import 'package:hrmware/core/constants/string_constants.dart';
+import 'package:hrmware/core/endpoints/app_endpoints.dart';
+import 'package:hrmware/core/error/failures.dart';
+import 'package:hrmware/core/network/dio_client.dart';
+import 'package:hrmware/features/dashboard/data/models/news_model.dart';
+import 'package:hrmware/features/dashboard/data/models/tips_model.dart';
+
+abstract class DashboardRemoteDatasources {
+  Future<List<NewsModel>> getNews();
+  Future<List<TipsModel>> getTips();
+}
+
+class DashboardRemoteDatasourcesImpl extends DashboardRemoteDatasources {
+  final DioClient client;
+  DashboardRemoteDatasourcesImpl({required this.client});
+  @override
+  Future<List<NewsModel>> getNews() async {
+    try {
+      final response = await client.dio.get(
+        AppEndpoints.news,
+        queryParameters: {"items_per_page": 5, "page": 1},
+      );
+      if (response.statusCode == 200) {
+        final List<dynamic> result = response.data['data']['news_data'];
+        return result.map((item) => NewsModel.fromJson(item)).toList();
+      } else {
+        throw const ServerFailure(StringConstants.wentWrong);
+      }
+    } on DioException catch (e) {
+      throw ServerFailure(e.toString());
+    }
+  }
+
+  @override
+  Future<List<TipsModel>> getTips() async {
+    try {
+      final response = await client.dio.get(
+        AppEndpoints.tips,
+        queryParameters: {"items_per_page": 5, "page": 1},
+      );
+      if (response.statusCode == 200) {
+        final List<dynamic> result = response.data['data']['tips_data'];
+        return result.map((item) => TipsModel.fromJson(item)).toList();
+      } else {
+        throw const ServerFailure(StringConstants.wentWrong);
+      }
+    } on DioException catch (e) {
+      throw ServerFailure(e.toString());
+    }
+  }
+}

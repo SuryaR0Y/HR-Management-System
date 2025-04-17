@@ -8,8 +8,23 @@ class StringConstants {
   static const String title = 'Title';
   static const String description = 'Description';
   static const String save = 'Save';
-  static const String startTime = 'Start Time';
-  static const String endTime = 'End Time';
+  static const String startTime = 'Start $time';
+  static const String endTime = 'End $time';
   static const String assignedBy = 'Assigned By';
   static const String status = 'Status';
+  static const String email = 'Email Address';
+  static const String password = 'Password';
+  static const String hrmware = 'HRMWare';
+  static const String login = 'Login';
+  static const String rememberMe = 'Remember Me';
+  static const String forgot = 'Forgot';
+  static const String invalidCredential =
+      'Invalid email or password. Please try again.';
+  static const String loginFailed = '$login failed';
+  static const String passwordResetFailed = '$password Reset failed';
+  static const String wentWrong = 'Something went wrong';
+  static const String noDescription = 'No description available';
+  static const String active = 'Active';
+  static const String inactive = 'Inactive';
+  static const String noItem = 'Item not found.';
 }

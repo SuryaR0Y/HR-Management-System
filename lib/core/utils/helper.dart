@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
 import 'package:hrmware/core/utils/extensions.dart';
@@ -5,8 +7,15 @@ import 'package:intl/intl.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 
 class Helper {
-  static String get todayDate =>
-      DateFormat('dd-MM-yyyy').format(DateTime.now());
+  static String getFormattedDate(String date) {
+    final parsedDate = DateTime.tryParse(date);
+    if (parsedDate != null) {
+      return DateFormat('dd-MM-yyyy').format(parsedDate);
+    } else {
+      return 'Invalid Date';
+    }
+  }
+
   static String get currentTime => DateFormat('hh:mm a').format(DateTime.now());
 
   static List<Color>? generateTaskColor(
@@ -16,6 +25,10 @@ class Helper {
           return Colors.deepOrangeAccent;
         } else if (item['taskStatus'] == "Completed") {
           return Colors.green;
+        } else if (item['taskStatus'] == "Not Started") {
+          return Colors.lightBlue;
+        } else if (item['taskStatus'] == "Started working") {
+          return Colors.amber;
         } else {
           return defaultColor;
         }
@@ -26,6 +39,10 @@ class Helper {
       return Colors.deepOrangeAccent;
     } else if (status == "Completed") {
       return Colors.green;
+    } else if (status == "Not Started") {
+      return Colors.lightBlue;
+    } else if (status == "Started working") {
+      return Colors.amber;
     } else {
       return null;
     }
@@ -33,15 +50,31 @@ class Helper {
 
   static showBottomModal(BuildContext ctx, Widget widget) =>
       showMaterialModalBottomSheet(
-        backgroundColor: ctx.colorScheme.surface,
-        duration: const Duration(seconds: 1),
-        shape: const RoundedRectangleBorder(
-            borderRadius: BorderRadius.only(
-                topLeft: Radius.circular(AppConstants.radiusLarge),
-                topRight: Radius.circular(AppConstants.radiusLarge))),
+        backgroundColor: Colors.transparent,
+        useRootNavigator: true,
+        duration: const Duration(milliseconds: 300),
         context: ctx,
-        builder: (context) => Container(
-            constraints: BoxConstraints(maxHeight: context.height * .85),
-            child: widget),
+        builder: (context) => BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: 1.5, sigmaY: 1.5),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              SingleChildScrollView(
+                padding: EdgeInsets.only(
+                  bottom: MediaQuery.of(context).viewInsets.bottom,
+                ),
+                child: Container(
+                    decoration: BoxDecoration(
+                        color: context.colorScheme.surface,
+                        borderRadius: const BorderRadius.only(
+                            topLeft: Radius.circular(AppConstants.radius8),
+                            topRight: Radius.circular(AppConstants.radius8))),
+                    constraints:
+                        BoxConstraints(maxHeight: context.height * .85),
+                    child: widget),
+              ),
+            ],
+          ),
+        ),
       );
 }

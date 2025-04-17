@@ -10,14 +10,13 @@ class CustomLabel extends StatelessWidget {
   Widget build(BuildContext context) {
     return RichText(
       text: TextSpan(
-        text: label,
+        text: " $label",
         style: context.textTheme.bodySmall,
         children: isRequired
             ? [
                 TextSpan(
                   text: " *",
-                  style: context.textTheme.bodySmall!
-                      .copyWith(color: context.colorScheme.error),
+                  style: context.textTheme.bodySmall,
                 )
               ]
             : [],

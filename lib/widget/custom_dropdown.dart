@@ -18,8 +18,9 @@ class CustomDropdown extends StatelessWidget {
         inputDecorationTheme: InputDecorationTheme(
             constraints: const BoxConstraints(maxHeight: 50),
             border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(AppConstants.radiusMedium),
-                borderSide: BorderSide(color: context.colorScheme.surfaceDim))),
+              borderRadius: BorderRadius.circular(AppConstants.radius10),
+              borderSide: BorderSide(color: context.colorScheme.primary),
+            )),
         dropdownMenuEntries:
             list.map<DropdownMenuEntry<String>>((String value) {
           return DropdownMenuEntry<String>(

@@ -1,23 +1,124 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hrmware/core/app_route.dart';
-import 'package:hrmware/core/app_theme.dart';
-import 'package:hrmware/features/attendance/bloc/attendance_bloc.dart';
+import 'package:get_it/get_it.dart';
+import 'package:hrmware/config/routes/app_route.dart';
+import 'package:hrmware/config/theme/app_theme.dart';
+import 'package:hrmware/core/network/dio_client.dart';
+import 'package:hrmware/core/token_manager/token_manager.dart';
+import 'package:hrmware/features/attendance/data/datasources/attendance_remote_datasource.dart';
+import 'package:hrmware/features/attendance/data/repositories/attendance_repository_impl.dart';
+import 'package:hrmware/features/attendance/domain/repositories/attendance_repository.dart';
+import 'package:hrmware/features/attendance/domain/usecases/attendance_details_usecase.dart';
+import 'package:hrmware/features/attendance/domain/usecases/punch_inout_usecase.dart';
+import 'package:hrmware/features/attendance/presentation/bloc/attendance_bloc.dart';
+import 'package:hrmware/features/authentication/data/datasources/remote/auth_remote_datasource.dart';
+import 'package:hrmware/features/authentication/data/repositories/auth_repository_impl.dart';
+import 'package:hrmware/features/authentication/domain/repositories/auth_repository.dart';
+import 'package:hrmware/features/authentication/domain/usecases/forgot_password_usecase.dart';
+import 'package:hrmware/features/authentication/domain/usecases/login_usecase.dart';
+import 'package:hrmware/features/authentication/presentation/bloc/auth_bloc.dart';
+import 'package:hrmware/features/dashboard/data/datasources/dashboard_remote_datasources.dart';
+import 'package:hrmware/features/dashboard/data/repositories/dashboard_repository_impl.dart';
+import 'package:hrmware/features/dashboard/domain/repositories/dashboard_repository.dart';
+import 'package:hrmware/features/dashboard/domain/usecases/news_usecase.dart';
+import 'package:hrmware/features/dashboard/domain/usecases/tips_usecase.dart';
+import 'package:hrmware/features/dashboard/presentation/bloc/dashboard_bloc.dart';
+import 'package:hrmware/features/organization/data/datasources/organization_remote_datasource.dart';
+import 'package:hrmware/features/organization/data/repositories/organization_repository_impl.dart';
+import 'package:hrmware/features/organization/domain/repositories/organization_repository.dart';
+import 'package:hrmware/features/organization/domain/usecases/terms_condition_usecase.dart';
+import 'package:hrmware/features/organization/presentation/bloc/organization_bloc.dart';
 import 'package:hrmware/features/root/bloc/root_bloc.dart';
 
+final sl = GetIt.instance;
 void main() {
-  runApp(MultiBlocProvider(
-    providers: [
-      BlocProvider<RootBloc>(create: (BuildContext context) => RootBloc()),
-      BlocProvider<AttendanceBloc>(
-          create: (BuildContext context) => AttendanceBloc()),
-    ],
-    child: MaterialApp.router(
-      theme: AppTheme.lightTheme,
-      darkTheme: AppTheme.darkTheme,
-      themeMode: ThemeMode.light,
-      debugShowCheckedModeBanner: false,
-      routerConfig: router,
-    ),
-  ));
+  initDependencies();
+
+  runApp(const MyApp());
+}
+
+void initDependencies() {
+  // External
+  sl.registerLazySingleton(() => Dio());
+  sl.registerLazySingleton(() => TokenManager());
+  sl.registerLazySingleton(() => DioClient(sl()));
+
+  // Data sources
+  sl.registerLazySingleton<AuthRemoteDataSource>(
+    () => AuthRemoteDataSourceImpl(client: sl(), tokenManager: sl()),
+  );
+  sl.registerLazySingleton<OrganizationRemoteDatasource>(
+    () => OrganizationRemoteDatasourceImpl(client: sl()),
+  );
+  sl.registerLazySingleton<AttendanceRemoteDatasource>(
+    () => AttendanceRemoteDatasourceImpl(client: sl()),
+  );
+  sl.registerLazySingleton<DashboardRemoteDatasources>(
+    () => DashboardRemoteDatasourcesImpl(client: sl()),
+  );
+
+  // Repositories
+  sl.registerLazySingleton<AuthRepository>(
+    () => AuthRepositoryImpl(sl()),
+  );
+  sl.registerLazySingleton<OrganizationRepository>(
+    () => OrganizationRepositoryImpl(sl()),
+  );
+  sl.registerLazySingleton<AttendanceRepository>(
+    () => AttendanceRepositoryImpl(sl()),
+  );
+  sl.registerLazySingleton<DashboardRepository>(
+    () => DashboardRepositoryImpl(sl()),
+  );
+
+  // Use cases
+  sl.registerLazySingleton(() => LoginUseCase(sl()));
+  sl.registerLazySingleton(() => ForgotPasswordUseCase(sl()));
+  sl.registerLazySingleton(() => TermsConditionUseCase(sl()));
+  sl.registerLazySingleton(() => PunchInoutUseCase(sl()));
+  sl.registerLazySingleton(() => AttendanceDetailsUseCase(sl()));
+  sl.registerLazySingleton(() => NewsUseCase(sl()));
+  sl.registerLazySingleton(() => TipsUseCase(sl()));
+
+  // BLoC
+  sl.registerFactory(
+      () => AuthBloc(loginUseCase: sl(), forgotPasswordUseCase: sl()));
+  sl.registerFactory(() => OrganizationBloc(sl()));
+  sl.registerFactory(() =>
+      AttendanceBloc(attendanceDetailsUseCase: sl(), punchInoutUseCase: sl()));
+  sl.registerFactory(() => DashboardBloc(newsUseCase: sl(), tipsUseCase: sl()));
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider<AuthBloc>(
+          create: (BuildContext context) => sl<AuthBloc>(),
+        ),
+        BlocProvider<RootBloc>(
+          create: (BuildContext context) => RootBloc(),
+        ),
+        BlocProvider<AttendanceBloc>(
+          create: (BuildContext context) => sl<AttendanceBloc>(),
+        ),
+        BlocProvider<OrganizationBloc>(
+          create: (BuildContext context) => sl<OrganizationBloc>(),
+        ),
+        BlocProvider<DashboardBloc>(
+          create: (BuildContext context) => sl<DashboardBloc>(),
+        ),
+      ],
+      child: MaterialApp.router(
+        theme: AppTheme.lightTheme,
+        themeMode: ThemeMode.light,
+        debugShowCheckedModeBanner: false,
+        routerConfig: router,
+      ),
+    );
+  }
 }

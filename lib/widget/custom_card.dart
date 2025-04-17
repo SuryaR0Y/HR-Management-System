@@ -12,13 +12,19 @@ class CustomCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       color: context.colorScheme.primaryContainer,
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(icons, size: AppConstants.iconSizeSmall),
-          const Gap(5),
-          Text(title, style: context.textTheme.bodySmall),
-        ],
+      child: SizedBox(
+        height: 120,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Icon(icons, size: AppConstants.size24),
+            const Gap(5),
+            Text(title,
+                style: context.textTheme.bodySmall!
+                    .copyWith(color: context.colorScheme.secondary)),
+          ],
+        ),
       ),
     );
   }

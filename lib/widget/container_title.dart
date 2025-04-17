@@ -26,7 +26,7 @@ class ContainerTitle extends StatelessWidget {
       decoration: BoxDecoration(
         color: context.colorScheme.primaryContainer,
         borderRadius: const BorderRadius.all(
-          Radius.circular(AppConstants.spacingSmall),
+          Radius.circular(AppConstants.spacing10),
         ),
       ),
       child: Column(children: [
@@ -40,14 +40,16 @@ class ContainerTitle extends StatelessWidget {
                   showIcon
                       ? Icon(
                           iconName,
-                          size: AppConstants.iconSizeMedium,
+                          size: AppConstants.size24,
+                          color: context.colorScheme.onPrimary,
                         )
                       : Container(),
                   const Gap(5),
                   Text(
                     title ?? '',
-                    style: context.textTheme.bodyMedium!
-                        .copyWith(fontWeight: FontWeight.bold),
+                    style: context.textTheme.bodyMedium!.copyWith(
+                        fontWeight: FontWeight.bold,
+                        color: context.colorScheme.onPrimary),
                   )
                 ],
               ),
@@ -55,9 +57,13 @@ class ContainerTitle extends StatelessWidget {
             ],
           ),
         ),
-        const Padding(
-          padding: EdgeInsets.symmetric(horizontal: 10),
-          child: Divider(),
+        Padding(
+          padding:
+              const EdgeInsets.symmetric(horizontal: AppConstants.spacing10),
+          child: Divider(
+            color: context.colorScheme.surface,
+            thickness: 1.5,
+          ),
         ),
         child,
       ]),

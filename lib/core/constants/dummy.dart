@@ -201,6 +201,14 @@ class Dummy {
       'assignedBy': 'Charlie Davis',
       'hoursTaken': '2 h 30 mins',
     },
+    {
+      'projectTitle': 'Recipe Finder',
+      'projectDescription':
+          'Create an app to find recipes based on ingredients',
+      'taskStatus': 'Started working',
+      'assignedBy': 'Charlie Davis',
+      'hoursTaken': '2 h 30 mins',
+    },
   ];
 
   static List<Map<String, dynamic>> employees = [
@@ -214,5 +222,6 @@ class Dummy {
     {'id': 1, 'type': 'Started Working'},
     {'id': 2, 'type': 'In Progress'},
     {'id': 3, 'type': 'Completed'},
+    {'id': 4, 'type': 'Not Started'},
   ];
 }

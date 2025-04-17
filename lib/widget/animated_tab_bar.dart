@@ -31,15 +31,19 @@ class _AnimatedTabBarState extends State<AnimatedTabBar>
       controller: _tabController,
       tabEdge: TabEdge.left,
       tabMaxLength: double.infinity,
-      borderRadius: BorderRadius.circular(AppConstants.radiusMedium),
-      tabBorderRadius: BorderRadius.circular(AppConstants.radiusMedium),
-      childPadding: const EdgeInsets.all(AppConstants.spacingSmall),
+      borderRadius: BorderRadius.circular(AppConstants.radius10),
+      tabBorderRadius: BorderRadius.circular(AppConstants.radius10),
+      childPadding: const EdgeInsets.all(AppConstants.spacing10),
       selectedTextStyle: context.textTheme.bodySmall!
           .copyWith(color: context.colorScheme.surfaceContainerLowest),
       unselectedTextStyle: context.textTheme.bodySmall!
           .copyWith(color: context.colorScheme.onSurface),
       colors: widget.colors,
-      tabs: List.generate(childrenLen, (index) => Text("Task ${index + 1}")),
+      tabs: List.generate(
+          childrenLen,
+          (index) => Text("Task ${index + 1}",
+              style: context.textTheme.bodySmall!
+                  .copyWith(color: context.colorScheme.secondary))),
       children: widget.children,
     );
   }
