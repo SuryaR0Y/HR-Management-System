@@ -41,33 +41,33 @@ class CustomListTile extends StatelessWidget {
     return Builder(builder: (context) {
       return Container(
         decoration: BoxDecoration(
-            color: context.colorScheme.primary,
+            color: context.colorScheme.surface,
             borderRadius: BorderRadius.circular(AppConstants.spacing10)),
         child: ListTile(
           leading: leading,
-          //  minLeadingWidth: 50,
-          title: Text(
-            title,
-            maxLines: 2,
-            style: context.textTheme.bodyMedium!.copyWith(
-                fontSize: titleFontSize,
-                fontWeight: titleFontWeight,
-                overflow: TextOverflow.ellipsis,
-                color: context.colorScheme.primary),
+          title: Padding(
+            padding: const EdgeInsets.only(bottom: AppConstants.spacing3),
+            child: Text(
+              title,
+              maxLines: 1,
+              style: context.textTheme.bodyMedium!.copyWith(
+                  fontSize: titleFontSize,
+                  fontWeight: titleFontWeight,
+                  overflow: TextOverflow.ellipsis,
+                  color: context.colorScheme.primary),
+            ),
           ),
-          contentPadding: const EdgeInsets.only(right: 6, left: 8),
+          contentPadding: const EdgeInsets.only(
+              right: AppConstants.spacing5, left: AppConstants.spacing5),
           subtitle: Text(
             subtitle,
+            maxLines: 1,
             style: context.textTheme.bodySmall!.copyWith(
                 fontSize: subTitleFontSize,
                 overflow: TextOverflow.ellipsis,
                 color: context.colorScheme.primary),
           ),
           trailing: trailing,
-          // shape: RoundedRectangleBorder(
-          //     side: BorderSide(color: context.colorScheme.secondary),
-          //     borderRadius: BorderRadius.circular(AppConstants.spacing10)
-          //     ),
         ),
       );
     });

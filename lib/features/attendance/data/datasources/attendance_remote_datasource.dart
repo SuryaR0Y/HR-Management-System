@@ -11,7 +11,7 @@ abstract class AttendanceRemoteDatasource {
   Future<UserAttendanceModel> getAttendanceDetails();
 }
 
-class AttendanceRemoteDatasourceImpl extends AttendanceRemoteDatasource {
+class AttendanceRemoteDatasourceImpl implements AttendanceRemoteDatasource {
   final DioClient client;
 
   AttendanceRemoteDatasourceImpl({required this.client});

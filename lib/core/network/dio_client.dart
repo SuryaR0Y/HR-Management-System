@@ -18,7 +18,6 @@ class DioClient {
       TalkerDioLogger(
         settings: const TalkerDioLoggerSettings(
           printRequestHeaders: true,
-          printResponseHeaders: true,
           printResponseMessage: true,
         ),
       ),
@@ -31,6 +30,11 @@ class DioClient {
           options.headers['Authorization'] = 'Bearer $token';
         }
         return handler.next(options);
+      },
+      onError: (error, handler) {
+        if (error.response?.statusCode == 403) {
+          tokenManager.deleteToken();
+        }
       },
     ));
   }

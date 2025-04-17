@@ -41,6 +41,7 @@ class ContainerTitle extends StatelessWidget {
                       ? Icon(
                           iconName,
                           size: AppConstants.size24,
+                          color: context.colorScheme.onPrimary,
                         )
                       : Container(),
                   const Gap(5),
@@ -48,7 +49,7 @@ class ContainerTitle extends StatelessWidget {
                     title ?? '',
                     style: context.textTheme.bodyMedium!.copyWith(
                         fontWeight: FontWeight.bold,
-                        color: context.colorScheme.primary),
+                        color: context.colorScheme.onPrimary),
                   )
                 ],
               ),
@@ -56,9 +57,13 @@ class ContainerTitle extends StatelessWidget {
             ],
           ),
         ),
-        const Padding(
-          padding: EdgeInsets.symmetric(horizontal: 10),
-          child: Divider(),
+        Padding(
+          padding:
+              const EdgeInsets.symmetric(horizontal: AppConstants.spacing10),
+          child: Divider(
+            color: context.colorScheme.surface,
+            thickness: 1.5,
+          ),
         ),
         child,
       ]),

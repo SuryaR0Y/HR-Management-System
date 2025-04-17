@@ -1,5 +1,6 @@
 class AppConstants {
   // Spacing Constants
+  static const double spacing3 = 3;
   static const double spacing5 = 5;
   static const double spacing10 = 10;
   static const double spacing15 = 15;

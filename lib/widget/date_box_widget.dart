@@ -13,7 +13,8 @@ class DateBoxWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14),
+      width: 55,
+      padding: const EdgeInsets.symmetric(horizontal: AppConstants.spacing10),
       decoration: BoxDecoration(
         color: color ?? context.colorScheme.tertiary,
         borderRadius: const BorderRadius.all(

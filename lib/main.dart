@@ -18,6 +18,12 @@ import 'package:hrmware/features/authentication/domain/repositories/auth_reposit
 import 'package:hrmware/features/authentication/domain/usecases/forgot_password_usecase.dart';
 import 'package:hrmware/features/authentication/domain/usecases/login_usecase.dart';
 import 'package:hrmware/features/authentication/presentation/bloc/auth_bloc.dart';
+import 'package:hrmware/features/dashboard/data/datasources/dashboard_remote_datasources.dart';
+import 'package:hrmware/features/dashboard/data/repositories/dashboard_repository_impl.dart';
+import 'package:hrmware/features/dashboard/domain/repositories/dashboard_repository.dart';
+import 'package:hrmware/features/dashboard/domain/usecases/news_usecase.dart';
+import 'package:hrmware/features/dashboard/domain/usecases/tips_usecase.dart';
+import 'package:hrmware/features/dashboard/presentation/bloc/dashboard_bloc.dart';
 import 'package:hrmware/features/organization/data/datasources/remote/organization_remote_datasource.dart';
 import 'package:hrmware/features/organization/data/repositories/organization_repository_impl.dart';
 import 'package:hrmware/features/organization/domain/repositories/organization_repository.dart';
@@ -48,6 +54,9 @@ void initDependencies() {
   sl.registerLazySingleton<AttendanceRemoteDatasource>(
     () => AttendanceRemoteDatasourceImpl(client: sl()),
   );
+  sl.registerLazySingleton<DashboardRemoteDatasources>(
+    () => DashboardRemoteDatasourcesImpl(client: sl()),
+  );
 
   // Repositories
   sl.registerLazySingleton<AuthRepository>(
@@ -59,6 +68,9 @@ void initDependencies() {
   sl.registerLazySingleton<AttendanceRepository>(
     () => AttendanceRepositoryImpl(sl()),
   );
+  sl.registerLazySingleton<DashboardRepository>(
+    () => DashboardRepositoryImpl(sl()),
+  );
 
   // Use cases
   sl.registerLazySingleton(() => LoginUseCase(sl()));
@@ -66,6 +78,8 @@ void initDependencies() {
   sl.registerLazySingleton(() => TermsConditionUseCase(sl()));
   sl.registerLazySingleton(() => PunchInoutUseCase(sl()));
   sl.registerLazySingleton(() => AttendanceDetailsUseCase(sl()));
+  sl.registerLazySingleton(() => NewsUseCase(sl()));
+  sl.registerLazySingleton(() => TipsUseCase(sl()));
 
   // BLoC
   sl.registerFactory(
@@ -73,6 +87,7 @@ void initDependencies() {
   sl.registerFactory(() => OrganizationBloc(sl()));
   sl.registerFactory(() =>
       AttendanceBloc(attendanceDetailsUseCase: sl(), punchInoutUseCase: sl()));
+  sl.registerFactory(() => DashboardBloc(newsUseCase: sl(), tipsUseCase: sl()));
 }
 
 class MyApp extends StatelessWidget {
@@ -93,6 +108,9 @@ class MyApp extends StatelessWidget {
         ),
         BlocProvider<OrganizationBloc>(
           create: (BuildContext context) => sl<OrganizationBloc>(),
+        ),
+        BlocProvider<DashboardBloc>(
+          create: (BuildContext context) => sl<DashboardBloc>(),
         ),
       ],
       child: MaterialApp.router(
