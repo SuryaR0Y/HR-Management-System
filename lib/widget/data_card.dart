@@ -40,6 +40,8 @@ class DataCard extends StatelessWidget {
               children: [
                 Text(
                   cardTitle,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style: context.textTheme.labelMedium!.copyWith(
                       fontWeight: FontWeight.bold,
                       color: context.colorScheme.onPrimary),
@@ -49,7 +51,8 @@ class DataCard extends StatelessWidget {
             ),
             Text(
               description,
-              maxLines: 2,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: context.textTheme.labelSmall!.copyWith(
                   overflow: TextOverflow.ellipsis,
                   color: context.colorScheme.onPrimary),

@@ -7,7 +7,7 @@ class Policy extends Equatable {
   final String organizationId;
   final String? policyDescription;
   final String? files;
-  final String status;
+  final int status;
   final List<String> department;
   final String createdBy;
   final bool? notification;

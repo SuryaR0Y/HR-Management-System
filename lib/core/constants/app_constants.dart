@@ -15,7 +15,7 @@ class AppConstants {
   static const double radius20 = 20;
   static const double radius50 = 50;
 
-  // Icon/Text Size Constants
+  // Icon Size Constants
   static const double size16 = 16;
   static const double size24 = 24;
 
@@ -30,4 +30,8 @@ class AppConstants {
   static const double offset3 = 3;
   //Elevated Button Height
   static const double buttonHeight = 50;
+
+  // Font Size Which are not in TextTheme
+  static const double fontSize9 = 9;
+  static const double fontSize12 = 12;
 }

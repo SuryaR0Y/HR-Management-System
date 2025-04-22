@@ -12,6 +12,7 @@ class CustomButton extends StatelessWidget {
     this.width = double.infinity,
     this.isLoading = false,
     this.isDisabled = false,
+    this.titleSize,
   });
   final void Function() onPressed;
   final String title;
@@ -19,6 +20,7 @@ class CustomButton extends StatelessWidget {
   final double width;
   final bool isLoading;
   final bool isDisabled;
+  final double? titleSize;
   @override
   Widget build(BuildContext context) {
     return SizedBox(
@@ -29,7 +31,7 @@ class CustomButton extends StatelessWidget {
           style: ButtonStyle(
             backgroundColor: WidgetStatePropertyAll((isLoading || isDisabled)
                 ? context.colorScheme.secondary
-                : null),
+                : color),
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -39,8 +41,10 @@ class CustomButton extends StatelessWidget {
                       color: context.colorScheme.onPrimary,
                       size: AppConstants.size24)
                   : Text(title,
-                      style: context.textTheme.bodyLarge
-                          ?.copyWith(color: context.colorScheme.onPrimary)),
+                      style: context.textTheme.bodyLarge?.copyWith(
+                        color: context.colorScheme.onPrimary,
+                        fontSize: titleSize,
+                      )),
             ],
           )),
     );

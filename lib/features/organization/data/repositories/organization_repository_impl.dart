@@ -10,11 +10,10 @@ class OrganizationRepositoryImpl implements OrganizationRepository {
   OrganizationRepositoryImpl(this._organizationRemoteDatasource);
 
   @override
-  Future<Either<Failure, List<Policy>>> getTermsCondition(
-      int itemNo, int pageNo) async {
+  Future<Either<Failure, List<Policy>>> getTermsCondition(int pageKey) async {
     try {
       final List<Policy> policy =
-          await _organizationRemoteDatasource.getTermsCondition(itemNo, pageNo);
+          await _organizationRemoteDatasource.getTermsCondition(pageKey);
 
       return Right(policy);
     } catch (err) {
@@ -23,11 +22,10 @@ class OrganizationRepositoryImpl implements OrganizationRepository {
   }
 
   @override
-  Future<Either<Failure, List<Holiday>>> getHolidayList(
-      int itemNo, int pageNo) async {
+  Future<Either<Failure, List<Holiday>>> getHolidayList(int pageKey) async {
     try {
       final List<Holiday> holiday =
-          await _organizationRemoteDatasource.getHolidayList(itemNo, pageNo);
+          await _organizationRemoteDatasource.getHolidayList(pageKey);
 
       return Right(holiday);
     } catch (err) {

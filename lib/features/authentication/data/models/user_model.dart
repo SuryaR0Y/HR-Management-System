@@ -5,9 +5,10 @@ part 'user_model.g.dart';
 @JsonSerializable(fieldRename: FieldRename.snake)
 class UserModel extends User {
   const UserModel({
-    required super.accessToken,
-    required super.refreshToken,
+    required super.access,
+    required super.refresh,
   });
 
-  factory UserModel.fromJson(Map<String, dynamic> json) => _$UserModelFromJson(json);
+  factory UserModel.fromJson(Map<String, dynamic> json) =>
+      _$UserModelFromJson(json);
 }

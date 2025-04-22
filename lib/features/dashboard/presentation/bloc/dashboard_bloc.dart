@@ -20,7 +20,6 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
 
   Future<void> _onDashboardLoadEvent(
       DashboardLoadEvent event, Emitter<DashboardState> emit) async {
-    emit(DashboardLoading());
     final newsResult = await newsUseCase.execute();
     final tipsResult = await tipsUseCase.execute();
 
@@ -28,8 +27,8 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
       emit(DashboardLoaded(
           newsResult.getOrElse(() => []), tipsResult.getOrElse(() => [])));
     } else {
-      newsResult.fold((l) => emit(NewsError(l.message)), (_) => {});
-      tipsResult.fold((l) => emit(TipsError(l.message)), (_) => {});
+      newsResult.fold((l) => emit(DashboardError(l.message)), (_) => {});
+      tipsResult.fold((l) => emit(DashboardError(l.message)), (_) => {});
     }
   }
 }

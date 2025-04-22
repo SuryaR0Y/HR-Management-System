@@ -29,23 +29,19 @@ class BottomBarWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final RootBloc rootBloc = context.read<RootBloc>();
-    return Material(
-      elevation: 8,
-      color: Colors.transparent,
-      child: AnimatedBottomNavigationBar.builder(
-        backgroundColor: context.colorScheme.surface,
-        blurEffect: true,
-        splashRadius: 0,
-        activeIndex: activeIndex,
-        gapLocation: GapLocation.center,
-        notchMargin: 10,
-        notchSmoothness: NotchSmoothness.softEdge,
-        onTap: (index) => rootBloc.add(OnBottomTapChangeEvent(index)),
-        itemCount: ListConstants.bottomNavigationBarMenu.length,
-        tabBuilder: (int index, bool isActive) {
-          return _tabBuilder(index, isActive, context);
-        },
-      ),
+    return AnimatedBottomNavigationBar.builder(
+      backgroundColor: context.colorScheme.surface,
+      blurEffect: true,
+      splashRadius: 0,
+      activeIndex: activeIndex,
+      gapLocation: GapLocation.center,
+      notchMargin: 10,
+      notchSmoothness: NotchSmoothness.softEdge,
+      onTap: (index) => rootBloc.add(OnBottomTapChangeEvent(index)),
+      itemCount: ListConstants.bottomNavigationBarMenu.length,
+      tabBuilder: (int index, bool isActive) {
+        return _tabBuilder(index, isActive, context);
+      },
     );
   }
 }

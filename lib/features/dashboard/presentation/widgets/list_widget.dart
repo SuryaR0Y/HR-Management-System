@@ -42,7 +42,6 @@ class ListWidget extends StatelessWidget {
                       leading: DateBoxWidget(
                         month: monthShortName,
                         date: day,
-                        color: context.colorScheme.primaryFixed,
                       ),
                       title: isNews
                           ? list[index].newsTitle ?? ''

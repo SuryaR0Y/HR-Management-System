@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
 import 'package:hrmware/core/constants/color_palette.dart';
 
@@ -16,19 +17,20 @@ class AppTheme {
       labelPadding: EdgeInsets.zero,
     ),
     elevatedButtonTheme: _elevatedButtonThemeData,
-    colorScheme: const ColorScheme(
-      brightness: Brightness.light,
-      primary: ColorPalette.primary,
-      onPrimary: ColorPalette.white,
-      secondary: ColorPalette.secondary,
-      onSecondary: ColorPalette.white,
-      error: ColorPalette.error,
-      onError: ColorPalette.white,
-      surface: ColorPalette.surface,
-      onSurface: ColorPalette.onSurface,
-      primaryFixed: ColorPalette.primaryFixed,
-    ),
-    fontFamily: "Poppins",
+    colorScheme: ColorScheme(
+        brightness: Brightness.light,
+        primary: ColorPalette.primary,
+        onPrimary: ColorPalette.white,
+        secondary: ColorPalette.secondary,
+        onSecondary: ColorPalette.white,
+        error: ColorPalette.error,
+        onError: ColorPalette.white,
+        surface: ColorPalette.surface,
+        onSurface: ColorPalette.onSurface,
+        primaryFixed: ColorPalette.primaryFixed,
+        primaryFixedDim: ColorPalette.primary.withOpacity(.70)),
+    fontFamily: GoogleFonts.poppins().fontFamily,
+    textTheme: GoogleFonts.poppinsTextTheme(),
   );
 }
 

@@ -26,6 +26,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
         data: {'email': email, 'password': password},
       );
       if (response.statusCode == 200) {
+        print(response.data['data']);
         tokenManager.setToken(response.data['data']['access']);
         return UserModel.fromJson(response.data['data']);
       } else {
