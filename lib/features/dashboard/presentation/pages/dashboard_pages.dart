@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
-import 'package:go_router/go_router.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
-import 'package:hrmware/config/routes/app_route.dart';
 import 'package:hrmware/core/constants/string_constants.dart';
 import 'package:hrmware/core/utils/extensions.dart';
 import 'package:hrmware/features/dashboard/presentation/bloc/dashboard_bloc.dart';
 import 'package:hrmware/features/dashboard/presentation/widgets/list_widget.dart';
+import 'package:hrmware/features/dashboard/presentation/widgets/app_bar_action_widget.dart';
 import 'package:hrmware/widget/custom_circular_avatar.dart';
 import 'package:hrmware/widget/loader.dart';
 
@@ -29,76 +28,51 @@ class _DashboardPageState extends State<DashboardPage> {
     context.read<DashboardBloc>().add(DashboardLoadEvent());
   }
 
+  AppBar dashboardAppBar() => AppBar(
+        backgroundColor: context.colorScheme.surface,
+        leading: const Padding(
+          padding: EdgeInsets.only(
+              left: AppConstants.spacing10,
+              top: AppConstants.spacing5,
+              bottom: AppConstants.spacing5),
+          child: CustomCircularAvatar(),
+        ),
+        titleSpacing: 5,
+        title: RichText(
+          text: TextSpan(
+              text: 'Hey! Suva\n',
+              style: context.textTheme.bodySmall
+                  ?.copyWith(fontWeight: FontWeight.bold),
+              children: [
+                TextSpan(
+                    text: StringConstants.welcomeBack,
+                    style: context.textTheme.bodySmall?.copyWith(
+                      fontSize: AppConstants.fontSize9,
+                    )),
+              ]),
+        ),
+        actions: const [AppBarActionWidget()],
+      );
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       extendBodyBehindAppBar: true,
-      appBar: AppBar(
-        titleSpacing: 0,
-        backgroundColor: context.colorScheme.surface,
-        leading: Container(
-          padding: const EdgeInsets.all(10),
-          child: InkWell(
-            onTap: () => context.push(AppRoute.profileScreen),
-            child: const CustomCircularAvatar(
-              radius: AppConstants.radius20,
-            ),
-          ),
-        ),
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              'Hey, Suva',
-              style: TextStyle(
-                color: context.colorScheme.primary,
-                fontSize: 12,
-                fontWeight: FontWeight.bold,
-                fontFamily: "Poppins",
-              ),
-            ),
-            Text(
-              'Welcome back',
-              style: TextStyle(
-                color: context.colorScheme.primary,
-                fontSize: 8,
-                fontFamily: "Poppins",
-              ),
-            ),
-          ],
-        ),
-        actions: const [
-          // AppBarActionWidget(),
-        ],
-        titleTextStyle:
-            TextStyle(fontSize: 20, color: context.colorScheme.primary),
-      ),
+      appBar: dashboardAppBar(),
       body: SingleChildScrollView(
         child: SafeArea(
           child: Padding(
             padding: const EdgeInsets.symmetric(
                 vertical: AppConstants.spacing10,
                 horizontal: AppConstants.spacing15),
-            child: BlocConsumer<DashboardBloc, DashboardState>(
-              listener: (context, state) {
-                if (state is NewsError) {
-                  return context.showSnackBar(state.error);
-                }
-                if (state is TipsError) {
-                  return context.showSnackBar(state.error);
-                }
-              },
+            child: BlocBuilder<DashboardBloc, DashboardState>(
               builder: (context, state) {
-                if (state is DashboardInitial) {
-                  return Container();
-                }
-                if (state is DashboardLoading) {
+                if (state is DashboardError) {
                   return SizedBox(
                     height: context.height * .80,
-                    child: const Loader(),
+                    child: Text(state.error),
                   );
-                }
-                if (state is DashboardLoaded) {
+                } else if (state is DashboardLoaded) {
                   return Column(
                     children: [
                       ListWidget(
@@ -112,15 +86,12 @@ class _DashboardPageState extends State<DashboardPage> {
                           isNews: false),
                     ],
                   );
+                } else {
+                  return SizedBox(
+                    height: context.height * .80,
+                    child: const Loader(),
+                  );
                 }
-                return SizedBox(
-                  height: context.height * .80,
-                  child: const Center(
-                    child: Text(
-                      StringConstants.wentWrong,
-                    ),
-                  ),
-                );
               },
             ),
           ),

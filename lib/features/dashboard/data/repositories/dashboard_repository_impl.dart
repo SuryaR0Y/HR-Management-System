@@ -12,7 +12,6 @@ class DashboardRepositoryImpl implements DashboardRepository {
   Future<Either<Failure, List<News>>> getNews() async {
     try {
       final news = await _dashboardRemoteDatasources.getNews();
-      print(news.length);
       return Right(news);
     } catch (err) {
       return Left(ServerFailure(err.toString()));

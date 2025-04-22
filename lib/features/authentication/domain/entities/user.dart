@@ -1,11 +1,11 @@
 import 'package:equatable/equatable.dart';
 
 class User extends Equatable {
-  final String accessToken;
-  final String refreshToken;
+  final String access;
+  final String refresh;
 
-  const User({required this.accessToken, required this.refreshToken});
+  const User({required this.access, required this.refresh});
 
   @override
-  List<Object?> get props => [accessToken, refreshToken];
+  List<Object?> get props => [access, refresh];
 }

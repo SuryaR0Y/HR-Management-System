@@ -1,25 +1,25 @@
 part of 'organization_bloc.dart';
 
+// organization_state.dart
 @immutable
-sealed class OrganizationState extends Equatable {
-  const OrganizationState();
+class OrganizationState extends Equatable {
+  final PagingState<int, Policy> policyState;
+  final PagingState<int, Holiday> holidayState;
+  const OrganizationState({
+    required this.policyState,
+    required this.holidayState,
+  });
+
+  OrganizationState copyWith({
+    PagingState<int, Policy>? policyState,
+    PagingState<int, Holiday>? holidayState,
+  }) {
+    return OrganizationState(
+      policyState: policyState ?? this.policyState,
+      holidayState: holidayState ?? this.holidayState,
+    );
+  }
 
   @override
-  List<Object> get props => [];
-}
-
-class OrganizationInitial extends OrganizationState {}
-
-class OrganizationLoading extends OrganizationState {}
-
-class OrganizationError extends OrganizationState {
-  final String message;
-  const OrganizationError(this.message);
-  @override
-  List<Object> get props => [message];
-}
-
-class TermsAndConditionSuccess extends OrganizationState {
-  final List<Policy> policy;
-  const TermsAndConditionSuccess(this.policy);
+  List<Object> get props => [policyState, holidayState];
 }

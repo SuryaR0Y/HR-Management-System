@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:hrmware/core/utils/extensions.dart';
 import 'package:hrmware/features/organization/presentation/widget/holiday_list.dart';
 import 'package:hrmware/features/organization/presentation/widget/terms_conditions.dart';
-import 'package:hrmware/features/root/widgets/app_bar_action_widget.dart';
 
 class OrganizationScreen extends StatefulWidget {
   const OrganizationScreen({super.key});
@@ -14,9 +14,7 @@ class _OrganizationScreenState extends State<OrganizationScreen>
     with SingleTickerProviderStateMixin {
   late TabController _tabController;
   final List<Tab> myTabs = const [
-    Tab(
-      text: 'Terms & Conditions',
-    ),
+    Tab(text: 'Terms & Conditions'),
     Tab(text: 'Holiday List'),
   ];
 
@@ -36,7 +34,12 @@ class _OrganizationScreenState extends State<OrganizationScreen>
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        actions: const [AppBarActionWidget()],
+        centerTitle: true,
+        title: Text(
+          "Organization",
+          style: context.textTheme.titleMedium!
+              .copyWith(color: context.colorScheme.onPrimary),
+        ),
         bottom: TabBar(controller: _tabController, tabs: myTabs),
       ),
       body: SafeArea(

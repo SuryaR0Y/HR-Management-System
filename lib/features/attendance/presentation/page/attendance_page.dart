@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hrmware/features/attendance/presentation/bloc/attendance_bloc.dart';
 import 'package:hrmware/features/attendance/presentation/widget/punch_in.dart';
 import 'package:hrmware/features/attendance/presentation/widget/punch_out.dart';
-import 'package:hrmware/features/root/widgets/app_bar_action_widget.dart';
+import 'package:hrmware/features/dashboard/presentation/widgets/app_bar_action_widget.dart';
 
 class AttendancePage extends StatefulWidget {
   const AttendancePage({super.key});

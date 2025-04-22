@@ -17,7 +17,7 @@ class HolidayModel extends Holiday {
       super.createdAt,
       super.updatedAt,
       super.holidayDay,
-      super.upcoming});
+      required super.upcoming});
 
   factory HolidayModel.fromJson(Map<String, dynamic> json) =>
       _$HolidayModelFromJson(json);

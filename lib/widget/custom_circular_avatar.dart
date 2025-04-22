@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:hrmware/core/constants/app_constants.dart';
 import 'package:hrmware/core/utils/extensions.dart';
 
 class CustomCircularAvatar extends StatelessWidget {
-  const CustomCircularAvatar({super.key, required this.radius});
+  const CustomCircularAvatar({super.key, this.radius = AppConstants.radius10});
   final double radius;
 
   @override

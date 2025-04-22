@@ -13,7 +13,9 @@ class CustomListTile extends StatelessWidget {
       this.titleFontWeight = FontWeight.bold,
       this.subTitleFontSize,
       this.useCard = true,
-      this.background});
+      this.background,
+      this.titleColor,
+      this.subTitleColor});
 
   const CustomListTile(
       {super.key,
@@ -25,7 +27,9 @@ class CustomListTile extends StatelessWidget {
       this.titleFontWeight = FontWeight.bold,
       this.subTitleFontSize,
       this.useCard = false,
-      this.background});
+      this.background,
+      this.titleColor,
+      this.subTitleColor});
 
   final Widget leading;
   final String title;
@@ -36,12 +40,14 @@ class CustomListTile extends StatelessWidget {
   final FontWeight? titleFontWeight;
   final bool useCard;
   final Color? background;
+  final Color? titleColor;
+  final Color? subTitleColor;
 
   Widget _buildListTitle() {
     return Builder(builder: (context) {
       return Container(
         decoration: BoxDecoration(
-            color: context.colorScheme.surface,
+            color: background ?? context.colorScheme.surface,
             borderRadius: BorderRadius.circular(AppConstants.spacing10)),
         child: ListTile(
           leading: leading,
@@ -54,7 +60,7 @@ class CustomListTile extends StatelessWidget {
                   fontSize: titleFontSize,
                   fontWeight: titleFontWeight,
                   overflow: TextOverflow.ellipsis,
-                  color: context.colorScheme.primary),
+                  color: titleColor ?? context.colorScheme.primary),
             ),
           ),
           contentPadding: const EdgeInsets.only(
@@ -65,7 +71,7 @@ class CustomListTile extends StatelessWidget {
             style: context.textTheme.bodySmall!.copyWith(
                 fontSize: subTitleFontSize,
                 overflow: TextOverflow.ellipsis,
-                color: context.colorScheme.primary),
+                color: subTitleColor ?? context.colorScheme.primary),
           ),
           trailing: trailing,
         ),

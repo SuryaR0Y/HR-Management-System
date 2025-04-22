@@ -27,4 +27,5 @@ class StringConstants {
   static const String active = 'Active';
   static const String inactive = 'Inactive';
   static const String noItem = 'Item not found.';
+  static const String welcomeBack = 'Welcome back';
 }

@@ -27,6 +27,7 @@ import 'package:hrmware/features/dashboard/presentation/bloc/dashboard_bloc.dart
 import 'package:hrmware/features/organization/data/datasources/organization_remote_datasource.dart';
 import 'package:hrmware/features/organization/data/repositories/organization_repository_impl.dart';
 import 'package:hrmware/features/organization/domain/repositories/organization_repository.dart';
+import 'package:hrmware/features/organization/domain/usecases/holiday_list_usecase.dart';
 import 'package:hrmware/features/organization/domain/usecases/terms_condition_usecase.dart';
 import 'package:hrmware/features/organization/presentation/bloc/organization_bloc.dart';
 import 'package:hrmware/features/root/bloc/root_bloc.dart';
@@ -80,11 +81,12 @@ void initDependencies() {
   sl.registerLazySingleton(() => AttendanceDetailsUseCase(sl()));
   sl.registerLazySingleton(() => NewsUseCase(sl()));
   sl.registerLazySingleton(() => TipsUseCase(sl()));
+  sl.registerLazySingleton(() => HolidayListUseCase(sl()));
 
   // BLoC
   sl.registerFactory(
       () => AuthBloc(loginUseCase: sl(), forgotPasswordUseCase: sl()));
-  sl.registerFactory(() => OrganizationBloc(sl()));
+  sl.registerFactory(() => OrganizationBloc(sl(), sl()));
   sl.registerFactory(() =>
       AttendanceBloc(attendanceDetailsUseCase: sl(), punchInoutUseCase: sl()));
   sl.registerFactory(() => DashboardBloc(newsUseCase: sl(), tipsUseCase: sl()));

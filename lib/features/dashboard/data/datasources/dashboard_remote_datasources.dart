@@ -13,13 +13,14 @@ abstract class DashboardRemoteDatasources {
 
 class DashboardRemoteDatasourcesImpl extends DashboardRemoteDatasources {
   final DioClient client;
+  final _pageSize = 5;
   DashboardRemoteDatasourcesImpl({required this.client});
   @override
   Future<List<NewsModel>> getNews() async {
     try {
       final response = await client.dio.get(
         AppEndpoints.news,
-        queryParameters: {"items_per_page": 5, "page": 1},
+        queryParameters: {"items_per_page": _pageSize, "page": 1},
       );
       if (response.statusCode == 200) {
         final List<dynamic> result = response.data['data']['news_data'];
@@ -37,11 +38,11 @@ class DashboardRemoteDatasourcesImpl extends DashboardRemoteDatasources {
     try {
       final response = await client.dio.get(
         AppEndpoints.tips,
-        queryParameters: {"items_per_page": 5, "page": 1},
+        queryParameters: {"items_per_page": _pageSize, "page": 1},
       );
       if (response.statusCode == 200) {
         final List<dynamic> result = response.data['data']['tips_data'];
-        return result.map((item) => TipsModel.fromJson(item)).toList();
+        return List.from(result.map((item) => TipsModel.fromJson(item)));
       } else {
         throw const ServerFailure(StringConstants.wentWrong);
       }

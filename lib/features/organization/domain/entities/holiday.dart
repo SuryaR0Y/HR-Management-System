@@ -12,7 +12,7 @@ class Holiday extends Equatable {
   final String? createdAt;
   final String? updatedAt;
   final String? holidayDay;
-  final bool? upcoming;
+  final bool upcoming;
 
   const Holiday(
       {this.id,
@@ -26,7 +26,7 @@ class Holiday extends Equatable {
       this.createdAt,
       this.updatedAt,
       this.holidayDay,
-      this.upcoming});
+      required this.upcoming});
 
   @override
   List<Object?> get props => [
