@@ -15,7 +15,7 @@ class AppBarActionWidget extends StatelessWidget {
 
   Widget _showNotification(BuildContext context) {
     final TextStyle dateTimeStyle =
-        TextStyle(fontSize: 8, color: context.colorScheme.secondary);
+        TextStyle(fontSize: 8, color: context.colorScheme.primaryFixed);
 
     return BackdropFilter(
       filter: ImageFilter.blur(sigmaX: 1.5, sigmaY: 1.5),
@@ -25,7 +25,7 @@ class AppBarActionWidget extends StatelessWidget {
         shape: const RoundedRectangleBorder(
             borderRadius:
                 BorderRadius.all(Radius.circular(AppConstants.spacing10))),
-        insetPadding: const EdgeInsets.only(right: 75, top: 55, left: 20),
+        insetPadding: const EdgeInsets.only(right: 50, top: 50, left: 15),
         child: Padding(
           padding: const EdgeInsets.all(10),
           child: Column(
@@ -39,11 +39,13 @@ class AppBarActionWidget extends StatelessWidget {
                   itemCount: 5,
                   itemBuilder: (context, index) {
                     return CustomListTile.withCard(
-                      titleFontSize: 10,
+                      titleFontSize: 11,
                       subTitleFontSize: 9,
+                      subTitleColor: context.colorScheme.secondary,
                       leading: Icon(
                         Icons.newspaper,
-                        color: context.colorScheme.primary,
+                        size: AppConstants.size30,
+                        color: context.colorScheme.primaryFixed,
                       ),
                       title: 'News Updated',
                       subtitle:

@@ -16,7 +16,6 @@ class BottomSheetWidget extends StatelessWidget {
         itemCount: ListConstants.mainMenu.length,
         gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: 3, crossAxisSpacing: 10, mainAxisSpacing: 10),
-    
         itemBuilder: (context, index) {
           final MenuIcon item = ListConstants.mainMenu[index];
           return CustomCard(title: item.title, icons: item.icon);
