@@ -16,6 +16,7 @@ class AppConstants {
   static const double radius50 = 50;
 
   // Icon Size Constants
+  static const double size10 = 10;
   static const double size16 = 16;
   static const double size24 = 24;
   static const double size30 = 30;

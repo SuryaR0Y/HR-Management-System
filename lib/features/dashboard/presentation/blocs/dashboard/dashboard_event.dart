@@ -8,3 +8,5 @@ sealed class DashboardEvent extends Equatable {
 }
 
 class DashboardLoadEvent extends DashboardEvent {}
+
+class FetchNotificationEvent extends DashboardEvent {}

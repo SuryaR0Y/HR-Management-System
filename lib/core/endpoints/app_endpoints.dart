@@ -16,6 +16,9 @@ class AppEndpoints {
   //Dashboard
   static String get news => 'announcements/news';
   static String get tips => 'announcements/tips';
+  static String get notification => 'notification/dashboard-notifications';
+  static String get notificationCount => 'notification/show-notification-count';
+  static String get readAllNotification => 'notification/read-all-true';
 }
 
 

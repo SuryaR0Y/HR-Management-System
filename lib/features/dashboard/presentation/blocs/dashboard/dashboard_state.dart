@@ -15,3 +15,15 @@ final class DashboardError extends DashboardState {
   final String error;
   DashboardError(this.error);
 }
+
+final class NotificationCountLoading extends DashboardState {}
+
+final class NotificationLoaded extends DashboardState {
+  final List<Notifications> notifications;
+  NotificationLoaded(this.notifications);
+}
+
+final class NotificationError extends DashboardState {
+  final String error;
+  NotificationError(this.error);
+}

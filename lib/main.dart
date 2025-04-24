@@ -22,14 +22,19 @@ import 'package:hrmware/features/dashboard/data/datasources/dashboard_remote_dat
 import 'package:hrmware/features/dashboard/data/repositories/dashboard_repository_impl.dart';
 import 'package:hrmware/features/dashboard/domain/repositories/dashboard_repository.dart';
 import 'package:hrmware/features/dashboard/domain/usecases/news_usecase.dart';
+import 'package:hrmware/features/dashboard/domain/usecases/notification_count_usecase.dart';
+import 'package:hrmware/features/dashboard/domain/usecases/notifications_usecase.dart';
 import 'package:hrmware/features/dashboard/domain/usecases/tips_usecase.dart';
-import 'package:hrmware/features/dashboard/presentation/bloc/dashboard_bloc.dart';
+import 'package:hrmware/features/dashboard/presentation/blocs/dashboard/dashboard_bloc.dart';
+import 'package:hrmware/features/dashboard/presentation/blocs/notification/notification_bloc.dart';
+import 'package:hrmware/features/dashboard/presentation/blocs/notification_count/notification_count_bloc.dart';
 import 'package:hrmware/features/organization/data/datasources/organization_remote_datasource.dart';
 import 'package:hrmware/features/organization/data/repositories/organization_repository_impl.dart';
 import 'package:hrmware/features/organization/domain/repositories/organization_repository.dart';
 import 'package:hrmware/features/organization/domain/usecases/holiday_list_usecase.dart';
 import 'package:hrmware/features/organization/domain/usecases/terms_condition_usecase.dart';
-import 'package:hrmware/features/organization/presentation/bloc/organization_bloc.dart';
+import 'package:hrmware/features/organization/presentation/blocs/holiday/holiday_bloc.dart';
+import 'package:hrmware/features/organization/presentation/blocs/terms_conditions/terms_conditions_bloc.dart';
 import 'package:hrmware/features/root/bloc/root_bloc.dart';
 
 final sl = GetIt.instance;
@@ -82,14 +87,24 @@ void initDependencies() {
   sl.registerLazySingleton(() => NewsUseCase(sl()));
   sl.registerLazySingleton(() => TipsUseCase(sl()));
   sl.registerLazySingleton(() => HolidayListUseCase(sl()));
+  sl.registerLazySingleton(() => NotificationsUseCase(sl()));
+  sl.registerLazySingleton(() => NotificationCountUseCase(sl()));
 
   // BLoC
   sl.registerFactory(
       () => AuthBloc(loginUseCase: sl(), forgotPasswordUseCase: sl()));
-  sl.registerFactory(() => OrganizationBloc(sl(), sl()));
+  sl.registerFactory(() => HolidayBloc(sl()));
+  sl.registerFactory(() => TermsConditionsBloc(sl()));
   sl.registerFactory(() =>
       AttendanceBloc(attendanceDetailsUseCase: sl(), punchInoutUseCase: sl()));
-  sl.registerFactory(() => DashboardBloc(newsUseCase: sl(), tipsUseCase: sl()));
+  sl.registerFactory(() => DashboardBloc(
+        newsUseCase: sl(),
+        tipsUseCase: sl(),
+        notificationCountUseCase: sl(),
+        notificationsUseCase: sl(),
+      ));
+  sl.registerFactory(() => NotificationCountBloc(sl()));
+  sl.registerFactory(() => NotificationBloc(sl()));
 }
 
 class MyApp extends StatelessWidget {
@@ -108,11 +123,20 @@ class MyApp extends StatelessWidget {
         BlocProvider<AttendanceBloc>(
           create: (BuildContext context) => sl<AttendanceBloc>(),
         ),
-        BlocProvider<OrganizationBloc>(
-          create: (BuildContext context) => sl<OrganizationBloc>(),
+        BlocProvider<HolidayBloc>(
+          create: (BuildContext context) => sl<HolidayBloc>(),
+        ),
+        BlocProvider<TermsConditionsBloc>(
+          create: (BuildContext context) => sl<TermsConditionsBloc>(),
         ),
         BlocProvider<DashboardBloc>(
           create: (BuildContext context) => sl<DashboardBloc>(),
+        ),
+        BlocProvider<NotificationCountBloc>(
+          create: (BuildContext context) => sl<NotificationCountBloc>(),
+        ),
+        BlocProvider<NotificationBloc>(
+          create: (BuildContext context) => sl<NotificationBloc>(),
         ),
       ],
       child: MaterialApp.router(

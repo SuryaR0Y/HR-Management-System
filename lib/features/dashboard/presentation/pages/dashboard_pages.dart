@@ -4,7 +4,8 @@ import 'package:gap/gap.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
 import 'package:hrmware/core/constants/string_constants.dart';
 import 'package:hrmware/core/utils/extensions.dart';
-import 'package:hrmware/features/dashboard/presentation/bloc/dashboard_bloc.dart';
+import 'package:hrmware/features/dashboard/presentation/blocs/dashboard/dashboard_bloc.dart';
+import 'package:hrmware/features/dashboard/presentation/blocs/notification_count/notification_count_bloc.dart';
 import 'package:hrmware/features/dashboard/presentation/widgets/list_widget.dart';
 import 'package:hrmware/features/dashboard/presentation/widgets/app_bar_action_widget.dart';
 import 'package:hrmware/widget/custom_circular_avatar.dart';
@@ -26,6 +27,7 @@ class _DashboardPageState extends State<DashboardPage> {
 
   void _initialCall() {
     context.read<DashboardBloc>().add(DashboardLoadEvent());
+    context.read<NotificationCountBloc>().add(NotificationCountLoadEvent());
   }
 
   AppBar dashboardAppBar() => AppBar(

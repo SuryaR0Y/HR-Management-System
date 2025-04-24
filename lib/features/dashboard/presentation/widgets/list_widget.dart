@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
 import 'package:hrmware/core/constants/string_constants.dart';
 import 'package:hrmware/core/utils/extensions.dart';
-import 'package:hrmware/features/dashboard/presentation/bloc/dashboard_bloc.dart';
+import 'package:hrmware/features/dashboard/presentation/blocs/dashboard/dashboard_bloc.dart';
 import 'package:hrmware/widget/container_title.dart';
 import 'package:hrmware/widget/custom_list_tile.dart';
 import 'package:hrmware/widget/date_box_widget.dart';

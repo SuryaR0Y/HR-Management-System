@@ -1,8 +1,11 @@
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:hrmware/features/dashboard/domain/entities/news.dart';
+import 'package:hrmware/features/dashboard/domain/entities/notifications.dart';
 import 'package:hrmware/features/dashboard/domain/entities/tips.dart';
 import 'package:hrmware/features/dashboard/domain/usecases/news_usecase.dart';
+import 'package:hrmware/features/dashboard/domain/usecases/notification_count_usecase.dart';
+import 'package:hrmware/features/dashboard/domain/usecases/notifications_usecase.dart';
 import 'package:hrmware/features/dashboard/domain/usecases/tips_usecase.dart';
 import 'package:meta/meta.dart';
 
@@ -12,9 +15,15 @@ part 'dashboard_state.dart';
 class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
   final NewsUseCase newsUseCase;
   final TipsUseCase tipsUseCase;
+  final NotificationCountUseCase notificationCountUseCase;
+  final NotificationsUseCase notificationsUseCase;
 
-  DashboardBloc({required this.newsUseCase, required this.tipsUseCase})
-      : super(DashboardInitial()) {
+  DashboardBloc({
+    required this.newsUseCase,
+    required this.tipsUseCase,
+    required this.notificationCountUseCase,
+    required this.notificationsUseCase,
+  }) : super(DashboardInitial()) {
     on<DashboardLoadEvent>(_onDashboardLoadEvent);
   }
 

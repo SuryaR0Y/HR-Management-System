@@ -4,7 +4,7 @@ import 'package:hrmware/core/constants/app_constants.dart';
 import 'package:hrmware/core/constants/string_constants.dart';
 import 'package:hrmware/core/utils/helper.dart';
 import 'package:hrmware/features/organization/domain/entities/policy.dart';
-import 'package:hrmware/features/organization/presentation/bloc/organization_bloc.dart';
+import 'package:hrmware/features/organization/presentation/blocs/terms_conditions/terms_conditions_bloc.dart';
 import 'package:hrmware/widget/data_card.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 
@@ -16,34 +16,62 @@ class TermsConditions extends StatefulWidget {
 }
 
 class _TermsConditionsState extends State<TermsConditions> {
-  late final OrganizationBloc _bloc;
+  final PagingController<int, Policy> _pagingController =
+      PagingController(firstPageKey: 1);
+  late final TermsConditionsBloc _bloc;
+
   @override
   void initState() {
-    _bloc = context.read<OrganizationBloc>();
+    _bloc = context.read<TermsConditionsBloc>();
+    _pagingController.addPageRequestListener((pageKey) {
+      _bloc.add(FetchTermsConditionsEvent(pageKey: pageKey));
+    });
     super.initState();
   }
 
   @override
+  void dispose() {
+    _pagingController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return BlocBuilder<OrganizationBloc, OrganizationState>(
+    return BlocConsumer<TermsConditionsBloc, TermsConditionsState>(
       bloc: _bloc,
+      listener: (context, state) {
+        if (state is TermsConditionsLoaded) {
+          final isLastPage = state.isLastPage;
+          if (isLastPage) {
+            _pagingController.appendLastPage(state.items);
+          } else {
+            final nextPageKey = (_pagingController.nextPageKey ?? 1) + 1;
+            _pagingController.appendPage(state.items, nextPageKey);
+          }
+        } else if (state is TermsConditionsError) {
+          _pagingController.error = state.message;
+        }
+      },
       builder: (context, state) {
-        return PagedListView<int, Policy>(
-          state: state.policyState,
-          fetchNextPage: _bloc.fetchNextPage,
-          builderDelegate: PagedChildBuilderDelegate(
-            invisibleItemsThreshold: 5,
-            itemBuilder: (context, item, index) => Padding(
-              padding: const EdgeInsets.symmetric(
-                  horizontal: AppConstants.spacing15,
-                  vertical: AppConstants.spacing5),
-              child: DataCard(
-                cardTitle: item.name,
-                description: item.policyDescription!,
-                statusBadge: item.status == 1
-                    ? StringConstants.active
-                    : StringConstants.inactive,
-                extra: Helper.getFormattedDate(item.updatedAt ?? ''),
+        return RefreshIndicator(
+          onRefresh: () async {
+            _pagingController.refresh();
+          },
+          child: PagedListView<int, Policy>(
+            pagingController: _pagingController,
+            builderDelegate: PagedChildBuilderDelegate(
+              itemBuilder: (context, item, index) => Padding(
+                padding: const EdgeInsets.symmetric(
+                    horizontal: AppConstants.spacing15,
+                    vertical: AppConstants.spacing5),
+                child: DataCard(
+                  cardTitle: item.name,
+                  description: item.policyDescription!,
+                  statusBadge: item.status == 1
+                      ? StringConstants.active
+                      : StringConstants.inactive,
+                  extra: Helper.getFormattedDate(item.updatedAt ?? ''),
+                ),
               ),
             ),
           ),
