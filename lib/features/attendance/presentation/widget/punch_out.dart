@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:gap/gap.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
+import 'package:hrmware/core/constants/dummy.dart';
 import 'package:hrmware/core/constants/string_constants.dart';
 import 'package:hrmware/core/utils/extensions.dart';
 import 'package:hrmware/core/utils/helper.dart';
@@ -9,6 +11,7 @@ import 'package:hrmware/features/attendance/presentation/bloc/attendance_bloc.da
 import 'package:hrmware/features/attendance/presentation/widget/add_tasks.dart';
 import 'package:hrmware/widget/custom_button.dart';
 import 'package:hrmware/widget/custom_text_field.dart';
+import 'package:hrmware/widget/data_card.dart';
 
 class PunchOut extends StatefulWidget {
   const PunchOut({super.key});
@@ -51,83 +54,104 @@ class _PunchOutState extends State<PunchOut> {
         if (state is PunchInOutSuccess) {
           context.showSnackBar(state.message);
         }
-      },
-      builder: (context, state) {
         if (state is AttendanceDetails) {
           _commentsEditingController.text =
               state.attendance.attendance!.outComment!;
-          return SingleChildScrollView(
-            child: Padding(
-              padding: const EdgeInsets.all(AppConstants.spacing15),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const Gap(AppConstants.spacing15),
-                  CustomTextField(
-                    textEditingController: _dateEditingController,
-                    label: StringConstants.date,
-                    isRequired: true,
-                    isEnabled: false,
-                  ),
-                  const Gap(AppConstants.spacing15),
-                  CustomTextField(
-                    textEditingController: _timeEditingController,
-                    label: StringConstants.time,
-                    isRequired: true,
-                    isEnabled: false,
-                  ),
-                  // const Gap(AppConstants.spacing15),
-                  // Align(
-                  //   alignment: Alignment.centerRight,
-                  //   child: CustomButton(
-                  //     title: StringConstants.addTask,
-                  //     onPressed: () => _showBottomBar(context),
-                  //   ),
-                  // ),
-                  // const Gap(AppConstants.spacing15),
-                  // AnimatedTabBar(
-                  //     colors: Helper.generateTaskColor(
-                  //         Dummy.tasks, context.colorScheme.secondary),
-                  //     children: [
-                  //       ...Dummy.tasks.map(
-                  //         (item) => DataCard(
-                  //           color: context.colorScheme.surfaceContainerLowest,
-                  //           statusBadgeColor: Helper.statusBackgroundColor(
-                  //               item['taskStatus']),
-                  //           cardTitle: item['projectTitle'],
-                  //           description: item['projectDescription'],
-                  //           statusBadge: item['taskStatus'],
-                  //           action: Icon(
-                  //             Icons.edit_outlined,
-                  //             color: context.colorScheme.secondary,
-                  //             size: AppConstants.size16,
-                  //           ),
-                  //         ),
-                  //       )
-                  //     ]),
-                  const Gap(AppConstants.spacing15),
-                  CustomTextField(
-                    textEditingController: _commentsEditingController,
-                    label: StringConstants.comments,
-                    maxLines: 5,
-                    isEnabled: state.attendance.attendance!.punchOutStatus,
-                  ),
-                  const Gap(AppConstants.spacing15),
-                  CustomButton(
-                    title: StringConstants.submit,
-                    isLoading: state is AttendanceLoading,
-                    isDisabled: state.attendance.attendance!.punchOutStatus,
-                    onPressed: _punchOut,
-                  ),
-                  const Gap(AppConstants.spacing40),
-                ],
-              ),
-            ),
-          );
-        } else {
-          return Container();
         }
+      },
+      builder: (context, state) {
+        return SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.all(AppConstants.spacing10),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const Gap(AppConstants.spacing15),
+                CustomTextField(
+                  textEditingController: _dateEditingController,
+                  label: StringConstants.date,
+                  isRequired: true,
+                  isEnabled: false,
+                ),
+                const Gap(AppConstants.spacing15),
+                CustomTextField(
+                  textEditingController: _timeEditingController,
+                  label: StringConstants.time,
+                  isRequired: true,
+                  isEnabled: false,
+                ),
+                const Gap(AppConstants.spacing15),
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: CustomButton(
+                    titleSize: AppConstants.fontSize12,
+                    width: context.width * .30,
+                    title: StringConstants.addTask,
+                    onPressed: () => _showBottomBar(context),
+                  ),
+                ),
+                const Gap(AppConstants.spacing15),
+                SingleChildScrollView(
+                  child: Column(
+                    children: [
+                      ...Dummy.tasks.map(
+                        (item) => Padding(
+                          padding: const EdgeInsets.symmetric(
+                              vertical: AppConstants.spacing5),
+                          child: Slidable(
+                            endActionPane: ActionPane(
+                                motion: const ScrollMotion(),
+                                children: [
+                                  SlidableAction(
+                                    onPressed: (context) => print(""),
+                                    backgroundColor: Color(0xFFFE4A49),
+                                    foregroundColor: Colors.white,
+                                    icon: Icons.delete,
+                                    label: 'Delete',
+                                  )
+                                ]),
+                            child: DataCard(
+                              color: context.colorScheme.primary,
+                              radius: 0,
+                              statusBadgeColor: Helper.statusBackgroundColor(
+                                  item['taskStatus']),
+                              cardTitle:
+                                  "${item['projectTitle']} (${item['assignedBy']})",
+                              description: item['projectDescription'],
+                              statusBadge: item['taskStatus'],
+                              extra: item['hoursTaken'],
+                              action: Icon(
+                                Icons.edit_outlined,
+                                color: context.colorScheme.onPrimary,
+                                size: AppConstants.size16,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const Gap(AppConstants.spacing15),
+                CustomTextField(
+                  textEditingController: _commentsEditingController,
+                  label: StringConstants.comments,
+                  maxLines: 5,
+                  isEnabled: true,
+                ),
+                const Gap(AppConstants.spacing15),
+                CustomButton(
+                  title: StringConstants.submit,
+                  isLoading: state is AttendanceLoading,
+                  isDisabled: true,
+                  onPressed: _punchOut,
+                ),
+                const Gap(AppConstants.spacing40),
+              ],
+            ),
+          ),
+        );
       },
     );
   }

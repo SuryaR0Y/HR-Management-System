@@ -5,8 +5,8 @@ import 'package:hrmware/core/constants/app_constants.dart';
 import 'package:hrmware/core/constants/string_constants.dart';
 import 'package:hrmware/core/utils/extensions.dart';
 import 'package:hrmware/core/utils/helper.dart';
-import 'package:hrmware/features/attendance/domain/entities/user_attendance.dart';
 import 'package:hrmware/features/attendance/presentation/bloc/attendance_bloc.dart';
+import 'package:hrmware/widget/custom_button.dart';
 import 'package:hrmware/widget/custom_text_field.dart';
 import 'package:hrmware/widget/loader.dart';
 
@@ -22,28 +22,37 @@ class _PunchInState extends State<PunchIn> {
   final _timeController = TextEditingController();
   final _commentsController = TextEditingController();
   final FocusNode _commentsFocusNode = FocusNode();
+  bool punchInStatus = false;
 
   @override
   void initState() {
-    _dateController.text = Helper.getFormattedDate(DateTime.now().toString());
-    _timeController.text = Helper.currentTime;
-
+    final currentState = context.read<AttendanceBloc>().state;
+    if (currentState is AttendanceDetails) {
+      _updateControllers(currentState);
+    }
     super.initState();
   }
 
   @override
   void dispose() {
-    _dateController.dispose();
-    _timeController.dispose();
-    _commentsController.dispose();
     _commentsFocusNode.dispose();
     super.dispose();
   }
 
+  void _updateControllers(AttendanceDetails state) {
+    final timings = state.attendance.timings;
+    final attendance = state.attendance.attendance;
+
+    _dateController.text = timings.date ?? Helper.currentDate;
+    _timeController.text = timings.inTime ?? Helper.currentTime;
+    _commentsController.text = attendance.inComment ?? '';
+    punchInStatus = attendance.punchInStatus ?? false;
+  }
+
   void _punchIn() {
-    context.read<AttendanceBloc>().add(
-          PunchInOutEvent(_commentsController.text, ''),
-        );
+    context
+        .read<AttendanceBloc>()
+        .add(PunchInOutEvent(_commentsController.text, ''));
   }
 
   @override
@@ -56,57 +65,48 @@ class _PunchInState extends State<PunchIn> {
         if (state is PunchInOutSuccess) {
           context.showSnackBar(state.message);
         }
-
-        if (state is AttendanceDetails) {
-          final Timings timings = state.attendance.timings!;
-          final Attendance attendance = state.attendance.attendance!;
-
-          _dateController.text = timings.date ?? '';
-          _timeController.text = timings.inTime ?? '';
-          _commentsController.text = attendance.inComment ?? '';
-        }
       },
       builder: (context, state) {
         if (state is AttendanceInitialLoading) {
           return const Loader();
+        } else {
+          return Padding(
+            padding: const EdgeInsets.all(AppConstants.spacing15),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Gap(AppConstants.spacing15),
+                CustomTextField(
+                  textEditingController: _dateController,
+                  label: StringConstants.date,
+                  isRequired: true,
+                  isEnabled: false,
+                ),
+                const Gap(AppConstants.spacing15),
+                CustomTextField(
+                  textEditingController: _timeController,
+                  label: StringConstants.time,
+                  isRequired: true,
+                  isEnabled: false,
+                ),
+                const Gap(AppConstants.spacing15),
+                CustomTextField(
+                  textEditingController: _commentsController,
+                  label: StringConstants.comments,
+                  maxLines: 5,
+                  isEnabled: punchInStatus,
+                ),
+                const Gap(AppConstants.spacing15),
+                CustomButton(
+                  isDisabled: punchInStatus,
+                  isLoading: state is AttendanceLoading,
+                  title: StringConstants.submit,
+                  onPressed: _punchIn,
+                )
+              ],
+            ),
+          );
         }
-
-        return Padding(
-          padding: const EdgeInsets.all(AppConstants.spacing15),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Gap(AppConstants.spacing15),
-              CustomTextField(
-                textEditingController: _dateController,
-                label: StringConstants.date,
-                isRequired: true,
-                isEnabled: false,
-              ),
-              const Gap(AppConstants.spacing15),
-              CustomTextField(
-                textEditingController: _timeController,
-                label: StringConstants.time,
-                isRequired: true,
-                isEnabled: false,
-              ),
-              const Gap(AppConstants.spacing15),
-              // CustomTextField(
-              //   textEditingController: _commentsController,
-              //   label: StringConstants.comments,
-              //   maxLines: 5,
-              //   isEnabled: attendance.punchInStatus,
-              // ),
-              // const Gap(AppConstants.spacing15),
-              // CustomButton(
-              //   isDisabled: attendance.punchInStatus,
-              //   isLoading: state is AttendanceLoading,
-              //   title: StringConstants.submit,
-              //   onPressed: _punchIn,
-              // )
-            ],
-          ),
-        );
       },
     );
   }

@@ -10,5 +10,7 @@ extension BuildExtensions on BuildContext {
 
   //SnackBar Extension
   void showSnackBar(String text) =>
-      ScaffoldMessenger.of(this).showSnackBar(SnackBar(content: Text(text)));
+      ScaffoldMessenger.of(this).showSnackBar(SnackBar(
+        content: Text(text),
+      ));
 }

@@ -6,16 +6,16 @@ import 'package:hrmware/core/utils/extensions.dart';
 import 'custom_badges.dart';
 
 class DataCard extends StatelessWidget {
-  const DataCard({
-    super.key,
-    required this.cardTitle,
-    required this.description,
-    required this.statusBadge,
-    this.color,
-    this.statusBadgeColor,
-    this.action,
-    this.extra = '',
-  });
+  const DataCard(
+      {super.key,
+      required this.cardTitle,
+      required this.description,
+      required this.statusBadge,
+      this.color,
+      this.statusBadgeColor,
+      this.action,
+      this.extra = '',
+      this.radius = AppConstants.radius8});
 
   final String cardTitle;
   final String description;
@@ -24,13 +24,14 @@ class DataCard extends StatelessWidget {
   final Color? statusBadgeColor;
   final Widget? action;
   final String extra;
+  final double radius;
 
   @override
   Widget build(BuildContext context) {
     return Container(
         padding: const EdgeInsets.all(AppConstants.spacing10),
         decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(AppConstants.radius8),
+            borderRadius: BorderRadius.circular(radius),
             color: color ?? context.colorScheme.primaryContainer),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

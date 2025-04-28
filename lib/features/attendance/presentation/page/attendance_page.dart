@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hrmware/core/utils/extensions.dart';
 import 'package:hrmware/features/attendance/presentation/bloc/attendance_bloc.dart';
 import 'package:hrmware/features/attendance/presentation/widget/punch_in.dart';
 import 'package:hrmware/features/attendance/presentation/widget/punch_out.dart';
-import 'package:hrmware/features/dashboard/presentation/widgets/app_bar_action_widget.dart';
 
 class AttendancePage extends StatefulWidget {
   const AttendancePage({super.key});
@@ -42,7 +42,10 @@ class _AttendancePageState extends State<AttendancePage>
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        actions: const [AppBarActionWidget()],
+        title: Text("Attendance",
+            style: context.textTheme.titleMedium!
+                .copyWith(color: context.colorScheme.onPrimary)),
+        centerTitle: true,
         bottom: TabBar(controller: _tabController, tabs: myTabs),
       ),
       body: SafeArea(

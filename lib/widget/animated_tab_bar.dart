@@ -29,7 +29,7 @@ class _AnimatedTabBarState extends State<AnimatedTabBar>
     final int childrenLen = widget.children?.length ?? 0;
     return TabContainer(
       controller: _tabController,
-      tabEdge: TabEdge.left,
+      tabEdge: TabEdge.bottom,
       tabMaxLength: double.infinity,
       borderRadius: BorderRadius.circular(AppConstants.radius10),
       tabBorderRadius: BorderRadius.circular(AppConstants.radius10),

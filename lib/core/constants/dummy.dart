@@ -209,6 +209,30 @@ class Dummy {
       'assignedBy': 'Charlie Davis',
       'hoursTaken': '2 h 30 mins',
     },
+    {
+      'projectTitle': 'Recipe Finder',
+      'projectDescription':
+          'Create an app to find recipes based on ingredients',
+      'taskStatus': 'Started working',
+      'assignedBy': 'Charlie Davis',
+      'hoursTaken': '2 h 30 mins',
+    },
+    {
+      'projectTitle': 'Recipe Finder',
+      'projectDescription':
+          'Create an app to find recipes based on ingredients',
+      'taskStatus': 'Started working',
+      'assignedBy': 'Charlie Davis',
+      'hoursTaken': '2 h 30 mins',
+    },
+    {
+      'projectTitle': 'Recipe Finder',
+      'projectDescription':
+          'Create an app to find recipes based on ingredients',
+      'taskStatus': 'Started working',
+      'assignedBy': 'Charlie Davis',
+      'hoursTaken': '2 h 30 mins',
+    },
   ];
 
   static List<Map<String, dynamic>> employees = [

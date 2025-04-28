@@ -40,11 +40,13 @@ class CustomButton extends StatelessWidget {
                   ? LoadingAnimationWidget.inkDrop(
                       color: context.colorScheme.onPrimary,
                       size: AppConstants.size24)
-                  : Text(title,
-                      style: context.textTheme.bodyLarge?.copyWith(
-                        color: context.colorScheme.onPrimary,
-                        fontSize: titleSize,
-                      )),
+                  : Flexible(
+                      child: Text(title,
+                          style: context.textTheme.bodyLarge?.copyWith(
+                            color: context.colorScheme.onPrimary,
+                            fontSize: titleSize,
+                          )),
+                    ),
             ],
           )),
     );

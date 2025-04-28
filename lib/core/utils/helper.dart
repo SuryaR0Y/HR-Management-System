@@ -77,4 +77,7 @@ class Helper {
           ),
         ),
       );
+
+  // Date Format Example : 28-04-2025
+  static String get currentDate => getFormattedDate(DateTime.now().toString());
 }
