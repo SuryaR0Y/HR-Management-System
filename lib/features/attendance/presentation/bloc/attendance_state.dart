@@ -22,7 +22,9 @@ class PunchInOutSuccess extends AttendanceState {
   const PunchInOutSuccess(this.message);
 }
 
+class PunchInOutProgress extends AttendanceState {}
+
 class AttendanceDetails extends AttendanceState {
   final UserAttendance attendance;
-  const AttendanceDetails(this.attendance);
+  const AttendanceDetails({required this.attendance});
 }

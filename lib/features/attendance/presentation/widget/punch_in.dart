@@ -26,10 +26,8 @@ class _PunchInState extends State<PunchIn> {
 
   @override
   void initState() {
-    final currentState = context.read<AttendanceBloc>().state;
-    if (currentState is AttendanceDetails) {
-      _updateControllers(currentState);
-    }
+    //Getting user attendance details like tasks, punch in and punch out details etc..
+    context.read<AttendanceBloc>().add(GetAttendanceDetailsEvent());
     super.initState();
   }
 
@@ -37,16 +35,6 @@ class _PunchInState extends State<PunchIn> {
   void dispose() {
     _commentsFocusNode.dispose();
     super.dispose();
-  }
-
-  void _updateControllers(AttendanceDetails state) {
-    final timings = state.attendance.timings;
-    final attendance = state.attendance.attendance;
-
-    _dateController.text = timings.date ?? Helper.currentDate;
-    _timeController.text = timings.inTime ?? Helper.currentTime;
-    _commentsController.text = attendance.inComment ?? '';
-    punchInStatus = attendance.punchInStatus ?? false;
   }
 
   void _punchIn() {
@@ -59,17 +47,24 @@ class _PunchInState extends State<PunchIn> {
   Widget build(BuildContext context) {
     return BlocConsumer<AttendanceBloc, AttendanceState>(
       listener: (context, state) {
-        if (state is AttendanceError) {
-          context.showSnackBar(state.message);
-        }
         if (state is PunchInOutSuccess) {
           context.showSnackBar(state.message);
         }
       },
       builder: (context, state) {
-        if (state is AttendanceInitialLoading) {
-          return const Loader();
-        } else {
+        if (state is AttendanceError) {
+          return Center(child: Text(state.message));
+        } else if (state is AttendanceDetails || state is PunchInOutProgress) {
+          if (state is AttendanceDetails) {
+            final timings = state.attendance.timings;
+            final attendance = state.attendance.attendance;
+
+            _dateController.text = timings.date ?? Helper.currentDate;
+            _timeController.text = timings.inTime ?? Helper.currentTime;
+            _commentsController.text = attendance.inComment ?? '';
+            punchInStatus = attendance.punchInStatus ?? false;
+          }
+
           return Padding(
             padding: const EdgeInsets.all(AppConstants.spacing15),
             child: Column(
@@ -99,13 +94,15 @@ class _PunchInState extends State<PunchIn> {
                 const Gap(AppConstants.spacing15),
                 CustomButton(
                   isDisabled: punchInStatus,
-                  isLoading: state is AttendanceLoading,
+                  isLoading: state is PunchInOutProgress,
                   title: StringConstants.submit,
                   onPressed: _punchIn,
-                )
+                ),
               ],
             ),
           );
+        } else {
+          return const Loader();
         }
       },
     );

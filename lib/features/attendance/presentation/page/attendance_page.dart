@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hrmware/core/utils/extensions.dart';
-import 'package:hrmware/features/attendance/presentation/bloc/attendance_bloc.dart';
 import 'package:hrmware/features/attendance/presentation/widget/punch_in.dart';
 import 'package:hrmware/features/attendance/presentation/widget/punch_out.dart';
 
@@ -27,8 +25,6 @@ class _AttendancePageState extends State<AttendancePage>
     _tabController.addListener(() {
       FocusScope.of(context).unfocus();
     });
-    //Getting user attendance details like tasks, punch in and punch out details etc..
-    context.read<AttendanceBloc>().add(GetAttendanceDetailsEvent());
     super.initState();
   }
 

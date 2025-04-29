@@ -55,8 +55,8 @@ class _PunchOutState extends State<PunchOut> {
           context.showSnackBar(state.message);
         }
         if (state is AttendanceDetails) {
-          _commentsEditingController.text =
-              state.attendance.attendance!.outComment!;
+          // _commentsEditingController.text =
+          //     state.attendance?.attendance.outComment!;
         }
       },
       builder: (context, state) {

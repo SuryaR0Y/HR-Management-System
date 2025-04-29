@@ -14,3 +14,7 @@ class ServerFailure extends Failure {
 class InvalidInputFailure extends Failure {
   const InvalidInputFailure(super.message);
 }
+
+class PermissionFailure extends Failure {
+  const PermissionFailure(super.message);
+}
