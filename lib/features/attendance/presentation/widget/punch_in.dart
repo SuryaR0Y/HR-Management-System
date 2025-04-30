@@ -40,7 +40,7 @@ class _PunchInState extends State<PunchIn> {
   void _punchIn() {
     context
         .read<AttendanceBloc>()
-        .add(PunchInOutEvent(_commentsController.text, ''));
+        .add(PunchInOutEvent(_commentsController.text, true));
   }
 
   @override
@@ -54,16 +54,14 @@ class _PunchInState extends State<PunchIn> {
       builder: (context, state) {
         if (state is AttendanceError) {
           return Center(child: Text(state.message));
-        } else if (state is AttendanceDetails || state is PunchInOutProgress) {
-          if (state is AttendanceDetails) {
-            final timings = state.attendance.timings;
-            final attendance = state.attendance.attendance;
+        } else if (state is AttendanceDetails) {
+          final timings = state.attendance.timings;
+          final attendance = state.attendance.attendance;
 
-            _dateController.text = timings.date ?? Helper.currentDate;
-            _timeController.text = timings.inTime ?? Helper.currentTime;
-            _commentsController.text = attendance.inComment ?? '';
-            punchInStatus = attendance.punchInStatus ?? false;
-          }
+          _dateController.text = timings.date ?? Helper.currentDate;
+          _timeController.text = timings.inTime ?? Helper.currentTime;
+          _commentsController.text = attendance.inComment ?? '';
+          punchInStatus = attendance.punchInStatus ?? false;
 
           return Padding(
             padding: const EdgeInsets.all(AppConstants.spacing15),
@@ -75,26 +73,28 @@ class _PunchInState extends State<PunchIn> {
                   textEditingController: _dateController,
                   label: StringConstants.date,
                   isRequired: true,
-                  isEnabled: false,
+                  showDisableColor: true,
+                  enabled: false,
                 ),
                 const Gap(AppConstants.spacing15),
                 CustomTextField(
                   textEditingController: _timeController,
                   label: StringConstants.time,
                   isRequired: true,
-                  isEnabled: false,
+                  showDisableColor: true,
+                  enabled: false,
                 ),
                 const Gap(AppConstants.spacing15),
                 CustomTextField(
                   textEditingController: _commentsController,
                   label: StringConstants.comments,
                   maxLines: 5,
-                  isEnabled: punchInStatus,
+                  showDisableColor: punchInStatus,
+                  enabled: !punchInStatus,
                 ),
                 const Gap(AppConstants.spacing15),
                 CustomButton(
                   isDisabled: punchInStatus,
-                  isLoading: state is PunchInOutProgress,
                   title: StringConstants.submit,
                   onPressed: _punchIn,
                 ),

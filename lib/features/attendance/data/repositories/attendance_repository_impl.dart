@@ -1,7 +1,7 @@
 import 'package:dartz/dartz.dart';
 import 'package:hrmware/core/error/failures.dart';
-import 'package:hrmware/core/success/success.dart';
 import 'package:hrmware/features/attendance/data/datasources/attendance_remote_datasource.dart';
+import 'package:hrmware/features/attendance/data/models/eod_task_model.dart';
 import 'package:hrmware/features/attendance/domain/entities/user_attendance.dart';
 import 'package:hrmware/features/attendance/domain/repositories/attendance_repository.dart';
 
@@ -10,12 +10,11 @@ class AttendanceRepositoryImpl implements AttendanceRepository {
   AttendanceRepositoryImpl(this._attendanceRemoteDatasource);
 
   @override
-  Future<Either<Failure, SuccessMessage>> punchInOut(
-      String inComment, String outComment) async {
+  Future<Either<Failure, void>> punchInOut(
+      String comment, bool isPunchIn) async {
     try {
-      final result =
-          await _attendanceRemoteDatasource.punchInOut(inComment, outComment);
-      return Right(result);
+      await _attendanceRemoteDatasource.punchInOut(comment, isPunchIn);
+      return const Right(null);
     } catch (err) {
       return Left(ServerFailure(err.toString()));
     }
@@ -26,6 +25,26 @@ class AttendanceRepositoryImpl implements AttendanceRepository {
     try {
       final result = await _attendanceRemoteDatasource.getAttendanceDetails();
       return Right(result);
+    } catch (err) {
+      return Left(ServerFailure(err.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, Map<String, dynamic>>> getAllUsers() async {
+    try {
+      final result = await _attendanceRemoteDatasource.getAllUsers();
+      return Right(result);
+    } catch (err) {
+      return Left(ServerFailure(err.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> saveEodTask(EodTaskModel task) async {
+    try {
+      await _attendanceRemoteDatasource.saveEodTask(task);
+      return const Right(null);
     } catch (err) {
       return Left(ServerFailure(err.toString()));
     }

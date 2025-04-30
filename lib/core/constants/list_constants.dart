@@ -26,4 +26,10 @@ class ListConstants {
     "Help",
     "Change Password",
   ];
+
+  static List<Map<String, dynamic>> status = [
+    {'id': 0, 'type': 'Started Working'},
+    {'id': 1, 'type': 'In Progress'},
+    {'id': 2, 'type': 'Completed'},
+  ];
 }

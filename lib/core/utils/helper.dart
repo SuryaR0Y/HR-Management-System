@@ -80,4 +80,13 @@ class Helper {
 
   // Date Format Example : 28-04-2025
   static String get currentDate => getFormattedDate(DateTime.now().toString());
+
+  static String convertTo24HourFormat(String time12Hour) {
+    final timeFormat = DateFormat('h:mm a');
+    final dateTime = timeFormat.parse(time12Hour);
+
+    // Format to HH:mm:ss
+    final hourFormat = DateFormat('HH:mm:ss');
+    return hourFormat.format(dateTime);
+  }
 }

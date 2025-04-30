@@ -27,9 +27,9 @@ class _CustomTimePickerState extends State<CustomTimePicker> {
           data: ThemeData(
               colorScheme: ColorScheme.light(
                   primary: colorScheme.primary,
-                  onPrimary: context.colorScheme.primary,
+                  onPrimary: context.colorScheme.onPrimary,
                   secondary: colorScheme.primary,
-                  onSecondary: context.colorScheme.primary),
+                  onSecondary: context.colorScheme.onPrimary),
               primaryColor: context.colorScheme.primary,
               buttonTheme: const ButtonThemeData(
                 textTheme: ButtonTextTheme.accent,
@@ -56,8 +56,7 @@ class _CustomTimePickerState extends State<CustomTimePicker> {
       child: CustomTextField(
         textEditingController: widget.textEditingController,
         label: widget.label,
-        fillColor: Colors.transparent,
-        isEnabled: false,
+        enabled: false,
       ),
     );
   }

@@ -8,25 +8,27 @@ import 'package:hrmware/widget/custom_label.dart';
 class CustomTextField extends StatefulWidget {
   final String label;
   final bool isRequired;
-  final bool isEnabled;
+  final bool showDisableColor;
   final TextEditingController textEditingController;
   final int maxLines;
   final Color? fillColor;
   final bool obscureText;
   final Widget? suffixIcon;
   final String? initialValue;
+  final bool enabled;
 
   const CustomTextField(
       {super.key,
       required this.label,
       this.isRequired = false,
-      this.isEnabled = true,
+      this.showDisableColor = false,
       required this.textEditingController,
       this.maxLines = 1,
       this.fillColor,
       this.obscureText = false,
       this.suffixIcon,
-      this.initialValue});
+      this.initialValue,
+      this.enabled = true});
 
   @override
   State<CustomTextField> createState() => _CustomTextFieldState();
@@ -61,9 +63,9 @@ class _CustomTextFieldState extends State<CustomTextField> {
             obscureText: widget.obscureText,
             style: context.textTheme.bodySmall,
             cursorColor: context.colorScheme.secondary,
+            enabled: widget.enabled,
             decoration: const InputDecoration().copyWith(
-              enabled: widget.isEnabled,
-              filled: !widget.isEnabled,
+              filled: widget.showDisableColor,
             ),
           ),
         ),

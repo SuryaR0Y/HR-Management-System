@@ -1,6 +1,5 @@
 import 'package:dartz/dartz.dart';
 import 'package:hrmware/core/error/failures.dart';
-import 'package:hrmware/core/success/success.dart';
 import 'package:hrmware/features/attendance/domain/repositories/attendance_repository.dart';
 
 class PunchInoutUseCase {
@@ -8,10 +7,7 @@ class PunchInoutUseCase {
 
   PunchInoutUseCase(this._attendanceRepository);
 
-  Future<Either<Failure, SuccessMessage>> execute(
-    String inComment,
-    String outComment,
-  ) {
-    return _attendanceRepository.punchInOut(inComment, outComment);
+  Future<Either<Failure, void>> execute(String comment, bool isPunchIn) {
+    return _attendanceRepository.punchInOut(comment, isPunchIn);
   }
 }

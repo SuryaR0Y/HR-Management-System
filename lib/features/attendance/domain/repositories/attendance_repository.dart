@@ -1,13 +1,11 @@
 import 'package:dartz/dartz.dart';
 import 'package:hrmware/core/error/failures.dart';
-import 'package:hrmware/core/success/success.dart';
+import 'package:hrmware/features/attendance/data/models/eod_task_model.dart';
 import 'package:hrmware/features/attendance/domain/entities/user_attendance.dart';
 
 abstract class AttendanceRepository {
-  Future<Either<Failure, SuccessMessage>> punchInOut(
-    String inComment,
-    String outComment,
-  );
-
+  Future<Either<Failure, void>> punchInOut(String comment, bool isPunchIn);
   Future<Either<Failure, UserAttendance>> getAttendanceDetails();
+  Future<Either<Failure, Map<String, dynamic>>> getAllUsers();
+  Future<Either<Failure, void>> saveEodTask(EodTaskModel task);
 }

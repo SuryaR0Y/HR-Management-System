@@ -4,12 +4,14 @@ import 'package:hrmware/core/endpoints/app_endpoints.dart';
 import 'package:hrmware/core/error/failures.dart';
 import 'package:hrmware/core/location/location_service.dart';
 import 'package:hrmware/core/network/dio_client.dart';
-import 'package:hrmware/core/success/success.dart';
+import 'package:hrmware/features/attendance/data/models/eod_task_model.dart';
 import 'package:hrmware/features/attendance/data/models/user_attendance_model.dart';
 
 abstract class AttendanceRemoteDatasource {
-  Future<SuccessMessage> punchInOut(String inComment, String outComment);
+  Future<void> punchInOut(String comment, bool isPunchIn);
   Future<UserAttendanceModel> getAttendanceDetails();
+  Future<Map<String, dynamic>> getAllUsers();
+  Future<void> saveEodTask(EodTaskModel task);
 }
 
 class AttendanceRemoteDatasourceImpl implements AttendanceRemoteDatasource {
@@ -18,31 +20,34 @@ class AttendanceRemoteDatasourceImpl implements AttendanceRemoteDatasource {
   AttendanceRemoteDatasourceImpl({required this.client});
 
   @override
-  Future<SuccessMessage> punchInOut(String inComment, String outComment) async {
+  Future<void> punchInOut(String comment, bool isPunchIn) async {
     final location = await LocationService.getCurrentLocation();
     if (location != null) {
-      return const SuccessMessage('Success');
+      try {
+        final response = await client.dio.post(
+          AppEndpoints.attendance,
+          data: {
+            "in_comment": isPunchIn ? comment : '',
+            "out_comment": !isPunchIn ? comment : '',
+            "in_lat": isPunchIn ? location['lat'] : '',
+            "in_long": isPunchIn ? location['long'] : '',
+            "out_lat": !isPunchIn ? location['lat'] : '',
+            "out_long": !isPunchIn ? location['long'] : '',
+            "in_location": isPunchIn ? location['address'] : '',
+            "out_location": !isPunchIn ? location['address'] : ''
+          },
+        );
+        if (response.statusCode == 200) {
+          return;
+        } else {
+          throw const ServerFailure(StringConstants.wentWrong);
+        }
+      } on DioException catch (e) {
+        throw ServerFailure(e.toString());
+      }
     } else {
-      throw const PermissionFailure(
-          'Please turn on your location to perform punch in');
+      throw const PermissionFailure(StringConstants.turnOnLocation);
     }
-    // try {
-    //   final response = await client.dio.post(
-    //     AppEndpoints.attendance,
-    //     data: {
-    //       "in_comment": inComment,
-    //       "out_comment": "",
-    //       "device_location": 'hello'
-    //     },
-    //   );
-    //   if (response.statusCode == 200) {
-    //     return SuccessMessage(response.data['message']);
-    //   } else {
-    //     throw const ServerFailure(StringConstants.wentWrong);
-    //   }
-    // } on DioException catch (e) {
-    //   throw ServerFailure(e.toString());
-    // }
   }
 
   @override
@@ -51,6 +56,35 @@ class AttendanceRemoteDatasourceImpl implements AttendanceRemoteDatasource {
       final response = await client.dio.get(AppEndpoints.getAttendance);
       if (response.statusCode == 200) {
         return UserAttendanceModel.fromJson(response.data['data']);
+      } else {
+        throw const ServerFailure(StringConstants.wentWrong);
+      }
+    } on DioException catch (e) {
+      throw ServerFailure(e.toString());
+    }
+  }
+
+  @override
+  Future<Map<String, dynamic>> getAllUsers() async {
+    try {
+      final response = await client.dio.get(AppEndpoints.getAllUser);
+      if (response.statusCode == 200) {
+        return response.data['data']['all_users'];
+      } else {
+        throw const ServerFailure(StringConstants.wentWrong);
+      }
+    } on DioException catch (e) {
+      throw ServerFailure(e.toString());
+    }
+  }
+
+  @override
+  Future<void> saveEodTask(EodTaskModel task) async {
+    try {
+      final response =
+          await client.dio.post(AppEndpoints.saveEodTask, data: task.toJson());
+      if (response.statusCode == 200) {
+        return;
       } else {
         throw const ServerFailure(StringConstants.wentWrong);
       }

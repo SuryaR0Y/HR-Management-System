@@ -12,5 +12,6 @@ extension BuildExtensions on BuildContext {
   void showSnackBar(String text) =>
       ScaffoldMessenger.of(this).showSnackBar(SnackBar(
         content: Text(text),
+        behavior: SnackBarBehavior.floating,
       ));
 }

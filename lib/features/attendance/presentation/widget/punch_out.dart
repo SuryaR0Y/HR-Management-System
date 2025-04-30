@@ -21,27 +21,36 @@ class PunchOut extends StatefulWidget {
 }
 
 class _PunchOutState extends State<PunchOut> {
-  final _dateEditingController = TextEditingController();
-  final _timeEditingController = TextEditingController();
-  final _commentsEditingController = TextEditingController();
+  final _dateController = TextEditingController();
+  final _timeController = TextEditingController();
+  final _commentsController = TextEditingController();
+  late final AttendanceBloc attendanceBloc;
+  late final bool punchOutStatus;
+  late String attendanceId;
+  late String organizationId;
+  late String employeeId;
 
   @override
   void initState() {
-    _dateEditingController.text =
-        Helper.getFormattedDate(DateTime.now().toString());
-    _timeEditingController.text = Helper.currentTime;
-    _commentsEditingController.text = '';
+    attendanceBloc = context.read<AttendanceBloc>();
+    attendanceBloc.add(GetAttendanceDetailsEvent());
+    attendanceBloc.add(GetAllUsersEvent());
+
     super.initState();
   }
 
   void _showBottomBar(BuildContext context) {
-    Helper.showBottomModal(context, const AddTasks());
+    Helper.showBottomModal(
+      context,
+      AddTasks(
+          employeeId: employeeId,
+          attendanceId: attendanceId,
+          organizationId: organizationId),
+    );
   }
 
   void _punchOut() {
-    context
-        .read<AttendanceBloc>()
-        .add(PunchInOutEvent('', _commentsEditingController.text));
+    attendanceBloc.add(PunchInOutEvent(_commentsController.text, false));
   }
 
   @override
@@ -54,9 +63,20 @@ class _PunchOutState extends State<PunchOut> {
         if (state is PunchInOutSuccess) {
           context.showSnackBar(state.message);
         }
+        if (state is AllUserError) {
+          context.showSnackBar(state.message);
+        }
         if (state is AttendanceDetails) {
-          // _commentsEditingController.text =
-          //     state.attendance?.attendance.outComment!;
+          final timings = state.attendance.timings;
+          final attendance = state.attendance.attendance;
+
+          _dateController.text = timings.date ?? Helper.currentDate;
+          _timeController.text = timings.outTime ?? Helper.currentTime;
+          _commentsController.text = attendance.inComment ?? '';
+          punchOutStatus = attendance.punchOutStatus ?? false;
+          employeeId = attendance.employeeId ?? '';
+          organizationId = attendance.organizationId ?? '';
+          attendanceId = attendance.attendanceId ?? '';
         }
       },
       builder: (context, state) {
@@ -69,17 +89,17 @@ class _PunchOutState extends State<PunchOut> {
               children: [
                 const Gap(AppConstants.spacing15),
                 CustomTextField(
-                  textEditingController: _dateEditingController,
+                  textEditingController: _dateController,
                   label: StringConstants.date,
                   isRequired: true,
-                  isEnabled: false,
+                  enabled: false,
                 ),
                 const Gap(AppConstants.spacing15),
                 CustomTextField(
-                  textEditingController: _timeEditingController,
+                  textEditingController: _timeController,
                   label: StringConstants.time,
                   isRequired: true,
-                  isEnabled: false,
+                  enabled: false,
                 ),
                 const Gap(AppConstants.spacing15),
                 Align(
@@ -88,6 +108,7 @@ class _PunchOutState extends State<PunchOut> {
                     titleSize: AppConstants.fontSize12,
                     width: context.width * .30,
                     title: StringConstants.addTask,
+                    isLoading: state is AllUserLoading,
                     onPressed: () => _showBottomBar(context),
                   ),
                 ),
@@ -121,11 +142,6 @@ class _PunchOutState extends State<PunchOut> {
                               description: item['projectDescription'],
                               statusBadge: item['taskStatus'],
                               extra: item['hoursTaken'],
-                              action: Icon(
-                                Icons.edit_outlined,
-                                color: context.colorScheme.onPrimary,
-                                size: AppConstants.size16,
-                              ),
                             ),
                           ),
                         ),
@@ -135,15 +151,14 @@ class _PunchOutState extends State<PunchOut> {
                 ),
                 const Gap(AppConstants.spacing15),
                 CustomTextField(
-                  textEditingController: _commentsEditingController,
+                  textEditingController: _commentsController,
                   label: StringConstants.comments,
                   maxLines: 5,
-                  isEnabled: true,
+                  enabled: true,
                 ),
                 const Gap(AppConstants.spacing15),
                 CustomButton(
                   title: StringConstants.submit,
-                  isLoading: state is AttendanceLoading,
                   isDisabled: true,
                   onPressed: _punchOut,
                 ),

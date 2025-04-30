@@ -9,8 +9,10 @@ import 'package:hrmware/core/token_manager/token_manager.dart';
 import 'package:hrmware/features/attendance/data/datasources/attendance_remote_datasource.dart';
 import 'package:hrmware/features/attendance/data/repositories/attendance_repository_impl.dart';
 import 'package:hrmware/features/attendance/domain/repositories/attendance_repository.dart';
+import 'package:hrmware/features/attendance/domain/usecases/all_user_usecase.dart';
 import 'package:hrmware/features/attendance/domain/usecases/attendance_details_usecase.dart';
 import 'package:hrmware/features/attendance/domain/usecases/punch_inout_usecase.dart';
+import 'package:hrmware/features/attendance/domain/usecases/save_eod_task_usecase.dart';
 import 'package:hrmware/features/attendance/presentation/bloc/attendance_bloc.dart';
 import 'package:hrmware/features/authentication/data/datasources/remote/auth_remote_datasource.dart';
 import 'package:hrmware/features/authentication/data/repositories/auth_repository_impl.dart';
@@ -89,14 +91,19 @@ void initDependencies() {
   sl.registerLazySingleton(() => HolidayListUseCase(sl()));
   sl.registerLazySingleton(() => NotificationsUseCase(sl()));
   sl.registerLazySingleton(() => NotificationCountUseCase(sl()));
+  sl.registerLazySingleton(() => AllUserUseCase(sl()));
+  sl.registerLazySingleton(() => SaveEodTaskUseCase(sl()));
 
   // BLoC
   sl.registerFactory(
       () => AuthBloc(loginUseCase: sl(), forgotPasswordUseCase: sl()));
   sl.registerFactory(() => HolidayBloc(sl()));
   sl.registerFactory(() => TermsConditionsBloc(sl()));
-  sl.registerFactory(() =>
-      AttendanceBloc(attendanceDetailsUseCase: sl(), punchInoutUseCase: sl()));
+  sl.registerFactory(() => AttendanceBloc(
+      attendanceDetailsUseCase: sl(),
+      punchInoutUseCase: sl(),
+      allUserUseCase: sl(),
+      saveEodTaskUseCase: sl()));
   sl.registerFactory(() => DashboardBloc(
         newsUseCase: sl(),
         tipsUseCase: sl(),

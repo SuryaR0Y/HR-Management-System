@@ -9,13 +9,20 @@ sealed class AttendanceEvent extends Equatable {
 }
 
 class PunchInOutEvent extends AttendanceEvent {
-  final String inComment;
-  final String outComment;
+  final String comment;
+  final bool isPunchIn;
 
-  const PunchInOutEvent(this.inComment, this.outComment);
+  const PunchInOutEvent(this.comment, this.isPunchIn);
 
   @override
-  List<Object> get props => [inComment, outComment];
+  List<Object> get props => [comment, isPunchIn];
 }
 
 class GetAttendanceDetailsEvent extends AttendanceEvent {}
+
+class GetAllUsersEvent extends AttendanceEvent {}
+
+class SaveEodTaskEvent extends AttendanceEvent {
+  final EodTaskModel task;
+  const SaveEodTaskEvent(this.task);
+}

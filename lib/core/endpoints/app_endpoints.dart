@@ -12,6 +12,8 @@ class AppEndpoints {
   //Attendance
   static String get attendance => 'attendance/save';
   static String get getAttendance => 'attendance/get';
+  static String get getAllUser => 'attendance/all-users';
+  static String get saveEodTask => 'attendance/task/create';
 
   //Dashboard
   static String get news => 'announcements/news';

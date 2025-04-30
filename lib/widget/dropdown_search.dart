@@ -6,14 +6,17 @@ import 'package:hrmware/core/utils/extensions.dart';
 import 'package:hrmware/widget/custom_label.dart';
 
 class DropdownSearch extends StatelessWidget {
-  const DropdownSearch(
-      {super.key,
-      required this.dropDownList,
-      required this.label,
-      this.isRequired = false});
+  const DropdownSearch({
+    super.key,
+    required this.dropDownList,
+    required this.label,
+    this.isRequired = false,
+    this.onChanged,
+  });
   final List<DropDownValueModel> dropDownList;
   final String label;
   final bool isRequired;
+  final ValueChanged<DropDownValueModel>? onChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -31,25 +34,28 @@ class DropdownSearch extends StatelessWidget {
                   color: context.colorScheme.primary.withAlpha(25),
                   spreadRadius: 3,
                   blurRadius: 5,
-                  offset: Offset(0, 3),
+                  offset: const Offset(0, 3),
                 ),
               ]),
           child: DropDownTextField(
+            onChanged: (value) {
+              if (value != null && onChanged != null) {
+                onChanged!(value);
+              }
+            },
             textFieldDecoration:
                 const InputDecoration(border: InputBorder.none),
-            enableSearch: true,
-            searchTextStyle: context.textTheme.labelSmall!
-                .copyWith(color: context.colorScheme.secondary),
+            enableSearch: false,
             clearOption: false,
             dropDownIconProperty: IconProperty(
               icon: Icons.keyboard_arrow_down_outlined,
-              color: context.colorScheme.secondary,
+              color: context.colorScheme.primaryFixed,
             ),
-            textStyle: context.textTheme.bodyMedium!.copyWith(
-              color: context.colorScheme.secondary,
+            textStyle: context.textTheme.bodySmall!.copyWith(
+              color: context.colorScheme.primary,
             ),
             listTextStyle: context.textTheme.labelSmall!
-                .copyWith(color: context.colorScheme.secondary),
+                .copyWith(color: context.colorScheme.primary),
             searchDecoration: const InputDecoration().copyWith(
                 focusedBorder: OutlineInputBorder(
                     borderSide: BorderSide(color: context.colorScheme.surface)),
