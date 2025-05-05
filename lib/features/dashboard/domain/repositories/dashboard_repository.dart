@@ -9,5 +9,5 @@ abstract class DashboardRepository {
   Future<Either<Failure, List<Tips>>> getTips();
   Future<Either<Failure, int>> getNotificationCount();
   Future<Either<Failure, List<Notifications>>> getNotification(int pageKey);
-  Future<Either<Failure, String>> readAllNotification();
+  Future<Either<Failure, void>> markAllRead();
 }

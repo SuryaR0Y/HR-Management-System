@@ -14,6 +14,7 @@ abstract class AttendanceRemoteDatasource {
   Future<Map<String, dynamic>> getAllUsers();
   Future<void> saveEodTask(EodTaskModel task);
   Future<List<TaskModel>> getTask(String attendanceId);
+  Future<void> deleteTask(String attendanceId, int taskId);
 }
 
 class AttendanceRemoteDatasourceImpl implements AttendanceRemoteDatasource {
@@ -24,6 +25,7 @@ class AttendanceRemoteDatasourceImpl implements AttendanceRemoteDatasource {
   @override
   Future<void> punchInOut(String comment, bool isPunchIn) async {
     final location = await LocationService.getCurrentLocation();
+
     if (location != null) {
       try {
         final response = await client.dio.post(
@@ -104,6 +106,21 @@ class AttendanceRemoteDatasourceImpl implements AttendanceRemoteDatasource {
       if (response.statusCode == 200) {
         final List<dynamic> result = response.data['data']['tasks'];
         return List.from(result.map((item) => TaskModel.fromJson(item)));
+      } else {
+        throw const ServerFailure(StringConstants.wentWrong);
+      }
+    } on DioException catch (e) {
+      throw ServerFailure(e.toString());
+    }
+  }
+
+  @override
+  Future<void> deleteTask(String attendanceId, int taskId) async {
+    try {
+      final response = await client.dio
+          .delete("${AppEndpoints.deleteTask}/$attendanceId/$taskId");
+      if (response.statusCode == 200) {
+        return;
       } else {
         throw const ServerFailure(StringConstants.wentWrong);
       }

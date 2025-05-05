@@ -13,9 +13,9 @@ final navigatorKey = GlobalKey<NavigatorState>();
 
 class AppRoute {
   static const root = '/root';
-  static const loginPage = '/login';
-  static const profilePage = '/profile';
-  static const comingsoonPage = '/comingsoon';
+  static const login = '/login';
+  static const profile = '/profile';
+  static const comingsoon = '/comingsoon';
 }
 
 const bottomBarRouter = [
@@ -27,26 +27,32 @@ const bottomBarRouter = [
 ];
 
 final router = GoRouter(
-  initialLocation: AppRoute.loginPage,
+  initialLocation: AppRoute.login,
   navigatorKey: navigatorKey,
-  redirect: (context, state) async {
-    TokenManager tokenManager = TokenManager();
-    final String? token = await tokenManager.token;
+  redirect: (BuildContext context, GoRouterState state) async {
+    final tokenManager = TokenManager();
+    final token = await tokenManager.token;
+    final isLoginRoute = state.uri.path == AppRoute.login;
 
-    if (token != null) {
-      return AppRoute.root;
-    } else {
-      return AppRoute.loginPage;
+    // If user has no token and is not going to login page
+    if (token == null && !isLoginRoute) {
+      return '/login';
     }
+
+    // If user has token and is going to dashboard page
+    if (token != null && isLoginRoute) {
+      return '/root';
+    }
+
+    return null;
   },
   routes: [
     GoRoute(
-      path: AppRoute.loginPage,
+      path: AppRoute.login,
       builder: (context, state) => const LoginScreen(),
     ),
     GoRoute(
-      path: AppRoute.profilePage,
-      name: 'profile',
+      path: AppRoute.profile,
       builder: (context, state) => const ProfileScreen(),
     ),
     GoRoute(
@@ -54,7 +60,7 @@ final router = GoRouter(
       builder: (context, state) => const RootScreen(),
     ),
     GoRoute(
-      path: AppRoute.comingsoonPage,
+      path: AppRoute.comingsoon,
       builder: (context, state) => const ComingSoonPage(),
     ),
   ],

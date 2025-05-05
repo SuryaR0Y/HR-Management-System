@@ -25,6 +25,7 @@ class _PunchOutState extends State<PunchOut> {
   final _commentsController = TextEditingController();
   late final AttendanceBloc attendanceBloc;
   bool punchOutStatus = false;
+  bool punchInStatus = false;
   late String attendanceId;
   late String organizationId;
   late String employeeId;
@@ -71,6 +72,10 @@ class _PunchOutState extends State<PunchOut> {
                   DropDownValueModel(name: entry.value, value: entry.key))
               .toList();
         }
+
+        if (state is TaskDeleted) {
+          context.showSnackBar(StringConstants.taskDeleted);
+        }
         if (state is AttendanceDetails) {
           final timings = state.attendance.timings;
           final attendance = state.attendance.attendance;
@@ -79,6 +84,7 @@ class _PunchOutState extends State<PunchOut> {
           _timeController.text = timings.outTime ?? Helper.currentTime;
           _commentsController.text = attendance.outComment ?? '';
           punchOutStatus = attendance.punchOutStatus ?? false;
+          punchInStatus = attendance.punchInStatus ?? false;
           employeeId = attendance.employeeId ?? '';
           organizationId = attendance.organizationId ?? '';
           attendanceId = attendance.attendanceId ?? '';
@@ -114,6 +120,7 @@ class _PunchOutState extends State<PunchOut> {
                     titleSize: AppConstants.fontSize12,
                     width: context.width * .30,
                     title: StringConstants.addTask,
+                    isDisabled: !punchInStatus || punchOutStatus,
                     isLoading: state is AllUserLoading,
                     onPressed: () => _showBottomBar(context),
                   ),

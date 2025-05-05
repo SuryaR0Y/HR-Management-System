@@ -52,8 +52,12 @@ class DashboardRepositoryImpl implements DashboardRepository {
   }
 
   @override
-  Future<Either<Failure, String>> readAllNotification() {
-    // TODO: implement readAllNotification
-    throw UnimplementedError();
+  Future<Either<Failure, void>> markAllRead() async {
+    try {
+      await _dashboardRemoteDatasources.getNotificationCount();
+      return const Right(null);
+    } catch (err) {
+      return Left(ServerFailure(err.toString()));
+    }
   }
 }

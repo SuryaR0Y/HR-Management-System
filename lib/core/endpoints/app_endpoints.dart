@@ -15,13 +15,14 @@ class AppEndpoints {
   static String get getAllUser => 'attendance/all-users';
   static String get saveEodTask => 'attendance/task/create';
   static String get taskList => 'attendance/task/list';
+  static String get deleteTask => 'attendance/task/delete';
 
   //Dashboard
   static String get news => 'announcements/news';
   static String get tips => 'announcements/tips';
   static String get notification => 'notification/dashboard-notifications';
   static String get notificationCount => 'notification/show-notification-count';
-  static String get readAllNotification => 'notification/read-all-true';
+  static String get markAllRead => 'notification/read-all-true';
 }
 
 

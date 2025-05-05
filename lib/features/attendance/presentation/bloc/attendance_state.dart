@@ -51,3 +51,5 @@ class TaskListLoaded extends AttendanceState {
   final List<Tasks> list;
   const TaskListLoaded(this.list);
 }
+
+class TaskDeleted extends AttendanceState {}

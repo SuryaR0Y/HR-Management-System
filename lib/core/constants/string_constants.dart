@@ -34,4 +34,5 @@ class StringConstants {
   static const String punchOutSuccess = 'Punch Out Successfully.';
   static const String taskAdded = 'Task Added Successfully.';
   static const String fillAllFields = 'Please fill all fields.';
+  static const String taskDeleted = 'Task Deleted Successfully.';
 }

@@ -1,6 +1,7 @@
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:hrmware/features/dashboard/domain/entities/notifications.dart';
+import 'package:hrmware/features/dashboard/domain/usecases/mark_all_read_usecase.dart';
 import 'package:hrmware/features/dashboard/domain/usecases/notifications_usecase.dart';
 
 part 'notification_event.dart';
@@ -8,8 +9,11 @@ part 'notification_state.dart';
 
 class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
   final NotificationsUseCase _notificationsUseCase;
-  NotificationBloc(this._notificationsUseCase) : super(NotificationInitial()) {
+  final MarkAllReadUseCase _markAllReadUseCase;
+  NotificationBloc(this._notificationsUseCase, this._markAllReadUseCase)
+      : super(NotificationInitial()) {
     on<FetchNotificationListEvent>(_onFetchNotificationListEvent);
+    on<MarkAllReadEvent>(_onMarkAllReadEvent);
   }
 
   Future<void> _onFetchNotificationListEvent(
@@ -34,5 +38,14 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
     } catch (error) {
       emit(NotificationError(error.toString()));
     }
+  }
+
+  Future<void> _onMarkAllReadEvent(MarkAllReadEvent event, Emitter emit) async {
+    final result = await _markAllReadUseCase.execute();
+
+    result.fold(
+      (failure) => emit(NotificationError(failure.message.toString())),
+      (success) => emit(MarkAllReadLoaded()),
+    );
   }
 }

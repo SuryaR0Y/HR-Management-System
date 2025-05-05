@@ -13,7 +13,7 @@ abstract class DashboardRemoteDatasources {
   Future<List<TipsModel>> getTips();
   Future<int> getNotificationCount();
   Future<List<Notifications>> getNotification(int pageKey);
-  Future<String> readAllNotification();
+  Future<void> markAllRead();
 }
 
 class DashboardRemoteDatasourcesImpl extends DashboardRemoteDatasources {
@@ -90,11 +90,11 @@ class DashboardRemoteDatasourcesImpl extends DashboardRemoteDatasources {
   }
 
   @override
-  Future<String> readAllNotification() async {
+  Future<void> markAllRead() async {
     try {
-      final response = await client.dio.post(AppEndpoints.readAllNotification);
+      final response = await client.dio.post(AppEndpoints.markAllRead);
       if (response.statusCode == 200) {
-        return response.data['data']['unread_notifications_count'];
+        return;
       } else {
         throw const ServerFailure(StringConstants.wentWrong);
       }

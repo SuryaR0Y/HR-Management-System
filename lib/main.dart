@@ -11,6 +11,7 @@ import 'package:hrmware/features/attendance/data/repositories/attendance_reposit
 import 'package:hrmware/features/attendance/domain/repositories/attendance_repository.dart';
 import 'package:hrmware/features/attendance/domain/usecases/all_user_usecase.dart';
 import 'package:hrmware/features/attendance/domain/usecases/attendance_details_usecase.dart';
+import 'package:hrmware/features/attendance/domain/usecases/delete_task_usecase.dart';
 import 'package:hrmware/features/attendance/domain/usecases/get_task_usecase.dart';
 import 'package:hrmware/features/attendance/domain/usecases/punch_inout_usecase.dart';
 import 'package:hrmware/features/attendance/domain/usecases/save_eod_task_usecase.dart';
@@ -24,6 +25,7 @@ import 'package:hrmware/features/authentication/presentation/bloc/auth_bloc.dart
 import 'package:hrmware/features/dashboard/data/datasources/dashboard_remote_datasources.dart';
 import 'package:hrmware/features/dashboard/data/repositories/dashboard_repository_impl.dart';
 import 'package:hrmware/features/dashboard/domain/repositories/dashboard_repository.dart';
+import 'package:hrmware/features/dashboard/domain/usecases/mark_all_read_usecase.dart';
 import 'package:hrmware/features/dashboard/domain/usecases/news_usecase.dart';
 import 'package:hrmware/features/dashboard/domain/usecases/notification_count_usecase.dart';
 import 'package:hrmware/features/dashboard/domain/usecases/notifications_usecase.dart';
@@ -39,6 +41,7 @@ import 'package:hrmware/features/organization/domain/usecases/terms_condition_us
 import 'package:hrmware/features/organization/presentation/blocs/holiday/holiday_bloc.dart';
 import 'package:hrmware/features/organization/presentation/blocs/terms_conditions/terms_conditions_bloc.dart';
 import 'package:hrmware/features/root/bloc/root_bloc.dart';
+import 'package:loader_overlay/loader_overlay.dart';
 
 final sl = GetIt.instance;
 void main() {
@@ -95,6 +98,8 @@ void initDependencies() {
   sl.registerLazySingleton(() => AllUserUseCase(sl()));
   sl.registerLazySingleton(() => SaveEodTaskUseCase(sl()));
   sl.registerLazySingleton(() => GetTaskUseCase(sl()));
+  sl.registerLazySingleton(() => DeleteTaskUseCase(sl()));
+  sl.registerLazySingleton(() => MarkAllReadUseCase(sl()));
 
   // BLoC
   sl.registerFactory(
@@ -103,12 +108,12 @@ void initDependencies() {
   sl.registerFactory(() => TermsConditionsBloc(sl()));
   sl.registerFactory(
     () => AttendanceBloc(
-      attendanceDetailsUseCase: sl(),
-      punchInoutUseCase: sl(),
-      allUserUseCase: sl(),
-      saveEodTaskUseCase: sl(),
-      getTaskUseCase: sl(),
-    ),
+        attendanceDetailsUseCase: sl(),
+        punchInoutUseCase: sl(),
+        allUserUseCase: sl(),
+        saveEodTaskUseCase: sl(),
+        getTaskUseCase: sl(),
+        deleteTaskUseCase: sl()),
   );
   sl.registerFactory(() => DashboardBloc(
         newsUseCase: sl(),
@@ -117,7 +122,7 @@ void initDependencies() {
         notificationsUseCase: sl(),
       ));
   sl.registerFactory(() => NotificationCountBloc(sl()));
-  sl.registerFactory(() => NotificationBloc(sl()));
+  sl.registerFactory(() => NotificationBloc(sl(), sl()));
 }
 
 class MyApp extends StatelessWidget {
@@ -152,11 +157,13 @@ class MyApp extends StatelessWidget {
           create: (BuildContext context) => sl<NotificationBloc>(),
         ),
       ],
-      child: MaterialApp.router(
-        routerConfig: router,
-        theme: AppTheme.lightTheme,
-        themeMode: ThemeMode.light,
-        debugShowCheckedModeBanner: false,
+      child: GlobalLoaderOverlay(
+        child: MaterialApp.router(
+          routerConfig: router,
+          theme: AppTheme.lightTheme,
+          themeMode: ThemeMode.light,
+          debugShowCheckedModeBanner: false,
+        ),
       ),
     );
   }

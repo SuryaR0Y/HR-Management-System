@@ -31,3 +31,9 @@ class GetTaskListEvent extends AttendanceEvent {
   final String attendanceId;
   const GetTaskListEvent(this.attendanceId);
 }
+
+class DeleteTaskEvent extends AttendanceEvent {
+  final String attendanceId;
+  final int taskId;
+  const DeleteTaskEvent(this.attendanceId, this.taskId);
+}

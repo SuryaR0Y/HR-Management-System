@@ -16,3 +16,5 @@ class FetchNotificationListEvent extends NotificationEvent {
   @override
   List<Object> get props => [pageKey, refresh];
 }
+
+class MarkAllReadEvent extends NotificationEvent {}

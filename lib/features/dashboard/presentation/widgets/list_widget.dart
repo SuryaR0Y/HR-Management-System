@@ -41,8 +41,9 @@ class ListWidget extends StatelessWidget {
                   return Padding(
                     padding: const EdgeInsets.all(AppConstants.spacing5),
                     child: InkWell(
-                      onTap: () =>
-                          {print('hello'), context.push(AppRoute.profilePage)},
+                      onTap: () => {
+                        context.push(AppRoute.profile),
+                      },
                       child: CustomListTile(
                         leading: DateBoxWidget(
                           month: monthShortName,

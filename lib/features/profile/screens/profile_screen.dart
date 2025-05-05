@@ -34,6 +34,12 @@ class ProfileScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        backgroundColor: context.colorScheme.surface,
+        title: Text(
+          "Profile",
+          style: context.textTheme.headlineSmall!
+              .copyWith(color: context.colorScheme.primary),
+        ),
         leading: InkWell(
             onTap: () => context.pop(true),
             child: const Icon(Icons.arrow_back_sharp)),
@@ -81,7 +87,7 @@ class ProfileScreen extends StatelessWidget {
               CustomButton(
                 color: context.colorScheme.error,
                 onPressed: () {
-                  GoRouter.of(context).pushReplacement(AppRoute.loginPage);
+                  GoRouter.of(context).pushReplacement(AppRoute.login);
                 },
                 title: "Log Out",
               ),

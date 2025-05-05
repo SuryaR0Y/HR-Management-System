@@ -10,4 +10,5 @@ abstract class AttendanceRepository {
   Future<Either<Failure, Map<String, dynamic>>> getAllUsers();
   Future<Either<Failure, void>> saveEodTask(EodTaskModel task);
   Future<Either<Failure, List<Tasks>>> getTask(String attendanceId);
+  Future<Either<Failure, void>> deleteTask(String attendanceId, int taskId);
 }

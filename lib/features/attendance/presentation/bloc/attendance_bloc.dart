@@ -6,6 +6,7 @@ import 'package:hrmware/features/attendance/domain/entities/tasks.dart';
 import 'package:hrmware/features/attendance/domain/entities/user_attendance.dart';
 import 'package:hrmware/features/attendance/domain/usecases/all_user_usecase.dart';
 import 'package:hrmware/features/attendance/domain/usecases/attendance_details_usecase.dart';
+import 'package:hrmware/features/attendance/domain/usecases/delete_task_usecase.dart';
 import 'package:hrmware/features/attendance/domain/usecases/get_task_usecase.dart';
 import 'package:hrmware/features/attendance/domain/usecases/punch_inout_usecase.dart';
 import 'package:hrmware/features/attendance/domain/usecases/save_eod_task_usecase.dart';
@@ -19,6 +20,7 @@ class AttendanceBloc extends Bloc<AttendanceEvent, AttendanceState> {
   final AllUserUseCase allUserUseCase;
   final SaveEodTaskUseCase saveEodTaskUseCase;
   final GetTaskUseCase getTaskUseCase;
+  final DeleteTaskUseCase deleteTaskUseCase;
 
   AttendanceBloc({
     required this.punchInoutUseCase,
@@ -26,12 +28,14 @@ class AttendanceBloc extends Bloc<AttendanceEvent, AttendanceState> {
     required this.allUserUseCase,
     required this.saveEodTaskUseCase,
     required this.getTaskUseCase,
+    required this.deleteTaskUseCase,
   }) : super(const AttendanceState()) {
     on<PunchInOutEvent>(_onPunchInOutEvent);
     on<GetAttendanceDetailsEvent>(_onGetAttendanceDetailsEvent);
     on<GetAllUsersEvent>(_onGetAllUsers);
     on<SaveEodTaskEvent>(_onSaveEodTaskEvent);
     on<GetTaskListEvent>(_onGetTaskListEvent);
+    on<DeleteTaskEvent>(_onDeleteTaskEvent);
   }
 
   Future<void> _onPunchInOutEvent(
@@ -94,5 +98,17 @@ class AttendanceBloc extends Bloc<AttendanceEvent, AttendanceState> {
       (failure) => emit(AttendanceError(failure.message)),
       (success) => emit(TaskListLoaded(success)),
     );
+  }
+
+  Future<void> _onDeleteTaskEvent(
+      DeleteTaskEvent event, Emitter<AttendanceState> emit) async {
+    final attendanceId = event.attendanceId;
+    final taskId = event.taskId;
+
+    final result = await deleteTaskUseCase.execute(attendanceId, taskId);
+    result.fold((failure) => emit(AttendanceError(failure.message)), (success) {
+      emit(TaskDeleted());
+      add(GetTaskListEvent(attendanceId));
+    });
   }
 }

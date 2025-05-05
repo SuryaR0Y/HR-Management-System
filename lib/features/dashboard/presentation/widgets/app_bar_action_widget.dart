@@ -14,6 +14,7 @@ import 'package:hrmware/widget/custom_list_tile.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:hrmware/widget/loader.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
+import 'package:loader_overlay/loader_overlay.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 
 class AppBarActionWidget extends StatefulWidget {
@@ -81,6 +82,8 @@ class _AppBarActionWidgetState extends State<AppBarActionWidget> {
                       }
                     } else if (state is NotificationError) {
                       _pagingController.error = state.message;
+                    } else if (state is MarkAllReadLoaded) {
+                      context.loaderOverlay.hide();
                     }
                   },
                   builder: (context, state) => RefreshIndicator(
@@ -133,7 +136,10 @@ class _AppBarActionWidgetState extends State<AppBarActionWidget> {
                 const Gap(AppConstants.spacing10),
                 CustomButton(
                   color: context.colorScheme.primaryFixed,
-                  onPressed: () {},
+                  onPressed: () {
+                    context.loaderOverlay.show();
+                    context.read<NotificationBloc>().add(MarkAllReadEvent());
+                  },
                   title: 'Mark All Read',
                   titleSize: AppConstants.fontSize12,
                 ),
