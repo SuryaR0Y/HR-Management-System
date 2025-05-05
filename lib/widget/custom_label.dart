@@ -16,7 +16,8 @@ class CustomLabel extends StatelessWidget {
             ? [
                 TextSpan(
                   text: " *",
-                  style: context.textTheme.bodySmall,
+                  style: context.textTheme.labelSmall
+                      ?.copyWith(color: context.colorScheme.primaryFixed),
                 )
               ]
             : [],

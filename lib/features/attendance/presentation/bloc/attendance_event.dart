@@ -26,3 +26,8 @@ class SaveEodTaskEvent extends AttendanceEvent {
   final EodTaskModel task;
   const SaveEodTaskEvent(this.task);
 }
+
+class GetTaskListEvent extends AttendanceEvent {
+  final String attendanceId;
+  const GetTaskListEvent(this.attendanceId);
+}

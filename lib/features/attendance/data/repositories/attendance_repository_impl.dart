@@ -2,6 +2,7 @@ import 'package:dartz/dartz.dart';
 import 'package:hrmware/core/error/failures.dart';
 import 'package:hrmware/features/attendance/data/datasources/attendance_remote_datasource.dart';
 import 'package:hrmware/features/attendance/data/models/eod_task_model.dart';
+import 'package:hrmware/features/attendance/domain/entities/tasks.dart';
 import 'package:hrmware/features/attendance/domain/entities/user_attendance.dart';
 import 'package:hrmware/features/attendance/domain/repositories/attendance_repository.dart';
 
@@ -45,6 +46,16 @@ class AttendanceRepositoryImpl implements AttendanceRepository {
     try {
       await _attendanceRemoteDatasource.saveEodTask(task);
       return const Right(null);
+    } catch (err) {
+      return Left(ServerFailure(err.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, List<Tasks>>> getTask(String attendanceId) async {
+    try {
+      final result = await _attendanceRemoteDatasource.getTask(attendanceId);
+      return Right(result);
     } catch (err) {
       return Left(ServerFailure(err.toString()));
     }

@@ -43,20 +43,11 @@ class AllUserLoaded extends AttendanceState {
   List<Object?> get props => [allUsers];
 }
 
-class AllUserError extends AttendanceState {
-  final String message;
-  const AllUserError(this.message);
-  @override
-  List<Object?> get props => [message];
-}
-
-class SaveEodError extends AttendanceState {
-  final String message;
-  const SaveEodError(this.message);
-  @override
-  List<Object?> get props => [message];
-}
-
 class SaveEodLoading extends AttendanceState {}
 
 class SaveEodSuccess extends AttendanceState {}
+
+class TaskListLoaded extends AttendanceState {
+  final List<Tasks> list;
+  const TaskListLoaded(this.list);
+}

@@ -2,9 +2,11 @@ import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:hrmware/core/constants/string_constants.dart';
 import 'package:hrmware/features/attendance/data/models/eod_task_model.dart';
+import 'package:hrmware/features/attendance/domain/entities/tasks.dart';
 import 'package:hrmware/features/attendance/domain/entities/user_attendance.dart';
 import 'package:hrmware/features/attendance/domain/usecases/all_user_usecase.dart';
 import 'package:hrmware/features/attendance/domain/usecases/attendance_details_usecase.dart';
+import 'package:hrmware/features/attendance/domain/usecases/get_task_usecase.dart';
 import 'package:hrmware/features/attendance/domain/usecases/punch_inout_usecase.dart';
 import 'package:hrmware/features/attendance/domain/usecases/save_eod_task_usecase.dart';
 import 'package:meta/meta.dart';
@@ -16,17 +18,20 @@ class AttendanceBloc extends Bloc<AttendanceEvent, AttendanceState> {
   final AttendanceDetailsUseCase attendanceDetailsUseCase;
   final AllUserUseCase allUserUseCase;
   final SaveEodTaskUseCase saveEodTaskUseCase;
+  final GetTaskUseCase getTaskUseCase;
 
-  AttendanceBloc(
-      {required this.punchInoutUseCase,
-      required this.attendanceDetailsUseCase,
-      required this.allUserUseCase,
-      required this.saveEodTaskUseCase})
-      : super(const AttendanceState()) {
+  AttendanceBloc({
+    required this.punchInoutUseCase,
+    required this.attendanceDetailsUseCase,
+    required this.allUserUseCase,
+    required this.saveEodTaskUseCase,
+    required this.getTaskUseCase,
+  }) : super(const AttendanceState()) {
     on<PunchInOutEvent>(_onPunchInOutEvent);
     on<GetAttendanceDetailsEvent>(_onGetAttendanceDetailsEvent);
     on<GetAllUsersEvent>(_onGetAllUsers);
     on<SaveEodTaskEvent>(_onSaveEodTaskEvent);
+    on<GetTaskListEvent>(_onGetTaskListEvent);
   }
 
   Future<void> _onPunchInOutEvent(
@@ -41,7 +46,9 @@ class AttendanceBloc extends Bloc<AttendanceEvent, AttendanceState> {
         emit(AttendanceError(failure.message.toString()));
       },
       (success) {
-        emit(const PunchInOutSuccess(StringConstants.punchInSuccess));
+        emit(PunchInOutSuccess(event.isPunchIn
+            ? StringConstants.punchInSuccess
+            : StringConstants.punchOutSuccess));
         add(GetAttendanceDetailsEvent());
       },
     );
@@ -60,7 +67,7 @@ class AttendanceBloc extends Bloc<AttendanceEvent, AttendanceState> {
       GetAllUsersEvent event, Emitter<AttendanceState> emit) async {
     emit(AllUserLoading());
     final result = await allUserUseCase.execute();
-    result.fold((failure) => emit(AllUserError(failure.message.toString())),
+    result.fold((failure) => emit(AttendanceError(failure.message.toString())),
         (success) {
       emit(AllUserLoaded(success));
     });
@@ -68,11 +75,24 @@ class AttendanceBloc extends Bloc<AttendanceEvent, AttendanceState> {
 
   Future<void> _onSaveEodTaskEvent(
       SaveEodTaskEvent event, Emitter<AttendanceState> emit) async {
+    final String attendanceId = event.task.attendanceId;
     emit(SaveEodLoading());
     final result = await saveEodTaskUseCase.execute(event.task);
     result.fold(
-      (failure) => emit(SaveEodError(failure.message)),
-      (success) => emit(SaveEodSuccess()),
+      (failure) => emit(AttendanceError(failure.message)),
+      (success) {
+        emit(SaveEodSuccess());
+        add(GetTaskListEvent(attendanceId));
+      },
+    );
+  }
+
+  Future<void> _onGetTaskListEvent(
+      GetTaskListEvent event, Emitter<AttendanceState> emit) async {
+    final result = await getTaskUseCase.execute(event.attendanceId);
+    result.fold(
+      (failure) => emit(AttendanceError(failure.message)),
+      (success) => emit(TaskListLoaded(success)),
     );
   }
 }

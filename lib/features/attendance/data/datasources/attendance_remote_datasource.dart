@@ -5,6 +5,7 @@ import 'package:hrmware/core/error/failures.dart';
 import 'package:hrmware/core/location/location_service.dart';
 import 'package:hrmware/core/network/dio_client.dart';
 import 'package:hrmware/features/attendance/data/models/eod_task_model.dart';
+import 'package:hrmware/features/attendance/data/models/task_model.dart';
 import 'package:hrmware/features/attendance/data/models/user_attendance_model.dart';
 
 abstract class AttendanceRemoteDatasource {
@@ -12,6 +13,7 @@ abstract class AttendanceRemoteDatasource {
   Future<UserAttendanceModel> getAttendanceDetails();
   Future<Map<String, dynamic>> getAllUsers();
   Future<void> saveEodTask(EodTaskModel task);
+  Future<List<TaskModel>> getTask(String attendanceId);
 }
 
 class AttendanceRemoteDatasourceImpl implements AttendanceRemoteDatasource {
@@ -83,8 +85,25 @@ class AttendanceRemoteDatasourceImpl implements AttendanceRemoteDatasource {
     try {
       final response =
           await client.dio.post(AppEndpoints.saveEodTask, data: task.toJson());
-      if (response.statusCode == 200) {
+      if (response.statusCode == 201) {
         return;
+      } else {
+        throw const ServerFailure(StringConstants.wentWrong);
+      }
+    } on DioException catch (e) {
+      throw ServerFailure(e.toString());
+    }
+  }
+
+  @override
+  Future<List<TaskModel>> getTask(String attendanceId) async {
+    try {
+      final response = await client.dio.get(
+        "${AppEndpoints.taskList}/$attendanceId",
+      );
+      if (response.statusCode == 200) {
+        final List<dynamic> result = response.data['data']['tasks'];
+        return List.from(result.map((item) => TaskModel.fromJson(item)));
       } else {
         throw const ServerFailure(StringConstants.wentWrong);
       }

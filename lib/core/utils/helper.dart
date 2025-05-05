@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
+import 'package:hrmware/core/constants/color_palette.dart';
 import 'package:hrmware/core/utils/extensions.dart';
 import 'package:intl/intl.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
@@ -35,16 +36,12 @@ class Helper {
       }).toList();
 
   static Color? statusBackgroundColor(String status) {
-    if (status == "In Progress") {
+    if (status == "in progress") {
       return Colors.deepOrangeAccent;
-    } else if (status == "Completed") {
+    } else if (status == "completed") {
       return Colors.green;
-    } else if (status == "Not Started") {
-      return Colors.lightBlue;
-    } else if (status == "Started working") {
-      return Colors.amber;
     } else {
-      return null;
+      return ColorPalette.primaryFixed;
     }
   }
 
@@ -59,20 +56,14 @@ class Helper {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
-              SingleChildScrollView(
-                padding: EdgeInsets.only(
-                  bottom: MediaQuery.of(context).viewInsets.bottom,
-                ),
-                child: Container(
-                    decoration: BoxDecoration(
-                        color: context.colorScheme.surface,
-                        borderRadius: const BorderRadius.only(
-                            topLeft: Radius.circular(AppConstants.radius8),
-                            topRight: Radius.circular(AppConstants.radius8))),
-                    constraints:
-                        BoxConstraints(maxHeight: context.height * .85),
-                    child: widget),
-              ),
+              Container(
+                  decoration: BoxDecoration(
+                      color: context.colorScheme.surface,
+                      borderRadius: const BorderRadius.only(
+                          topLeft: Radius.circular(AppConstants.radius8),
+                          topRight: Radius.circular(AppConstants.radius8))),
+                  constraints: BoxConstraints(maxHeight: context.height * .85),
+                  child: widget),
             ],
           ),
         ),

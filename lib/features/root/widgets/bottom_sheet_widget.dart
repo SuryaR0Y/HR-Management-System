@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:hrmware/config/routes/app_route.dart';
 import 'package:hrmware/core/constants/list_constants.dart';
 import 'package:hrmware/core/model/menu_icon.dart';
 import 'package:hrmware/widget/custom_card.dart';
@@ -18,7 +20,12 @@ class BottomSheetWidget extends StatelessWidget {
             crossAxisCount: 3, crossAxisSpacing: 10, mainAxisSpacing: 10),
         itemBuilder: (context, index) {
           final MenuIcon item = ListConstants.mainMenu[index];
-          return CustomCard(title: item.title, icons: item.icon);
+          return InkWell(
+            onTap: () {
+              GoRouter.of(context).push(AppRoute.comingsoonPage);
+            },
+            child: CustomCard(title: item.title, icons: item.icon),
+          );
         },
       ),
     );

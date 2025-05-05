@@ -7,9 +7,11 @@ class CustomTimePicker extends StatefulWidget {
     super.key,
     required this.textEditingController,
     required this.label,
+    this.isRequired = false,
   });
   final TextEditingController textEditingController;
   final String label;
+  final bool isRequired;
 
   @override
   State<CustomTimePicker> createState() => _CustomTimePickerState();
@@ -56,6 +58,7 @@ class _CustomTimePickerState extends State<CustomTimePicker> {
       child: CustomTextField(
         textEditingController: widget.textEditingController,
         label: widget.label,
+        isRequired: widget.isRequired,
         enabled: false,
       ),
     );

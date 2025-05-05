@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
+import 'package:go_router/go_router.dart';
+import 'package:hrmware/config/routes/app_route.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
 import 'package:hrmware/core/constants/string_constants.dart';
 import 'package:hrmware/core/utils/extensions.dart';
@@ -32,12 +34,15 @@ class _DashboardPageState extends State<DashboardPage> {
 
   AppBar dashboardAppBar() => AppBar(
         backgroundColor: context.colorScheme.surface,
-        leading: const Padding(
-          padding: EdgeInsets.only(
-              left: AppConstants.spacing10,
-              top: AppConstants.spacing5,
-              bottom: AppConstants.spacing5),
-          child: CustomCircularAvatar(),
+        leading: InkWell(
+          onTap: () => {print("huhhfklmwf"), context.push('/profile')},
+          child: const Padding(
+            padding: EdgeInsets.only(
+                left: AppConstants.spacing10,
+                top: AppConstants.spacing5,
+                bottom: AppConstants.spacing5),
+            child: CustomCircularAvatar(),
+          ),
         ),
         titleSpacing: 5,
         title: RichText(

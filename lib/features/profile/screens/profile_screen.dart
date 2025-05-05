@@ -81,7 +81,7 @@ class ProfileScreen extends StatelessWidget {
               CustomButton(
                 color: context.colorScheme.error,
                 onPressed: () {
-                  GoRouter.of(context).pushReplacement(AppRoute.loginScreen);
+                  GoRouter.of(context).pushReplacement(AppRoute.loginPage);
                 },
                 title: "Log Out",
               ),

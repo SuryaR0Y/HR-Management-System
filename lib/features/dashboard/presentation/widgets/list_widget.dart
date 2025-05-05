@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:hrmware/config/routes/app_route.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
 import 'package:hrmware/core/constants/string_constants.dart';
 import 'package:hrmware/core/utils/extensions.dart';
@@ -38,19 +40,23 @@ class ListWidget extends StatelessWidget {
 
                   return Padding(
                     padding: const EdgeInsets.all(AppConstants.spacing5),
-                    child: CustomListTile(
-                      leading: DateBoxWidget(
-                        month: monthShortName,
-                        date: day,
+                    child: InkWell(
+                      onTap: () =>
+                          {print('hello'), context.push(AppRoute.profilePage)},
+                      child: CustomListTile(
+                        leading: DateBoxWidget(
+                          month: monthShortName,
+                          date: day,
+                        ),
+                        title: isNews
+                            ? list[index].newsTitle ?? ''
+                            : list[index].tipsTitle ?? '',
+                        subtitle: isNews
+                            ? list[index].newsDescription ?? ''
+                            : list[index].tipsDescription,
+                        subTitleFontSize: 10,
+                        titleFontSize: 12,
                       ),
-                      title: isNews
-                          ? list[index].newsTitle ?? ''
-                          : list[index].tipsTitle ?? '',
-                      subtitle: isNews
-                          ? list[index].newsDescription ?? ''
-                          : list[index].tipsDescription,
-                      subTitleFontSize: 10,
-                      titleFontSize: 12,
                     ),
                   );
                 })

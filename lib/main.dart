@@ -11,6 +11,7 @@ import 'package:hrmware/features/attendance/data/repositories/attendance_reposit
 import 'package:hrmware/features/attendance/domain/repositories/attendance_repository.dart';
 import 'package:hrmware/features/attendance/domain/usecases/all_user_usecase.dart';
 import 'package:hrmware/features/attendance/domain/usecases/attendance_details_usecase.dart';
+import 'package:hrmware/features/attendance/domain/usecases/get_task_usecase.dart';
 import 'package:hrmware/features/attendance/domain/usecases/punch_inout_usecase.dart';
 import 'package:hrmware/features/attendance/domain/usecases/save_eod_task_usecase.dart';
 import 'package:hrmware/features/attendance/presentation/bloc/attendance_bloc.dart';
@@ -93,17 +94,22 @@ void initDependencies() {
   sl.registerLazySingleton(() => NotificationCountUseCase(sl()));
   sl.registerLazySingleton(() => AllUserUseCase(sl()));
   sl.registerLazySingleton(() => SaveEodTaskUseCase(sl()));
+  sl.registerLazySingleton(() => GetTaskUseCase(sl()));
 
   // BLoC
   sl.registerFactory(
       () => AuthBloc(loginUseCase: sl(), forgotPasswordUseCase: sl()));
   sl.registerFactory(() => HolidayBloc(sl()));
   sl.registerFactory(() => TermsConditionsBloc(sl()));
-  sl.registerFactory(() => AttendanceBloc(
+  sl.registerFactory(
+    () => AttendanceBloc(
       attendanceDetailsUseCase: sl(),
       punchInoutUseCase: sl(),
       allUserUseCase: sl(),
-      saveEodTaskUseCase: sl()));
+      saveEodTaskUseCase: sl(),
+      getTaskUseCase: sl(),
+    ),
+  );
   sl.registerFactory(() => DashboardBloc(
         newsUseCase: sl(),
         tipsUseCase: sl(),
@@ -147,10 +153,10 @@ class MyApp extends StatelessWidget {
         ),
       ],
       child: MaterialApp.router(
+        routerConfig: router,
         theme: AppTheme.lightTheme,
         themeMode: ThemeMode.light,
         debugShowCheckedModeBanner: false,
-        routerConfig: router,
       ),
     );
   }

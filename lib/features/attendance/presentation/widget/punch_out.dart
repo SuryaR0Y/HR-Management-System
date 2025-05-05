@@ -1,17 +1,16 @@
+import 'package:dropdown_textfield/dropdown_textfield.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:gap/gap.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
-import 'package:hrmware/core/constants/dummy.dart';
 import 'package:hrmware/core/constants/string_constants.dart';
 import 'package:hrmware/core/utils/extensions.dart';
 import 'package:hrmware/core/utils/helper.dart';
 import 'package:hrmware/features/attendance/presentation/bloc/attendance_bloc.dart';
 import 'package:hrmware/features/attendance/presentation/widget/add_tasks.dart';
+import 'package:hrmware/features/attendance/presentation/widget/eod_task_item.dart';
 import 'package:hrmware/widget/custom_button.dart';
 import 'package:hrmware/widget/custom_text_field.dart';
-import 'package:hrmware/widget/data_card.dart';
 
 class PunchOut extends StatefulWidget {
   const PunchOut({super.key});
@@ -25,10 +24,11 @@ class _PunchOutState extends State<PunchOut> {
   final _timeController = TextEditingController();
   final _commentsController = TextEditingController();
   late final AttendanceBloc attendanceBloc;
-  late final bool punchOutStatus;
+  bool punchOutStatus = false;
   late String attendanceId;
   late String organizationId;
   late String employeeId;
+  List<DropDownValueModel> employees = [];
 
   @override
   void initState() {
@@ -43,9 +43,11 @@ class _PunchOutState extends State<PunchOut> {
     Helper.showBottomModal(
       context,
       AddTasks(
-          employeeId: employeeId,
-          attendanceId: attendanceId,
-          organizationId: organizationId),
+        employeeId: employeeId,
+        attendanceId: attendanceId,
+        organizationId: organizationId,
+        employees: employees,
+      ),
     );
   }
 
@@ -63,8 +65,11 @@ class _PunchOutState extends State<PunchOut> {
         if (state is PunchInOutSuccess) {
           context.showSnackBar(state.message);
         }
-        if (state is AllUserError) {
-          context.showSnackBar(state.message);
+        if (state is AllUserLoaded) {
+          employees = state.allUsers.entries
+              .map((entry) =>
+                  DropDownValueModel(name: entry.value, value: entry.key))
+              .toList();
         }
         if (state is AttendanceDetails) {
           final timings = state.attendance.timings;
@@ -72,11 +77,12 @@ class _PunchOutState extends State<PunchOut> {
 
           _dateController.text = timings.date ?? Helper.currentDate;
           _timeController.text = timings.outTime ?? Helper.currentTime;
-          _commentsController.text = attendance.inComment ?? '';
+          _commentsController.text = attendance.outComment ?? '';
           punchOutStatus = attendance.punchOutStatus ?? false;
           employeeId = attendance.employeeId ?? '';
           organizationId = attendance.organizationId ?? '';
           attendanceId = attendance.attendanceId ?? '';
+          context.read<AttendanceBloc>().add(GetTaskListEvent(attendanceId));
         }
       },
       builder: (context, state) {
@@ -113,53 +119,24 @@ class _PunchOutState extends State<PunchOut> {
                   ),
                 ),
                 const Gap(AppConstants.spacing15),
-                SingleChildScrollView(
-                  child: Column(
+                if (state is TaskListLoaded)
+                  Column(
                     children: [
-                      ...Dummy.tasks.map(
-                        (item) => Padding(
-                          padding: const EdgeInsets.symmetric(
-                              vertical: AppConstants.spacing5),
-                          child: Slidable(
-                            endActionPane: ActionPane(
-                                motion: const ScrollMotion(),
-                                children: [
-                                  SlidableAction(
-                                    onPressed: (context) => print(""),
-                                    backgroundColor: Color(0xFFFE4A49),
-                                    foregroundColor: Colors.white,
-                                    icon: Icons.delete,
-                                    label: 'Delete',
-                                  )
-                                ]),
-                            child: DataCard(
-                              color: context.colorScheme.primary,
-                              radius: 0,
-                              statusBadgeColor: Helper.statusBackgroundColor(
-                                  item['taskStatus']),
-                              cardTitle:
-                                  "${item['projectTitle']} (${item['assignedBy']})",
-                              description: item['projectDescription'],
-                              statusBadge: item['taskStatus'],
-                              extra: item['hoursTaken'],
-                            ),
-                          ),
-                        ),
-                      ),
+                      ...state.list.map((item) => EodTaskItem(tasks: item)),
                     ],
                   ),
-                ),
                 const Gap(AppConstants.spacing15),
                 CustomTextField(
                   textEditingController: _commentsController,
                   label: StringConstants.comments,
                   maxLines: 5,
-                  enabled: true,
+                  showDisableColor: punchOutStatus,
+                  enabled: !punchOutStatus,
                 ),
                 const Gap(AppConstants.spacing15),
                 CustomButton(
                   title: StringConstants.submit,
-                  isDisabled: true,
+                  isDisabled: punchOutStatus,
                   onPressed: _punchOut,
                 ),
                 const Gap(AppConstants.spacing40),

@@ -31,6 +31,7 @@ class StringConstants {
   static const String turnOnLocation =
       'Please turn on your location to perform punch in';
   static const String punchInSuccess = 'Punch In Successfully.';
+  static const String punchOutSuccess = 'Punch Out Successfully.';
   static const String taskAdded = 'Task Added Successfully.';
   static const String fillAllFields = 'Please fill all fields.';
 }

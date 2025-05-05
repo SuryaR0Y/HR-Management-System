@@ -18,11 +18,13 @@ class AddTasks extends StatefulWidget {
   final String attendanceId;
   final String organizationId;
   final String employeeId;
+  final List<DropDownValueModel> employees;
   const AddTasks(
       {super.key,
       required this.attendanceId,
       required this.organizationId,
-      required this.employeeId});
+      required this.employeeId,
+      required this.employees});
 
   @override
   State<AddTasks> createState() => _AddTasksState();
@@ -35,7 +37,6 @@ class _AddTasksState extends State<AddTasks> {
   final _endTimeController = TextEditingController();
   String assignedById = '';
   int status = -1;
-  List<DropDownValueModel> _employees = [];
 
   // Map Dropdown Task Status item
   List<DropDownValueModel> get _status => ListConstants.status
@@ -44,11 +45,10 @@ class _AddTasksState extends State<AddTasks> {
 
   void _save() {
     if (_titleController.text.isNotEmpty &&
-        _descriptionController.text.isNotEmpty &&
         assignedById.isNotEmpty &&
-        status < -1 &&
+        status > -1 &&
         _startTimeController.text.isNotEmpty &&
-        _endTimeController.text.isEmpty) {
+        _endTimeController.text.isNotEmpty) {
       context.read<AttendanceBloc>().add(
             SaveEodTaskEvent(
               EodTaskModel(
@@ -66,6 +66,8 @@ class _AddTasksState extends State<AddTasks> {
               ),
             ),
           );
+    } else {
+      context.showSnackBar(StringConstants.fillAllFields);
     }
   }
 
@@ -76,32 +78,23 @@ class _AddTasksState extends State<AddTasks> {
         padding: const EdgeInsets.all(AppConstants.spacing20),
         child: BlocConsumer<AttendanceBloc, AttendanceState>(
             listener: (context, state) {
-          if (state is SaveEodError) {
-            Navigator.of(context).pop();
-            context.showSnackBar(state.message);
-          }
           if (state is SaveEodSuccess) {
             Navigator.of(context).pop();
             context.showSnackBar(StringConstants.taskAdded);
           }
         }, builder: (context, state) {
-          if (state is AllUserLoaded) {
-            _employees = state.allUsers.entries
-                .map((entry) =>
-                    DropDownValueModel(name: entry.value, value: entry.key))
-                .toList();
-          }
-
           return Column(
             children: [
               CustomTextField(
+                isRequired: true,
                 textEditingController: _titleController,
                 label: StringConstants.title,
               ),
               const Gap(AppConstants.spacing15),
               DropdownSearch(
+                isRequired: true,
                 label: StringConstants.assignedBy,
-                dropDownList: _employees,
+                dropDownList: widget.employees,
                 onChanged: (value) {
                   assignedById = value.value;
                 },
@@ -114,6 +107,7 @@ class _AddTasksState extends State<AddTasks> {
               ),
               const Gap(AppConstants.spacing15),
               DropdownSearch(
+                isRequired: true,
                 label: StringConstants.status,
                 dropDownList: _status,
                 onChanged: (value) {
@@ -122,11 +116,13 @@ class _AddTasksState extends State<AddTasks> {
               ),
               const Gap(AppConstants.spacing15),
               CustomTimePicker(
+                isRequired: true,
                 textEditingController: _startTimeController,
                 label: StringConstants.startTime,
               ),
               const Gap(AppConstants.spacing15),
               CustomTimePicker(
+                isRequired: true,
                 textEditingController: _endTimeController,
                 label: StringConstants.endTime,
               ),
