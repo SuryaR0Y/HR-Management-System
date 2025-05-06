@@ -25,15 +25,11 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
         AppEndpoints.login,
         data: {'email': email, 'password': password},
       );
-      if (response.statusCode == 200) {
-        print(response.data['data']);
-        tokenManager.setToken(response.data['data']['access']);
-        return UserModel.fromJson(response.data['data']);
-      } else {
-        throw const ServerFailure(StringConstants.loginFailed);
-      }
-    } on DioException catch (e) {
-      throw ServerFailure(e.toString());
+
+      tokenManager.setToken(response.data['data']['access']);
+      return UserModel.fromJson(response.data['data']);
+    } on DioException catch (_) {
+      rethrow;
     }
   }
 

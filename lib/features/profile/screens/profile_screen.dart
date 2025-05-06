@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:hrmware/config/routes/app_route.dart';
 import 'package:hrmware/core/constants/dummy.dart';
 import 'package:hrmware/core/constants/list_constants.dart';
+import 'package:hrmware/core/token_manager/token_manager.dart';
 import 'package:hrmware/core/utils/extensions.dart';
 import 'package:hrmware/widget/custom_badges.dart';
 import 'package:hrmware/widget/custom_button.dart';
@@ -11,7 +12,8 @@ import 'package:hrmware/widget/custom_circular_avatar.dart';
 import 'package:hrmware/widget/quick_access.dart';
 
 class ProfileScreen extends StatelessWidget {
-  const ProfileScreen({super.key});
+  final tokenManager = TokenManager();
+  ProfileScreen({super.key});
 
   Widget _buildUserDetailsView(List<String> list, BuildContext ctx) {
     return Expanded(
@@ -86,8 +88,9 @@ class ProfileScreen extends StatelessWidget {
               const Gap(20),
               CustomButton(
                 color: context.colorScheme.error,
-                onPressed: () {
-                  GoRouter.of(context).pushReplacement(AppRoute.login);
+                onPressed: () async {
+                  await tokenManager.deleteToken();
+                  router.refresh();
                 },
                 title: "Log Out",
               ),

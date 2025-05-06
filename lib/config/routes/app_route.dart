@@ -53,7 +53,7 @@ final router = GoRouter(
     ),
     GoRoute(
       path: AppRoute.profile,
-      builder: (context, state) => const ProfileScreen(),
+      builder: (context, state) => ProfileScreen(),
     ),
     GoRoute(
       path: AppRoute.root,

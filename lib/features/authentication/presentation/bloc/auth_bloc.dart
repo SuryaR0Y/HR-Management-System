@@ -22,7 +22,6 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     emit(AuthLoading());
 
     final result = await loginUseCase.execute(event.email, event.password);
-
     result.fold(
       (failure) => emit(AuthError(failure.message.toString())),
       (success) => emit(Authenticated(success)),
