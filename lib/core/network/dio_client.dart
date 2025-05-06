@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:hrmware/config/routes/app_route.dart';
 import 'package:hrmware/core/endpoints/app_endpoints.dart';
 import 'package:hrmware/core/token_manager/token_manager.dart';
 import 'package:talker_dio_logger/talker_dio_logger_interceptor.dart';
@@ -31,9 +32,10 @@ class DioClient {
         }
         return handler.next(options);
       },
-      onError: (error, handler) {
+      onError: (error, handler) async {
         if (error.response?.statusCode == 403) {
-          tokenManager.deleteToken();
+          await tokenManager.deleteToken();
+          router.refresh();
         }
       },
     ));
