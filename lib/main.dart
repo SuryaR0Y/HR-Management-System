@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
+import 'package:hrmware/app_bloc_observer.dart';
 import 'package:hrmware/config/routes/app_route.dart';
 import 'package:hrmware/config/theme/app_theme.dart';
 import 'package:hrmware/core/network/dio_client.dart';
@@ -30,9 +31,11 @@ import 'package:hrmware/features/dashboard/domain/usecases/news_usecase.dart';
 import 'package:hrmware/features/dashboard/domain/usecases/notification_count_usecase.dart';
 import 'package:hrmware/features/dashboard/domain/usecases/notifications_usecase.dart';
 import 'package:hrmware/features/dashboard/domain/usecases/tips_usecase.dart';
+import 'package:hrmware/features/dashboard/domain/usecases/user_info_usecase.dart';
 import 'package:hrmware/features/dashboard/presentation/blocs/dashboard/dashboard_bloc.dart';
 import 'package:hrmware/features/dashboard/presentation/blocs/notification/notification_bloc.dart';
 import 'package:hrmware/features/dashboard/presentation/blocs/notification_count/notification_count_bloc.dart';
+import 'package:hrmware/features/dashboard/presentation/blocs/user_info/user_info_bloc.dart';
 import 'package:hrmware/features/organization/data/datasources/organization_remote_datasource.dart';
 import 'package:hrmware/features/organization/data/repositories/organization_repository_impl.dart';
 import 'package:hrmware/features/organization/domain/repositories/organization_repository.dart';
@@ -45,6 +48,7 @@ import 'package:loader_overlay/loader_overlay.dart';
 
 final sl = GetIt.instance;
 void main() {
+  Bloc.observer = AppBlocObserver();
   initDependencies();
 
   runApp(const MyApp());
@@ -100,6 +104,7 @@ void initDependencies() {
   sl.registerLazySingleton(() => GetTaskUseCase(sl()));
   sl.registerLazySingleton(() => DeleteTaskUseCase(sl()));
   sl.registerLazySingleton(() => MarkAllReadUseCase(sl()));
+  sl.registerLazySingleton(() => UserInfoUseCase(sl()));
 
   // BLoC
   sl.registerFactory(
@@ -123,6 +128,7 @@ void initDependencies() {
       ));
   sl.registerFactory(() => NotificationCountBloc(sl()));
   sl.registerFactory(() => NotificationBloc(sl(), sl()));
+  sl.registerFactory(() => UserInfoBloc(userInfoUseCase: sl()));
 }
 
 class MyApp extends StatelessWidget {
@@ -155,6 +161,9 @@ class MyApp extends StatelessWidget {
         ),
         BlocProvider<NotificationBloc>(
           create: (BuildContext context) => sl<NotificationBloc>(),
+        ),
+        BlocProvider<UserInfoBloc>(
+          create: (BuildContext context) => sl<UserInfoBloc>(),
         ),
       ],
       child: GlobalLoaderOverlay(

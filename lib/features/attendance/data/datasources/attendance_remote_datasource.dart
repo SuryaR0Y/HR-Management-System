@@ -28,7 +28,7 @@ class AttendanceRemoteDatasourceImpl implements AttendanceRemoteDatasource {
 
     if (location != null) {
       try {
-        final response = await client.dio.post(
+        await client.dio.post(
           AppEndpoints.attendance,
           data: {
             "in_comment": isPunchIn ? comment : '',
@@ -41,11 +41,7 @@ class AttendanceRemoteDatasourceImpl implements AttendanceRemoteDatasource {
             "out_location": !isPunchIn ? location['address'] : ''
           },
         );
-        if (response.statusCode == 200) {
-          return;
-        } else {
-          throw const ServerFailure(StringConstants.wentWrong);
-        }
+        return;
       } on DioException catch (e) {
         throw ServerFailure(e.toString());
       }

@@ -6,6 +6,7 @@ import 'package:hrmware/core/network/dio_client.dart';
 import 'package:hrmware/features/dashboard/data/models/news_model.dart';
 import 'package:hrmware/features/dashboard/data/models/notification_model.dart';
 import 'package:hrmware/features/dashboard/data/models/tips_model.dart';
+import 'package:hrmware/features/dashboard/data/models/user_info_model.dart';
 import 'package:hrmware/features/dashboard/domain/entities/notifications.dart';
 
 abstract class DashboardRemoteDatasources {
@@ -14,6 +15,7 @@ abstract class DashboardRemoteDatasources {
   Future<int> getNotificationCount();
   Future<List<Notifications>> getNotification(int pageKey);
   Future<void> markAllRead();
+  Future<UserInfoModel> getUserInfo();
 }
 
 class DashboardRemoteDatasourcesImpl extends DashboardRemoteDatasources {
@@ -98,6 +100,16 @@ class DashboardRemoteDatasourcesImpl extends DashboardRemoteDatasources {
       } else {
         throw const ServerFailure(StringConstants.wentWrong);
       }
+    } on DioException catch (e) {
+      throw ServerFailure(e.toString());
+    }
+  }
+
+  @override
+  Future<UserInfoModel> getUserInfo() async {
+    try {
+      final response = await client.dio.get(AppEndpoints.userInfo);
+      return UserInfoModel.fromJson(response.data['data']);
     } on DioException catch (e) {
       throw ServerFailure(e.toString());
     }

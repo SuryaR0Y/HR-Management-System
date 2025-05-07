@@ -1,18 +1,22 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hrmware/config/routes/app_route.dart';
-import 'package:hrmware/core/constants/dummy.dart';
+import 'package:hrmware/core/constants/app_constants.dart';
 import 'package:hrmware/core/constants/list_constants.dart';
 import 'package:hrmware/core/token_manager/token_manager.dart';
 import 'package:hrmware/core/utils/extensions.dart';
+import 'package:hrmware/features/dashboard/presentation/blocs/user_info/user_info_bloc.dart';
 import 'package:hrmware/widget/custom_badges.dart';
 import 'package:hrmware/widget/custom_button.dart';
 import 'package:hrmware/widget/custom_circular_avatar.dart';
+import 'package:hrmware/widget/loader.dart';
 import 'package:hrmware/widget/quick_access.dart';
 
 class ProfileScreen extends StatelessWidget {
   final tokenManager = TokenManager();
+
   ProfileScreen({super.key});
 
   Widget _buildUserDetailsView(List<String> list, BuildContext ctx) {
@@ -24,7 +28,7 @@ class ProfileScreen extends StatelessWidget {
           ...list.map((item) => CustomBadges(
                 title: item,
                 titleSize: 8,
-                backGroundColor: ctx.colorScheme.secondary,
+                backGroundColor: ctx.colorScheme.primary,
                 isItalic: true,
               )),
         ],
@@ -49,53 +53,86 @@ class ProfileScreen extends StatelessWidget {
       body: Container(
         padding: const EdgeInsets.symmetric(horizontal: 15),
         child: SingleChildScrollView(
-          child: Column(
-            children: [
-              Column(
-                children: [
-                  Container(
-                    decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        border: Border.all(
-                            color: context.colorScheme.secondary, width: 4)),
-                    child: const CustomCircularAvatar(radius: 50),
-                  ),
-                  const Gap(10),
-                  Text(
-                    "Suva Giri",
-                    style: TextStyle(
-                        fontSize: 24,
-                        fontWeight: FontWeight.bold,
-                        color: context.colorScheme.secondary),
-                  ),
-                  const Gap(10),
-                  IntrinsicHeight(
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+          child: BlocConsumer<UserInfoBloc, UserInfoState>(
+            listener: (context, state) {
+              if (state is UserInfoError) {
+                context.showSnackBar(state.message);
+              }
+            },
+            builder: (context, state) {
+              if (state is UserInfoLoading) {
+                return const Loader();
+              } else if (state is UserInfoLoaded) {
+                final List<String> profileDetails = [
+                  state.userInfo.organizationEmployeeId.toString(),
+                  state.userInfo.designation.toString(),
+                  state.userInfo.departments.toString(),
+                  state.userInfo.email.toString(),
+                ];
+                return Column(
+                  children: [
+                    Column(
                       children: [
-                        _buildUserDetailsView(Dummy.profileDetails, context),
-                        VerticalDivider(
-                            thickness: 2, color: context.colorScheme.secondary),
-                        _buildUserDetailsView(Dummy.userSkills, context),
+                        const Gap(AppConstants.size10),
+                        Container(
+                          decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              border: Border.all(
+                                  color: context.colorScheme.primaryFixed,
+                                  width: 3)),
+                          child: CustomCircularAvatar(
+                            url: state.userInfo.profileImage,
+                            name: state.userInfo.name,
+                            size: context.height * .18,
+                          ),
+                        ),
+                        const Gap(AppConstants.size10),
+                        Column(
+                          children: [
+                            Text(
+                              state.userInfo.name,
+                              style: TextStyle(
+                                  fontSize: 24,
+                                  fontWeight: FontWeight.bold,
+                                  color: context.colorScheme.primary),
+                            ),
+                            const Gap(AppConstants.size10),
+                            IntrinsicHeight(
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  _buildUserDetailsView(
+                                      profileDetails, context),
+                                  VerticalDivider(
+                                      thickness: 2,
+                                      color: context.colorScheme.secondary),
+                                  _buildUserDetailsView(
+                                      state.userInfo.skillsList, context),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
                       ],
                     ),
-                  ),
-                ],
-              ),
-              const Gap(20),
-              ...ListConstants.profileOptions
-                  .map((item) => QuickAccess(title: item)),
-              const Gap(20),
-              CustomButton(
-                color: context.colorScheme.error,
-                onPressed: () async {
-                  await tokenManager.deleteToken();
-                  router.refresh();
-                },
-                title: "Log Out",
-              ),
-              const Gap(20),
-            ],
+                    const Gap(20),
+                    ...ListConstants.profileOptions
+                        .map((item) => QuickAccess(title: item)),
+                    const Gap(20),
+                    CustomButton(
+                      color: context.colorScheme.error,
+                      onPressed: () async {
+                        await tokenManager.deleteToken();
+                        router.refresh();
+                      },
+                      title: "Log Out",
+                    ),
+                    const Gap(20),
+                  ],
+                );
+              }
+              return Container();
+            },
           ),
         ),
       ),

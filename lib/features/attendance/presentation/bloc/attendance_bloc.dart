@@ -60,11 +60,10 @@ class AttendanceBloc extends Bloc<AttendanceEvent, AttendanceState> {
 
   Future<void> _onGetAttendanceDetailsEvent(
       GetAttendanceDetailsEvent event, Emitter<AttendanceState> emit) async {
+    emit(AttendanceLoading());
     final result = await attendanceDetailsUseCase.execute();
-    result.fold(
-      (failure) => emit(AttendanceError(failure.message.toString())),
-      (success) => emit(AttendanceDetails(success)),
-    );
+    result.fold((failure) => emit(AttendanceError(failure.message.toString())),
+        (success) => emit(AttendanceDetails(success)));
   }
 
   Future<void> _onGetAllUsers(

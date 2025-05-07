@@ -20,11 +20,13 @@ class LocationService {
     if (permission == LocationPermission.deniedForever) {
       return null;
     }
-
     // Get the current position
     try {
-      Position position = await Geolocator.getCurrentPosition(
+      Position? position = await Geolocator.getLastKnownPosition();
+
+      position ??= await Geolocator.getCurrentPosition(
         desiredAccuracy: LocationAccuracy.low,
+        timeLimit: const Duration(seconds: 10),
       );
 
       List<Placemark> place =

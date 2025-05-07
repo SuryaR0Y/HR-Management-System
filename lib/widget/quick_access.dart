@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:hrmware/config/routes/app_route.dart';
 import 'package:hrmware/core/utils/extensions.dart';
 
 class QuickAccess extends StatelessWidget {
@@ -12,15 +14,18 @@ class QuickAccess extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(
-              title,
-              style: TextStyle(color: context.colorScheme.primary),
-            ),
-            const Icon(Icons.arrow_right_alt_rounded),
-          ],
+        InkWell(
+          onTap: () => context.push(AppRoute.comingsoon),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                title,
+                style: TextStyle(color: context.colorScheme.primary),
+              ),
+              const Icon(Icons.arrow_right_alt_rounded),
+            ],
+          ),
         ),
         const Divider(),
       ],

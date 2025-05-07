@@ -4,6 +4,7 @@ import 'package:hrmware/features/dashboard/data/datasources/dashboard_remote_dat
 import 'package:hrmware/features/dashboard/domain/entities/news.dart';
 import 'package:hrmware/features/dashboard/domain/entities/notifications.dart';
 import 'package:hrmware/features/dashboard/domain/entities/tips.dart';
+import 'package:hrmware/features/dashboard/domain/entities/user_info.dart';
 import 'package:hrmware/features/dashboard/domain/repositories/dashboard_repository.dart';
 
 class DashboardRepositoryImpl implements DashboardRepository {
@@ -56,6 +57,16 @@ class DashboardRepositoryImpl implements DashboardRepository {
     try {
       await _dashboardRemoteDatasources.getNotificationCount();
       return const Right(null);
+    } catch (err) {
+      return Left(ServerFailure(err.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, UserInfo>> getUserInfo() async {
+    try {
+      final userInfo = await _dashboardRemoteDatasources.getUserInfo();
+      return Right(userInfo);
     } catch (err) {
       return Left(ServerFailure(err.toString()));
     }

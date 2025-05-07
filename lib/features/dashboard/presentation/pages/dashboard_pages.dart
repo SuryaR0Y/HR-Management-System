@@ -7,10 +7,12 @@ import 'package:hrmware/core/constants/string_constants.dart';
 import 'package:hrmware/core/utils/extensions.dart';
 import 'package:hrmware/features/dashboard/presentation/blocs/dashboard/dashboard_bloc.dart';
 import 'package:hrmware/features/dashboard/presentation/blocs/notification_count/notification_count_bloc.dart';
+import 'package:hrmware/features/dashboard/presentation/blocs/user_info/user_info_bloc.dart';
 import 'package:hrmware/features/dashboard/presentation/widgets/list_widget.dart';
 import 'package:hrmware/features/dashboard/presentation/widgets/app_bar_action_widget.dart';
 import 'package:hrmware/widget/custom_circular_avatar.dart';
 import 'package:hrmware/widget/loader.dart';
+import 'package:loading_animation_widget/loading_animation_widget.dart';
 
 class DashboardPage extends StatefulWidget {
   const DashboardPage({super.key});
@@ -29,33 +31,58 @@ class _DashboardPageState extends State<DashboardPage> {
   void _initialCall() {
     context.read<DashboardBloc>().add(DashboardLoadEvent());
     context.read<NotificationCountBloc>().add(NotificationCountLoadEvent());
+    context.read<UserInfoBloc>().add(FetchUserInfoEvent());
   }
 
   AppBar dashboardAppBar() => AppBar(
         backgroundColor: context.colorScheme.surface,
         leading: InkWell(
           onTap: () => context.push('/profile'),
-          child: const Padding(
-            padding: EdgeInsets.only(
+          child: Padding(
+            padding: const EdgeInsets.only(
                 left: AppConstants.spacing10,
                 top: AppConstants.spacing5,
                 bottom: AppConstants.spacing5),
-            child: CustomCircularAvatar(),
+            child: BlocBuilder<UserInfoBloc, UserInfoState>(
+              builder: (context, state) {
+                if (state is UserInfoLoading) {
+                  return LoadingAnimationWidget.beat(
+                    color: context.colorScheme.primaryFixed,
+                    size: AppConstants.size10,
+                  );
+                } else if (state is UserInfoLoaded) {
+                  final imageUrl = state.userInfo.profileImage;
+                  final name = state.userInfo.name;
+                  if (imageUrl != '') {
+                    return CustomCircularAvatar(url: imageUrl, name: name);
+                  }
+                }
+                return Container();
+              },
+            ),
           ),
         ),
         titleSpacing: 5,
-        title: RichText(
-          text: TextSpan(
-              text: 'Hey! Suva\n',
-              style: context.textTheme.bodySmall
-                  ?.copyWith(fontWeight: FontWeight.bold),
-              children: [
-                TextSpan(
-                    text: StringConstants.welcomeBack,
-                    style: context.textTheme.bodySmall?.copyWith(
-                      fontSize: AppConstants.fontSize9,
-                    )),
-              ]),
+        title: BlocBuilder<UserInfoBloc, UserInfoState>(
+          builder: (context, state) {
+            if (state is UserInfoLoaded) {
+              return RichText(
+                text: TextSpan(
+                    text: 'Hey! ${state.userInfo.name}\n',
+                    style: context.textTheme.bodySmall
+                        ?.copyWith(fontWeight: FontWeight.bold),
+                    children: [
+                      TextSpan(
+                          text: StringConstants.welcomeBack,
+                          style: context.textTheme.bodySmall?.copyWith(
+                            fontSize: AppConstants.fontSize9,
+                          )),
+                    ]),
+              );
+            } else {
+              return Container();
+            }
+          },
         ),
         actions: const [AppBarActionWidget()],
       );

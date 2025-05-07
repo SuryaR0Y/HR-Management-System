@@ -23,10 +23,5 @@ class AppEndpoints {
   static String get notification => 'notification/dashboard-notifications';
   static String get notificationCount => 'notification/show-notification-count';
   static String get markAllRead => 'notification/read-all-true';
+  static String get userInfo => 'employee/get-personal-information';
 }
-
-
-// {
-//   "email": "mailto:anand@vyrazu.com",
-//   "password": "DjangoAdmin123"
-// }

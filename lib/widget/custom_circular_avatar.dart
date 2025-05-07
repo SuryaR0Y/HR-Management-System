@@ -1,31 +1,44 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
 import 'package:hrmware/core/utils/extensions.dart';
+import 'package:hrmware/widget/circular_text.dart';
+import 'package:loading_animation_widget/loading_animation_widget.dart';
 
 class CustomCircularAvatar extends StatelessWidget {
-  const CustomCircularAvatar({super.key, this.radius = AppConstants.radius10});
-  final double radius;
+  const CustomCircularAvatar({
+    super.key,
+    required this.url,
+    required this.name,
+    this.size,
+  });
+
+  final String url;
+  final String name;
+  final double? size;
 
   @override
   Widget build(BuildContext context) {
-    final screenWidth = MediaQuery.of(context).size.width;
+    final double avatarSize = size ?? MediaQuery.of(context).size.width * 0.10;
 
-    final double avatarWidth = screenWidth * 0.10;
-    final double avatarHeight = avatarWidth;
-
-    return Container(
-      width: avatarWidth,
-      height: avatarHeight,
-      decoration: BoxDecoration(
-        color: context.colorScheme.onPrimary,
-        borderRadius: BorderRadius.circular(8.0),
-        image: const DecorationImage(
-          image: NetworkImage(
-            'https://i.pinimg.com/236x/ee/c3/d3/eec3d30786e3270e6fd562453f3e7a12.jpg',
+    return CachedNetworkImage(
+      imageUrl: url,
+      imageBuilder: (context, imageProvider) => Container(
+        width: avatarSize,
+        height: avatarSize,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          image: DecorationImage(
+            image: imageProvider,
+            fit: BoxFit.cover,
           ),
-          fit: BoxFit.cover,
         ),
       ),
+      placeholder: (context, url) => LoadingAnimationWidget.beat(
+        color: context.colorScheme.primaryFixed,
+        size: AppConstants.size10,
+      ),
+      errorWidget: (context, url, error) => CircularText(text: name[0]),
     );
   }
 }

@@ -36,7 +36,6 @@ class _PunchOutState extends State<PunchOut> {
     attendanceBloc = context.read<AttendanceBloc>();
     attendanceBloc.add(GetAttendanceDetailsEvent());
     attendanceBloc.add(GetAllUsersEvent());
-
     super.initState();
   }
 

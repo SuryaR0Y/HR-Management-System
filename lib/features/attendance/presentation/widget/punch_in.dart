@@ -9,6 +9,7 @@ import 'package:hrmware/features/attendance/presentation/bloc/attendance_bloc.da
 import 'package:hrmware/widget/custom_button.dart';
 import 'package:hrmware/widget/custom_text_field.dart';
 import 'package:hrmware/widget/loader.dart';
+import 'package:loader_overlay/loader_overlay.dart';
 
 class PunchIn extends StatefulWidget {
   const PunchIn({super.key});
@@ -38,6 +39,7 @@ class _PunchInState extends State<PunchIn> {
   }
 
   void _punchIn() {
+    context.loaderOverlay.show();
     context
         .read<AttendanceBloc>()
         .add(PunchInOutEvent(_commentsController.text, true));
@@ -48,13 +50,17 @@ class _PunchInState extends State<PunchIn> {
     return BlocConsumer<AttendanceBloc, AttendanceState>(
       listener: (context, state) {
         if (state is PunchInOutSuccess) {
+          context.loaderOverlay.hide();
+          context.showSnackBar(state.message);
+        }
+
+        if (state is AttendanceError) {
+          context.loaderOverlay.hide();
           context.showSnackBar(state.message);
         }
       },
       builder: (context, state) {
-        if (state is AttendanceError) {
-          return Center(child: Text(state.message));
-        } else if (state is AttendanceDetails) {
+        if (state is AttendanceDetails) {
           final timings = state.attendance.timings;
           final attendance = state.attendance.attendance;
 
@@ -63,47 +69,50 @@ class _PunchInState extends State<PunchIn> {
           _commentsController.text = attendance.inComment ?? '';
           punchInStatus = attendance.punchInStatus ?? false;
 
-          return Padding(
-            padding: const EdgeInsets.all(AppConstants.spacing15),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Gap(AppConstants.spacing15),
-                CustomTextField(
-                  textEditingController: _dateController,
-                  label: StringConstants.date,
-                  isRequired: true,
-                  showDisableColor: true,
-                  enabled: false,
-                ),
-                const Gap(AppConstants.spacing15),
-                CustomTextField(
-                  textEditingController: _timeController,
-                  label: StringConstants.time,
-                  isRequired: true,
-                  showDisableColor: true,
-                  enabled: false,
-                ),
-                const Gap(AppConstants.spacing15),
-                CustomTextField(
-                  textEditingController: _commentsController,
-                  label: StringConstants.comments,
-                  maxLines: 5,
-                  showDisableColor: punchInStatus,
-                  enabled: !punchInStatus,
-                ),
-                const Gap(AppConstants.spacing15),
-                CustomButton(
-                  isDisabled: punchInStatus,
-                  title: StringConstants.submit,
-                  onPressed: _punchIn,
-                ),
-              ],
+          return SingleChildScrollView(
+            child: Padding(
+              padding: const EdgeInsets.all(AppConstants.spacing15),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Gap(AppConstants.spacing15),
+                  CustomTextField(
+                    textEditingController: _dateController,
+                    label: StringConstants.date,
+                    isRequired: true,
+                    showDisableColor: true,
+                    enabled: false,
+                  ),
+                  const Gap(AppConstants.spacing15),
+                  CustomTextField(
+                    textEditingController: _timeController,
+                    label: StringConstants.time,
+                    isRequired: true,
+                    showDisableColor: true,
+                    enabled: false,
+                  ),
+                  const Gap(AppConstants.spacing15),
+                  CustomTextField(
+                    textEditingController: _commentsController,
+                    label: StringConstants.comments,
+                    maxLines: 5,
+                    showDisableColor: punchInStatus,
+                    enabled: !punchInStatus,
+                  ),
+                  const Gap(AppConstants.spacing15),
+                  CustomButton(
+                    isDisabled: punchInStatus,
+                    title: StringConstants.submit,
+                    onPressed: _punchIn,
+                  ),
+                ],
+              ),
             ),
           );
-        } else {
+        } else if (state is AttendanceLoading) {
           return const Loader();
         }
+        return Container();
       },
     );
   }
