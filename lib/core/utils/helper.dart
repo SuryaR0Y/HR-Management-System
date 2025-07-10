@@ -19,9 +19,7 @@ class Helper {
 
   static String get currentTime => DateFormat('hh:mm a').format(DateTime.now());
 
-  static List<Color>? generateTaskColor(
-          List<Map<String, dynamic>> data, Color defaultColor) =>
-      data.map((item) {
+  static List<Color>? generateTaskColor(List<Map<String, dynamic>> data, Color defaultColor) => data.map((item) {
         if (item['taskStatus'] == "In Progress") {
           return Colors.deepOrangeAccent;
         } else if (item['taskStatus'] == "Completed") {
@@ -45,8 +43,7 @@ class Helper {
     }
   }
 
-  static showBottomModal(BuildContext ctx, Widget widget) =>
-      showMaterialModalBottomSheet(
+  static showBottomModal(BuildContext ctx, Widget widget) => showMaterialModalBottomSheet(
         backgroundColor: Colors.transparent,
         useRootNavigator: true,
         duration: const Duration(milliseconds: 300),
@@ -59,9 +56,8 @@ class Helper {
               Container(
                   decoration: BoxDecoration(
                       color: context.colorScheme.surface,
-                      borderRadius: const BorderRadius.only(
-                          topLeft: Radius.circular(AppConstants.radius8),
-                          topRight: Radius.circular(AppConstants.radius8))),
+                      borderRadius:
+                          const BorderRadius.only(topLeft: Radius.circular(AppConstants.radius8), topRight: Radius.circular(AppConstants.radius8))),
                   constraints: BoxConstraints(maxHeight: context.height * .85),
                   child: widget),
             ],
@@ -73,11 +69,22 @@ class Helper {
   static String get currentDate => getFormattedDate(DateTime.now().toString());
 
   static String convertTo24HourFormat(String time12Hour) {
-    final timeFormat = DateFormat('h:mm a');
-    final dateTime = timeFormat.parse(time12Hour);
-
-    // Format to HH:mm:ss
-    final hourFormat = DateFormat('HH:mm:ss');
-    return hourFormat.format(dateTime);
+    try {
+      // Try parsing as 12-hour format (e.g., "3:43 PM")
+      final timeFormat = DateFormat('h:mm a');
+      final dateTime = timeFormat.parse(time12Hour);
+      final hourFormat = DateFormat('HH:mm:ss');
+      return hourFormat.format(dateTime);
+    } catch (e) {
+      try {
+        // Fallback to 24-hour format (e.g., "15:43")
+        final timeFormat = DateFormat('HH:mm');
+        final dateTime = timeFormat.parse(time12Hour);
+        final hourFormat = DateFormat('HH:mm:ss');
+        return hourFormat.format(dateTime);
+      } catch (e) {
+        throw FormatException('Invalid time format: $time12Hour. Expected formats: "h:mm a" (e.g., "3:43 PM") or "HH:mm" (e.g., "15:43")');
+      }
+    }
   }
 }
