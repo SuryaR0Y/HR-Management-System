@@ -39,10 +39,7 @@ class _DashboardPageState extends State<DashboardPage> {
         leading: InkWell(
           onTap: () => context.push('/profile'),
           child: Padding(
-            padding: const EdgeInsets.only(
-                left: AppConstants.spacing10,
-                top: AppConstants.spacing5,
-                bottom: AppConstants.spacing5),
+            padding: const EdgeInsets.only(left: AppConstants.spacing10, top: AppConstants.spacing5, bottom: AppConstants.spacing5),
             child: BlocBuilder<UserInfoBloc, UserInfoState>(
               builder: (context, state) {
                 if (state is UserInfoLoading) {
@@ -57,7 +54,12 @@ class _DashboardPageState extends State<DashboardPage> {
                     return CustomCircularAvatar(url: imageUrl, name: name);
                   }
                 }
-                return Container();
+                return Padding(
+                  padding: const EdgeInsets.all(3),
+                  child: Image.asset(
+                    'assets/images/profile-pic.png',
+                  ),
+                );
               },
             ),
           ),
@@ -69,8 +71,7 @@ class _DashboardPageState extends State<DashboardPage> {
               return RichText(
                 text: TextSpan(
                     text: 'Hey! ${state.userInfo.name}\n',
-                    style: context.textTheme.bodySmall
-                        ?.copyWith(fontWeight: FontWeight.bold),
+                    style: context.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.bold),
                     children: [
                       TextSpan(
                           text: StringConstants.welcomeBack,
@@ -95,9 +96,7 @@ class _DashboardPageState extends State<DashboardPage> {
       body: SingleChildScrollView(
         child: SafeArea(
           child: Padding(
-            padding: const EdgeInsets.symmetric(
-                vertical: AppConstants.spacing10,
-                horizontal: AppConstants.spacing15),
+            padding: const EdgeInsets.symmetric(vertical: AppConstants.spacing10, horizontal: AppConstants.spacing15),
             child: BlocBuilder<DashboardBloc, DashboardState>(
               builder: (context, state) {
                 if (state is DashboardError) {
@@ -108,15 +107,9 @@ class _DashboardPageState extends State<DashboardPage> {
                 } else if (state is DashboardLoaded) {
                   return Column(
                     children: [
-                      ListWidget(
-                          list: state.newsList,
-                          title: 'Organization News',
-                          isNews: true),
+                      ListWidget(list: state.newsList, title: 'Organization News', isNews: true),
                       const Gap(AppConstants.spacing30),
-                      ListWidget(
-                          list: state.tipsList,
-                          title: 'Tips For You',
-                          isNews: false),
+                      ListWidget(list: state.tipsList, title: 'Tips For You', isNews: false),
                     ],
                   );
                 } else {
