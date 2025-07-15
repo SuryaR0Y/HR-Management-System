@@ -40,9 +40,7 @@ class _PunchInState extends State<PunchIn> {
 
   void _punchIn() {
     context.loaderOverlay.show();
-    context
-        .read<AttendanceBloc>()
-        .add(PunchInOutEvent(_commentsController.text, true));
+    context.read<AttendanceBloc>().add(PunchInOutEvent(_commentsController.text, true));
   }
 
   @override
@@ -112,7 +110,46 @@ class _PunchInState extends State<PunchIn> {
         } else if (state is AttendanceLoading) {
           return const Loader();
         }
-        return Container();
+        return SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.all(AppConstants.spacing15),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Gap(AppConstants.spacing15),
+                CustomTextField(
+                  textEditingController: _dateController,
+                  label: StringConstants.date,
+                  isRequired: true,
+                  showDisableColor: true,
+                  enabled: false,
+                ),
+                const Gap(AppConstants.spacing15),
+                CustomTextField(
+                  textEditingController: _timeController,
+                  label: StringConstants.time,
+                  isRequired: true,
+                  showDisableColor: true,
+                  enabled: false,
+                ),
+                const Gap(AppConstants.spacing15),
+                CustomTextField(
+                  textEditingController: _commentsController,
+                  label: StringConstants.comments,
+                  maxLines: 5,
+                  showDisableColor: punchInStatus,
+                  enabled: !punchInStatus,
+                ),
+                const Gap(AppConstants.spacing15),
+                CustomButton(
+                  isDisabled: punchInStatus,
+                  title: StringConstants.submit,
+                  onPressed: _punchIn,
+                ),
+              ],
+            ),
+          ),
+        );
       },
     );
   }

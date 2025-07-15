@@ -1,7 +1,6 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
-import 'package:hrmware/core/constants/app_constants.dart';
 import 'package:hrmware/core/utils/extensions.dart';
 import 'package:table_calendar/table_calendar.dart';
 
@@ -34,38 +33,30 @@ class _TimeSheetCalendarState extends State<TimeSheetCalendar> {
             _focusedDay = focusedDay;
           });
         },
-        calendarBuilders: CalendarBuilders(
-          markerBuilder: (context, day, events) => Container(
-            padding: const EdgeInsets.all(4),
-            decoration: BoxDecoration(
-                color: context.colorScheme.primary, shape: BoxShape.circle),
-            child: Text(
-              " 9H\n${random.nextInt(50) + 10}M",
-              style: TextStyle(
-                  fontSize: AppConstants.size16,
-                  color: context.colorScheme.secondary,
-                  fontWeight: FontWeight.bold),
-            ),
-          ),
-        ),
+        // calendarBuilders: CalendarBuilders(
+        //   markerBuilder: (context, day, events) => Container(
+        //     padding: const EdgeInsets.all(4),
+        //     decoration: BoxDecoration(color: context.colorScheme.surface, shape: BoxShape.circle),
+        //     child: Text(
+        //       " 9H\n${random.nextInt(50) + 10}M",
+        //       style: TextStyle(fontSize: AppConstants.size16, color: context.colorScheme.secondary, fontWeight: FontWeight.bold),
+        //     ),
+        //   ),
+        // ),
         calendarStyle: CalendarStyle(
-          isTodayHighlighted: _selectedDay == null ? true : false,
-          defaultTextStyle: TextStyle(color: context.colorScheme.secondary),
-          todayDecoration: BoxDecoration(
-              shape: BoxShape.circle, color: context.colorScheme.secondary),
-          selectedDecoration: BoxDecoration(
-              shape: BoxShape.circle, color: context.colorScheme.secondary),
+          // isTodayHighlighted: _selectedDay == null ? true : false,
+          isTodayHighlighted: true,
+          defaultTextStyle: TextStyle(color: context.colorScheme.primary),
+          todayDecoration: BoxDecoration(shape: BoxShape.circle, color: context.colorScheme.secondary),
+          selectedDecoration: BoxDecoration(shape: BoxShape.circle, color: context.colorScheme.primaryFixed),
           markersAlignment: Alignment.bottomRight,
-          weekNumberTextStyle: context.textTheme.bodyMedium!
-              .copyWith(color: context.colorScheme.primary),
-          weekendTextStyle: context.textTheme.bodyMedium!
-              .copyWith(color: context.colorScheme.error),
+          weekNumberTextStyle: context.textTheme.bodyMedium!.copyWith(color: context.colorScheme.primary),
+          weekendTextStyle: context.textTheme.bodyMedium!.copyWith(color: context.colorScheme.error),
         ),
         headerStyle: HeaderStyle(
             formatButtonVisible: false,
             titleCentered: true,
-            titleTextStyle: context.textTheme.bodyMedium!
-                .copyWith(color: context.colorScheme.secondary)),
+            titleTextStyle: context.textTheme.bodyMedium!.copyWith(color: context.colorScheme.secondary)),
         focusedDay: _focusedDay,
         firstDay: DateTime.utc(2020),
         lastDay: DateTime.utc(2030));

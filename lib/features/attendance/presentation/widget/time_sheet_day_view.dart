@@ -8,9 +8,14 @@ import 'package:hrmware/widget/animated_tab_bar.dart';
 import 'package:hrmware/widget/card_small_info_view.dart';
 import 'package:hrmware/widget/data_card.dart';
 
-class TimeSheetDayView extends StatelessWidget {
+class TimeSheetDayView extends StatefulWidget {
   const TimeSheetDayView({super.key});
 
+  @override
+  State<TimeSheetDayView> createState() => _TimeSheetDayViewState();
+}
+
+class _TimeSheetDayViewState extends State<TimeSheetDayView> {
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -21,9 +26,7 @@ class TimeSheetDayView extends StatelessWidget {
           const Gap(20),
           Container(
             padding: const EdgeInsets.all(10),
-            decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(AppConstants.radius10),
-                color: context.colorScheme.primary),
+            decoration: BoxDecoration(borderRadius: BorderRadius.circular(AppConstants.radius10), color: context.colorScheme.primary),
             child: const Column(
               children: [
                 CardSmallInfoView(
@@ -61,25 +64,21 @@ class TimeSheetDayView extends StatelessWidget {
           const Gap(20),
           Text('EOD', style: context.textTheme.titleMedium),
           const Gap(5),
-          AnimatedTabBar(
-              colors: Helper.generateTaskColor(
-                  Dummy.tasks, context.colorScheme.primary),
-              children: [
-                ...Dummy.tasks.map(
-                  (item) => DataCard(
-                    color: context.colorScheme.surfaceContainerLowest,
-                    statusBadgeColor:
-                        Helper.statusBackgroundColor(item['taskStatus']),
-                    cardTitle: item['projectTitle'],
-                    description: item['projectDescription'],
-                    statusBadge: item['taskStatus'],
-                    // data: [
-                    //   KeyValue(key: "Assigned By", value: item['assignedBy']),
-                    //   KeyValue(key: "Hours Taken", value: item['hoursTaken']),
-                    // ],
-                  ),
-                )
-              ]),
+          AnimatedTabBar(colors: Helper.generateTaskColor(Dummy.tasks, context.colorScheme.primary), children: [
+            ...Dummy.tasks.map(
+              (item) => DataCard(
+                color: context.colorScheme.surfaceContainerLowest,
+                statusBadgeColor: Helper.statusBackgroundColor(item['taskStatus']),
+                cardTitle: item['projectTitle'],
+                description: item['projectDescription'],
+                statusBadge: item['taskStatus'],
+                // data: [
+                //   KeyValue(key: "Assigned By", value: item['assignedBy']),
+                //   KeyValue(key: "Hours Taken", value: item['hoursTaken']),
+                // ],
+              ),
+            )
+          ]),
         ],
       ),
     );

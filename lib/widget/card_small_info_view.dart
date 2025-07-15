@@ -14,17 +14,16 @@ class CardSmallInfoView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final TextStyle textStyle = context.textTheme.labelSmall!
-        .copyWith(color: context.colorScheme.secondary);
+    final TextStyle headingTextStyle = context.textTheme.labelSmall!.copyWith(color: context.colorScheme.surface);
+    final TextStyle descTextStyle = context.textTheme.labelSmall!.copyWith(color: context.colorScheme.surface);
+
     return Column(
       children: [
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(heading ?? 'N/A',
-                style: context.textTheme.labelSmall!
-                    .copyWith(color: context.colorScheme.secondary)),
-            Text(desc ?? 'N/A', style: textStyle),
+            Text(heading ?? 'N/A', style: headingTextStyle),
+            Text(desc ?? 'N/A', style: descTextStyle),
           ],
         ),
         showDivider
