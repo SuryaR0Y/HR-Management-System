@@ -26,7 +26,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
         data: {'email': email, 'password': password},
       );
 
-      tokenManager.setToken(response.data['data']['access']);
+      tokenManager.setToken(response.data['data']['access'], response.data['data']['refresh']);
       return UserModel.fromJson(response.data['data']);
     } on DioException catch (_) {
       rethrow;

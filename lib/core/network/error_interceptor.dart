@@ -23,7 +23,7 @@ class ErrorHandlingInterceptor extends Interceptor {
 
       return handler.reject(customError);
     } else if (statusCode == 401) {
-      print('Unauthorized');
+      tokenManager.updateAccessToken();
       return handler.next(err);
     } else if (statusCode == 403) {
       await tokenManager.deleteToken();

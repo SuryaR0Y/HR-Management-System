@@ -17,69 +17,82 @@ class TimeSheetDayView extends StatefulWidget {
 
 class _TimeSheetDayViewState extends State<TimeSheetDayView> {
   @override
+  void initState() {
+    super.initState();
+    print('init here');
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: AppConstants.spacing15),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Gap(20),
-          Container(
-            padding: const EdgeInsets.all(10),
-            decoration: BoxDecoration(borderRadius: BorderRadius.circular(AppConstants.radius10), color: context.colorScheme.primary),
-            child: const Column(
-              children: [
-                CardSmallInfoView(
-                  heading: 'In Time',
-                  desc: "10:01 AM",
+      child: Expanded(
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Gap(20),
+              Container(
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(borderRadius: BorderRadius.circular(AppConstants.radius10), color: context.colorScheme.primary),
+                child: const Column(
+                  children: [
+                    CardSmallInfoView(
+                      heading: 'In Time',
+                      desc: "10:01 AM",
+                    ),
+                    CardSmallInfoView(
+                      heading: 'Out Time',
+                      desc: "07:09 PM",
+                    ),
+                    CardSmallInfoView(
+                      heading: 'Out Date',
+                      desc: "26-02-2025",
+                    ),
+                    CardSmallInfoView(
+                      heading: 'In Comment',
+                      desc: "Key:13",
+                    ),
+                    CardSmallInfoView(
+                      heading: 'Out Comment',
+                      desc: "Sign Out : 7:55",
+                    ),
+                    CardSmallInfoView(
+                      heading: 'Duration(Hours)',
+                      desc: "9 H 1 mins",
+                    ),
+                    CardSmallInfoView(
+                      heading: 'Over Time(Hours)',
+                      desc: "0 H 1 mins",
+                      showDivider: false,
+                    ),
+                  ],
                 ),
-                CardSmallInfoView(
-                  heading: 'Out Time',
-                  desc: "07:09 PM",
-                ),
-                CardSmallInfoView(
-                  heading: 'Out Date',
-                  desc: "26-02-2025",
-                ),
-                CardSmallInfoView(
-                  heading: 'In Comment',
-                  desc: "Key:13",
-                ),
-                CardSmallInfoView(
-                  heading: 'Out Comment',
-                  desc: "Sign Out : 7:55",
-                ),
-                CardSmallInfoView(
-                  heading: 'Duration(Hours)',
-                  desc: "9 H 1 mins",
-                ),
-                CardSmallInfoView(
-                  heading: 'Over Time(Hours)',
-                  desc: "0 H 1 mins",
-                  showDivider: false,
-                ),
-              ],
-            ),
-          ),
-          const Gap(20),
-          Text('EOD', style: context.textTheme.titleMedium),
-          const Gap(5),
-          AnimatedTabBar(colors: Helper.generateTaskColor(Dummy.tasks, context.colorScheme.primary), children: [
-            ...Dummy.tasks.map(
-              (item) => DataCard(
-                color: context.colorScheme.surfaceContainerLowest,
-                statusBadgeColor: Helper.statusBackgroundColor(item['taskStatus']),
-                cardTitle: item['projectTitle'],
-                description: item['projectDescription'],
-                statusBadge: item['taskStatus'],
-                // data: [
-                //   KeyValue(key: "Assigned By", value: item['assignedBy']),
-                //   KeyValue(key: "Hours Taken", value: item['hoursTaken']),
-                // ],
               ),
-            )
-          ]),
-        ],
+              const Gap(20),
+              Text('EOD', style: context.textTheme.titleMedium),
+              const Gap(5),
+              AnimatedTabBar(colors: Helper.generateTaskColor(Dummy.tasks, context.colorScheme.primary), children: [
+                ...Dummy.tasks.map(
+                  (item) => DataCard(
+                    color: context.colorScheme.surfaceContainerLowest,
+                    statusBadgeColor: Helper.statusBackgroundColor(item['taskStatus']),
+                    cardTitle: item['projectTitle'],
+                    description: item['projectDescription'],
+                    statusBadge: item['taskStatus'],
+                    titleColor: context.colorScheme.primary,
+                    descColor: context.colorScheme.primary,
+                    // data: [
+                    //   KeyValue(key: "Assigned By", value: item['assignedBy']),
+                    //   KeyValue(key: "Hours Taken", value: item['hoursTaken']),
+                    // ],
+                  ),
+                )
+              ]),
+              const Gap(20),
+            ],
+          ),
+        ),
       ),
     );
   }
