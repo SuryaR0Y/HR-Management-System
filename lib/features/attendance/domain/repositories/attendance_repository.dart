@@ -11,4 +11,5 @@ abstract class AttendanceRepository {
   Future<Either<Failure, void>> saveEodTask(EodTaskModel task);
   Future<Either<Failure, List<Tasks>>> getTask(String attendanceId);
   Future<Either<Failure, void>> deleteTask(String attendanceId, int taskId);
+  Future<Either<Failure, UserAttendance>> getTimeSheetDetails(int month);
 }

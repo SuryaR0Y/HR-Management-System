@@ -9,7 +9,9 @@ import 'package:hrmware/widget/card_small_info_view.dart';
 import 'package:hrmware/widget/data_card.dart';
 
 class TimeSheetDayView extends StatefulWidget {
-  const TimeSheetDayView({super.key});
+  const TimeSheetDayView({super.key, required this.selectedDay});
+
+  final DateTime selectedDay;
 
   @override
   State<TimeSheetDayView> createState() => _TimeSheetDayViewState();
@@ -19,7 +21,6 @@ class _TimeSheetDayViewState extends State<TimeSheetDayView> {
   @override
   void initState() {
     super.initState();
-    print('init here');
   }
 
   @override

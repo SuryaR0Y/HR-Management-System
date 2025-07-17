@@ -36,48 +36,41 @@ class AttendanceBloc extends Bloc<AttendanceEvent, AttendanceState> {
     on<SaveEodTaskEvent>(_onSaveEodTaskEvent);
     on<GetTaskListEvent>(_onGetTaskListEvent);
     on<DeleteTaskEvent>(_onDeleteTaskEvent);
+    on<GetTimeSheetEvent>(_onGetTimeSheetEvent);
   }
 
   Future<void> _onPunchInOutEvent(
     PunchInOutEvent event,
     Emitter<AttendanceState> emit,
   ) async {
-    final result =
-        await punchInoutUseCase.execute(event.comment, event.isPunchIn);
+    final result = await punchInoutUseCase.execute(event.comment, event.isPunchIn);
 
     result.fold(
       (failure) {
         emit(AttendanceError(failure.message.toString()));
       },
       (success) {
-        emit(PunchInOutSuccess(event.isPunchIn
-            ? StringConstants.punchInSuccess
-            : StringConstants.punchOutSuccess));
+        emit(PunchInOutSuccess(event.isPunchIn ? StringConstants.punchInSuccess : StringConstants.punchOutSuccess));
         add(GetAttendanceDetailsEvent());
       },
     );
   }
 
-  Future<void> _onGetAttendanceDetailsEvent(
-      GetAttendanceDetailsEvent event, Emitter<AttendanceState> emit) async {
+  Future<void> _onGetAttendanceDetailsEvent(GetAttendanceDetailsEvent event, Emitter<AttendanceState> emit) async {
     emit(AttendanceLoading());
     final result = await attendanceDetailsUseCase.execute();
-    result.fold((failure) => emit(AttendanceError(failure.message.toString())),
-        (success) => emit(AttendanceDetails(success)));
+    result.fold((failure) => emit(AttendanceError(failure.message.toString())), (success) => emit(AttendanceDetails(success)));
   }
 
-  Future<void> _onGetAllUsers(
-      GetAllUsersEvent event, Emitter<AttendanceState> emit) async {
+  Future<void> _onGetAllUsers(GetAllUsersEvent event, Emitter<AttendanceState> emit) async {
     emit(AllUserLoading());
     final result = await allUserUseCase.execute();
-    result.fold((failure) => emit(AttendanceError(failure.message.toString())),
-        (success) {
+    result.fold((failure) => emit(AttendanceError(failure.message.toString())), (success) {
       emit(AllUserLoaded(success));
     });
   }
 
-  Future<void> _onSaveEodTaskEvent(
-      SaveEodTaskEvent event, Emitter<AttendanceState> emit) async {
+  Future<void> _onSaveEodTaskEvent(SaveEodTaskEvent event, Emitter<AttendanceState> emit) async {
     final String attendanceId = event.task.attendanceId;
     emit(SaveEodLoading());
     final result = await saveEodTaskUseCase.execute(event.task);
@@ -90,8 +83,7 @@ class AttendanceBloc extends Bloc<AttendanceEvent, AttendanceState> {
     );
   }
 
-  Future<void> _onGetTaskListEvent(
-      GetTaskListEvent event, Emitter<AttendanceState> emit) async {
+  Future<void> _onGetTaskListEvent(GetTaskListEvent event, Emitter<AttendanceState> emit) async {
     final result = await getTaskUseCase.execute(event.attendanceId);
     result.fold(
       (failure) => emit(AttendanceError(failure.message)),
@@ -99,8 +91,7 @@ class AttendanceBloc extends Bloc<AttendanceEvent, AttendanceState> {
     );
   }
 
-  Future<void> _onDeleteTaskEvent(
-      DeleteTaskEvent event, Emitter<AttendanceState> emit) async {
+  Future<void> _onDeleteTaskEvent(DeleteTaskEvent event, Emitter<AttendanceState> emit) async {
     final attendanceId = event.attendanceId;
     final taskId = event.taskId;
 
@@ -109,5 +100,9 @@ class AttendanceBloc extends Bloc<AttendanceEvent, AttendanceState> {
       emit(TaskDeleted());
       add(GetTaskListEvent(attendanceId));
     });
+  }
+
+  Future<void> _onGetTimeSheetEvent(GetTimeSheetEvent event, Emitter<AttendanceState> emit) async {
+    print('TimeSheet here');
   }
 }

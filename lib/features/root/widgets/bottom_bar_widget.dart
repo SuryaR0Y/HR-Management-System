@@ -11,18 +11,14 @@ class BottomBarWidget extends StatelessWidget {
   final int activeIndex;
 
   Widget _tabBuilder(int index, bool isActive, BuildContext context) {
-    final Color color = isActive
-        ? context.colorScheme.primary
-        : context.colorScheme.secondary.withOpacity(.6);
+    final Color color = isActive ? context.colorScheme.primary : context.colorScheme.secondary.withOpacity(.6);
     final IconData item = ListConstants.bottomNavigationBarMenu[index];
-    return Expanded(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Icon(item, size: AppConstants.size24, color: color),
-        ],
-      ),
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        Icon(item, size: AppConstants.size24, color: color),
+      ],
     );
   }
 

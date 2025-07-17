@@ -11,8 +11,7 @@ class AttendanceRepositoryImpl implements AttendanceRepository {
   AttendanceRepositoryImpl(this._attendanceRemoteDatasource);
 
   @override
-  Future<Either<Failure, void>> punchInOut(
-      String comment, bool isPunchIn) async {
+  Future<Either<Failure, void>> punchInOut(String comment, bool isPunchIn) async {
     try {
       await _attendanceRemoteDatasource.punchInOut(comment, isPunchIn);
       return const Right(null);
@@ -62,13 +61,17 @@ class AttendanceRepositoryImpl implements AttendanceRepository {
   }
 
   @override
-  Future<Either<Failure, void>> deleteTask(
-      String attendanceId, int taskId) async {
+  Future<Either<Failure, void>> deleteTask(String attendanceId, int taskId) async {
     try {
       await _attendanceRemoteDatasource.deleteTask(attendanceId, taskId);
       return const Right(null);
     } catch (err) {
       return Left(ServerFailure(err.toString()));
     }
+  }
+
+  @override
+  Future<Either<Failure, UserAttendance>> getTimeSheetDetails(int month) {
+    throw UnimplementedError();
   }
 }

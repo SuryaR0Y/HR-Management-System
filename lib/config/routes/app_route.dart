@@ -61,7 +61,9 @@ final router = GoRouter(
     ),
     GoRoute(
       path: AppRoute.comingsoon,
-      builder: (context, state) => const ComingSoonPage(),
+      builder: (context, state) => const ComingSoonPage(
+        isBack: true,
+      ),
     ),
   ],
   debugLogDiagnostics: true,

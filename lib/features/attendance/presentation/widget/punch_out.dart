@@ -66,10 +66,7 @@ class _PunchOutState extends State<PunchOut> {
           context.showSnackBar(state.message);
         }
         if (state is AllUserLoaded) {
-          employees = state.allUsers.entries
-              .map((entry) =>
-                  DropDownValueModel(name: entry.value, value: entry.key))
-              .toList();
+          employees = state.allUsers.entries.map((entry) => DropDownValueModel(name: entry.value, value: entry.key)).toList();
         }
 
         if (state is TaskDeleted) {
@@ -125,12 +122,26 @@ class _PunchOutState extends State<PunchOut> {
                   ),
                 ),
                 const Gap(AppConstants.spacing15),
-                if (state is TaskListLoaded)
+                if (state is TaskListLoaded) ...[
                   Column(
                     children: [
-                      ...state.list.map((item) => EodTaskItem(tasks: item)),
+                      if (state.list.isNotEmpty) ...[
+                        ...state.list.map((item) => EodTaskItem(tasks: item))
+                      ] else ...[
+                        Center(
+                            child: Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 20),
+                          child: Text(
+                            'No task added',
+                            style: context.textTheme.bodySmall!.copyWith(fontSize: 14),
+                          ),
+                        ))
+                      ],
                     ],
-                  ),
+                  )
+                ] else ...[
+                  const Center(child: CircularProgressIndicator())
+                ],
                 const Gap(AppConstants.spacing15),
                 CustomTextField(
                   textEditingController: _commentsController,

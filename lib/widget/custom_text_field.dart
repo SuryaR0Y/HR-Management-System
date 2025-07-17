@@ -48,8 +48,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
             borderRadius: BorderRadius.circular(AppConstants.radius8),
             boxShadow: [
               BoxShadow(
-                color:
-                    context.colorScheme.primary.withAlpha(AppConstants.alpha40),
+                color: context.colorScheme.primary.withAlpha(AppConstants.alpha40),
                 spreadRadius: AppConstants.spread3,
                 blurRadius: AppConstants.blur3,
                 offset: const Offset(0, AppConstants.offset3),
@@ -67,6 +66,9 @@ class _CustomTextFieldState extends State<CustomTextField> {
             decoration: const InputDecoration().copyWith(
               filled: widget.showDisableColor,
             ),
+            onTapOutside: (event) {
+              FocusScope.of(context).unfocus();
+            },
           ),
         ),
       ],
