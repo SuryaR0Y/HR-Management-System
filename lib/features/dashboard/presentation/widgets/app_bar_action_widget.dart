@@ -25,8 +25,7 @@ class AppBarActionWidget extends StatefulWidget {
 }
 
 class _AppBarActionWidgetState extends State<AppBarActionWidget> {
-  final PagingController<int, Notifications> _pagingController =
-      PagingController(firstPageKey: 1);
+  final PagingController<int, Notifications> _pagingController = PagingController(firstPageKey: 1);
   late final NotificationBloc _bloc;
 
   @override
@@ -46,17 +45,14 @@ class _AppBarActionWidgetState extends State<AppBarActionWidget> {
   }
 
   Widget _showNotification(BuildContext context) {
-    final TextStyle dateTimeStyle =
-        TextStyle(fontSize: 8, color: context.colorScheme.primaryFixed);
+    final TextStyle dateTimeStyle = TextStyle(fontSize: 8, color: context.colorScheme.primaryFixed);
 
     return BackdropFilter(
       filter: ImageFilter.blur(sigmaX: 1.5, sigmaY: 1.5),
       child: Dialog(
         alignment: Alignment.topRight,
         backgroundColor: context.colorScheme.primary,
-        shape: const RoundedRectangleBorder(
-            borderRadius:
-                BorderRadius.all(Radius.circular(AppConstants.spacing10))),
+        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(AppConstants.spacing10))),
         insetPadding: const EdgeInsets.only(right: 50, top: 50, left: 15),
         child: ConstrainedBox(
           constraints: BoxConstraints(
@@ -76,8 +72,7 @@ class _AppBarActionWidgetState extends State<AppBarActionWidget> {
                       if (isLastPage) {
                         _pagingController.appendLastPage(state.items);
                       } else {
-                        final nextPageKey =
-                            (_pagingController.nextPageKey ?? 1) + 1;
+                        final nextPageKey = (_pagingController.nextPageKey ?? 1) + 1;
                         _pagingController.appendPage(state.items, nextPageKey);
                       }
                     } else if (state is NotificationError) {
@@ -92,17 +87,13 @@ class _AppBarActionWidgetState extends State<AppBarActionWidget> {
                     },
                     child: PagedListView(
                         pagingController: _pagingController,
-                        builderDelegate:
-                            PagedChildBuilderDelegate<Notifications>(
-                          firstPageProgressIndicatorBuilder: (context) =>
-                              Loader(color: context.colorScheme.onPrimary),
+                        builderDelegate: PagedChildBuilderDelegate<Notifications>(
+                          firstPageProgressIndicatorBuilder: (context) => Loader(color: context.colorScheme.onPrimary),
                           newPageProgressIndicatorBuilder: (context) => Padding(
-                            padding: const EdgeInsets.symmetric(
-                                vertical: AppConstants.spacing5),
+                            padding: const EdgeInsets.symmetric(vertical: AppConstants.spacing5),
                             child: Loader(color: context.colorScheme.onPrimary),
                           ),
-                          itemBuilder: (context, item, index) =>
-                              CustomListTile.withCard(
+                          itemBuilder: (context, item, index) => CustomListTile.withCard(
                             titleFontSize: 11,
                             subTitleFontSize: 9,
                             subTitleColor: context.colorScheme.secondary,
@@ -117,28 +108,27 @@ class _AppBarActionWidgetState extends State<AppBarActionWidget> {
                               mainAxisAlignment: MainAxisAlignment.center,
                               crossAxisAlignment: CrossAxisAlignment.end,
                               children: [
-                                Text(item.formattedDate.toString(),
-                                    style: dateTimeStyle),
-                                Text(item.formattedTime.toString(),
-                                    style: dateTimeStyle)
+                                Text(item.formattedDate.toString(), style: dateTimeStyle),
+                                Text(item.formattedTime.toString(), style: dateTimeStyle)
                               ],
                             ),
                           ),
                         )),
                   ),
                 )),
-                //   CustomButton(
-                //   color: context.colorScheme.secondary,
-                //   onPressed: () {},
-                //   title: 'Check All Notification',
-                //   titleSize: AppConstants.fontSize12,
-                // ),
                 const Gap(AppConstants.spacing10),
                 CustomButton(
                   color: context.colorScheme.primaryFixed,
                   onPressed: () {
                     context.loaderOverlay.show();
                     context.read<NotificationBloc>().add(MarkAllReadEvent());
+                    Future.delayed(
+                      const Duration(seconds: 2),
+                      () {
+                        // ignore: use_build_context_synchronously
+                        context.loaderOverlay.hide();
+                      },
+                    );
                   },
                   title: 'Mark All Read',
                   titleSize: AppConstants.fontSize12,
@@ -154,14 +144,11 @@ class _AppBarActionWidgetState extends State<AppBarActionWidget> {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(
-          left: AppConstants.spacing40, right: AppConstants.spacing15),
+      padding: const EdgeInsets.only(left: AppConstants.spacing40, right: AppConstants.spacing15),
       child: badges.Badge(
         onTap: null,
-        badgeStyle:
-            badges.BadgeStyle(badgeColor: context.colorScheme.primaryFixed),
-        badgeContent:
-            BlocBuilder<NotificationCountBloc, NotificationCountState>(
+        badgeStyle: badges.BadgeStyle(badgeColor: context.colorScheme.primaryFixed),
+        badgeContent: BlocBuilder<NotificationCountBloc, NotificationCountState>(
           builder: (context, state) {
             if (state is NotificationCountLoading) {
               return LoadingAnimationWidget.beat(
@@ -171,9 +158,7 @@ class _AppBarActionWidgetState extends State<AppBarActionWidget> {
             } else {
               return Text(
                 (state as NotificationCount).count.toString(),
-                style: TextStyle(
-                    color: context.colorScheme.onPrimary,
-                    fontSize: AppConstants.fontSize9),
+                style: TextStyle(color: context.colorScheme.onPrimary, fontSize: AppConstants.fontSize9),
               );
             }
           },
@@ -183,8 +168,7 @@ class _AppBarActionWidgetState extends State<AppBarActionWidget> {
             context: context,
             builder: (context) => _showNotification(context),
           ),
-          child: SvgPicture.asset(ImagePath.notificationImg,
-              width: AppConstants.size24, height: AppConstants.size24),
+          child: SvgPicture.asset(ImagePath.notificationImg, width: AppConstants.size24, height: AppConstants.size24),
         ),
       ),
     );
