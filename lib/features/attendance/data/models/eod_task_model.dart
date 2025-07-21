@@ -15,5 +15,7 @@ class EodTaskModel extends EodTask {
       required super.organizationId,
       required super.employeeId});
 
+  factory EodTaskModel.fromJson(Map<String, dynamic> json) => _$EodTaskModelFromJson(json);
+
   Map<String, dynamic> toJson() => _$EodTaskModelToJson(this);
 }

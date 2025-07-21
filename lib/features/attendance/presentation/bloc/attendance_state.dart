@@ -47,6 +47,10 @@ class SaveEodLoading extends AttendanceState {}
 
 class SaveEodSuccess extends AttendanceState {}
 
+class TimeSheetLoading extends AttendanceState {}
+
+class TimeSheetLoadSuccess extends AttendanceState {}
+
 class TaskListLoaded extends AttendanceState {
   final List<Tasks> list;
   const TaskListLoaded(this.list);

@@ -43,12 +43,9 @@ class ProfileScreen extends StatelessWidget {
         backgroundColor: context.colorScheme.surface,
         title: Text(
           "Profile",
-          style: context.textTheme.headlineSmall!
-              .copyWith(color: context.colorScheme.primary),
+          style: context.textTheme.headlineSmall!.copyWith(color: context.colorScheme.primary),
         ),
-        leading: InkWell(
-            onTap: () => context.pop(true),
-            child: const Icon(Icons.arrow_back_sharp)),
+        leading: InkWell(onTap: () => context.pop(true), child: const Icon(Icons.arrow_back_sharp)),
       ),
       body: Container(
         padding: const EdgeInsets.symmetric(horizontal: 15),
@@ -75,11 +72,7 @@ class ProfileScreen extends StatelessWidget {
                       children: [
                         const Gap(AppConstants.size10),
                         Container(
-                          decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              border: Border.all(
-                                  color: context.colorScheme.primaryFixed,
-                                  width: 3)),
+                          decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: context.colorScheme.primaryFixed, width: 3)),
                           child: CustomCircularAvatar(
                             url: state.userInfo.profileImage,
                             name: state.userInfo.name,
@@ -91,23 +84,16 @@ class ProfileScreen extends StatelessWidget {
                           children: [
                             Text(
                               state.userInfo.name,
-                              style: TextStyle(
-                                  fontSize: 24,
-                                  fontWeight: FontWeight.bold,
-                                  color: context.colorScheme.primary),
+                              style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: context.colorScheme.primary),
                             ),
                             const Gap(AppConstants.size10),
                             IntrinsicHeight(
                               child: Row(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  _buildUserDetailsView(
-                                      profileDetails, context),
-                                  VerticalDivider(
-                                      thickness: 2,
-                                      color: context.colorScheme.secondary),
-                                  _buildUserDetailsView(
-                                      state.userInfo.skillsList, context),
+                                  _buildUserDetailsView(profileDetails, context),
+                                  VerticalDivider(thickness: 2, color: context.colorScheme.secondary),
+                                  _buildUserDetailsView(state.userInfo.skillsList, context),
                                 ],
                               ),
                             ),
@@ -116,8 +102,7 @@ class ProfileScreen extends StatelessWidget {
                       ],
                     ),
                     const Gap(20),
-                    ...ListConstants.profileOptions
-                        .map((item) => QuickAccess(title: item)),
+                    ...ListConstants.profileOptions.map((item) => QuickAccess(title: item)),
                     const Gap(20),
                     CustomButton(
                       color: context.colorScheme.error,
@@ -131,7 +116,20 @@ class ProfileScreen extends StatelessWidget {
                   ],
                 );
               }
-              return Container();
+              return Column(
+                children: [
+                  const Gap(20),
+                  CustomButton(
+                    color: context.colorScheme.error,
+                    onPressed: () async {
+                      await tokenManager.deleteToken();
+                      router.refresh();
+                    },
+                    title: "Log Out",
+                  ),
+                  const Gap(20),
+                ],
+              );
             },
           ),
         ),

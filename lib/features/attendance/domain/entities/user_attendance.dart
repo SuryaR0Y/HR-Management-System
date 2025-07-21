@@ -1,10 +1,10 @@
-import 'package:hrmware/features/attendance/domain/entities/attendance.dart';
-import 'package:hrmware/features/attendance/domain/entities/timings.dart';
+import 'package:hrmware/features/attendance/data/models/attendance_model.dart';
+import 'package:hrmware/features/attendance/data/models/timings_model.dart';
 
 class UserAttendance {
-  final Attendance attendance;
+  final AttendanceModel attendance;
   final String? time;
-  final Timings timings;
+  final TimingsModel timings;
 
   UserAttendance({required this.attendance, this.time, required this.timings});
 }

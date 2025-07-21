@@ -6,6 +6,7 @@ import 'package:hrmware/core/location/location_service.dart';
 import 'package:hrmware/core/network/dio_client.dart';
 import 'package:hrmware/features/attendance/data/models/eod_task_model.dart';
 import 'package:hrmware/features/attendance/data/models/task_model.dart';
+import 'package:hrmware/features/attendance/data/models/time_sheet_model.dart';
 import 'package:hrmware/features/attendance/data/models/user_attendance_model.dart';
 
 abstract class AttendanceRemoteDatasource {
@@ -15,6 +16,7 @@ abstract class AttendanceRemoteDatasource {
   Future<void> saveEodTask(EodTaskModel task);
   Future<List<TaskModel>> getTask(String attendanceId);
   Future<void> deleteTask(String attendanceId, int taskId);
+  Future<TimeSheetModel> getTimeSheet(int month);
 }
 
 class AttendanceRemoteDatasourceImpl implements AttendanceRemoteDatasource {
@@ -65,6 +67,20 @@ class AttendanceRemoteDatasourceImpl implements AttendanceRemoteDatasource {
   }
 
   @override
+  Future<TimeSheetModel> getTimeSheet(int month) async {
+    try {
+      final response = await client.dio.get('${AppEndpoints.timeSheet}/$month');
+      if (response.statusCode == 200) {
+        return TimeSheetModel.fromJson(response.data['data']);
+      } else {
+        throw const ServerFailure(StringConstants.wentWrong);
+      }
+    } on DioException catch (e) {
+      throw ServerFailure(e.toString());
+    }
+  }
+
+  @override
   Future<Map<String, dynamic>> getAllUsers() async {
     try {
       final response = await client.dio.get(AppEndpoints.getAllUser);
@@ -81,8 +97,7 @@ class AttendanceRemoteDatasourceImpl implements AttendanceRemoteDatasource {
   @override
   Future<void> saveEodTask(EodTaskModel task) async {
     try {
-      final response =
-          await client.dio.post(AppEndpoints.saveEodTask, data: task.toJson());
+      final response = await client.dio.post(AppEndpoints.saveEodTask, data: task.toJson());
       if (response.statusCode == 201) {
         return;
       } else {
@@ -113,8 +128,7 @@ class AttendanceRemoteDatasourceImpl implements AttendanceRemoteDatasource {
   @override
   Future<void> deleteTask(String attendanceId, int taskId) async {
     try {
-      final response = await client.dio
-          .delete("${AppEndpoints.deleteTask}/$attendanceId/$taskId");
+      final response = await client.dio.delete("${AppEndpoints.deleteTask}/$attendanceId/$taskId");
       if (response.statusCode == 200) {
         return;
       } else {

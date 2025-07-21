@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:hrmware/app_bloc_observer.dart';
@@ -16,6 +17,7 @@ import 'package:hrmware/features/attendance/domain/usecases/delete_task_usecase.
 import 'package:hrmware/features/attendance/domain/usecases/get_task_usecase.dart';
 import 'package:hrmware/features/attendance/domain/usecases/punch_inout_usecase.dart';
 import 'package:hrmware/features/attendance/domain/usecases/save_eod_task_usecase.dart';
+import 'package:hrmware/features/attendance/domain/usecases/time_sheet_usecase.dart';
 import 'package:hrmware/features/attendance/presentation/bloc/attendance_bloc.dart';
 import 'package:hrmware/features/authentication/data/datasources/remote/auth_remote_datasource.dart';
 import 'package:hrmware/features/authentication/data/repositories/auth_repository_impl.dart';
@@ -48,6 +50,7 @@ import 'package:loader_overlay/loader_overlay.dart';
 
 final sl = GetIt.instance;
 void main() {
+  WidgetsFlutterBinding.ensureInitialized();
   Bloc.observer = AppBlocObserver();
   initDependencies();
 
@@ -105,10 +108,10 @@ void initDependencies() {
   sl.registerLazySingleton(() => DeleteTaskUseCase(sl()));
   sl.registerLazySingleton(() => MarkAllReadUseCase(sl()));
   sl.registerLazySingleton(() => UserInfoUseCase(sl()));
+  sl.registerLazySingleton(() => TimeSheetUsecase(sl()));
 
   // BLoC
-  sl.registerFactory(
-      () => AuthBloc(loginUseCase: sl(), forgotPasswordUseCase: sl()));
+  sl.registerFactory(() => AuthBloc(loginUseCase: sl(), forgotPasswordUseCase: sl()));
   sl.registerFactory(() => HolidayBloc(sl()));
   sl.registerFactory(() => TermsConditionsBloc(sl()));
   sl.registerFactory(
@@ -118,7 +121,8 @@ void initDependencies() {
         allUserUseCase: sl(),
         saveEodTaskUseCase: sl(),
         getTaskUseCase: sl(),
-        deleteTaskUseCase: sl()),
+        deleteTaskUseCase: sl(),
+        timeSheetUsecase: sl()),
   );
   sl.registerFactory(() => DashboardBloc(
         newsUseCase: sl(),
@@ -129,6 +133,8 @@ void initDependencies() {
   sl.registerFactory(() => NotificationCountBloc(sl()));
   sl.registerFactory(() => NotificationBloc(sl(), sl()));
   sl.registerFactory(() => UserInfoBloc(userInfoUseCase: sl()));
+
+  SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);
 }
 
 class MyApp extends StatelessWidget {
@@ -136,6 +142,7 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(statusBarColor: Colors.transparent));
     return MultiBlocProvider(
       providers: [
         BlocProvider<AuthBloc>(

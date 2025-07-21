@@ -52,8 +52,6 @@ class _AttendancePageState extends State<AttendancePage> with SingleTickerProvid
                   controller: _tabController,
                   tabs: myTabs,
                   onTap: (index) {
-                    print('index here $index');
-                    print('id state ${state.attendance.attendance.attendanceId}');
                     if (state.attendance.attendance.attendanceId!.isEmpty && index == 1) {
                       return;
                     }

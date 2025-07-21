@@ -10,6 +10,7 @@ import 'package:hrmware/features/attendance/domain/usecases/delete_task_usecase.
 import 'package:hrmware/features/attendance/domain/usecases/get_task_usecase.dart';
 import 'package:hrmware/features/attendance/domain/usecases/punch_inout_usecase.dart';
 import 'package:hrmware/features/attendance/domain/usecases/save_eod_task_usecase.dart';
+import 'package:hrmware/features/attendance/domain/usecases/time_sheet_usecase.dart';
 import 'package:meta/meta.dart';
 part 'attendance_event.dart';
 part 'attendance_state.dart';
@@ -21,6 +22,7 @@ class AttendanceBloc extends Bloc<AttendanceEvent, AttendanceState> {
   final SaveEodTaskUseCase saveEodTaskUseCase;
   final GetTaskUseCase getTaskUseCase;
   final DeleteTaskUseCase deleteTaskUseCase;
+  final TimeSheetUsecase timeSheetUsecase;
 
   AttendanceBloc({
     required this.punchInoutUseCase,
@@ -29,6 +31,7 @@ class AttendanceBloc extends Bloc<AttendanceEvent, AttendanceState> {
     required this.saveEodTaskUseCase,
     required this.getTaskUseCase,
     required this.deleteTaskUseCase,
+    required this.timeSheetUsecase,
   }) : super(const AttendanceState()) {
     on<PunchInOutEvent>(_onPunchInOutEvent);
     on<GetAttendanceDetailsEvent>(_onGetAttendanceDetailsEvent);
@@ -70,6 +73,14 @@ class AttendanceBloc extends Bloc<AttendanceEvent, AttendanceState> {
     });
   }
 
+  Future<void> _onGetTimeSheetEvent(GetTimeSheetEvent event, Emitter<AttendanceState> emit) async {
+    emit(TimeSheetLoading());
+    final result = await timeSheetUsecase.execute(event.month);
+    result.fold((failure) => emit(AttendanceError(failure.message.toString())), (success) {
+      emit(TimeSheetLoadSuccess());
+    });
+  }
+
   Future<void> _onSaveEodTaskEvent(SaveEodTaskEvent event, Emitter<AttendanceState> emit) async {
     final String attendanceId = event.task.attendanceId;
     emit(SaveEodLoading());
@@ -100,9 +111,5 @@ class AttendanceBloc extends Bloc<AttendanceEvent, AttendanceState> {
       emit(TaskDeleted());
       add(GetTaskListEvent(attendanceId));
     });
-  }
-
-  Future<void> _onGetTimeSheetEvent(GetTimeSheetEvent event, Emitter<AttendanceState> emit) async {
-    print('TimeSheet here');
   }
 }

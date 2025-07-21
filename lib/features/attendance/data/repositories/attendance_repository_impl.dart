@@ -3,6 +3,7 @@ import 'package:hrmware/core/error/failures.dart';
 import 'package:hrmware/features/attendance/data/datasources/attendance_remote_datasource.dart';
 import 'package:hrmware/features/attendance/data/models/eod_task_model.dart';
 import 'package:hrmware/features/attendance/domain/entities/tasks.dart';
+import 'package:hrmware/features/attendance/domain/entities/time_sheet_data.dart';
 import 'package:hrmware/features/attendance/domain/entities/user_attendance.dart';
 import 'package:hrmware/features/attendance/domain/repositories/attendance_repository.dart';
 
@@ -71,7 +72,12 @@ class AttendanceRepositoryImpl implements AttendanceRepository {
   }
 
   @override
-  Future<Either<Failure, UserAttendance>> getTimeSheetDetails(int month) {
-    throw UnimplementedError();
+  Future<Either<Failure, TimeSheetData>> getTimeSheetDetails(int month) async {
+    try {
+      final result = await _attendanceRemoteDatasource.getTimeSheet(month);
+      return Right(result);
+    } catch (err) {
+      return Left(ServerFailure(err.toString()));
+    }
   }
 }

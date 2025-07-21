@@ -28,7 +28,7 @@ class _TimeSheetState extends State<TimeSheet> {
   @override
   void initState() {
     attendanceBloc = context.read<AttendanceBloc>();
-    attendanceBloc.add(GetTimeSheetEvent());
+    attendanceBloc.add(GetTimeSheetEvent(DateTime.now().month));
     super.initState();
   }
 
