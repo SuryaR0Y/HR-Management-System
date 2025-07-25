@@ -132,15 +132,22 @@ class _PunchOutState extends State<PunchOut> {
                             child: Padding(
                           padding: const EdgeInsets.symmetric(vertical: 20),
                           child: Text(
-                            'No task added',
+                            'No tasks added.',
                             style: context.textTheme.bodySmall!.copyWith(fontSize: 14),
                           ),
-                        ))
+                        )),
                       ],
                     ],
                   )
                 ] else ...[
-                  const Center(child: CircularProgressIndicator())
+                  Center(
+                      child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 20),
+                    child: Text(
+                      'No tasks fetched.',
+                      style: context.textTheme.bodySmall!.copyWith(fontSize: 14),
+                    ),
+                  )),
                 ],
                 const Gap(AppConstants.spacing15),
                 CustomTextField(

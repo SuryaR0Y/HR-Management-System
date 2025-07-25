@@ -55,6 +55,7 @@ class AttendanceRepositoryImpl implements AttendanceRepository {
   Future<Either<Failure, List<Tasks>>> getTask(String attendanceId) async {
     try {
       final result = await _attendanceRemoteDatasource.getTask(attendanceId);
+
       return Right(result);
     } catch (err) {
       return Left(ServerFailure(err.toString()));
@@ -72,11 +73,13 @@ class AttendanceRepositoryImpl implements AttendanceRepository {
   }
 
   @override
-  Future<Either<Failure, TimeSheetData>> getTimeSheetDetails(int month) async {
+  Future<Either<Failure, List<TimeSheetData>>> getTimeSheetDetails(int month) async {
     try {
       final result = await _attendanceRemoteDatasource.getTimeSheet(month);
+      print('working - $result');
       return Right(result);
     } catch (err) {
+      print('error - $err');
       return Left(ServerFailure(err.toString()));
     }
   }

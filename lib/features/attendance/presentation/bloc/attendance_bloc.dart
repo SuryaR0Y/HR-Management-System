@@ -3,6 +3,7 @@ import 'package:equatable/equatable.dart';
 import 'package:hrmware/core/constants/string_constants.dart';
 import 'package:hrmware/features/attendance/data/models/eod_task_model.dart';
 import 'package:hrmware/features/attendance/domain/entities/tasks.dart';
+import 'package:hrmware/features/attendance/domain/entities/time_sheet_data.dart';
 import 'package:hrmware/features/attendance/domain/entities/user_attendance.dart';
 import 'package:hrmware/features/attendance/domain/usecases/all_user_usecase.dart';
 import 'package:hrmware/features/attendance/domain/usecases/attendance_details_usecase.dart';
@@ -76,8 +77,11 @@ class AttendanceBloc extends Bloc<AttendanceEvent, AttendanceState> {
   Future<void> _onGetTimeSheetEvent(GetTimeSheetEvent event, Emitter<AttendanceState> emit) async {
     emit(TimeSheetLoading());
     final result = await timeSheetUsecase.execute(event.month);
-    result.fold((failure) => emit(AttendanceError(failure.message.toString())), (success) {
-      emit(TimeSheetLoadSuccess());
+
+    result.fold((failure) {
+      emit(AttendanceError(failure.message.toString()));
+    }, (success) {
+      emit(TimeSheetLoaded(success));
     });
   }
 

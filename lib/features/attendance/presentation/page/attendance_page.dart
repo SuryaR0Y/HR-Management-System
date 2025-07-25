@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hrmware/core/utils/extensions.dart';
-import 'package:hrmware/features/attendance/presentation/bloc/attendance_bloc.dart';
 import 'package:hrmware/features/attendance/presentation/widget/punch_in.dart';
 import 'package:hrmware/features/attendance/presentation/widget/punch_out.dart';
 import 'package:hrmware/features/attendance/presentation/widget/time_sheet.dart';
@@ -27,8 +25,6 @@ class _AttendancePageState extends State<AttendancePage> with SingleTickerProvid
     _tabController.addListener(() {
       FocusScope.of(context).unfocus();
     });
-
-    context.read<AttendanceBloc>().add(GetAttendanceDetailsEvent());
     super.initState();
   }
 
@@ -40,52 +36,21 @@ class _AttendancePageState extends State<AttendancePage> with SingleTickerProvid
 
   @override
   Widget build(BuildContext context) {
-    return BlocConsumer<AttendanceBloc, AttendanceState>(
-        listener: (context, state) {},
-        builder: (context, state) {
-          if (state is AttendanceDetails) {
-            return Scaffold(
-              appBar: AppBar(
-                title: Text("Attendance", style: context.textTheme.titleMedium!.copyWith(color: context.colorScheme.onPrimary)),
-                centerTitle: true,
-                bottom: TabBar(
-                  controller: _tabController,
-                  tabs: myTabs,
-                  onTap: (index) {
-                    if (state.attendance.attendance.attendanceId!.isEmpty && index == 1) {
-                      return;
-                    }
-                    _tabController.animateTo(index);
-                  },
-                ),
-              ),
-              body: SafeArea(
-                  child: TabBarView(
-                controller: _tabController,
-                children: const [
-                  PunchIn(),
-                  PunchOut(),
-                  TimeSheet(),
-                ],
-              )),
-            );
-          }
-          return Scaffold(
-            appBar: AppBar(
-              title: Text("Attendance", style: context.textTheme.titleMedium!.copyWith(color: context.colorScheme.onPrimary)),
-              centerTitle: true,
-              bottom: TabBar(controller: _tabController, tabs: myTabs),
-            ),
-            body: SafeArea(
-                child: TabBarView(
-              controller: _tabController,
-              children: const [
-                PunchIn(),
-                PunchOut(),
-                TimeSheet(),
-              ],
-            )),
-          );
-        });
+    return Scaffold(
+      appBar: AppBar(
+        title: Text("Attendance", style: context.textTheme.titleMedium!.copyWith(color: context.colorScheme.onPrimary)),
+        centerTitle: true,
+        bottom: TabBar(controller: _tabController, tabs: myTabs),
+      ),
+      body: SafeArea(
+          child: TabBarView(
+        controller: _tabController,
+        children: const [
+          PunchIn(),
+          PunchOut(),
+          TimeSheet(),
+        ],
+      )),
+    );
   }
 }

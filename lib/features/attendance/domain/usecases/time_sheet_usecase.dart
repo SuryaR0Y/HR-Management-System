@@ -7,7 +7,7 @@ class TimeSheetUsecase {
   final AttendanceRepository _attendanceRepository;
   TimeSheetUsecase(this._attendanceRepository);
 
-  Future<Either<Failure, TimeSheetData>> execute(int month) {
+  Future<Either<Failure, List<TimeSheetData>>> execute(int month) {
     return _attendanceRepository.getTimeSheetDetails(month);
   }
 }

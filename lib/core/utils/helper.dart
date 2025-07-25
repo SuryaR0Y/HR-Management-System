@@ -87,4 +87,14 @@ class Helper {
       }
     }
   }
+
+  // Convert "01-01-2025" to 2025-01-01 00:00:00.000Z
+  static DateTime parseCustomDate(String dateStr) {
+    final parts = dateStr.split('-');
+    final day = int.parse(parts[0]);
+    final month = int.parse(parts[1]);
+    final year = int.parse(parts[2]);
+
+    return DateTime.utc(year, month, day);
+  }
 }

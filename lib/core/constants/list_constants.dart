@@ -6,13 +6,12 @@ class ListConstants {
     Icons.dashboard,
     Icons.business,
     Icons.calendar_month,
-    Icons.currency_rupee_outlined,
+    Icons.perm_contact_calendar,
   ];
 
   static final List<MenuIcon> mainMenu = [
-    MenuIcon(title: "Config", icon: Icons.settings),
     MenuIcon(title: "Employee", icon: Icons.person),
-    MenuIcon(title: "Leaves", icon: Icons.calendar_today_sharp),
+    MenuIcon(title: "Salary", icon: Icons.currency_rupee_outlined),
     MenuIcon(title: "News & Tips", icon: Icons.newspaper),
     MenuIcon(title: "Contact", icon: Icons.call),
   ];

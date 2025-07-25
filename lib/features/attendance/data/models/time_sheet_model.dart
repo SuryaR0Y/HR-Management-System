@@ -7,17 +7,19 @@ part 'time_sheet_model.g.dart';
 @JsonSerializable(fieldRename: FieldRename.snake, explicitToJson: true)
 class TimeSheetModel extends TimeSheetData {
   const TimeSheetModel({
-    required super.attendanceId,
-    required super.date,
-    required super.day,
-    required super.inTime,
-    required super.inComment,
-    required super.punchOutDate,
-    required super.outTime,
-    required super.duration,
-    required super.ot,
-    required super.status,
-    required super.eodTasks,
+    super.attendanceId,
+    super.date,
+    super.day,
+    super.inTime,
+    super.inComment,
+    super.punchOutDate,
+    super.outTime,
+    super.outComment,
+    super.timesheetEdited,
+    super.duration,
+    super.ot,
+    super.status,
+    super.eodTasks,
   });
 
   factory TimeSheetModel.fromJson(Map<String, dynamic> json) => _$TimeSheetModelFromJson(json);

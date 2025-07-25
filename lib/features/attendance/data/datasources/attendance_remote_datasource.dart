@@ -8,6 +8,7 @@ import 'package:hrmware/features/attendance/data/models/eod_task_model.dart';
 import 'package:hrmware/features/attendance/data/models/task_model.dart';
 import 'package:hrmware/features/attendance/data/models/time_sheet_model.dart';
 import 'package:hrmware/features/attendance/data/models/user_attendance_model.dart';
+import 'package:hrmware/features/attendance/domain/entities/time_sheet_data.dart';
 
 abstract class AttendanceRemoteDatasource {
   Future<void> punchInOut(String comment, bool isPunchIn);
@@ -16,7 +17,7 @@ abstract class AttendanceRemoteDatasource {
   Future<void> saveEodTask(EodTaskModel task);
   Future<List<TaskModel>> getTask(String attendanceId);
   Future<void> deleteTask(String attendanceId, int taskId);
-  Future<TimeSheetModel> getTimeSheet(int month);
+  Future<List<TimeSheetData>> getTimeSheet(int month);
 }
 
 class AttendanceRemoteDatasourceImpl implements AttendanceRemoteDatasource {
@@ -67,20 +68,6 @@ class AttendanceRemoteDatasourceImpl implements AttendanceRemoteDatasource {
   }
 
   @override
-  Future<TimeSheetModel> getTimeSheet(int month) async {
-    try {
-      final response = await client.dio.get('${AppEndpoints.timeSheet}/$month');
-      if (response.statusCode == 200) {
-        return TimeSheetModel.fromJson(response.data['data']);
-      } else {
-        throw const ServerFailure(StringConstants.wentWrong);
-      }
-    } on DioException catch (e) {
-      throw ServerFailure(e.toString());
-    }
-  }
-
-  @override
   Future<Map<String, dynamic>> getAllUsers() async {
     try {
       final response = await client.dio.get(AppEndpoints.getAllUser);
@@ -111,12 +98,31 @@ class AttendanceRemoteDatasourceImpl implements AttendanceRemoteDatasource {
   @override
   Future<List<TaskModel>> getTask(String attendanceId) async {
     try {
+      if (attendanceId.isEmpty) return [];
       final response = await client.dio.get(
         "${AppEndpoints.taskList}/$attendanceId",
       );
       if (response.statusCode == 200) {
         final List<dynamic> result = response.data['data']['tasks'];
         return List.from(result.map((item) => TaskModel.fromJson(item)));
+      } else {
+        throw const ServerFailure(StringConstants.wentWrong);
+      }
+    } on DioException catch (e) {
+      throw ServerFailure(e.toString());
+    }
+  }
+
+  @override
+  Future<List<TimeSheetModel>> getTimeSheet(int month) async {
+    final data = {'month': month};
+
+    try {
+      final response = await client.dio.get(AppEndpoints.timeSheet, queryParameters: data);
+      if (response.statusCode == 200) {
+        final List<dynamic> result = response.data['data']['attendance'];
+
+        return result.map((item) => TimeSheetModel.fromJson(item)).toList();
       } else {
         throw const ServerFailure(StringConstants.wentWrong);
       }

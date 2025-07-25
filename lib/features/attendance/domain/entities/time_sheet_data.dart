@@ -9,6 +9,8 @@ class TimeSheetData extends Equatable {
   final String? inComment;
   final String? punchOutDate;
   final String? outTime;
+  final String? outComment;
+  final int? timesheetEdited;
   final String? duration;
   final String? ot;
   final String? status;
@@ -22,6 +24,8 @@ class TimeSheetData extends Equatable {
     this.inComment,
     this.punchOutDate,
     this.outTime,
+    this.outComment,
+    this.timesheetEdited,
     this.duration,
     this.ot,
     this.status,
