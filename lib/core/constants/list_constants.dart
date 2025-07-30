@@ -31,4 +31,14 @@ class ListConstants {
     {'id': 1, 'type': 'In Progress'},
     {'id': 2, 'type': 'Completed'},
   ];
+
+  static List<Map<String, dynamic>> leavesType = [
+    {'id': 0, 'type': 'Sick Leave'},
+    {'id': 1, 'type': 'Casual Leave'},
+  ];
+
+  static List<Map<String, dynamic>> yesOrNo = [
+    {'id': 0, 'type': 'Yes'},
+    {'id': 1, 'type': 'No'},
+  ];
 }

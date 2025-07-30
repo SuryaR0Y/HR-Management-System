@@ -5,6 +5,7 @@ import 'package:hrmware/features/attendance/presentation/page/attendance_page.da
 import 'package:hrmware/features/authentication/presentation/pages/login_screen.dart';
 import 'package:hrmware/features/coming_soon_page.dart';
 import 'package:hrmware/features/dashboard/presentation/pages/dashboard_pages.dart';
+import 'package:hrmware/features/leaves/presentation/screens/leaves_screen.dart';
 import 'package:hrmware/features/organization/presentation/screens/organization_screen.dart';
 import 'package:hrmware/features/root/screens/root_screen.dart';
 import 'package:hrmware/features/profile/screens/profile_screen.dart';
@@ -22,8 +23,7 @@ const bottomBarRouter = [
   DashboardPage(),
   OrganizationScreen(),
   AttendancePage(),
-  ComingSoonPage(),
-  // SalaryScreen()
+  LeavesScreen(),
 ];
 
 final router = GoRouter(

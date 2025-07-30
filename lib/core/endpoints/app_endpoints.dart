@@ -27,4 +27,8 @@ class AppEndpoints {
   static String get notificationCount => 'notification/show-notification-count';
   static String get markAllRead => 'notification/read-all-true';
   static String get userInfo => 'employee/get-personal-information';
+
+  //Leave
+  static String get leaveHistory => 'leaves/my-leave-history';
+  static String get applyLeave => 'leaves/apply';
 }
