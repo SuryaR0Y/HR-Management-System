@@ -49,59 +49,73 @@ class _TimeSheetDayViewState extends State<TimeSheetDayView> {
                       child: Column(children: [
                         CardSmallInfoView(
                           heading: 'In Time',
-                          desc: state.list.firstWhere(
-                            (element) {
-                              return Helper.parseCustomDate(element.date ?? '') == widget.selectedDay;
-                            },
-                          ).inTime,
+                          desc: state.list.isNotEmpty
+                              ? state.list.firstWhere(
+                                  (element) {
+                                    return Helper.parseCustomDate(element.date ?? '') == widget.selectedDay;
+                                  },
+                                ).inTime
+                              : '-',
                         ),
                         CardSmallInfoView(
                           heading: 'Out Time',
-                          desc: state.list.firstWhere(
-                            (element) {
-                              return Helper.parseCustomDate(element.date ?? '') == widget.selectedDay;
-                            },
-                          ).outTime,
+                          desc: state.list.isNotEmpty
+                              ? state.list.firstWhere(
+                                  (element) {
+                                    return Helper.parseCustomDate(element.date ?? '') == widget.selectedDay;
+                                  },
+                                ).outTime
+                              : '-',
                         ),
                         CardSmallInfoView(
                           heading: 'Out Date',
-                          desc: state.list.firstWhere(
-                            (element) {
-                              return Helper.parseCustomDate(element.date ?? '') == widget.selectedDay;
-                            },
-                          ).punchOutDate,
+                          desc: state.list.isNotEmpty
+                              ? state.list.firstWhere(
+                                  (element) {
+                                    return Helper.parseCustomDate(element.date ?? '') == widget.selectedDay;
+                                  },
+                                ).punchOutDate
+                              : '-',
                         ),
                         CardSmallInfoView(
                           heading: 'In Comment',
-                          desc: state.list.firstWhere(
-                            (element) {
-                              return Helper.parseCustomDate(element.date ?? '') == widget.selectedDay;
-                            },
-                          ).inComment,
+                          desc: state.list.isNotEmpty
+                              ? state.list.firstWhere(
+                                  (element) {
+                                    return Helper.parseCustomDate(element.date ?? '') == widget.selectedDay;
+                                  },
+                                ).inComment
+                              : '-',
                         ),
-                        // CardSmallInfoView(
-                        //   heading: 'Out Comment',
-                        //   desc: state.list.firstWhere(
-                        //     (element) {
-                        //       return Helper.parseCustomDate(element.date ?? '') == widget.selectedDay;
-                        //     },
-                        //   ).outComment,
-                        // ),
+                        CardSmallInfoView(
+                          heading: 'Out Comment',
+                          desc: state.list.isNotEmpty
+                              ? state.list.firstWhere(
+                                  (element) {
+                                    return Helper.parseCustomDate(element.date ?? '') == widget.selectedDay;
+                                  },
+                                ).outComment
+                              : '-',
+                        ),
                         CardSmallInfoView(
                           heading: 'Duration(Hours)',
-                          desc: state.list.firstWhere(
-                            (element) {
-                              return Helper.parseCustomDate(element.date ?? '') == widget.selectedDay;
-                            },
-                          ).duration,
+                          desc: state.list.isNotEmpty
+                              ? state.list.firstWhere(
+                                  (element) {
+                                    return Helper.parseCustomDate(element.date ?? '') == widget.selectedDay;
+                                  },
+                                ).duration
+                              : '-',
                         ),
                         CardSmallInfoView(
                           heading: 'Over Time(Hours)',
-                          desc: state.list.firstWhere(
-                            (element) {
-                              return Helper.parseCustomDate(element.date ?? '') == widget.selectedDay;
-                            },
-                          ).ot,
+                          desc: state.list.isNotEmpty
+                              ? state.list.firstWhere(
+                                  (element) {
+                                    return Helper.parseCustomDate(element.date ?? '') == widget.selectedDay;
+                                  },
+                                ).ot
+                              : '-',
                           showDivider: false,
                         ),
                       ]),

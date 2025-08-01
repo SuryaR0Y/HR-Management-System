@@ -76,10 +76,8 @@ class AttendanceRepositoryImpl implements AttendanceRepository {
   Future<Either<Failure, List<TimeSheetData>>> getTimeSheetDetails(int month) async {
     try {
       final result = await _attendanceRemoteDatasource.getTimeSheet(month);
-      print('working - $result');
       return Right(result);
     } catch (err) {
-      print('error - $err');
       return Left(ServerFailure(err.toString()));
     }
   }

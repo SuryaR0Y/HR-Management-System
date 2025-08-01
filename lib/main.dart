@@ -38,6 +38,11 @@ import 'package:hrmware/features/dashboard/presentation/blocs/dashboard/dashboar
 import 'package:hrmware/features/dashboard/presentation/blocs/notification/notification_bloc.dart';
 import 'package:hrmware/features/dashboard/presentation/blocs/notification_count/notification_count_bloc.dart';
 import 'package:hrmware/features/dashboard/presentation/blocs/user_info/user_info_bloc.dart';
+import 'package:hrmware/features/leaves/data/datasources/leaves_remote_datasource.dart';
+import 'package:hrmware/features/leaves/data/repositories/leaves_repository_impl.dart';
+import 'package:hrmware/features/leaves/domain/repositories/leaves_repository.dart';
+import 'package:hrmware/features/leaves/domain/usecases/leaves_list_usecase.dart';
+import 'package:hrmware/features/leaves/presentation/blocs/leaves_bloc.dart';
 import 'package:hrmware/features/organization/data/datasources/organization_remote_datasource.dart';
 import 'package:hrmware/features/organization/data/repositories/organization_repository_impl.dart';
 import 'package:hrmware/features/organization/domain/repositories/organization_repository.dart';
@@ -76,6 +81,9 @@ void initDependencies() {
   sl.registerLazySingleton<DashboardRemoteDatasources>(
     () => DashboardRemoteDatasourcesImpl(client: sl()),
   );
+  sl.registerLazySingleton<LeavesRemoteDatasource>(
+    () => LeavesRemoteDatasourceImpl(client: sl()),
+  );
 
   // Repositories
   sl.registerLazySingleton<AuthRepository>(
@@ -89,6 +97,9 @@ void initDependencies() {
   );
   sl.registerLazySingleton<DashboardRepository>(
     () => DashboardRepositoryImpl(sl()),
+  );
+  sl.registerLazySingleton<LeavesRepository>(
+    () => LeavesRepositoryImpl(sl()),
   );
 
   // Use cases
@@ -109,6 +120,7 @@ void initDependencies() {
   sl.registerLazySingleton(() => MarkAllReadUseCase(sl()));
   sl.registerLazySingleton(() => UserInfoUseCase(sl()));
   sl.registerLazySingleton(() => TimeSheetUsecase(sl()));
+  sl.registerLazySingleton(() => LeavesListUsecase(sl()));
 
   // BLoC
   sl.registerFactory(() => AuthBloc(loginUseCase: sl(), forgotPasswordUseCase: sl()));
@@ -133,6 +145,7 @@ void initDependencies() {
   sl.registerFactory(() => NotificationCountBloc(sl()));
   sl.registerFactory(() => NotificationBloc(sl(), sl()));
   sl.registerFactory(() => UserInfoBloc(userInfoUseCase: sl()));
+  sl.registerFactory(() => LeavesBloc(sl()));
 
   SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);
 }
@@ -171,6 +184,9 @@ class MyApp extends StatelessWidget {
         ),
         BlocProvider<UserInfoBloc>(
           create: (BuildContext context) => sl<UserInfoBloc>(),
+        ),
+        BlocProvider<LeavesBloc>(
+          create: (BuildContext context) => sl<LeavesBloc>(),
         ),
       ],
       child: GlobalLoaderOverlay(
