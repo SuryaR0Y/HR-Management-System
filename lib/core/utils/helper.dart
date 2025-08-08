@@ -97,4 +97,12 @@ class Helper {
 
     return DateTime.utc(year, month, day);
   }
+
+  static String convertToYYYYMMDD(String dateStr) {
+    // Parse the original date string
+    DateTime parsedDate = DateFormat("dd-MM-yyyy").parse(dateStr);
+
+    // Format into yyyy-MM-dd
+    return DateFormat("yyyy-MM-dd").format(parsedDate);
+  }
 }

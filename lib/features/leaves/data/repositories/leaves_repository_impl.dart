@@ -1,6 +1,7 @@
 import 'package:dartz/dartz.dart';
 import 'package:hrmware/core/error/failures.dart';
 import 'package:hrmware/features/leaves/data/datasources/leaves_remote_datasource.dart';
+import 'package:hrmware/features/leaves/data/models/apply_leaves_model.dart';
 import 'package:hrmware/features/leaves/domain/entities/leaves.dart';
 import 'package:hrmware/features/leaves/domain/repositories/leaves_repository.dart';
 
@@ -14,6 +15,16 @@ class LeavesRepositoryImpl implements LeavesRepository {
       final List<Leaves> leaves = await _leavesRemoteDatasource.getLeaves(pageKey);
 
       return Right(leaves);
+    } catch (err) {
+      return Left(ServerFailure(err.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> applyLeaves(ApplyLeavesModel leaves) async {
+    try {
+      await _leavesRemoteDatasource.applyLeaves(leaves);
+      return const Right(null);
     } catch (err) {
       return Left(ServerFailure(err.toString()));
     }

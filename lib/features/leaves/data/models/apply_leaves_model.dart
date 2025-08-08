@@ -16,4 +16,6 @@ class ApplyLeavesModel extends ApplyLeaves {
   });
 
   factory ApplyLeavesModel.fromJson(Map<String, dynamic> json) => _$ApplyLeavesModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$ApplyLeavesModelToJson(this);
 }

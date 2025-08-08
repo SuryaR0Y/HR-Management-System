@@ -33,6 +33,7 @@ class StringConstants {
   static const String taskAdded = 'Task Added Successfully.';
   static const String fillAllFields = 'Please fill all fields.';
   static const String taskDeleted = 'Task Deleted Successfully.';
+  static const String leaveApplied = 'Leave applied successfully';
 
   static const String leaves = 'Leaves';
   static const String applyLeaves = 'Apply Leaves';

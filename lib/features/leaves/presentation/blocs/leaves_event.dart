@@ -17,3 +17,8 @@ class FetchLeavesEvent extends LeavesEvent {
   @override
   List<Object> get props => [pageKey, refresh];
 }
+
+class ApplyLeavesEvent extends LeavesEvent {
+  final ApplyLeavesModel leaves;
+  const ApplyLeavesEvent(this.leaves);
+}

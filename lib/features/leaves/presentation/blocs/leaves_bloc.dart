@@ -1,6 +1,8 @@
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
+import 'package:hrmware/features/leaves/data/models/apply_leaves_model.dart';
 import 'package:hrmware/features/leaves/domain/entities/leaves.dart';
+import 'package:hrmware/features/leaves/domain/usecases/apply_leaves_usecase.dart';
 import 'package:hrmware/features/leaves/domain/usecases/leaves_list_usecase.dart';
 import 'package:meta/meta.dart';
 
@@ -9,8 +11,11 @@ part 'leaves_state.dart';
 
 class LeavesBloc extends Bloc<LeavesEvent, LeavesState> {
   final LeavesListUsecase _leavesListUsecase;
-  LeavesBloc(this._leavesListUsecase) : super(LeavesInitial()) {
+  final ApplyLeavesUsecase _applyLeavesUsecase;
+
+  LeavesBloc(this._leavesListUsecase, this._applyLeavesUsecase) : super(LeavesInitial()) {
     on<FetchLeavesEvent>(_onFetchLeavesEvent);
+    on<ApplyLeavesEvent>(_applyLeavesEvent);
   }
 
   Future<void> _onFetchLeavesEvent(FetchLeavesEvent event, Emitter emit) async {
@@ -38,5 +43,16 @@ class LeavesBloc extends Bloc<LeavesEvent, LeavesState> {
     } catch (e) {
       emit(LeavesError(message: e.toString()));
     }
+  }
+
+  Future<void> _applyLeavesEvent(ApplyLeavesEvent event, Emitter<LeavesState> emit) async {
+    emit(ApplyLeavesLoading());
+    final result = await _applyLeavesUsecase.execute(event.leaves);
+    result.fold(
+      (failure) => emit(LeavesError(message: failure.message)),
+      (success) {
+        emit(ApplyLeavesSuccess());
+      },
+    );
   }
 }

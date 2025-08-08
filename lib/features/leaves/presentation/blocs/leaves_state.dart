@@ -18,6 +18,10 @@ class LeavesLoading extends LeavesState {
   List<Object> get props => [isRefresh];
 }
 
+class ApplyLeavesLoading extends LeavesState {}
+
+class ApplyLeavesSuccess extends LeavesState {}
+
 class LeavesLoaded extends LeavesState {
   final List<Leaves> items;
   final bool isLastPage;

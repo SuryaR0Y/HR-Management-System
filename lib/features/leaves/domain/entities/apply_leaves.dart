@@ -3,8 +3,8 @@ class ApplyLeaves {
   final String startDate;
   final String endDate;
   final String leaveType;
-  final String halfDay;
-  final String medicalCertificateRequired;
+  final int halfDay;
+  final int medicalCertificateRequired;
   final String reason;
 
   ApplyLeaves({

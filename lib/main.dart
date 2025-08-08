@@ -41,6 +41,7 @@ import 'package:hrmware/features/dashboard/presentation/blocs/user_info/user_inf
 import 'package:hrmware/features/leaves/data/datasources/leaves_remote_datasource.dart';
 import 'package:hrmware/features/leaves/data/repositories/leaves_repository_impl.dart';
 import 'package:hrmware/features/leaves/domain/repositories/leaves_repository.dart';
+import 'package:hrmware/features/leaves/domain/usecases/apply_leaves_usecase.dart';
 import 'package:hrmware/features/leaves/domain/usecases/leaves_list_usecase.dart';
 import 'package:hrmware/features/leaves/presentation/blocs/leaves_bloc.dart';
 import 'package:hrmware/features/organization/data/datasources/organization_remote_datasource.dart';
@@ -121,6 +122,7 @@ void initDependencies() {
   sl.registerLazySingleton(() => UserInfoUseCase(sl()));
   sl.registerLazySingleton(() => TimeSheetUsecase(sl()));
   sl.registerLazySingleton(() => LeavesListUsecase(sl()));
+  sl.registerLazySingleton(() => ApplyLeavesUsecase(sl()));
 
   // BLoC
   sl.registerFactory(() => AuthBloc(loginUseCase: sl(), forgotPasswordUseCase: sl()));
@@ -145,7 +147,7 @@ void initDependencies() {
   sl.registerFactory(() => NotificationCountBloc(sl()));
   sl.registerFactory(() => NotificationBloc(sl(), sl()));
   sl.registerFactory(() => UserInfoBloc(userInfoUseCase: sl()));
-  sl.registerFactory(() => LeavesBloc(sl()));
+  sl.registerFactory(() => LeavesBloc(sl(), sl()));
 
   SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);
 }
