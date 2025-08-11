@@ -1,7 +1,12 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
+import 'package:hrmware/core/constants/string_constants.dart';
+import 'package:hrmware/core/endpoints/app_endpoints.dart';
+import 'package:hrmware/core/error/failures.dart';
+import 'package:hrmware/core/token_manager/token_manager.dart';
 import 'package:hrmware/core/utils/extensions.dart';
 import 'package:hrmware/features/leaves/domain/entities/leaves.dart';
 import 'package:hrmware/features/leaves/presentation/blocs/leaves_bloc.dart';
@@ -20,12 +25,38 @@ class LeavesHistory extends StatefulWidget {
 class _LeavesHistoryState extends State<LeavesHistory> {
   final PagingController<int, Leaves> _pagingController = PagingController(firstPageKey: 1);
   late final LeavesBloc _leavesBloc;
+
+  final Dio dio = Dio();
+  final TokenManager tokenManager = TokenManager();
+
+  Map<String, dynamic> remainingLeaves = {};
+
+  Future<void> getRemainingLeaves() async {
+    try {
+      final String? token = await tokenManager.token;
+
+      final response = await dio.get(AppEndpoints.baseUrl + AppEndpoints.leaveHistory,
+          queryParameters: {'items_per_page': 10, 'page': 1}, options: Options(headers: {'Authorization': 'Bearer $token'}));
+
+      if (response.statusCode == 200) {
+        remainingLeaves.clear();
+        final Map<String, dynamic> result = response.data['data']['remaining_leaves'];
+        remainingLeaves = result;
+      } else {
+        throw ServerFailure(response.statusMessage ?? StringConstants.wentWrong);
+      }
+    } on DioException catch (e) {
+      throw ServerFailure(e.toString());
+    }
+  }
+
   @override
   void initState() {
     _leavesBloc = context.read<LeavesBloc>();
     _pagingController.addPageRequestListener((pageKey) {
       _leavesBloc.add(FetchLeavesEvent(pageKey: pageKey));
     });
+    getRemainingLeaves();
     super.initState();
   }
 
@@ -67,18 +98,18 @@ class _LeavesHistoryState extends State<LeavesHistory> {
                     style: context.textTheme.bodyMedium!.copyWith(fontWeight: FontWeight.bold),
                   ),
                   const Gap(AppConstants.spacing15),
-                  const RemainingLeavesProgressBar(
-                    totalSteps: 9,
-                    currentStep: 2,
+                  RemainingLeavesProgressBar(
+                    totalSteps: remainingLeaves['Sick Leave']?['max'] ?? 1,
+                    currentStep: remainingLeaves['Sick Leave']?['current'] ?? 1,
                     isRequired: false,
-                    label: 'Sick Leave - (2/9)',
+                    label: 'Sick Leave - (${remainingLeaves['Sick Leave']?['current'] ?? 0}/${remainingLeaves['Sick Leave']?['max'] ?? 0})',
                   ),
                   const Gap(AppConstants.spacing15),
-                  const RemainingLeavesProgressBar(
-                    totalSteps: 9,
-                    currentStep: 8,
+                  RemainingLeavesProgressBar(
+                    totalSteps: remainingLeaves['Casual Leave']?['max'] ?? 1,
+                    currentStep: remainingLeaves['Casual Leave']?['current'] ?? 1,
                     isRequired: false,
-                    label: 'Casual Leave - (8/9)',
+                    label: 'Casual Leave - (${remainingLeaves['Casual Leave']?['current'] ?? 0}/${remainingLeaves['Casual Leave']?['max'] ?? 0})',
                   ),
                   const Gap(AppConstants.spacing15),
                   Text(

@@ -22,6 +22,7 @@ class StringConstants {
   static const String loginFailed = '$login failed';
   static const String passwordResetFailed = '$password Reset failed';
   static const String wentWrong = 'Something went wrong';
+  static const String unknownError = 'The application has encountered an unknown error.\n Please try again later.';
   static const String noDescription = 'No description available';
   static const String active = 'Active';
   static const String inactive = 'Inactive';
