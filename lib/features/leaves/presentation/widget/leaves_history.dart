@@ -144,7 +144,7 @@ PagedChildBuilderDelegate<Leaves> _buildDelegate() {
         child: DataCard(
           cardTitle: 'Start date - ${item.startDate}',
           description: item.reason ?? '',
-          statusBadge: item.status == 1 ? 'Sick Leave' : 'Casual Leave',
+          statusBadge: item.leaveType ?? '',
         ),
       );
     },

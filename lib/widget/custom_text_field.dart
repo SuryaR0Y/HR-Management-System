@@ -12,7 +12,7 @@ class CustomTextField extends StatefulWidget {
   final TextEditingController textEditingController;
   final int maxLines;
   final Color? fillColor;
-  final bool obscureText;
+  final bool isObscureText;
   final Widget? suffixIcon;
   final String? initialValue;
   final bool enabled;
@@ -25,8 +25,8 @@ class CustomTextField extends StatefulWidget {
       required this.textEditingController,
       this.maxLines = 1,
       this.fillColor,
-      this.obscureText = false,
-      this.suffixIcon,
+      this.isObscureText = false,
+      this.suffixIcon = const SizedBox(),
       this.initialValue,
       this.enabled = true});
 
@@ -59,12 +59,13 @@ class _CustomTextFieldState extends State<CustomTextField> {
             initialValue: widget.initialValue,
             maxLines: widget.maxLines,
             controller: widget.textEditingController,
-            obscureText: widget.obscureText,
+            obscureText: widget.isObscureText,
             style: context.textTheme.bodySmall,
             cursorColor: context.colorScheme.secondary,
             enabled: widget.enabled,
             decoration: const InputDecoration().copyWith(
               filled: widget.showDisableColor,
+              suffixIcon: widget.suffixIcon,
             ),
             onTapOutside: (event) {
               FocusScope.of(context).unfocus();
