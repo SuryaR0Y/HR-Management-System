@@ -6,6 +6,7 @@ import 'package:hrmware/features/authentication/presentation/pages/login_screen.
 import 'package:hrmware/features/coming_soon_page.dart';
 import 'package:hrmware/features/dashboard/presentation/pages/dashboard_pages.dart';
 import 'package:hrmware/features/leaves/presentation/screens/leaves_screen.dart';
+import 'package:hrmware/features/news_and_tips/presentation/screens/news_and_tips_screen.dart';
 import 'package:hrmware/features/organization/presentation/screens/organization_screen.dart';
 import 'package:hrmware/features/root/screens/root_screen.dart';
 import 'package:hrmware/features/profile/screens/profile_screen.dart';
@@ -17,6 +18,7 @@ class AppRoute {
   static const login = '/login';
   static const profile = '/profile';
   static const comingsoon = '/comingsoon';
+  static const newsAndTips = '/newsAndTips';
 }
 
 const bottomBarRouter = [
@@ -64,6 +66,10 @@ final router = GoRouter(
       builder: (context, state) => const ComingSoonPage(
         isBack: true,
       ),
+    ),
+    GoRoute(
+      path: AppRoute.newsAndTips,
+      builder: (context, state) => const NewsAndTipsScreen(),
     ),
   ],
   debugLogDiagnostics: true,

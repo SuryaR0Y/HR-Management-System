@@ -36,8 +36,8 @@ class AppTheme {
 
 InputBorder _border = InputBorder.none;
 
-AppBarTheme _appBar = const AppBarTheme(
-    scrolledUnderElevation: 0.0, backgroundColor: ColorPalette.primary);
+AppBarTheme _appBar =
+    const AppBarTheme(scrolledUnderElevation: 0.0, backgroundColor: ColorPalette.primary, iconTheme: IconThemeData(color: ColorPalette.surface));
 
 InputDecorationTheme _inputDecorationTheme = InputDecorationTheme(
   floatingLabelBehavior: FloatingLabelBehavior.never,
@@ -48,8 +48,7 @@ InputDecorationTheme _inputDecorationTheme = InputDecorationTheme(
   contentPadding: const EdgeInsets.all(AppConstants.spacing15),
 );
 
-ElevatedButtonThemeData _elevatedButtonThemeData =
-    const ElevatedButtonThemeData(
+ElevatedButtonThemeData _elevatedButtonThemeData = const ElevatedButtonThemeData(
   style: ButtonStyle(
     backgroundColor: WidgetStatePropertyAll(ColorPalette.primary),
     elevation: WidgetStatePropertyAll(0),
