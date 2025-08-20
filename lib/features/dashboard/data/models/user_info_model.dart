@@ -5,7 +5,7 @@ part 'user_info_model.g.dart';
 @JsonSerializable(fieldRename: FieldRename.snake)
 class UserInfoModel extends UserInfo {
   UserInfoModel({
-    super.organizationEmployeeId,
+    super.employeeId,
     super.designation,
     super.departments,
     super.email,
@@ -14,6 +14,5 @@ class UserInfoModel extends UserInfo {
     super.profileImage,
   });
 
-  factory UserInfoModel.fromJson(Map<String, dynamic> json) =>
-      _$UserInfoModelFromJson(json);
+  factory UserInfoModel.fromJson(Map<String, dynamic> json) => _$UserInfoModelFromJson(json);
 }

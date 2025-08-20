@@ -45,7 +45,12 @@ class ProfileScreen extends StatelessWidget {
           "Profile",
           style: context.textTheme.headlineSmall!.copyWith(color: context.colorScheme.primary),
         ),
-        leading: InkWell(onTap: () => context.pop(true), child: const Icon(Icons.arrow_back_sharp)),
+        leading: InkWell(
+            onTap: () => context.pop(true),
+            child: Icon(
+              Icons.arrow_back_sharp,
+              color: context.colorScheme.primary,
+            )),
       ),
       body: Container(
         padding: const EdgeInsets.symmetric(horizontal: 15),
@@ -61,7 +66,7 @@ class ProfileScreen extends StatelessWidget {
                 return const Loader();
               } else if (state is UserInfoLoaded) {
                 final List<String> profileDetails = [
-                  state.userInfo.organizationEmployeeId.toString(),
+                  state.userInfo.employeeId.toString(),
                   state.userInfo.designation.toString(),
                   state.userInfo.departments.toString(),
                   state.userInfo.email.toString(),
@@ -86,14 +91,14 @@ class ProfileScreen extends StatelessWidget {
                               state.userInfo.name,
                               style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: context.colorScheme.primary),
                             ),
-                            const Gap(AppConstants.size10),
+                            const Gap(AppConstants.size30),
                             IntrinsicHeight(
                               child: Row(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   _buildUserDetailsView(profileDetails, context),
-                                  VerticalDivider(thickness: 2, color: context.colorScheme.secondary),
-                                  _buildUserDetailsView(state.userInfo.skillsList, context),
+                                  // VerticalDivider(thickness: 2, color: context.colorScheme.secondary),
+                                  // _buildUserDetailsView(state.userInfo.skillsList, context),
                                 ],
                               ),
                             ),
@@ -101,9 +106,9 @@ class ProfileScreen extends StatelessWidget {
                         ),
                       ],
                     ),
-                    const Gap(20),
+                    const Gap(30),
                     ...ListConstants.profileOptions.map((item) => QuickAccess(title: item)),
-                    const Gap(20),
+                    const Gap(40),
                     CustomButton(
                       color: context.colorScheme.error,
                       onPressed: () async {

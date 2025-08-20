@@ -21,7 +21,11 @@ class BottomSheetWidget extends StatelessWidget {
           final MenuIcon item = ListConstants.mainMenu[index];
           return InkWell(
             onTap: () {
-              GoRouter.of(context).push(AppRoute.newsAndTips);
+              if (index == 0) {
+                GoRouter.of(context).push(AppRoute.comingsoon);
+              } else {
+                GoRouter.of(context).push(AppRoute.newsAndTips);
+              }
             },
             child: CustomCard(title: item.title, icons: item.icon),
           );

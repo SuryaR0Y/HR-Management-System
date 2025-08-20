@@ -35,6 +35,9 @@ class StringConstants {
   static const String fillAllFields = 'Please fill all fields.';
   static const String taskDeleted = 'Task Deleted Successfully.';
   static const String leaveApplied = 'Leave applied successfully';
+  static const String currentPassword = 'Current Password';
+  static const String newPassword = 'New Password';
+  static const String confirmPassword = 'Confirm Password';
 
   static const String leaves = 'Leaves';
   static const String applyLeaves = 'Apply Leaves';

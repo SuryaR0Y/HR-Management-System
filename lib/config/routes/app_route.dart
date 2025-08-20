@@ -8,6 +8,7 @@ import 'package:hrmware/features/dashboard/presentation/pages/dashboard_pages.da
 import 'package:hrmware/features/leaves/presentation/screens/leaves_screen.dart';
 import 'package:hrmware/features/news_and_tips/presentation/screens/news_and_tips_screen.dart';
 import 'package:hrmware/features/organization/presentation/screens/organization_screen.dart';
+import 'package:hrmware/features/profile/screens/change_password_screen.dart';
 import 'package:hrmware/features/root/screens/root_screen.dart';
 import 'package:hrmware/features/profile/screens/profile_screen.dart';
 
@@ -19,6 +20,7 @@ class AppRoute {
   static const profile = '/profile';
   static const comingsoon = '/comingsoon';
   static const newsAndTips = '/newsAndTips';
+  static const changePassword = '/changePassword';
 }
 
 const bottomBarRouter = [
@@ -70,6 +72,10 @@ final router = GoRouter(
     GoRoute(
       path: AppRoute.newsAndTips,
       builder: (context, state) => const NewsAndTipsScreen(),
+    ),
+    GoRoute(
+      path: AppRoute.changePassword,
+      builder: (context, state) => const ChangePasswordScreen(),
     ),
   ],
   debugLogDiagnostics: true,

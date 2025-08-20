@@ -12,15 +12,9 @@ class ListConstants {
   static final List<MenuIcon> mainMenu = [
     MenuIcon(title: "Salary", icon: Icons.currency_rupee_outlined),
     MenuIcon(title: "News & Tips", icon: Icons.newspaper),
-    MenuIcon(title: "Contact", icon: Icons.call),
   ];
 
   static final profileOptions = [
-    "Information",
-    "Education",
-    "Experience",
-    "Bank",
-    "Documents",
     "Help",
     "Change Password",
   ];

@@ -15,7 +15,7 @@ class QuickAccess extends StatelessWidget {
     return Column(
       children: [
         InkWell(
-          onTap: () => context.push(AppRoute.comingsoon),
+          onTap: () => context.push(AppRoute.changePassword),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [

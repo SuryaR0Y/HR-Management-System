@@ -1,0 +1,41 @@
+part of 'news_bloc.dart';
+
+sealed class NewsState extends Equatable {
+  const NewsState();
+
+  @override
+  List<Object> get props => [];
+}
+
+final class NewsInitial extends NewsState {}
+
+class NewsLoading extends NewsState {
+  final bool isRefresh;
+
+  const NewsLoading({this.isRefresh = false});
+
+  @override
+  List<Object> get props => [isRefresh];
+}
+
+class NewsLoaded extends NewsState {
+  final List<News> items;
+  final bool isLastPage;
+
+  const NewsLoaded({
+    required this.items,
+    required this.isLastPage,
+  });
+
+  @override
+  List<Object> get props => [items, isLastPage];
+}
+
+class NewsError extends NewsState {
+  final String message;
+
+  const NewsError({required this.message});
+
+  @override
+  List<Object> get props => [message];
+}

@@ -44,6 +44,13 @@ import 'package:hrmware/features/leaves/domain/repositories/leaves_repository.da
 import 'package:hrmware/features/leaves/domain/usecases/apply_leaves_usecase.dart';
 import 'package:hrmware/features/leaves/domain/usecases/leaves_list_usecase.dart';
 import 'package:hrmware/features/leaves/presentation/blocs/leaves_bloc.dart';
+import 'package:hrmware/features/news_and_tips/data/datasources/news_and_tips_remote_datasource.dart';
+import 'package:hrmware/features/news_and_tips/data/repositories/news_and_tips_repository_impl.dart';
+import 'package:hrmware/features/news_and_tips/domain/repositories/news_and_tips_repository.dart';
+import 'package:hrmware/features/news_and_tips/domain/usecases/news_list_usecase.dart';
+import 'package:hrmware/features/news_and_tips/domain/usecases/tips_list_usecase.dart';
+import 'package:hrmware/features/news_and_tips/presentation/blocs/news/news_bloc.dart';
+import 'package:hrmware/features/news_and_tips/presentation/blocs/tips/tips_bloc.dart';
 import 'package:hrmware/features/organization/data/datasources/organization_remote_datasource.dart';
 import 'package:hrmware/features/organization/data/repositories/organization_repository_impl.dart';
 import 'package:hrmware/features/organization/domain/repositories/organization_repository.dart';
@@ -85,6 +92,9 @@ void initDependencies() {
   sl.registerLazySingleton<LeavesRemoteDatasource>(
     () => LeavesRemoteDatasourceImpl(client: sl()),
   );
+  sl.registerLazySingleton<NewsAndTipsRemoteDatasource>(
+    () => NewsAndTipsRemoteDatasourceImpl(client: sl()),
+  );
 
   // Repositories
   sl.registerLazySingleton<AuthRepository>(
@@ -101,6 +111,9 @@ void initDependencies() {
   );
   sl.registerLazySingleton<LeavesRepository>(
     () => LeavesRepositoryImpl(sl()),
+  );
+  sl.registerLazySingleton<NewsAndTipsRepository>(
+    () => NewsAndTipsRepositoryImpl(sl()),
   );
 
   // Use cases
@@ -123,6 +136,8 @@ void initDependencies() {
   sl.registerLazySingleton(() => TimeSheetUsecase(sl()));
   sl.registerLazySingleton(() => LeavesListUsecase(sl()));
   sl.registerLazySingleton(() => ApplyLeavesUsecase(sl()));
+  sl.registerLazySingleton(() => NewsListUsecase(sl()));
+  sl.registerLazySingleton(() => TipsListUsecase(sl()));
 
   // BLoC
   sl.registerFactory(() => AuthBloc(loginUseCase: sl(), forgotPasswordUseCase: sl()));
@@ -148,6 +163,8 @@ void initDependencies() {
   sl.registerFactory(() => NotificationBloc(sl(), sl()));
   sl.registerFactory(() => UserInfoBloc(userInfoUseCase: sl()));
   sl.registerFactory(() => LeavesBloc(sl(), sl()));
+  sl.registerFactory(() => NewsBloc(sl()));
+  sl.registerFactory(() => TipsBloc(sl()));
 
   SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);
 }
@@ -189,6 +206,12 @@ class MyApp extends StatelessWidget {
         ),
         BlocProvider<LeavesBloc>(
           create: (BuildContext context) => sl<LeavesBloc>(),
+        ),
+        BlocProvider<NewsBloc>(
+          create: (BuildContext context) => sl<NewsBloc>(),
+        ),
+        BlocProvider<TipsBloc>(
+          create: (BuildContext context) => sl<TipsBloc>(),
         ),
       ],
       child: GlobalLoaderOverlay(
