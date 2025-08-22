@@ -58,6 +58,12 @@ import 'package:hrmware/features/organization/domain/usecases/holiday_list_useca
 import 'package:hrmware/features/organization/domain/usecases/terms_condition_usecase.dart';
 import 'package:hrmware/features/organization/presentation/blocs/holiday/holiday_bloc.dart';
 import 'package:hrmware/features/organization/presentation/blocs/terms_conditions/terms_conditions_bloc.dart';
+import 'package:hrmware/features/profile/data/datasources/profile_remote_datasource.dart';
+import 'package:hrmware/features/profile/data/repositories/profile_repository_impl.dart';
+import 'package:hrmware/features/profile/domain/repositories/profile_repository.dart';
+import 'package:hrmware/features/profile/domain/usecases/change_password_usecase.dart';
+import 'package:hrmware/features/profile/domain/usecases/get_hr_support_usecase.dart';
+import 'package:hrmware/features/profile/presentation/bloc/profile_bloc.dart';
 import 'package:hrmware/features/root/bloc/root_bloc.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 
@@ -95,6 +101,9 @@ void initDependencies() {
   sl.registerLazySingleton<NewsAndTipsRemoteDatasource>(
     () => NewsAndTipsRemoteDatasourceImpl(client: sl()),
   );
+  sl.registerLazySingleton<ProfileRemoteDatasource>(
+    () => ProfileRemoteDatasourceImpl(client: sl(), tokenManager: sl()),
+  );
 
   // Repositories
   sl.registerLazySingleton<AuthRepository>(
@@ -114,6 +123,9 @@ void initDependencies() {
   );
   sl.registerLazySingleton<NewsAndTipsRepository>(
     () => NewsAndTipsRepositoryImpl(sl()),
+  );
+  sl.registerLazySingleton<ProfileRepository>(
+    () => ProfileRepositoryImpl(sl()),
   );
 
   // Use cases
@@ -138,6 +150,8 @@ void initDependencies() {
   sl.registerLazySingleton(() => ApplyLeavesUsecase(sl()));
   sl.registerLazySingleton(() => NewsListUsecase(sl()));
   sl.registerLazySingleton(() => TipsListUsecase(sl()));
+  sl.registerLazySingleton(() => ChangePasswordUsecase(sl()));
+  sl.registerLazySingleton(() => GetHrSupportUsecase(sl()));
 
   // BLoC
   sl.registerFactory(() => AuthBloc(loginUseCase: sl(), forgotPasswordUseCase: sl()));
@@ -165,6 +179,7 @@ void initDependencies() {
   sl.registerFactory(() => LeavesBloc(sl(), sl()));
   sl.registerFactory(() => NewsBloc(sl()));
   sl.registerFactory(() => TipsBloc(sl()));
+  sl.registerFactory(() => ProfileBloc(changePasswordUsecase: sl(), getHrSupportUsecase: sl()));
 
   SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);
 }
@@ -212,6 +227,9 @@ class MyApp extends StatelessWidget {
         ),
         BlocProvider<TipsBloc>(
           create: (BuildContext context) => sl<TipsBloc>(),
+        ),
+        BlocProvider<ProfileBloc>(
+          create: (BuildContext context) => sl<ProfileBloc>(),
         ),
       ],
       child: GlobalLoaderOverlay(

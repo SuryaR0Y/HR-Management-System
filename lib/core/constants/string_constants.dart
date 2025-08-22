@@ -38,6 +38,9 @@ class StringConstants {
   static const String currentPassword = 'Current Password';
   static const String newPassword = 'New Password';
   static const String confirmPassword = 'Confirm Password';
+  static const String passwordChanged = 'Changed password successfully';
+  static const String hrSupportRequestFailed = 'Failed to request HR support. Please try again later.';
+  static const String hrSupportRequest = 'Successfully sent help requests to admin, please wait for a response.';
 
   static const String leaves = 'Leaves';
   static const String applyLeaves = 'Apply Leaves';

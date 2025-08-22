@@ -5,10 +5,12 @@ import 'package:go_router/go_router.dart';
 import 'package:hrmware/config/routes/app_route.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
 import 'package:hrmware/core/constants/list_constants.dart';
+import 'package:hrmware/core/constants/string_constants.dart';
 import 'package:hrmware/core/token_manager/token_manager.dart';
 import 'package:hrmware/core/utils/extensions.dart';
 import 'package:hrmware/features/dashboard/presentation/blocs/user_info/user_info_bloc.dart';
-import 'package:hrmware/widget/custom_badges.dart';
+import 'package:hrmware/features/profile/presentation/bloc/profile_bloc.dart';
+import 'package:hrmware/features/profile/presentation/widgets/information_badge.dart';
 import 'package:hrmware/widget/custom_button.dart';
 import 'package:hrmware/widget/custom_circular_avatar.dart';
 import 'package:hrmware/widget/loader.dart';
@@ -22,13 +24,13 @@ class ProfileScreen extends StatelessWidget {
   Widget _buildUserDetailsView(List<String> list, BuildContext ctx) {
     return Expanded(
       child: Wrap(
-        spacing: 5,
-        runSpacing: 5,
+        spacing: 4,
+        runSpacing: 8,
         children: [
-          ...list.map((item) => CustomBadges(
+          ...list.map((item) => InformationBadge(
                 title: item,
-                titleSize: 8,
-                backGroundColor: ctx.colorScheme.primary,
+                titleSize: 10,
+                isBold: true,
                 isItalic: true,
               )),
         ],
@@ -66,10 +68,10 @@ class ProfileScreen extends StatelessWidget {
                 return const Loader();
               } else if (state is UserInfoLoaded) {
                 final List<String> profileDetails = [
-                  state.userInfo.employeeId.toString(),
-                  state.userInfo.designation.toString(),
-                  state.userInfo.departments.toString(),
-                  state.userInfo.email.toString(),
+                  'ID - ${state.userInfo.employeeId.toString()}',
+                  'Designation - ${state.userInfo.designation.toString()}',
+                  'Department - ${state.userInfo.departments.toString()}',
+                  'Mail - ${state.userInfo.email.toString()}',
                 ];
                 return Column(
                   children: [
@@ -91,14 +93,19 @@ class ProfileScreen extends StatelessWidget {
                               state.userInfo.name,
                               style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: context.colorScheme.primary),
                             ),
-                            const Gap(AppConstants.size30),
+                            const Gap(AppConstants.spacing20),
                             IntrinsicHeight(
-                              child: Row(
+                              child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   _buildUserDetailsView(profileDetails, context),
-                                  // VerticalDivider(thickness: 2, color: context.colorScheme.secondary),
-                                  // _buildUserDetailsView(state.userInfo.skillsList, context),
+                                  const Gap(AppConstants.spacing15),
+                                  Text(
+                                    'Skills',
+                                    style: context.textTheme.titleLarge,
+                                  ),
+                                  const Gap(AppConstants.spacing10),
+                                  _buildUserDetailsView(state.userInfo.skillsList, context),
                                 ],
                               ),
                             ),
@@ -106,8 +113,22 @@ class ProfileScreen extends StatelessWidget {
                         ),
                       ],
                     ),
-                    const Gap(30),
-                    ...ListConstants.profileOptions.map((item) => QuickAccess(title: item)),
+                    ...ListConstants.profileOptions.map((item) => QuickAccess(
+                          title: item['title'],
+                          actionIcon: item['icon'],
+                          onTap: () {
+                            if (item['index'] == 0) {
+                              try {
+                                context.read<ProfileBloc>().add(GetHrSupportEvent());
+                                context.showSnackBar(StringConstants.hrSupportRequest);
+                              } catch (e) {
+                                context.showSnackBar(StringConstants.hrSupportRequestFailed);
+                              }
+                            } else if (item['index'] == 1) {
+                              context.push(AppRoute.changePassword);
+                            }
+                          },
+                        )),
                     const Gap(40),
                     CustomButton(
                       color: context.colorScheme.error,
@@ -123,7 +144,26 @@ class ProfileScreen extends StatelessWidget {
               }
               return Column(
                 children: [
-                  const Gap(20),
+                  Center(
+                    child: SizedBox(
+                      height: context.height * .80,
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            StringConstants.wentWrong,
+                            style: context.textTheme.titleLarge!.copyWith(fontWeight: FontWeight.w500),
+                          ),
+                          const Gap(AppConstants.spacing15),
+                          Text(
+                            StringConstants.unknownError,
+                            style: context.textTheme.bodyMedium,
+                            textAlign: TextAlign.center,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
                   CustomButton(
                     color: context.colorScheme.error,
                     onPressed: () async {
