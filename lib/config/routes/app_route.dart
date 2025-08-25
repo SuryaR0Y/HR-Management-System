@@ -5,6 +5,7 @@ import 'package:hrmware/features/attendance/presentation/page/attendance_page.da
 import 'package:hrmware/features/authentication/presentation/pages/login_screen.dart';
 import 'package:hrmware/features/coming_soon_page.dart';
 import 'package:hrmware/features/dashboard/presentation/pages/dashboard_pages.dart';
+import 'package:hrmware/features/dashboard/presentation/pages/notification_page.dart';
 import 'package:hrmware/features/leaves/presentation/screens/leaves_screen.dart';
 import 'package:hrmware/features/news_and_tips/presentation/screens/news_and_tips_screen.dart';
 import 'package:hrmware/features/organization/presentation/screens/organization_screen.dart';
@@ -23,6 +24,8 @@ class AppRoute {
   static const newsAndTips = '/newsAndTips';
   static const changePassword = '/changePassword';
   static const help = '/help';
+  static const notifications = '/notifications';
+  static const dashboard = '/dashboard';
 }
 
 const bottomBarRouter = [
@@ -82,6 +85,14 @@ final router = GoRouter(
     GoRoute(
       path: AppRoute.help,
       builder: (context, state) => const HelpWebview(),
+    ),
+    GoRoute(
+      path: AppRoute.notifications,
+      builder: (context, state) => const NotificationPage(),
+    ),
+    GoRoute(
+      path: AppRoute.dashboard,
+      builder: (context, state) => const DashboardPage(),
     ),
   ],
   debugLogDiagnostics: true,

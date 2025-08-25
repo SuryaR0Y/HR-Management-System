@@ -51,4 +51,5 @@ class StringConstants {
   static const String halfDay = 'Half Day';
   static const String medicalApplied = 'Medical Certificate Applied';
   static const String reasonForLeave = 'Reason for requested Leave';
+  static const String notifications = 'Notifications';
 }

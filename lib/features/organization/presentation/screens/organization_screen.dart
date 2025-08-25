@@ -10,8 +10,7 @@ class OrganizationScreen extends StatefulWidget {
   State<OrganizationScreen> createState() => _OrganizationScreenState();
 }
 
-class _OrganizationScreenState extends State<OrganizationScreen>
-    with SingleTickerProviderStateMixin {
+class _OrganizationScreenState extends State<OrganizationScreen> with SingleTickerProviderStateMixin {
   late TabController _tabController;
   final List<Tab> myTabs = const [
     Tab(text: 'Terms & Conditions'),
@@ -35,10 +34,10 @@ class _OrganizationScreenState extends State<OrganizationScreen>
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
+        leading: const SizedBox(),
         title: Text(
           "Organization",
-          style: context.textTheme.titleMedium!
-              .copyWith(color: context.colorScheme.onPrimary),
+          style: context.textTheme.titleMedium!.copyWith(color: context.colorScheme.onPrimary),
         ),
         bottom: TabBar(controller: _tabController, tabs: myTabs),
       ),

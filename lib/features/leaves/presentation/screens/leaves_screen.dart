@@ -39,6 +39,7 @@ class _LeavesScreenState extends State<LeavesScreen> with SingleTickerProviderSt
           StringConstants.leaves,
           style: context.textTheme.titleMedium!.copyWith(color: context.colorScheme.onPrimary),
         ),
+        leading: const SizedBox(),
         bottom: TabBar(controller: _tabController, tabs: myTabs),
       ),
       body: SafeArea(
