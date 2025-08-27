@@ -19,7 +19,7 @@ class Helper {
 
   static String get currentTime => DateFormat('hh:mm a').format(DateTime.now());
 
-  static List<Color>? generateTaskColor(List<Map<String, dynamic>> data, Color defaultColor) => data.map((item) {
+  static List<Color>? generateTaskColor(List data, Color defaultColor) => data.map((item) {
         if (item['taskStatus'] == "In Progress") {
           return Colors.deepOrangeAccent;
         } else if (item['taskStatus'] == "Completed") {

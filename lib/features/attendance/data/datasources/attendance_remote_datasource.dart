@@ -38,10 +38,10 @@ class AttendanceRemoteDatasourceImpl implements AttendanceRemoteDatasource {
             "out_comment": !isPunchIn ? comment : '',
             "in_lat": isPunchIn ? location['lat'] : '',
             "in_long": isPunchIn ? location['long'] : '',
-            "out_lat": !isPunchIn ? location['lat'] : '',
-            "out_long": !isPunchIn ? location['long'] : '',
+            "out_lat": !isPunchIn ? location['lat'] : null,
+            "out_long": !isPunchIn ? location['long'] : null,
             "in_location": isPunchIn ? location['address'] : '',
-            "out_location": !isPunchIn ? location['address'] : ''
+            "out_location": !isPunchIn ? location['address'] : null,
           },
         );
         return;

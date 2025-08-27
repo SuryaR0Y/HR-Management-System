@@ -17,7 +17,6 @@ class _TimeSheetState extends State<TimeSheet> {
   late final AttendanceBloc attendanceBloc;
 
   void _showBottomBar(BuildContext context, DateTime selectedDay) {
-    print(selectedDay.toString());
     Helper.showBottomModal(
         context,
         TimeSheetDayView(

@@ -9,10 +9,14 @@ class CustomDatePicker extends StatefulWidget {
     required this.textEditingController,
     required this.label,
     this.isRequired = false,
+    this.formKey,
+    this.validation,
   });
   final TextEditingController textEditingController;
   final String label;
   final bool isRequired;
+  final Key? formKey;
+  final String? Function(String?)? validation;
 
   @override
   State<CustomDatePicker> createState() => _CustomDatePickerState();
@@ -61,6 +65,8 @@ class _CustomDatePickerState extends State<CustomDatePicker> {
         label: widget.label,
         isRequired: widget.isRequired,
         enabled: false,
+        formKey: widget.formKey,
+        validation: widget.validation,
       ),
     );
   }

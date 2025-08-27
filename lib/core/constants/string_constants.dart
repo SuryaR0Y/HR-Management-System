@@ -52,4 +52,19 @@ class StringConstants {
   static const String medicalApplied = 'Medical Certificate Applied';
   static const String reasonForLeave = 'Reason for requested Leave';
   static const String notifications = 'Notifications';
+
+  //validation texts
+  static const String emptyField = 'This field cannot be empty';
+  static const String enterEmailId = 'Please enter Email ID';
+  static const String enterPassword = 'Please enter password';
+  static const String enterComment = 'Please enter a comment';
+  static const String enterTitle = 'Please enter a title';
+  static const String enterDescription = 'Please enter a description';
+  static const String enterStartTime = 'Please enter Start Time';
+  static const String enterEndTime = 'Please enter End Time';
+  static const String enterStartDate = 'Please enter Start Date';
+
+  static const String enterEndDate = 'Please enter End Date';
+
+  static const String enterReasonForLeave = 'Please enter a reason for leave';
 }

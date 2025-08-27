@@ -8,10 +8,14 @@ class CustomTimePicker extends StatefulWidget {
     required this.textEditingController,
     required this.label,
     this.isRequired = false,
+    this.formKey,
+    this.validation,
   });
   final TextEditingController textEditingController;
   final String label;
   final bool isRequired;
+  final Key? formKey;
+  final String? Function(String?)? validation;
 
   @override
   State<CustomTimePicker> createState() => _CustomTimePickerState();
@@ -36,9 +40,7 @@ class _CustomTimePickerState extends State<CustomTimePicker> {
               buttonTheme: const ButtonThemeData(
                 textTheme: ButtonTextTheme.accent,
               ),
-              textButtonTheme: TextButtonThemeData(
-                  style: TextButton.styleFrom(
-                      foregroundColor: context.colorScheme.secondary))),
+              textButtonTheme: TextButtonThemeData(style: TextButton.styleFrom(foregroundColor: context.colorScheme.secondary))),
           child: child!,
         );
       },
@@ -60,6 +62,8 @@ class _CustomTimePickerState extends State<CustomTimePicker> {
         label: widget.label,
         isRequired: widget.isRequired,
         enabled: false,
+        formKey: widget.formKey,
+        validation: widget.validation,
       ),
     );
   }

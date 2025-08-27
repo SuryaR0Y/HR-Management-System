@@ -30,6 +30,7 @@ class _PunchOutState extends State<PunchOut> {
   late String organizationId;
   late String employeeId;
   List<DropDownValueModel> employees = [];
+  final GlobalKey<FormState> _commentsFormKey = GlobalKey<FormState>();
 
   @override
   void initState() {
@@ -156,12 +157,24 @@ class _PunchOutState extends State<PunchOut> {
                   maxLines: 5,
                   showDisableColor: punchOutStatus,
                   enabled: !punchOutStatus,
+                  formKey: _commentsFormKey,
+                  validation: (value) {
+                    if (_commentsController.text.isEmpty) {
+                      return StringConstants.enterComment;
+                    }
+                    return null;
+                  },
                 ),
                 const Gap(AppConstants.spacing15),
                 CustomButton(
                   title: StringConstants.submit,
                   isDisabled: punchOutStatus,
-                  onPressed: _punchOut,
+                  onPressed: () {
+                    final commentsValidate = _commentsFormKey.currentState?.validate() ?? false;
+                    if (commentsValidate) {
+                      _punchOut();
+                    }
+                  },
                 ),
                 const Gap(AppConstants.spacing40),
               ],

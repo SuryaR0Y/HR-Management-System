@@ -26,6 +26,13 @@ class _ApplyLeavesState extends State<ApplyLeaves> {
   final _leavesEndDateController = TextEditingController();
   final _reasonForLeaveController = TextEditingController();
 
+  final GlobalKey<FormState> _startDateFormKey = GlobalKey<FormState>();
+  final GlobalKey<FormState> _endDateFormKey = GlobalKey<FormState>();
+  final GlobalKey<FormState> _leaveTypeFormKey = GlobalKey<FormState>();
+  final GlobalKey<FormState> _halfDayFormKey = GlobalKey<FormState>();
+  final GlobalKey<FormState> _medicalAppliedFormKey = GlobalKey<FormState>();
+  final GlobalKey<FormState> _reasonForLeaveFormKey = GlobalKey<FormState>();
+
   String leavesTypeValue = '';
   int halfDayValue = -1;
   int medicalAppliedValue = -1;
@@ -80,12 +87,26 @@ class _ApplyLeavesState extends State<ApplyLeaves> {
                 textEditingController: _leavesStartDateController,
                 label: StringConstants.leavesStartDate,
                 isRequired: true,
+                formKey: _startDateFormKey,
+                validation: (value) {
+                  if (_leavesStartDateController.text.isEmpty) {
+                    return StringConstants.enterStartDate;
+                  }
+                  return null;
+                },
               ),
               const Gap(AppConstants.spacing15),
               CustomDatePicker(
                 textEditingController: _leavesEndDateController,
                 label: StringConstants.leavesEndDate,
                 isRequired: true,
+                formKey: _endDateFormKey,
+                validation: (value) {
+                  if (_leavesEndDateController.text.isEmpty) {
+                    return StringConstants.enterEndDate;
+                  }
+                  return null;
+                },
               ),
               const Gap(AppConstants.spacing15),
               DropdownSearch(
@@ -94,6 +115,13 @@ class _ApplyLeavesState extends State<ApplyLeaves> {
                 dropDownList: _leavesTypeList,
                 onChanged: (value) {
                   leavesTypeValue = value.name;
+                },
+                formKey: _leaveTypeFormKey,
+                validation: (value) {
+                  if (value!.isEmpty) {
+                    return StringConstants.emptyField;
+                  }
+                  return null;
                 },
               ),
               const Gap(AppConstants.spacing15),
@@ -104,6 +132,13 @@ class _ApplyLeavesState extends State<ApplyLeaves> {
                 onChanged: (value) {
                   halfDayValue = value.value;
                 },
+                formKey: _halfDayFormKey,
+                validation: (value) {
+                  if (value!.isEmpty) {
+                    return StringConstants.emptyField;
+                  }
+                  return null;
+                },
               ),
               const Gap(AppConstants.spacing15),
               DropdownSearch(
@@ -113,6 +148,13 @@ class _ApplyLeavesState extends State<ApplyLeaves> {
                 onChanged: (value) {
                   medicalAppliedValue = value.value;
                 },
+                formKey: _medicalAppliedFormKey,
+                validation: (value) {
+                  if (value!.isEmpty) {
+                    return StringConstants.emptyField;
+                  }
+                  return null;
+                },
               ),
               const Gap(AppConstants.spacing15),
               CustomTextField(
@@ -121,13 +163,35 @@ class _ApplyLeavesState extends State<ApplyLeaves> {
                 maxLines: 5,
                 showDisableColor: false,
                 enabled: true,
+                formKey: _reasonForLeaveFormKey,
+                validation: (value) {
+                  if (_reasonForLeaveController.text.isEmpty) {
+                    return StringConstants.reasonForLeave;
+                  }
+                  return null;
+                },
               ),
               const Gap(AppConstants.spacing15),
               CustomButton(
                 isDisabled: false,
                 title: StringConstants.submit,
                 isLoading: state is ApplyLeavesLoading,
-                onPressed: _submit,
+                onPressed: () {
+                  final startDateValidate = _startDateFormKey.currentState?.validate() ?? false;
+                  final endDateValidate = _endDateFormKey.currentState?.validate() ?? false;
+                  final leaveTypeValidate = _leaveTypeFormKey.currentState?.validate() ?? false;
+                  final halfDayValidate = _halfDayFormKey.currentState?.validate() ?? false;
+                  final medicalAppliedValidate = _medicalAppliedFormKey.currentState?.validate() ?? false;
+                  final reasonForLeaveValidate = _reasonForLeaveFormKey.currentState?.validate() ?? false;
+                  if (startDateValidate &&
+                      endDateValidate &&
+                      leaveTypeValidate &&
+                      halfDayValidate &&
+                      medicalAppliedValidate &&
+                      reasonForLeaveValidate) {
+                    _submit();
+                  }
+                },
               ),
               const Gap(AppConstants.spacing20),
             ],
