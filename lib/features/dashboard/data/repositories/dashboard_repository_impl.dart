@@ -31,11 +31,9 @@ class DashboardRepositoryImpl implements DashboardRepository {
   }
 
   @override
-  Future<Either<Failure, List<Notifications>>> getNotification(
-      int pageKey) async {
+  Future<Either<Failure, List<Notifications>>> getNotification(int pageKey) async {
     try {
-      final notification =
-          await _dashboardRemoteDatasources.getNotification(pageKey);
+      final notification = await _dashboardRemoteDatasources.getNotification(pageKey);
       return Right(notification);
     } catch (err) {
       return Left(ServerFailure(err.toString()));
@@ -55,7 +53,7 @@ class DashboardRepositoryImpl implements DashboardRepository {
   @override
   Future<Either<Failure, void>> markAllRead() async {
     try {
-      await _dashboardRemoteDatasources.getNotificationCount();
+      await _dashboardRemoteDatasources.markAllRead();
       return const Right(null);
     } catch (err) {
       return Left(ServerFailure(err.toString()));

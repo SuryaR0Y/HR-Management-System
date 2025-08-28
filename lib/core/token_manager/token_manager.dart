@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:hrmware/config/routes/app_route.dart';
 import 'package:hrmware/core/endpoints/app_endpoints.dart';
 
 class TokenManager {
@@ -38,6 +39,8 @@ class TokenManager {
         await _storage.write(key: _accessKey, value: newAccessToken);
         await _storage.write(key: _refreshKey, value: newRefreshToken);
       } on DioException catch (err) {
+        await deleteToken();
+        router.refresh();
         throw Exception("Invalid refresh token $err");
       }
     } else {

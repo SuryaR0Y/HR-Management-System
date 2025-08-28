@@ -1,11 +1,13 @@
 class AppEndpoints {
   //SET BASE URL
   static const String baseUrl = 'https://service-connect.hrmware.com/api/';
+  // static const String baseUrl = 'http://192.168.1.95:8000/api/';
 
   //Auth
   static String get login => 'authentication/login';
   static String get forgotPassword => 'authentication/password/forgot';
   static String get tokenRefresh => 'authentication/token/refresh/';
+  static String get changePassword => 'authentication/password/change';
 
   //Organization
   static String get termsconditions => 'organization/terms-conditions';
@@ -18,6 +20,7 @@ class AppEndpoints {
   static String get saveEodTask => 'attendance/task/create';
   static String get taskList => 'attendance/task/list';
   static String get deleteTask => 'attendance/task/delete';
+  static String get timeSheet => 'attendance/timesheet';
 
   //Dashboard
   static String get news => 'announcements/news';
@@ -26,4 +29,9 @@ class AppEndpoints {
   static String get notificationCount => 'notification/show-notification-count';
   static String get markAllRead => 'notification/read-all-true';
   static String get userInfo => 'employee/get-personal-information';
+  static String get hrSupport => 'dashboard/request/help';
+
+  //Leave
+  static String get leaveHistory => 'leaves/my-leave-history';
+  static String get applyLeave => 'leaves/apply';
 }

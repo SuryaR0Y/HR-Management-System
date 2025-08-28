@@ -11,18 +11,21 @@ class BottomSheetWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: MediaQuery.sizeOf(context).height * 0.58,
+      height: MediaQuery.sizeOf(context).height * 0.45,
       child: GridView.builder(
         padding: const EdgeInsets.symmetric(vertical: 25, horizontal: 15),
         shrinkWrap: true,
         itemCount: ListConstants.mainMenu.length,
-        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 3, crossAxisSpacing: 10, mainAxisSpacing: 10),
+        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 3, crossAxisSpacing: 10, mainAxisSpacing: 10),
         itemBuilder: (context, index) {
           final MenuIcon item = ListConstants.mainMenu[index];
           return InkWell(
             onTap: () {
-              GoRouter.of(context).push(AppRoute.comingsoon);
+              if (index == 0) {
+                GoRouter.of(context).push(AppRoute.comingsoon);
+              } else {
+                GoRouter.of(context).push(AppRoute.newsAndTips);
+              }
             },
             child: CustomCard(title: item.title, icons: item.icon),
           );

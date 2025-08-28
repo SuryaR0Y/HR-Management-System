@@ -6,7 +6,9 @@ import 'package:hrmware/core/location/location_service.dart';
 import 'package:hrmware/core/network/dio_client.dart';
 import 'package:hrmware/features/attendance/data/models/eod_task_model.dart';
 import 'package:hrmware/features/attendance/data/models/task_model.dart';
+import 'package:hrmware/features/attendance/data/models/time_sheet_model.dart';
 import 'package:hrmware/features/attendance/data/models/user_attendance_model.dart';
+import 'package:hrmware/features/attendance/domain/entities/time_sheet_data.dart';
 
 abstract class AttendanceRemoteDatasource {
   Future<void> punchInOut(String comment, bool isPunchIn);
@@ -15,6 +17,7 @@ abstract class AttendanceRemoteDatasource {
   Future<void> saveEodTask(EodTaskModel task);
   Future<List<TaskModel>> getTask(String attendanceId);
   Future<void> deleteTask(String attendanceId, int taskId);
+  Future<List<TimeSheetData>> getTimeSheet(int month);
 }
 
 class AttendanceRemoteDatasourceImpl implements AttendanceRemoteDatasource {
@@ -35,10 +38,10 @@ class AttendanceRemoteDatasourceImpl implements AttendanceRemoteDatasource {
             "out_comment": !isPunchIn ? comment : '',
             "in_lat": isPunchIn ? location['lat'] : '',
             "in_long": isPunchIn ? location['long'] : '',
-            "out_lat": !isPunchIn ? location['lat'] : '',
-            "out_long": !isPunchIn ? location['long'] : '',
+            "out_lat": !isPunchIn ? location['lat'] : null,
+            "out_long": !isPunchIn ? location['long'] : null,
             "in_location": isPunchIn ? location['address'] : '',
-            "out_location": !isPunchIn ? location['address'] : ''
+            "out_location": !isPunchIn ? location['address'] : null,
           },
         );
         return;
@@ -81,8 +84,7 @@ class AttendanceRemoteDatasourceImpl implements AttendanceRemoteDatasource {
   @override
   Future<void> saveEodTask(EodTaskModel task) async {
     try {
-      final response =
-          await client.dio.post(AppEndpoints.saveEodTask, data: task.toJson());
+      final response = await client.dio.post(AppEndpoints.saveEodTask, data: task.toJson());
       if (response.statusCode == 201) {
         return;
       } else {
@@ -96,6 +98,7 @@ class AttendanceRemoteDatasourceImpl implements AttendanceRemoteDatasource {
   @override
   Future<List<TaskModel>> getTask(String attendanceId) async {
     try {
+      if (attendanceId.isEmpty) return [];
       final response = await client.dio.get(
         "${AppEndpoints.taskList}/$attendanceId",
       );
@@ -111,10 +114,27 @@ class AttendanceRemoteDatasourceImpl implements AttendanceRemoteDatasource {
   }
 
   @override
+  Future<List<TimeSheetModel>> getTimeSheet(int month) async {
+    final data = {'month': month};
+
+    try {
+      final response = await client.dio.get(AppEndpoints.timeSheet, queryParameters: data);
+      if (response.statusCode == 200) {
+        final List<dynamic> result = response.data['data']['attendance'];
+
+        return result.map((item) => TimeSheetModel.fromJson(item)).toList();
+      } else {
+        throw const ServerFailure(StringConstants.wentWrong);
+      }
+    } on DioException catch (e) {
+      throw ServerFailure(e.toString());
+    }
+  }
+
+  @override
   Future<void> deleteTask(String attendanceId, int taskId) async {
     try {
-      final response = await client.dio
-          .delete("${AppEndpoints.deleteTask}/$attendanceId/$taskId");
+      final response = await client.dio.delete("${AppEndpoints.deleteTask}/$attendanceId/$taskId");
       if (response.statusCode == 200) {
         return;
       } else {

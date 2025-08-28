@@ -19,6 +19,8 @@ class ForgotPasswordWidget extends StatefulWidget {
 class _ForgotPasswordWidgetState extends State<ForgotPasswordWidget> {
   late TextEditingController _emailController;
 
+  final GlobalKey<FormState> _forgotPasswordFormKey = GlobalKey<FormState>();
+
   @override
   void initState() {
     _emailController = TextEditingController(text: widget.email);
@@ -57,7 +59,14 @@ class _ForgotPasswordWidgetState extends State<ForgotPasswordWidget> {
               CustomTextField(
                 textEditingController: _emailController,
                 label: StringConstants.email,
+                formKey: _forgotPasswordFormKey,
                 maxLines: 1,
+                validation: (value) {
+                  if (_emailController.text.isEmpty) {
+                    return StringConstants.enterEmailId;
+                  }
+                  return null;
+                },
               ),
               if (state is ForgotPasswordSuccess) const Text("Check Your Mail"),
               if (state is AuthError) Text(state.message),
@@ -65,7 +74,12 @@ class _ForgotPasswordWidgetState extends State<ForgotPasswordWidget> {
               CustomButton(
                   isLoading: state is AuthLoading,
                   title: StringConstants.submit,
-                  onPressed: _onSubmit),
+                  onPressed: () {
+                    final forgotPasswordValidate = _forgotPasswordFormKey.currentState?.validate() ?? false;
+                    if (forgotPasswordValidate) {
+                      _onSubmit();
+                    }
+                  }),
               const Gap(AppConstants.spacing20),
             ],
           );

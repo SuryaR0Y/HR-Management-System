@@ -3,6 +3,7 @@ import 'package:hrmware/core/error/failures.dart';
 import 'package:hrmware/features/attendance/data/datasources/attendance_remote_datasource.dart';
 import 'package:hrmware/features/attendance/data/models/eod_task_model.dart';
 import 'package:hrmware/features/attendance/domain/entities/tasks.dart';
+import 'package:hrmware/features/attendance/domain/entities/time_sheet_data.dart';
 import 'package:hrmware/features/attendance/domain/entities/user_attendance.dart';
 import 'package:hrmware/features/attendance/domain/repositories/attendance_repository.dart';
 
@@ -11,8 +12,7 @@ class AttendanceRepositoryImpl implements AttendanceRepository {
   AttendanceRepositoryImpl(this._attendanceRemoteDatasource);
 
   @override
-  Future<Either<Failure, void>> punchInOut(
-      String comment, bool isPunchIn) async {
+  Future<Either<Failure, void>> punchInOut(String comment, bool isPunchIn) async {
     try {
       await _attendanceRemoteDatasource.punchInOut(comment, isPunchIn);
       return const Right(null);
@@ -55,6 +55,7 @@ class AttendanceRepositoryImpl implements AttendanceRepository {
   Future<Either<Failure, List<Tasks>>> getTask(String attendanceId) async {
     try {
       final result = await _attendanceRemoteDatasource.getTask(attendanceId);
+
       return Right(result);
     } catch (err) {
       return Left(ServerFailure(err.toString()));
@@ -62,11 +63,20 @@ class AttendanceRepositoryImpl implements AttendanceRepository {
   }
 
   @override
-  Future<Either<Failure, void>> deleteTask(
-      String attendanceId, int taskId) async {
+  Future<Either<Failure, void>> deleteTask(String attendanceId, int taskId) async {
     try {
       await _attendanceRemoteDatasource.deleteTask(attendanceId, taskId);
       return const Right(null);
+    } catch (err) {
+      return Left(ServerFailure(err.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, List<TimeSheetData>>> getTimeSheetDetails(int month) async {
+    try {
+      final result = await _attendanceRemoteDatasource.getTimeSheet(month);
+      return Right(result);
     } catch (err) {
       return Left(ServerFailure(err.toString()));
     }

@@ -1,5 +1,5 @@
 class UserInfo {
-  final String? organizationEmployeeId;
+  final String? employeeId;
   final String? designation;
   final String? departments;
   final String? email;
@@ -8,7 +8,7 @@ class UserInfo {
   final String profileImage;
 
   const UserInfo({
-    this.organizationEmployeeId,
+    this.employeeId,
     this.designation,
     this.departments,
     this.email,

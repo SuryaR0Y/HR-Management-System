@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:hrmware/app_bloc_observer.dart';
@@ -16,6 +17,7 @@ import 'package:hrmware/features/attendance/domain/usecases/delete_task_usecase.
 import 'package:hrmware/features/attendance/domain/usecases/get_task_usecase.dart';
 import 'package:hrmware/features/attendance/domain/usecases/punch_inout_usecase.dart';
 import 'package:hrmware/features/attendance/domain/usecases/save_eod_task_usecase.dart';
+import 'package:hrmware/features/attendance/domain/usecases/time_sheet_usecase.dart';
 import 'package:hrmware/features/attendance/presentation/bloc/attendance_bloc.dart';
 import 'package:hrmware/features/authentication/data/datasources/remote/auth_remote_datasource.dart';
 import 'package:hrmware/features/authentication/data/repositories/auth_repository_impl.dart';
@@ -36,6 +38,19 @@ import 'package:hrmware/features/dashboard/presentation/blocs/dashboard/dashboar
 import 'package:hrmware/features/dashboard/presentation/blocs/notification/notification_bloc.dart';
 import 'package:hrmware/features/dashboard/presentation/blocs/notification_count/notification_count_bloc.dart';
 import 'package:hrmware/features/dashboard/presentation/blocs/user_info/user_info_bloc.dart';
+import 'package:hrmware/features/leaves/data/datasources/leaves_remote_datasource.dart';
+import 'package:hrmware/features/leaves/data/repositories/leaves_repository_impl.dart';
+import 'package:hrmware/features/leaves/domain/repositories/leaves_repository.dart';
+import 'package:hrmware/features/leaves/domain/usecases/apply_leaves_usecase.dart';
+import 'package:hrmware/features/leaves/domain/usecases/leaves_list_usecase.dart';
+import 'package:hrmware/features/leaves/presentation/blocs/leaves_bloc.dart';
+import 'package:hrmware/features/news_and_tips/data/datasources/news_and_tips_remote_datasource.dart';
+import 'package:hrmware/features/news_and_tips/data/repositories/news_and_tips_repository_impl.dart';
+import 'package:hrmware/features/news_and_tips/domain/repositories/news_and_tips_repository.dart';
+import 'package:hrmware/features/news_and_tips/domain/usecases/news_list_usecase.dart';
+import 'package:hrmware/features/news_and_tips/domain/usecases/tips_list_usecase.dart';
+import 'package:hrmware/features/news_and_tips/presentation/blocs/news/news_bloc.dart';
+import 'package:hrmware/features/news_and_tips/presentation/blocs/tips/tips_bloc.dart';
 import 'package:hrmware/features/organization/data/datasources/organization_remote_datasource.dart';
 import 'package:hrmware/features/organization/data/repositories/organization_repository_impl.dart';
 import 'package:hrmware/features/organization/domain/repositories/organization_repository.dart';
@@ -43,11 +58,18 @@ import 'package:hrmware/features/organization/domain/usecases/holiday_list_useca
 import 'package:hrmware/features/organization/domain/usecases/terms_condition_usecase.dart';
 import 'package:hrmware/features/organization/presentation/blocs/holiday/holiday_bloc.dart';
 import 'package:hrmware/features/organization/presentation/blocs/terms_conditions/terms_conditions_bloc.dart';
+import 'package:hrmware/features/profile/data/datasources/profile_remote_datasource.dart';
+import 'package:hrmware/features/profile/data/repositories/profile_repository_impl.dart';
+import 'package:hrmware/features/profile/domain/repositories/profile_repository.dart';
+import 'package:hrmware/features/profile/domain/usecases/change_password_usecase.dart';
+import 'package:hrmware/features/profile/domain/usecases/get_hr_support_usecase.dart';
+import 'package:hrmware/features/profile/presentation/bloc/profile_bloc.dart';
 import 'package:hrmware/features/root/bloc/root_bloc.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 
 final sl = GetIt.instance;
 void main() {
+  WidgetsFlutterBinding.ensureInitialized();
   Bloc.observer = AppBlocObserver();
   initDependencies();
 
@@ -73,6 +95,15 @@ void initDependencies() {
   sl.registerLazySingleton<DashboardRemoteDatasources>(
     () => DashboardRemoteDatasourcesImpl(client: sl()),
   );
+  sl.registerLazySingleton<LeavesRemoteDatasource>(
+    () => LeavesRemoteDatasourceImpl(client: sl()),
+  );
+  sl.registerLazySingleton<NewsAndTipsRemoteDatasource>(
+    () => NewsAndTipsRemoteDatasourceImpl(client: sl()),
+  );
+  sl.registerLazySingleton<ProfileRemoteDatasource>(
+    () => ProfileRemoteDatasourceImpl(client: sl(), tokenManager: sl()),
+  );
 
   // Repositories
   sl.registerLazySingleton<AuthRepository>(
@@ -86,6 +117,15 @@ void initDependencies() {
   );
   sl.registerLazySingleton<DashboardRepository>(
     () => DashboardRepositoryImpl(sl()),
+  );
+  sl.registerLazySingleton<LeavesRepository>(
+    () => LeavesRepositoryImpl(sl()),
+  );
+  sl.registerLazySingleton<NewsAndTipsRepository>(
+    () => NewsAndTipsRepositoryImpl(sl()),
+  );
+  sl.registerLazySingleton<ProfileRepository>(
+    () => ProfileRepositoryImpl(sl()),
   );
 
   // Use cases
@@ -105,10 +145,16 @@ void initDependencies() {
   sl.registerLazySingleton(() => DeleteTaskUseCase(sl()));
   sl.registerLazySingleton(() => MarkAllReadUseCase(sl()));
   sl.registerLazySingleton(() => UserInfoUseCase(sl()));
+  sl.registerLazySingleton(() => TimeSheetUsecase(sl()));
+  sl.registerLazySingleton(() => LeavesListUsecase(sl()));
+  sl.registerLazySingleton(() => ApplyLeavesUsecase(sl()));
+  sl.registerLazySingleton(() => NewsListUsecase(sl()));
+  sl.registerLazySingleton(() => TipsListUsecase(sl()));
+  sl.registerLazySingleton(() => ChangePasswordUsecase(sl()));
+  sl.registerLazySingleton(() => GetHrSupportUsecase(sl()));
 
   // BLoC
-  sl.registerFactory(
-      () => AuthBloc(loginUseCase: sl(), forgotPasswordUseCase: sl()));
+  sl.registerFactory(() => AuthBloc(loginUseCase: sl(), forgotPasswordUseCase: sl()));
   sl.registerFactory(() => HolidayBloc(sl()));
   sl.registerFactory(() => TermsConditionsBloc(sl()));
   sl.registerFactory(
@@ -118,7 +164,8 @@ void initDependencies() {
         allUserUseCase: sl(),
         saveEodTaskUseCase: sl(),
         getTaskUseCase: sl(),
-        deleteTaskUseCase: sl()),
+        deleteTaskUseCase: sl(),
+        timeSheetUsecase: sl()),
   );
   sl.registerFactory(() => DashboardBloc(
         newsUseCase: sl(),
@@ -129,6 +176,12 @@ void initDependencies() {
   sl.registerFactory(() => NotificationCountBloc(sl()));
   sl.registerFactory(() => NotificationBloc(sl(), sl()));
   sl.registerFactory(() => UserInfoBloc(userInfoUseCase: sl()));
+  sl.registerFactory(() => LeavesBloc(sl(), sl()));
+  sl.registerFactory(() => NewsBloc(sl()));
+  sl.registerFactory(() => TipsBloc(sl()));
+  sl.registerFactory(() => ProfileBloc(changePasswordUsecase: sl(), getHrSupportUsecase: sl()));
+
+  SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);
 }
 
 class MyApp extends StatelessWidget {
@@ -136,6 +189,7 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(statusBarColor: Colors.transparent));
     return MultiBlocProvider(
       providers: [
         BlocProvider<AuthBloc>(
@@ -164,6 +218,18 @@ class MyApp extends StatelessWidget {
         ),
         BlocProvider<UserInfoBloc>(
           create: (BuildContext context) => sl<UserInfoBloc>(),
+        ),
+        BlocProvider<LeavesBloc>(
+          create: (BuildContext context) => sl<LeavesBloc>(),
+        ),
+        BlocProvider<NewsBloc>(
+          create: (BuildContext context) => sl<NewsBloc>(),
+        ),
+        BlocProvider<TipsBloc>(
+          create: (BuildContext context) => sl<TipsBloc>(),
+        ),
+        BlocProvider<ProfileBloc>(
+          create: (BuildContext context) => sl<ProfileBloc>(),
         ),
       ],
       child: GlobalLoaderOverlay(

@@ -22,6 +22,11 @@ class GetAttendanceDetailsEvent extends AttendanceEvent {}
 
 class GetAllUsersEvent extends AttendanceEvent {}
 
+class GetTimeSheetEvent extends AttendanceEvent {
+  final int month;
+  const GetTimeSheetEvent(this.month);
+}
+
 class SaveEodTaskEvent extends AttendanceEvent {
   final EodTaskModel task;
   const SaveEodTaskEvent(this.task);

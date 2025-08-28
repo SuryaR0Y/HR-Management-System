@@ -2,6 +2,7 @@ import 'package:dropdown_textfield/dropdown_textfield.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
+import 'package:hrmware/core/constants/color_palette.dart';
 import 'package:hrmware/core/utils/extensions.dart';
 import 'package:hrmware/widget/custom_label.dart';
 
@@ -12,11 +13,15 @@ class DropdownSearch extends StatelessWidget {
     required this.label,
     this.isRequired = false,
     this.onChanged,
+    this.formKey,
+    this.validation,
   });
   final List<DropDownValueModel> dropDownList;
   final String label;
   final bool isRequired;
   final ValueChanged<DropDownValueModel>? onChanged;
+  final Key? formKey;
+  final String? Function(String?)? validation;
 
   @override
   Widget build(BuildContext context) {
@@ -25,26 +30,25 @@ class DropdownSearch extends StatelessWidget {
       children: [
         CustomLabel(label: label, isRequired: isRequired),
         const Gap(AppConstants.spacing5),
-        Container(
-          decoration: BoxDecoration(
-              color: context.colorScheme.onPrimary,
-              borderRadius: BorderRadius.circular(13),
-              boxShadow: [
-                BoxShadow(
-                  color: context.colorScheme.primary.withAlpha(25),
-                  spreadRadius: 3,
-                  blurRadius: 5,
-                  offset: const Offset(0, 3),
-                ),
-              ]),
+        Form(
+          key: formKey,
           child: DropDownTextField(
             onChanged: (value) {
               if (value != null && onChanged != null) {
                 onChanged!(value);
               }
             },
-            textFieldDecoration:
-                const InputDecoration(border: InputBorder.none),
+            textFieldDecoration: InputDecoration(
+              border: const OutlineInputBorder(),
+              enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: ColorPalette.onSurface, width: 0.5)),
+              disabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: ColorPalette.secondary, width: 0.5)),
+              focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: ColorPalette.onSurface, width: 0.5)),
+              errorBorder:
+                  OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: ColorPalette.error, width: 0.5)),
+            ),
             enableSearch: false,
             clearOption: false,
             dropDownIconProperty: IconProperty(
@@ -54,13 +58,20 @@ class DropdownSearch extends StatelessWidget {
             textStyle: context.textTheme.bodySmall!.copyWith(
               color: context.colorScheme.primary,
             ),
-            listTextStyle: context.textTheme.labelSmall!
-                .copyWith(color: context.colorScheme.primary),
-            searchDecoration: const InputDecoration().copyWith(
-                focusedBorder: OutlineInputBorder(
-                    borderSide: BorderSide(color: context.colorScheme.surface)),
-                contentPadding: const EdgeInsets.all(AppConstants.spacing5)),
+            listTextStyle: context.textTheme.labelSmall!.copyWith(color: context.colorScheme.primary),
+            searchDecoration: InputDecoration(
+              border: const OutlineInputBorder(),
+              enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: ColorPalette.onSurface, width: 0.5)),
+              disabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: ColorPalette.secondary, width: 0.5)),
+              focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: ColorPalette.onSurface, width: 0.5)),
+              errorBorder:
+                  OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: ColorPalette.error, width: 0.5)),
+            ),
             dropDownList: dropDownList,
+            validator: validation,
           ),
         ),
       ],

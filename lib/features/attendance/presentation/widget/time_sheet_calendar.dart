@@ -1,13 +1,15 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hrmware/core/utils/extensions.dart';
+import 'package:hrmware/features/attendance/presentation/bloc/attendance_bloc.dart';
 import 'package:table_calendar/table_calendar.dart';
 
 class TimeSheetCalendar extends StatefulWidget {
   const TimeSheetCalendar({super.key, required this.onDaySelected});
 
-  final void Function() onDaySelected;
+  final void Function(DateTime date) onDaySelected;
 
   @override
   State<TimeSheetCalendar> createState() => _TimeSheetCalendarState();
@@ -20,6 +22,16 @@ class _TimeSheetCalendarState extends State<TimeSheetCalendar> {
 
   DateTime? _selectedDay;
 
+  late final AttendanceBloc attendanceBloc;
+
+  @override
+  void initState() {
+    attendanceBloc = context.read<AttendanceBloc>();
+    attendanceBloc.add(GetTimeSheetEvent(DateTime.now().month));
+
+    super.initState();
+  }
+
   @override
   Widget build(BuildContext context) {
     return TableCalendar(
@@ -27,11 +39,14 @@ class _TimeSheetCalendarState extends State<TimeSheetCalendar> {
           return isSameDay(_selectedDay, day);
         },
         onDaySelected: (selectedDay, focusedDay) {
-          widget.onDaySelected();
+          widget.onDaySelected(selectedDay);
           setState(() {
             _selectedDay = selectedDay;
             _focusedDay = focusedDay;
           });
+        },
+        onPageChanged: (focusedDay) {
+          attendanceBloc.add(GetTimeSheetEvent(focusedDay.month));
         },
         // calendarBuilders: CalendarBuilders(
         //   markerBuilder: (context, day, events) => Container(

@@ -24,6 +24,7 @@ class _PunchInState extends State<PunchIn> {
   final _commentsController = TextEditingController();
   final FocusNode _commentsFocusNode = FocusNode();
   bool punchInStatus = false;
+  final GlobalKey<FormState> _commentsFormKey = GlobalKey<FormState>();
 
   @override
   void initState() {
@@ -96,12 +97,24 @@ class _PunchInState extends State<PunchIn> {
                     maxLines: 5,
                     showDisableColor: punchInStatus,
                     enabled: !punchInStatus,
+                    formKey: _commentsFormKey,
+                    validation: (value) {
+                      if (_commentsController.text.isEmpty) {
+                        return StringConstants.enterComment;
+                      }
+                      return null;
+                    },
                   ),
                   const Gap(AppConstants.spacing15),
                   CustomButton(
                     isDisabled: punchInStatus,
                     title: StringConstants.submit,
-                    onPressed: _punchIn,
+                    onPressed: () {
+                      final commentsValidate = _commentsFormKey.currentState?.validate() ?? false;
+                      if (commentsValidate) {
+                        _punchIn();
+                      }
+                    },
                   ),
                 ],
               ),
@@ -139,12 +152,24 @@ class _PunchInState extends State<PunchIn> {
                   maxLines: 5,
                   showDisableColor: punchInStatus,
                   enabled: !punchInStatus,
+                  formKey: _commentsFormKey,
+                  validation: (value) {
+                    if (_commentsController.text.isEmpty) {
+                      return StringConstants.enterComment;
+                    }
+                    return null;
+                  },
                 ),
                 const Gap(AppConstants.spacing15),
                 CustomButton(
                   isDisabled: punchInStatus,
                   title: StringConstants.submit,
-                  onPressed: _punchIn,
+                  onPressed: () {
+                    final commentsValidate = _commentsFormKey.currentState?.validate() ?? false;
+                    if (commentsValidate) {
+                      _punchIn();
+                    }
+                  },
                 ),
               ],
             ),

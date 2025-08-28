@@ -24,6 +24,11 @@ class _LoginFormWidgetState extends State<LoginFormWidget> {
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
 
+  bool isPasswordVisible = true;
+
+  final GlobalKey<FormState> _emailFormKey = GlobalKey<FormState>();
+  final GlobalKey<FormState> _passwordFormKey = GlobalKey<FormState>();
+
   @override
   void dispose() {
     _emailController.clear();
@@ -64,8 +69,7 @@ class _LoginFormWidgetState extends State<LoginFormWidget> {
         return Container(
           color: context.colorScheme.primary,
           child: Container(
-            padding:
-                const EdgeInsets.symmetric(horizontal: AppConstants.radius10),
+            padding: const EdgeInsets.symmetric(horizontal: AppConstants.radius10),
             decoration: BoxDecoration(
               color: context.colorScheme.onPrimary,
               borderRadius: const BorderRadius.only(
@@ -79,13 +83,34 @@ class _LoginFormWidgetState extends State<LoginFormWidget> {
                 CustomTextField(
                   textEditingController: _emailController,
                   label: StringConstants.email,
+                  formKey: _emailFormKey,
                   maxLines: 1,
+                  validation: (value) {
+                    if (_emailController.text.isEmpty) {
+                      return StringConstants.enterEmailId;
+                    }
+                    return null;
+                  },
                 ),
                 const Gap(AppConstants.spacing20),
                 //Password
                 CustomTextField(
                   textEditingController: _passwordController,
-                  obscureText: true,
+                  isObscureText: isPasswordVisible,
+                  formKey: _passwordFormKey,
+                  validation: (value) {
+                    if (_passwordController.text.isEmpty) {
+                      return StringConstants.enterPassword;
+                    }
+                    return null;
+                  },
+                  suffixIcon: GestureDetector(
+                      onTap: () {
+                        setState(() {
+                          isPasswordVisible = !isPasswordVisible;
+                        });
+                      },
+                      child: isPasswordVisible ? const Icon(Icons.remove_red_eye_outlined) : const Icon(Icons.cancel_outlined)),
                   label: StringConstants.password,
                   maxLines: 1,
                 ),
@@ -97,17 +122,23 @@ class _LoginFormWidgetState extends State<LoginFormWidget> {
                       onTap: _onForgotPassword,
                       child: Text(
                         "${StringConstants.forgot} ${StringConstants.password}?",
-                        style: context.textTheme.labelMedium
-                            ?.copyWith(color: Colors.blue),
+                        style: context.textTheme.labelMedium?.copyWith(color: Colors.blue),
                       ),
                     ),
                   ],
                 ),
                 const Gap(AppConstants.spacing40),
                 CustomButton(
-                    isLoading: state is AuthLoading,
-                    title: StringConstants.login,
-                    onPressed: _onLogIn),
+                  isLoading: state is AuthLoading,
+                  title: StringConstants.login,
+                  onPressed: () {
+                    final emailValidate = _emailFormKey.currentState?.validate() ?? false;
+                    final passwordValidate = _passwordFormKey.currentState?.validate() ?? false;
+                    if (emailValidate && passwordValidate) {
+                      _onLogIn();
+                    }
+                  },
+                ),
               ],
             ),
           ),

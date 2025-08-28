@@ -100,9 +100,25 @@ class _DashboardPageState extends State<DashboardPage> {
             child: BlocBuilder<DashboardBloc, DashboardState>(
               builder: (context, state) {
                 if (state is DashboardError) {
-                  return SizedBox(
-                    height: context.height * .80,
-                    child: Text(state.error),
+                  return Center(
+                    child: SizedBox(
+                      height: context.height * .80,
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            StringConstants.wentWrong,
+                            style: context.textTheme.titleLarge!.copyWith(fontWeight: FontWeight.w500),
+                          ),
+                          const Gap(AppConstants.spacing15),
+                          Text(
+                            StringConstants.unknownError,
+                            style: context.textTheme.bodyMedium,
+                            textAlign: TextAlign.center,
+                          ),
+                        ],
+                      ),
+                    ),
                   );
                 } else if (state is DashboardLoaded) {
                   return Column(

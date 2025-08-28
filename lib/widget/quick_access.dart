@@ -1,30 +1,42 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
-import 'package:hrmware/config/routes/app_route.dart';
+import 'package:gap/gap.dart';
+import 'package:hrmware/core/constants/app_constants.dart';
 import 'package:hrmware/core/utils/extensions.dart';
 
 class QuickAccess extends StatelessWidget {
   const QuickAccess({
     super.key,
     required this.title,
+    this.onTap,
+    this.actionIcon = const SizedBox(),
   });
   final String title;
+  final void Function()? onTap;
+  final Widget actionIcon;
 
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
         InkWell(
-          onTap: () => context.push(AppRoute.comingsoon),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                title,
-                style: TextStyle(color: context.colorScheme.primary),
-              ),
-              const Icon(Icons.arrow_right_alt_rounded),
-            ],
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            child: Row(
+              children: [
+                actionIcon,
+                const Gap(AppConstants.spacing30),
+                Text(
+                  title,
+                  style: TextStyle(color: context.colorScheme.primary),
+                ),
+                const Spacer(),
+                Image.asset(
+                  'assets/images/right-arrow.png',
+                  height: 20,
+                ),
+              ],
+            ),
           ),
         ),
         const Divider(),

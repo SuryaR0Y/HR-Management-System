@@ -19,7 +19,7 @@ class Helper {
 
   static String get currentTime => DateFormat('hh:mm a').format(DateTime.now());
 
-  static List<Color>? generateTaskColor(List<Map<String, dynamic>> data, Color defaultColor) => data.map((item) {
+  static List<Color>? generateTaskColor(List data, Color defaultColor) => data.map((item) {
         if (item['taskStatus'] == "In Progress") {
           return Colors.deepOrangeAccent;
         } else if (item['taskStatus'] == "Completed") {
@@ -86,5 +86,23 @@ class Helper {
         throw FormatException('Invalid time format: $time12Hour. Expected formats: "h:mm a" (e.g., "3:43 PM") or "HH:mm" (e.g., "15:43")');
       }
     }
+  }
+
+  // Convert "01-01-2025" to 2025-01-01 00:00:00.000Z
+  static DateTime parseCustomDate(String dateStr) {
+    final parts = dateStr.split('-');
+    final day = int.parse(parts[0]);
+    final month = int.parse(parts[1]);
+    final year = int.parse(parts[2]);
+
+    return DateTime.utc(year, month, day);
+  }
+
+  static String convertToYYYYMMDD(String dateStr) {
+    // Parse the original date string
+    DateTime parsedDate = DateFormat("dd-MM-yyyy").parse(dateStr);
+
+    // Format into yyyy-MM-dd
+    return DateFormat("yyyy-MM-dd").format(parsedDate);
   }
 }

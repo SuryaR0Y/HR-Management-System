@@ -30,6 +30,7 @@ class _PunchOutState extends State<PunchOut> {
   late String organizationId;
   late String employeeId;
   List<DropDownValueModel> employees = [];
+  final GlobalKey<FormState> _commentsFormKey = GlobalKey<FormState>();
 
   @override
   void initState() {
@@ -66,10 +67,7 @@ class _PunchOutState extends State<PunchOut> {
           context.showSnackBar(state.message);
         }
         if (state is AllUserLoaded) {
-          employees = state.allUsers.entries
-              .map((entry) =>
-                  DropDownValueModel(name: entry.value, value: entry.key))
-              .toList();
+          employees = state.allUsers.entries.map((entry) => DropDownValueModel(name: entry.value, value: entry.key)).toList();
         }
 
         if (state is TaskDeleted) {
@@ -125,12 +123,33 @@ class _PunchOutState extends State<PunchOut> {
                   ),
                 ),
                 const Gap(AppConstants.spacing15),
-                if (state is TaskListLoaded)
+                if (state is TaskListLoaded) ...[
                   Column(
                     children: [
-                      ...state.list.map((item) => EodTaskItem(tasks: item)),
+                      if (state.list.isNotEmpty) ...[
+                        ...state.list.map((item) => EodTaskItem(tasks: item))
+                      ] else ...[
+                        Center(
+                            child: Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 20),
+                          child: Text(
+                            'No tasks added.',
+                            style: context.textTheme.bodySmall!.copyWith(fontSize: 14),
+                          ),
+                        )),
+                      ],
                     ],
-                  ),
+                  )
+                ] else ...[
+                  Center(
+                      child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 20),
+                    child: Text(
+                      'No tasks fetched.',
+                      style: context.textTheme.bodySmall!.copyWith(fontSize: 14),
+                    ),
+                  )),
+                ],
                 const Gap(AppConstants.spacing15),
                 CustomTextField(
                   textEditingController: _commentsController,
@@ -138,12 +157,24 @@ class _PunchOutState extends State<PunchOut> {
                   maxLines: 5,
                   showDisableColor: punchOutStatus,
                   enabled: !punchOutStatus,
+                  formKey: _commentsFormKey,
+                  validation: (value) {
+                    if (_commentsController.text.isEmpty) {
+                      return StringConstants.enterComment;
+                    }
+                    return null;
+                  },
                 ),
                 const Gap(AppConstants.spacing15),
                 CustomButton(
                   title: StringConstants.submit,
                   isDisabled: punchOutStatus,
-                  onPressed: _punchOut,
+                  onPressed: () {
+                    final commentsValidate = _commentsFormKey.currentState?.validate() ?? false;
+                    if (commentsValidate) {
+                      _punchOut();
+                    }
+                  },
                 ),
                 const Gap(AppConstants.spacing40),
               ],

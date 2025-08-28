@@ -40,6 +40,7 @@ class _AttendancePageState extends State<AttendancePage> with SingleTickerProvid
       appBar: AppBar(
         title: Text("Attendance", style: context.textTheme.titleMedium!.copyWith(color: context.colorScheme.onPrimary)),
         centerTitle: true,
+        leading: const SizedBox(),
         bottom: TabBar(controller: _tabController, tabs: myTabs),
       ),
       body: SafeArea(
