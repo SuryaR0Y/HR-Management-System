@@ -10,7 +10,7 @@ class AppTheme {
     scaffoldBackgroundColor: ColorPalette.white,
     appBarTheme: _appBar,
     inputDecorationTheme: _inputDecorationTheme,
-    tabBarTheme: const TabBarTheme(
+    tabBarTheme: const TabBarThemeData(
       labelColor: ColorPalette.white,
       unselectedLabelColor: ColorPalette.white,
       indicatorColor: ColorPalette.primaryFixed,

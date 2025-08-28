@@ -1,4 +1,4 @@
-package com.example.hrmware
+package com.vyrazu.hrmware
 
 import io.flutter.embedding.android.FlutterActivity
 
