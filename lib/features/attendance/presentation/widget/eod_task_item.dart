@@ -19,9 +19,7 @@ class EodTaskItem extends StatelessWidget {
       child: Slidable(
         endActionPane: ActionPane(motion: const ScrollMotion(), children: [
           SlidableAction(
-            onPressed: (context) => context
-                .read<AttendanceBloc>()
-                .add(DeleteTaskEvent(tasks.attendanceId ?? '', tasks.id ?? 0)),
+            onPressed: (context) => context.read<AttendanceBloc>().add(DeleteTaskEvent(tasks.attendanceId ?? '', tasks.id ?? 0)),
             backgroundColor: context.colorScheme.error,
             foregroundColor: context.colorScheme.onPrimary,
             icon: Icons.delete,
@@ -31,12 +29,10 @@ class EodTaskItem extends StatelessWidget {
         child: DataCard(
           color: context.colorScheme.primary,
           radius: 0,
-          statusBadgeColor:
-              Helper.statusBackgroundColor(tasks.status?.toLowerCase() ?? ''),
+          statusBadgeColor: Helper.statusBackgroundColor(tasks.status?.toLowerCase() ?? ''),
           cardTitle: "${tasks.title} (${tasks.assignedBy})",
           description: tasks.description ?? '',
           statusBadge: tasks.status.toString(),
-          extra: tasks.taskDuration ?? '',
         ),
       ),
     );

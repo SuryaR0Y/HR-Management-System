@@ -1,4 +1,4 @@
-import 'package:hrmware/features/attendance/data/models/eod_task_model.dart';
+import 'package:hrmware/features/attendance/data/models/task_model.dart';
 import 'package:hrmware/features/attendance/domain/entities/time_sheet_data.dart';
 import 'package:json_annotation/json_annotation.dart';
 

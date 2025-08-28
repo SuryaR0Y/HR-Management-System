@@ -4,11 +4,12 @@ import 'package:gap/gap.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
 import 'package:hrmware/core/utils/extensions.dart';
 import 'package:hrmware/core/utils/helper.dart';
-import 'package:hrmware/features/attendance/data/models/eod_task_model.dart';
+import 'package:hrmware/features/attendance/data/models/task_model.dart';
 import 'package:hrmware/features/attendance/presentation/bloc/attendance_bloc.dart';
 import 'package:hrmware/widget/animated_tab_bar.dart';
 import 'package:hrmware/widget/card_small_info_view.dart';
 import 'package:hrmware/widget/data_card.dart';
+import 'package:loader_overlay/loader_overlay.dart';
 
 class TimeSheetDayView extends StatefulWidget {
   const TimeSheetDayView({super.key, required this.selectedDay});
@@ -21,7 +22,7 @@ class TimeSheetDayView extends StatefulWidget {
 
 class _TimeSheetDayViewState extends State<TimeSheetDayView> {
   late final AttendanceBloc attendanceBloc;
-  final List<EodTaskModel> eodTaskList = <EodTaskModel>[];
+  final List<TaskModel> eodTaskList = <TaskModel>[];
 
   @override
   void initState() {
@@ -34,6 +35,9 @@ class _TimeSheetDayViewState extends State<TimeSheetDayView> {
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<AttendanceBloc, AttendanceState>(listener: (context, state) {
+      if (state is TimeSheetLoading) {
+        context.loaderOverlay.show();
+      }
       if (state is TimeSheetLoaded) {
         final dayTasksData = state.list
             .firstWhere(
@@ -46,9 +50,9 @@ class _TimeSheetDayViewState extends State<TimeSheetDayView> {
             ..clear()
             ..addAll(dayTasksData ?? []);
         });
+        context.loaderOverlay.hide();
       }
     }, builder: (context, state) {
-      print('list here - $eodTaskList');
       return Padding(
         padding: const EdgeInsets.symmetric(horizontal: AppConstants.spacing15),
         child: SingleChildScrollView(
@@ -145,11 +149,10 @@ class _TimeSheetDayViewState extends State<TimeSheetDayView> {
                       ...eodTaskList.map(
                         (item) => DataCard(
                           color: context.colorScheme.surfaceContainerLowest,
-                          // statusBadgeColor: Helper.statusBackgroundColor(item.eodTaskStatus),
-                          cardTitle: item.eodTaskTitle,
-                          description: item.eodTaskDesc,
-                          // statusBadge: item.eodTaskStatus,
-                          statusBadge: 'task',
+                          statusBadgeColor: Helper.statusBackgroundColor(item.status ?? ''),
+                          cardTitle: item.title ?? '',
+                          description: item.description ?? '',
+                          statusBadge: item.status ?? '',
                           titleColor: context.colorScheme.primary,
                           descColor: context.colorScheme.primary,
                           // data: [

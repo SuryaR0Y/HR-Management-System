@@ -13,22 +13,21 @@ class Tasks extends Equatable {
   final String? taskEndTime;
   final String? createdAt;
   final String? updatedAt;
-  final String? taskDuration;
 
-  const Tasks(
-      {this.id,
-      this.organizationId,
-      this.employeeId,
-      this.attendanceId,
-      this.title,
-      this.assignedBy,
-      this.description,
-      this.status,
-      this.taskStartTime,
-      this.taskEndTime,
-      this.createdAt,
-      this.updatedAt,
-      this.taskDuration});
+  const Tasks({
+    this.id,
+    this.organizationId,
+    this.employeeId,
+    this.attendanceId,
+    this.title,
+    this.assignedBy,
+    this.description,
+    this.status,
+    this.taskStartTime,
+    this.taskEndTime,
+    this.createdAt,
+    this.updatedAt,
+  });
 
   @override
   List<Object?> get props => [
@@ -44,6 +43,5 @@ class Tasks extends Equatable {
         taskEndTime,
         createdAt,
         updatedAt,
-        taskDuration
       ];
 }

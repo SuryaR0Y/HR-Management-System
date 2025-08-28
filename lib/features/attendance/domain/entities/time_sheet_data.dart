@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:hrmware/features/attendance/data/models/eod_task_model.dart';
+import 'package:hrmware/features/attendance/data/models/task_model.dart';
 
 class TimeSheetData extends Equatable {
   final String? attendanceId;
@@ -14,7 +14,7 @@ class TimeSheetData extends Equatable {
   final String? duration;
   final String? ot;
   final String? status;
-  final List<EodTaskModel>? eodTasks;
+  final List<TaskModel>? eodTasks;
 
   const TimeSheetData({
     this.attendanceId,
@@ -41,6 +41,8 @@ class TimeSheetData extends Equatable {
         inComment,
         punchOutDate,
         outTime,
+        outComment,
+        timesheetEdited,
         duration,
         ot,
         status,
