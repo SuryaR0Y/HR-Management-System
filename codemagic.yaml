@@ -6,7 +6,7 @@ workflows:
       android_signing:
         - keystore_file
       groups:
-        - google_play
+        - google_credentials
       vars:
         PACKAGE_NAME: "com.vyrazu.hrmware"
         GOOGLE_PLAY_TRACK: internal
@@ -40,7 +40,7 @@ workflows:
       - flutter_drive.log
     publishing:
       google_play:
-        credentials: $GCLOUD_SERVICE_ACCOUNT_CREDENTIALS
+        credentials: $GOOGLE_PLAY_SERVICE_ACCOUNT_CREDENTIALS
         track: $GOOGLE_PLAY_TRACK
         submit_as_draft: true
 
