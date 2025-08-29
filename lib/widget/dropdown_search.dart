@@ -38,6 +38,7 @@ class DropdownSearch extends StatelessWidget {
                 onChanged!(value);
               }
             },
+            autovalidateMode: AutovalidateMode.onUserInteraction,
             textFieldDecoration: InputDecoration(
               border: const OutlineInputBorder(),
               enabledBorder: OutlineInputBorder(

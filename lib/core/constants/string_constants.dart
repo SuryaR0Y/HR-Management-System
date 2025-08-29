@@ -21,7 +21,7 @@ class StringConstants {
   static const String invalidCredential = 'Invalid email or password. Please try again.';
   static const String loginFailed = '$login failed';
   static const String passwordResetFailed = '$password Reset failed';
-  static const String wentWrong = 'Something went wrong';
+  static const String wentWrong = 'Something went wrong. Pleaser try again.';
   static const String unknownError = 'The application has encountered an unknown error.\n Please try again later.';
   static const String noDescription = 'No description available';
   static const String active = 'Active';
@@ -39,6 +39,7 @@ class StringConstants {
   static const String newPassword = 'New Password';
   static const String confirmPassword = 'Confirm Password';
   static const String passwordChanged = 'Changed password successfully';
+  static const String passwordNotMatched = 'Password doesn\'t match. Please check.';
   static const String hrSupportRequestFailed = 'Failed to request HR support. Please try again later.';
   static const String hrSupportRequest = 'Successfully sent help requests to admin, please wait for a response.';
 

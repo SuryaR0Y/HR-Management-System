@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
 import 'package:hrmware/core/constants/color_palette.dart';
 import 'package:hrmware/core/utils/extensions.dart';
+import 'package:hrmware/features/attendance/data/models/task_model.dart';
 import 'package:intl/intl.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 
@@ -19,14 +20,14 @@ class Helper {
 
   static String get currentTime => DateFormat('hh:mm a').format(DateTime.now());
 
-  static List<Color>? generateTaskColor(List data, Color defaultColor) => data.map((item) {
-        if (item['taskStatus'] == "In Progress") {
+  static List<Color>? generateTaskColor(List<TaskModel> data, Color defaultColor) => data.map((item) {
+        if (item.status == "In Progress") {
           return Colors.deepOrangeAccent;
-        } else if (item['taskStatus'] == "Completed") {
+        } else if (item.status == "Completed") {
           return Colors.green;
-        } else if (item['taskStatus'] == "Not Started") {
+        } else if (item.status == "Not Started") {
           return Colors.lightBlue;
-        } else if (item['taskStatus'] == "Started working") {
+        } else if (item.status == "Started working") {
           return Colors.amber;
         } else {
           return defaultColor;

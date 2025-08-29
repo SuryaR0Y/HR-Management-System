@@ -168,7 +168,7 @@ class _PunchOutState extends State<PunchOut> {
                 const Gap(AppConstants.spacing15),
                 CustomButton(
                   title: StringConstants.submit,
-                  isDisabled: punchOutStatus,
+                  isDisabled: !punchInStatus || punchOutStatus,
                   onPressed: () {
                     final commentsValidate = _commentsFormKey.currentState?.validate() ?? false;
                     if (commentsValidate) {

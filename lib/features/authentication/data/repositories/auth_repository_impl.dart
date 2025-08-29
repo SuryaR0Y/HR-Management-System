@@ -1,4 +1,6 @@
 import 'package:dartz/dartz.dart';
+import 'package:dio/dio.dart';
+import 'package:hrmware/core/constants/string_constants.dart';
 import 'package:hrmware/core/error/failures.dart';
 import 'package:hrmware/features/authentication/data/datasources/remote/auth_remote_datasource.dart';
 import 'package:hrmware/features/authentication/domain/entities/user.dart';
@@ -13,8 +15,8 @@ class AuthRepositoryImpl implements AuthRepository {
     try {
       final user = await _authRemoteDataSource.login(email, password);
       return Right(user);
-    } catch (err) {
-      return Left(ServerFailure(err.toString()));
+    } on DioException catch (err) {
+      return Left(ServerFailure(err.response?.data['error_message'] ?? StringConstants.wentWrong));
     }
   }
 
@@ -23,8 +25,8 @@ class AuthRepositoryImpl implements AuthRepository {
     try {
       await _authRemoteDataSource.forgotPassword(email);
       return const Right(true);
-    } catch (err) {
-      return Left(ServerFailure(err.toString()));
+    } on DioException catch (err) {
+      return Left(ServerFailure(err.response?.data['error_message'] ?? StringConstants.wentWrong));
     }
   }
 }

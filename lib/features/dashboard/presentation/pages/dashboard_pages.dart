@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hrmware/config/routes/app_route.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
 import 'package:hrmware/core/constants/string_constants.dart';
 import 'package:hrmware/core/utils/extensions.dart';
@@ -123,6 +124,17 @@ class _DashboardPageState extends State<DashboardPage> {
                 } else if (state is DashboardLoaded) {
                   return Column(
                     children: [
+                      Align(
+                          alignment: Alignment.topRight,
+                          child: InkWell(
+                              onTap: () {
+                                GoRouter.of(context).push(AppRoute.newsAndTips);
+                              },
+                              child: Text(
+                                'View more',
+                                style: context.textTheme.labelLarge?.copyWith(color: context.colorScheme.primaryFixed, fontWeight: FontWeight.bold),
+                              ))),
+                      const Gap(AppConstants.spacing10),
                       ListWidget(list: state.newsList, title: 'Organization News', isNews: true),
                       const Gap(AppConstants.spacing30),
                       ListWidget(list: state.tipsList, title: 'Tips For You', isNews: false),

@@ -21,6 +21,10 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
   final _newPasswordController = TextEditingController();
   final _confirmPasswordController = TextEditingController();
 
+  final GlobalKey<FormState> _currentPasswordFormKey = GlobalKey<FormState>();
+  final GlobalKey<FormState> _newPasswordFormKey = GlobalKey<FormState>();
+  final GlobalKey<FormState> _confirmPasswordFormKey = GlobalKey<FormState>();
+
   bool isCurrentPasswordVisible = true;
   bool isNewPasswordVisible = true;
   bool isConfirmPasswordVisible = true;
@@ -73,6 +77,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                   showDisableColor: false,
                   enabled: true,
                   isObscureText: isCurrentPasswordVisible,
+                  formKey: _currentPasswordFormKey,
                   suffixIcon: GestureDetector(
                       onTap: () {
                         setState(() {
@@ -80,6 +85,12 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                         });
                       },
                       child: isCurrentPasswordVisible ? const Icon(Icons.remove_red_eye_outlined) : const Icon(Icons.cancel_outlined)),
+                  validation: (value) {
+                    if (_currentPasswordController.text.isEmpty) {
+                      return StringConstants.emptyField;
+                    }
+                    return null;
+                  },
                 ),
                 const Gap(AppConstants.spacing15),
                 CustomTextField(
@@ -89,6 +100,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                   showDisableColor: false,
                   enabled: true,
                   isObscureText: isNewPasswordVisible,
+                  formKey: _newPasswordFormKey,
                   suffixIcon: GestureDetector(
                       onTap: () {
                         setState(() {
@@ -96,6 +108,12 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                         });
                       },
                       child: isNewPasswordVisible ? const Icon(Icons.remove_red_eye_outlined) : const Icon(Icons.cancel_outlined)),
+                  validation: (value) {
+                    if (_newPasswordController.text.isEmpty) {
+                      return StringConstants.emptyField;
+                    }
+                    return null;
+                  },
                 ),
                 const Gap(AppConstants.spacing15),
                 CustomTextField(
@@ -105,6 +123,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                   showDisableColor: false,
                   enabled: true,
                   isObscureText: isConfirmPasswordVisible,
+                  formKey: _confirmPasswordFormKey,
                   suffixIcon: GestureDetector(
                       onTap: () {
                         setState(() {
@@ -112,12 +131,28 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                         });
                       },
                       child: isConfirmPasswordVisible ? const Icon(Icons.remove_red_eye_outlined) : const Icon(Icons.cancel_outlined)),
+                  validation: (value) {
+                    if (_confirmPasswordController.text.isEmpty) {
+                      return StringConstants.emptyField;
+                    } else if (_confirmPasswordController.text != _newPasswordController.text) {
+                      return StringConstants.passwordNotMatched;
+                    }
+                    return null;
+                  },
                 ),
                 const Gap(AppConstants.spacing40),
                 CustomButton(
                   isDisabled: false,
                   title: StringConstants.submit,
-                  onPressed: _onSubmit,
+                  onPressed: () {
+                    final currentPasswordValidate = _currentPasswordFormKey.currentState?.validate() ?? false;
+                    final newPasswordValidate = _newPasswordFormKey.currentState?.validate() ?? false;
+                    final confirmPasswordValidate = _confirmPasswordFormKey.currentState?.validate() ?? false;
+
+                    if (currentPasswordValidate && newPasswordValidate && confirmPasswordValidate) {
+                      _onSubmit();
+                    }
+                  },
                 ),
               ],
             ),
