@@ -14,8 +14,9 @@ workflows:
     triggering:
       events:
         - push
+        - pull_request
       branch_patterns:
-        - pattern: "^develop$"
+        - pattern: "develop"
           include: true
           source: true
     scripts:
