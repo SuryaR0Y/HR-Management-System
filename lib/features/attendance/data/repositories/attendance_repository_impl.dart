@@ -1,4 +1,6 @@
 import 'package:dartz/dartz.dart';
+import 'package:dio/dio.dart';
+import 'package:hrmware/core/constants/string_constants.dart';
 import 'package:hrmware/core/error/failures.dart';
 import 'package:hrmware/features/attendance/data/datasources/attendance_remote_datasource.dart';
 import 'package:hrmware/features/attendance/data/models/eod_task_model.dart';
@@ -16,8 +18,8 @@ class AttendanceRepositoryImpl implements AttendanceRepository {
     try {
       await _attendanceRemoteDatasource.punchInOut(comment, isPunchIn);
       return const Right(null);
-    } catch (err) {
-      return Left(ServerFailure(err.toString()));
+    } on DioException catch (err) {
+      return Left(ServerFailure(err.response?.data['error_message'] ?? StringConstants.wentWrong));
     }
   }
 
@@ -26,8 +28,8 @@ class AttendanceRepositoryImpl implements AttendanceRepository {
     try {
       final result = await _attendanceRemoteDatasource.getAttendanceDetails();
       return Right(result);
-    } catch (err) {
-      return Left(ServerFailure(err.toString()));
+    } on DioException catch (err) {
+      return Left(ServerFailure(err.response?.data['error_message'] ?? StringConstants.wentWrong));
     }
   }
 
@@ -36,8 +38,8 @@ class AttendanceRepositoryImpl implements AttendanceRepository {
     try {
       final result = await _attendanceRemoteDatasource.getAllUsers();
       return Right(result);
-    } catch (err) {
-      return Left(ServerFailure(err.toString()));
+    } on DioException catch (err) {
+      return Left(ServerFailure(err.response?.data['error_message'] ?? StringConstants.wentWrong));
     }
   }
 
@@ -46,8 +48,8 @@ class AttendanceRepositoryImpl implements AttendanceRepository {
     try {
       await _attendanceRemoteDatasource.saveEodTask(task);
       return const Right(null);
-    } catch (err) {
-      return Left(ServerFailure(err.toString()));
+    } on DioException catch (err) {
+      return Left(ServerFailure(err.response?.data['error_message'] ?? StringConstants.wentWrong));
     }
   }
 
@@ -57,8 +59,8 @@ class AttendanceRepositoryImpl implements AttendanceRepository {
       final result = await _attendanceRemoteDatasource.getTask(attendanceId);
 
       return Right(result);
-    } catch (err) {
-      return Left(ServerFailure(err.toString()));
+    } on DioException catch (err) {
+      return Left(ServerFailure(err.response?.data['error_message'] ?? StringConstants.wentWrong));
     }
   }
 
@@ -67,8 +69,8 @@ class AttendanceRepositoryImpl implements AttendanceRepository {
     try {
       await _attendanceRemoteDatasource.deleteTask(attendanceId, taskId);
       return const Right(null);
-    } catch (err) {
-      return Left(ServerFailure(err.toString()));
+    } on DioException catch (err) {
+      return Left(ServerFailure(err.response?.data['error_message'] ?? StringConstants.wentWrong));
     }
   }
 
@@ -77,8 +79,8 @@ class AttendanceRepositoryImpl implements AttendanceRepository {
     try {
       final result = await _attendanceRemoteDatasource.getTimeSheet(month);
       return Right(result);
-    } catch (err) {
-      return Left(ServerFailure(err.toString()));
+    } on DioException catch (err) {
+      return Left(ServerFailure(err.response?.data['error_message'] ?? StringConstants.wentWrong));
     }
   }
 }

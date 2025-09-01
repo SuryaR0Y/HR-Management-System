@@ -47,24 +47,11 @@ class _CustomTextFieldState extends State<CustomTextField> {
       children: [
         CustomLabel(label: widget.label, isRequired: widget.isRequired),
         const Gap(AppConstants.spacing5),
-        // Container(
-        //   decoration: BoxDecoration(
-        //     color: context.colorScheme.onPrimary,
-        //     borderRadius: BorderRadius.circular(AppConstants.radius8),
-        //     boxShadow: [
-        //       BoxShadow(
-        //         color: context.colorScheme.primary.withAlpha(AppConstants.alpha40),
-        //         spreadRadius: AppConstants.spread3,
-        //         blurRadius: AppConstants.blur3,
-        //         offset: const Offset(0, AppConstants.offset3),
-        //       ),
-        //     ],
-        //   ),
-        // child:
         Form(
           key: widget.formKey,
           child: TextFormField(
             initialValue: widget.initialValue,
+            autovalidateMode: AutovalidateMode.onUserInteraction,
             maxLines: widget.maxLines,
             controller: widget.textEditingController,
             obscureText: widget.isObscureText,
@@ -90,7 +77,6 @@ class _CustomTextFieldState extends State<CustomTextField> {
             },
           ),
         ),
-        // ),
       ],
     );
   }

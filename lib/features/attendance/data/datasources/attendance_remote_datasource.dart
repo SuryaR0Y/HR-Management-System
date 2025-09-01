@@ -36,17 +36,17 @@ class AttendanceRemoteDatasourceImpl implements AttendanceRemoteDatasource {
           data: {
             "in_comment": isPunchIn ? comment : '',
             "out_comment": !isPunchIn ? comment : '',
-            "in_lat": isPunchIn ? location['lat'] : '',
-            "in_long": isPunchIn ? location['long'] : '',
+            "in_lat": isPunchIn ? location['lat'] : null,
+            "in_long": isPunchIn ? location['long'] : null,
             "out_lat": !isPunchIn ? location['lat'] : null,
             "out_long": !isPunchIn ? location['long'] : null,
-            "in_location": isPunchIn ? location['address'] : '',
+            "in_location": isPunchIn ? location['address'] : null,
             "out_location": !isPunchIn ? location['address'] : null,
           },
         );
         return;
-      } on DioException catch (e) {
-        throw ServerFailure(e.toString());
+      } on DioException catch (err) {
+        throw ServerFailure(err.response?.data['error_message']);
       }
     } else {
       throw const PermissionFailure(StringConstants.turnOnLocation);
@@ -62,8 +62,8 @@ class AttendanceRemoteDatasourceImpl implements AttendanceRemoteDatasource {
       } else {
         throw const ServerFailure(StringConstants.wentWrong);
       }
-    } on DioException catch (e) {
-      throw ServerFailure(e.toString());
+    } on DioException catch (err) {
+      throw ServerFailure(err.response?.data['error_message'] ?? StringConstants.wentWrong);
     }
   }
 
@@ -76,8 +76,8 @@ class AttendanceRemoteDatasourceImpl implements AttendanceRemoteDatasource {
       } else {
         throw const ServerFailure(StringConstants.wentWrong);
       }
-    } on DioException catch (e) {
-      throw ServerFailure(e.toString());
+    } on DioException catch (err) {
+      throw ServerFailure(err.response?.data['error_message'] ?? StringConstants.wentWrong);
     }
   }
 
@@ -90,8 +90,8 @@ class AttendanceRemoteDatasourceImpl implements AttendanceRemoteDatasource {
       } else {
         throw const ServerFailure(StringConstants.wentWrong);
       }
-    } on DioException catch (e) {
-      throw ServerFailure(e.toString());
+    } on DioException catch (err) {
+      throw ServerFailure(err.response?.data['error_message'] ?? StringConstants.wentWrong);
     }
   }
 
@@ -108,8 +108,8 @@ class AttendanceRemoteDatasourceImpl implements AttendanceRemoteDatasource {
       } else {
         throw const ServerFailure(StringConstants.wentWrong);
       }
-    } on DioException catch (e) {
-      throw ServerFailure(e.toString());
+    } on DioException catch (err) {
+      throw ServerFailure(err.response?.data['error_message'] ?? StringConstants.wentWrong);
     }
   }
 
@@ -126,8 +126,8 @@ class AttendanceRemoteDatasourceImpl implements AttendanceRemoteDatasource {
       } else {
         throw const ServerFailure(StringConstants.wentWrong);
       }
-    } on DioException catch (e) {
-      throw ServerFailure(e.toString());
+    } on DioException catch (err) {
+      throw ServerFailure(err.response?.data['error_message'] ?? StringConstants.wentWrong);
     }
   }
 
@@ -140,8 +140,8 @@ class AttendanceRemoteDatasourceImpl implements AttendanceRemoteDatasource {
       } else {
         throw const ServerFailure(StringConstants.wentWrong);
       }
-    } on DioException catch (e) {
-      throw ServerFailure(e.toString());
+    } on DioException catch (err) {
+      throw ServerFailure(err.response?.data['error_message'] ?? StringConstants.wentWrong);
     }
   }
 }
