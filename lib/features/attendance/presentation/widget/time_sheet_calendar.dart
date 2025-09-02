@@ -45,8 +45,14 @@ class _TimeSheetCalendarState extends State<TimeSheetCalendar> {
             _focusedDay = focusedDay;
           });
         },
+        enabledDayPredicate: (day) {
+          return day.month == _focusedDay.month;
+        },
         onPageChanged: (focusedDay) {
-          attendanceBloc.add(GetTimeSheetEvent(focusedDay.month));
+          setState(() {
+            _focusedDay = focusedDay;
+            attendanceBloc.add(GetTimeSheetEvent(focusedDay.month));
+          });
         },
         // calendarBuilders: CalendarBuilders(
         //   markerBuilder: (context, day, events) => Container(

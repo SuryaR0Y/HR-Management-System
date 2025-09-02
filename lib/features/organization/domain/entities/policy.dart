@@ -1,28 +1,28 @@
 import 'package:equatable/equatable.dart';
 
 class Policy extends Equatable {
-  final int id;
-  final String policyId;
-  final String name;
-  final String organizationId;
+  final int? id;
+  final String? policyId;
+  final String? name;
+  final String? organizationId;
   final String? policyDescription;
   final String? files;
-  final int status;
-  final List<String> department;
-  final String createdBy;
+  final int? status;
+  final List<String>? department;
+  final String? createdBy;
   final bool? notification;
   final String? updatedAt;
 
   const Policy({
-    required this.id,
-    required this.policyId,
-    required this.name,
-    required this.organizationId,
+    this.id,
+    this.policyId,
+    this.name,
+    this.organizationId,
     this.policyDescription,
     this.files,
-    required this.status,
-    required this.department,
-    required this.createdBy,
+    this.status,
+    this.department,
+    this.createdBy,
     this.notification,
     this.updatedAt,
   });

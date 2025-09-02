@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
 import 'package:hrmware/core/constants/string_constants.dart';
+import 'package:hrmware/core/utils/extensions.dart';
 import 'package:hrmware/core/utils/helper.dart';
 import 'package:hrmware/features/organization/domain/entities/policy.dart';
 import 'package:hrmware/features/organization/presentation/blocs/terms_conditions/terms_conditions_bloc.dart';
@@ -16,8 +17,7 @@ class TermsConditions extends StatefulWidget {
 }
 
 class _TermsConditionsState extends State<TermsConditions> {
-  final PagingController<int, Policy> _pagingController =
-      PagingController(firstPageKey: 1);
+  final PagingController<int, Policy> _pagingController = PagingController(firstPageKey: 1);
   late final TermsConditionsBloc _bloc;
 
   @override
@@ -61,16 +61,25 @@ class _TermsConditionsState extends State<TermsConditions> {
             pagingController: _pagingController,
             builderDelegate: PagedChildBuilderDelegate(
               itemBuilder: (context, item, index) => Padding(
-                padding: const EdgeInsets.symmetric(
-                    horizontal: AppConstants.spacing15,
-                    vertical: AppConstants.spacing5),
+                padding: const EdgeInsets.symmetric(horizontal: AppConstants.spacing15, vertical: AppConstants.spacing5),
                 child: DataCard(
-                  cardTitle: item.name,
-                  description: item.policyDescription!,
-                  statusBadge: item.status == 1
-                      ? StringConstants.active
-                      : StringConstants.inactive,
-                  extra: Helper.getFormattedDate(item.updatedAt ?? ''),
+                  cardTitle: item.name ?? 'N/A',
+                  color: context.colorScheme.onPrimary,
+                  titleColor: context.colorScheme.primary,
+                  borderColor: context.colorScheme.primary,
+                  action: Text(
+                    Helper.getFormattedDate(item.updatedAt ?? ''),
+                    style: context.textTheme.labelSmall,
+                  ),
+                  description: Text(
+                    item.policyDescription ?? '',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: context.textTheme.labelSmall!.copyWith(overflow: TextOverflow.ellipsis, color: context.colorScheme.primary),
+                  ),
+                  statusBadge: item.status == 1 ? StringConstants.active : StringConstants.inactive,
+                  extra: item.createdBy ?? 'N/A',
+                  extraTextColor: context.colorScheme.primary,
                 ),
               ),
             ),

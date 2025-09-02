@@ -31,7 +31,12 @@ class EodTaskItem extends StatelessWidget {
           radius: 0,
           statusBadgeColor: Helper.statusBackgroundColor(tasks.status?.toLowerCase() ?? ''),
           cardTitle: "${tasks.title} (${tasks.assignedBy})",
-          description: tasks.description ?? '',
+          description: Text(
+            tasks.description ?? '',
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: context.textTheme.labelSmall!.copyWith(overflow: TextOverflow.ellipsis, color: context.colorScheme.onPrimary),
+          ),
           statusBadge: tasks.status.toString(),
         ),
       ),

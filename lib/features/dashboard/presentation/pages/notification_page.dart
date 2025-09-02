@@ -77,6 +77,7 @@ class _NotificationPageState extends State<NotificationPage> {
                     _pagingController.error = state.message;
                   } else if (state is MarkAllReadLoaded) {
                     context.loaderOverlay.hide();
+                    context.showSnackBar(state.message ?? StringConstants.wentWrong);
                   }
                 },
                 builder: (context, state) => RefreshIndicator(

@@ -20,7 +20,7 @@ abstract class DashboardRemoteDatasources {
 
 class DashboardRemoteDatasourcesImpl extends DashboardRemoteDatasources {
   final DioClient client;
-  final _pageSize = 5;
+  final _pageSize = 10;
   DashboardRemoteDatasourcesImpl({required this.client});
   @override
   Future<List<NewsModel>> getNews() async {
@@ -67,8 +67,7 @@ class DashboardRemoteDatasourcesImpl extends DashboardRemoteDatasources {
       );
       if (response.statusCode == 200) {
         final List<dynamic> result = response.data['data']['notification_data'];
-        return List.from(
-            result.map((item) => NotificationModel.fromJson(item)));
+        return List.from(result.map((item) => NotificationModel.fromJson(item)));
       } else {
         throw const ServerFailure(StringConstants.wentWrong);
       }
