@@ -18,10 +18,12 @@ class DataCard extends StatelessWidget {
       this.radius = AppConstants.radius8,
       this.titleColor,
       this.descColor,
-      this.extraTextColor});
+      this.extraTextColor,
+      this.borderWidth,
+      this.borderColor});
 
   final String cardTitle;
-  final String description;
+  final Widget description;
   final String statusBadge;
   final Color? color;
   final Color? statusBadgeColor;
@@ -31,12 +33,17 @@ class DataCard extends StatelessWidget {
   final Color? titleColor;
   final Color? descColor;
   final Color? extraTextColor;
+  final double? borderWidth;
+  final Color? borderColor;
 
   @override
   Widget build(BuildContext context) {
     return Container(
         padding: const EdgeInsets.all(AppConstants.spacing10),
-        decoration: BoxDecoration(borderRadius: BorderRadius.circular(radius), color: color ?? context.colorScheme.primaryContainer),
+        decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(radius),
+            border: Border.all(width: borderWidth ?? 0, color: borderColor ?? context.colorScheme.surface),
+            color: color ?? context.colorScheme.primaryContainer),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -52,12 +59,7 @@ class DataCard extends StatelessWidget {
                 action ?? Container()
               ],
             ),
-            Text(
-              description,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: context.textTheme.labelSmall!.copyWith(overflow: TextOverflow.ellipsis, color: descColor ?? context.colorScheme.onPrimary),
-            ),
+            description,
             const Gap(AppConstants.spacing10),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -67,7 +69,13 @@ class DataCard extends StatelessWidget {
                   borderRadius: AppConstants.radius8,
                   backGroundColor: statusBadgeColor ?? context.colorScheme.primaryFixed,
                 ),
-                Text(extra, style: context.textTheme.labelSmall!.copyWith(color: extraTextColor ?? context.colorScheme.onPrimary))
+                Text(extra,
+                    style: context.textTheme.labelSmall!.copyWith(
+                      fontSize: 12,
+                      fontWeight: FontWeight.normal,
+                      fontStyle: FontStyle.italic,
+                      color: extraTextColor ?? context.colorScheme.onPrimary,
+                    ))
               ],
             ),
           ],

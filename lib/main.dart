@@ -42,6 +42,7 @@ import 'package:hrmware/features/leaves/data/datasources/leaves_remote_datasourc
 import 'package:hrmware/features/leaves/data/repositories/leaves_repository_impl.dart';
 import 'package:hrmware/features/leaves/domain/repositories/leaves_repository.dart';
 import 'package:hrmware/features/leaves/domain/usecases/apply_leaves_usecase.dart';
+import 'package:hrmware/features/leaves/domain/usecases/leave_details_usecase.dart';
 import 'package:hrmware/features/leaves/domain/usecases/leaves_list_usecase.dart';
 import 'package:hrmware/features/leaves/presentation/blocs/leaves_bloc.dart';
 import 'package:hrmware/features/news_and_tips/data/datasources/news_and_tips_remote_datasource.dart';
@@ -148,6 +149,7 @@ void initDependencies() {
   sl.registerLazySingleton(() => TimeSheetUsecase(sl()));
   sl.registerLazySingleton(() => LeavesListUsecase(sl()));
   sl.registerLazySingleton(() => ApplyLeavesUsecase(sl()));
+  sl.registerLazySingleton(() => LeaveDetailsUsecase(sl()));
   sl.registerLazySingleton(() => NewsListUsecase(sl()));
   sl.registerLazySingleton(() => TipsListUsecase(sl()));
   sl.registerLazySingleton(() => ChangePasswordUsecase(sl()));
@@ -176,7 +178,7 @@ void initDependencies() {
   sl.registerFactory(() => NotificationCountBloc(sl()));
   sl.registerFactory(() => NotificationBloc(sl(), sl()));
   sl.registerFactory(() => UserInfoBloc(userInfoUseCase: sl()));
-  sl.registerFactory(() => LeavesBloc(sl(), sl()));
+  sl.registerFactory(() => LeavesBloc(sl(), sl(), sl()));
   sl.registerFactory(() => NewsBloc(sl()));
   sl.registerFactory(() => TipsBloc(sl()));
   sl.registerFactory(() => ProfileBloc(changePasswordUsecase: sl(), getHrSupportUsecase: sl()));

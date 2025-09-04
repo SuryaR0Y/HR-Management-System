@@ -1,8 +1,11 @@
 import 'package:bloc/bloc.dart';
+import 'package:dio/dio.dart';
 import 'package:equatable/equatable.dart';
 import 'package:hrmware/features/leaves/data/models/apply_leaves_model.dart';
+import 'package:hrmware/features/leaves/domain/entities/leave_details.dart';
 import 'package:hrmware/features/leaves/domain/entities/leaves.dart';
 import 'package:hrmware/features/leaves/domain/usecases/apply_leaves_usecase.dart';
+import 'package:hrmware/features/leaves/domain/usecases/leave_details_usecase.dart';
 import 'package:hrmware/features/leaves/domain/usecases/leaves_list_usecase.dart';
 import 'package:meta/meta.dart';
 
@@ -12,10 +15,12 @@ part 'leaves_state.dart';
 class LeavesBloc extends Bloc<LeavesEvent, LeavesState> {
   final LeavesListUsecase _leavesListUsecase;
   final ApplyLeavesUsecase _applyLeavesUsecase;
+  final LeaveDetailsUsecase _leaveDetailsUsecase;
 
-  LeavesBloc(this._leavesListUsecase, this._applyLeavesUsecase) : super(LeavesInitial()) {
+  LeavesBloc(this._leavesListUsecase, this._applyLeavesUsecase, this._leaveDetailsUsecase) : super(LeavesInitial()) {
     on<FetchLeavesEvent>(_onFetchLeavesEvent);
     on<ApplyLeavesEvent>(_applyLeavesEvent);
+    on<FetchLeaveDetails>(_onFetchLeaveDetailsEvent);
   }
 
   Future<void> _onFetchLeavesEvent(FetchLeavesEvent event, Emitter emit) async {
@@ -54,5 +59,22 @@ class LeavesBloc extends Bloc<LeavesEvent, LeavesState> {
         emit(ApplyLeavesSuccess());
       },
     );
+  }
+
+  Future<void> _onFetchLeaveDetailsEvent(FetchLeaveDetails event, Emitter emit) async {
+    try {
+      emit(LeavesDetailsLoading());
+      final result = await _leaveDetailsUsecase.execute(event.leaveApplicationId);
+
+      result.fold((failure) => emit(LeavesError(message: failure.message)), (success) {
+        emit(LeavesDetailsLoaded(
+          items: success,
+        ));
+      });
+    } on DioException catch (err) {
+      emit(LeavesError(message: err.response?.data['error_message']));
+    } catch (err) {
+      emit(LeavesError(message: err.toString()));
+    }
   }
 }

@@ -29,4 +29,7 @@ class NotificationError extends NotificationState {
   const NotificationError(this.message);
 }
 
-class MarkAllReadLoaded extends NotificationState {}
+class MarkAllReadLoaded extends NotificationState {
+  final String? message;
+  const MarkAllReadLoaded(this.message);
+}

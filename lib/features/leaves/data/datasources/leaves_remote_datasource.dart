@@ -4,11 +4,13 @@ import 'package:hrmware/core/endpoints/app_endpoints.dart';
 import 'package:hrmware/core/error/failures.dart';
 import 'package:hrmware/core/network/dio_client.dart';
 import 'package:hrmware/features/leaves/data/models/apply_leaves_model.dart';
+import 'package:hrmware/features/leaves/data/models/leave_details_model.dart';
 import 'package:hrmware/features/leaves/data/models/leaves_model.dart';
 
 abstract class LeavesRemoteDatasource {
   Future<List<LeavesModel>> getLeaves(int pageKey);
   Future<void> applyLeaves(ApplyLeavesModel leaves);
+  Future<LeaveDetailsModel> getLeaveDetails(String leaveApplicationID);
 }
 
 class LeavesRemoteDatasourceImpl implements LeavesRemoteDatasource {
@@ -29,7 +31,7 @@ class LeavesRemoteDatasourceImpl implements LeavesRemoteDatasource {
         throw ServerFailure(response.statusMessage ?? StringConstants.wentWrong);
       }
     } on DioException catch (e) {
-      throw ServerFailure(e.toString());
+      throw ServerFailure(e.response?.data['error_message']);
     }
   }
 
@@ -43,6 +45,24 @@ class LeavesRemoteDatasourceImpl implements LeavesRemoteDatasource {
         throw const ServerFailure(StringConstants.wentWrong);
       }
     } on DioException catch (e) {
+      throw ServerFailure(e.response?.data['error_message']);
+    }
+  }
+
+  @override
+  Future<LeaveDetailsModel> getLeaveDetails(String leaveApplicationID) async {
+    try {
+      final response = await client.dio.get(AppEndpoints.leaveDetails, queryParameters: {'leave_application_id': leaveApplicationID});
+
+      if (response.statusCode == 200) {
+        final Map<String, dynamic> result = response.data['data']['leave'];
+        return LeaveDetailsModel.fromJson(result);
+      } else {
+        throw ServerFailure(response.statusMessage ?? StringConstants.wentWrong);
+      }
+    } on DioException catch (e) {
+      throw ServerFailure(e.response?.data['error_message']);
+    } catch (e) {
       throw ServerFailure(e.toString());
     }
   }

@@ -27,7 +27,7 @@ class _TimeSheetDayViewState extends State<TimeSheetDayView> {
   @override
   void initState() {
     attendanceBloc = context.read<AttendanceBloc>();
-    attendanceBloc.add(GetTimeSheetEvent(DateTime.now().month));
+    attendanceBloc.add(GetTimeSheetEvent(widget.selectedDay.month));
 
     super.initState();
   }
@@ -51,6 +51,11 @@ class _TimeSheetDayViewState extends State<TimeSheetDayView> {
             ..addAll(dayTasksData ?? []);
         });
         context.loaderOverlay.hide();
+      }
+
+      if (state is AttendanceError) {
+        context.loaderOverlay.hide();
+        context.showSnackBar(state.message);
       }
     }, builder: (context, state) {
       return Padding(
@@ -151,7 +156,12 @@ class _TimeSheetDayViewState extends State<TimeSheetDayView> {
                           color: context.colorScheme.surfaceContainerLowest,
                           statusBadgeColor: Helper.statusBackgroundColor(item.status ?? ''),
                           cardTitle: item.title ?? '',
-                          description: item.description ?? '',
+                          description: Text(
+                            item.description ?? '',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: context.textTheme.labelSmall!.copyWith(overflow: TextOverflow.ellipsis, color: context.colorScheme.onPrimary),
+                          ),
                           statusBadge: item.status ?? '',
                           titleColor: context.colorScheme.primary,
                           descColor: context.colorScheme.primary,

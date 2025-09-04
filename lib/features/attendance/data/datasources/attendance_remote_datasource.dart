@@ -45,8 +45,8 @@ class AttendanceRemoteDatasourceImpl implements AttendanceRemoteDatasource {
           },
         );
         return;
-      } on DioException catch (err) {
-        throw ServerFailure(err.response?.data['error_message']);
+      } on DioException catch (_) {
+        rethrow;
       }
     } else {
       throw const PermissionFailure(StringConstants.turnOnLocation);

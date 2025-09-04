@@ -3,13 +3,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
+import 'package:hrmware/core/constants/color_palette.dart';
 import 'package:hrmware/core/constants/string_constants.dart';
 import 'package:hrmware/core/endpoints/app_endpoints.dart';
 import 'package:hrmware/core/error/failures.dart';
 import 'package:hrmware/core/token_manager/token_manager.dart';
 import 'package:hrmware/core/utils/extensions.dart';
+import 'package:hrmware/core/utils/helper.dart';
 import 'package:hrmware/features/leaves/domain/entities/leaves.dart';
 import 'package:hrmware/features/leaves/presentation/blocs/leaves_bloc.dart';
+import 'package:hrmware/features/leaves/presentation/screens/leave_details_screen.dart';
 import 'package:hrmware/features/leaves/presentation/widget/remaining_leaves_progress_bar.dart';
 import 'package:hrmware/widget/data_card.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
@@ -141,10 +144,62 @@ PagedChildBuilderDelegate<Leaves> _buildDelegate() {
     itemBuilder: (context, item, index) {
       return Padding(
         padding: const EdgeInsets.symmetric(vertical: AppConstants.spacing5),
-        child: DataCard(
-          cardTitle: 'Start date - ${item.startDate}',
-          description: item.reason ?? '',
-          statusBadge: item.leaveType ?? '',
+        child: GestureDetector(
+          onTap: () {
+            Navigator.of(context).push(MaterialPageRoute(
+              builder: (context) {
+                return LeaveDetailsScreen(
+                  leaveApplicationId: item.leaveApplicationId ?? '',
+                  isBack: true,
+                );
+              },
+            ));
+          },
+          child: DataCard(
+            cardTitle: item.leaveType ?? '',
+            color: context.colorScheme.onPrimary,
+            titleColor: context.colorScheme.primary,
+            borderWidth: 0.4,
+            borderColor: context.colorScheme.primary,
+            action: Text(
+              item.paymentType == 0 ? 'Unpaid' : 'Paid',
+              style: context.textTheme.labelSmall?.copyWith(color: context.colorScheme.primary, fontWeight: FontWeight.bold),
+            ),
+            description: Padding(
+              padding: const EdgeInsets.only(top: 5),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Start date:  ${Helper.getFormattedDate(item.startDate ?? '')}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: context.textTheme.labelSmall!.copyWith(overflow: TextOverflow.ellipsis, color: context.colorScheme.primary),
+                  ),
+                  Text(
+                    'End date:    ${Helper.getFormattedDate(item.endDate ?? '')}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: context.textTheme.labelSmall!.copyWith(overflow: TextOverflow.ellipsis, color: context.colorScheme.primary),
+                  ),
+                ],
+              ),
+            ),
+            statusBadge: item.status == 0
+                ? 'Pending'
+                : item.status == 1
+                    ? 'Approved'
+                    : item.status == 2
+                        ? 'Rejected'
+                        : 'N/A',
+            statusBadgeColor: item.status == 0
+                ? context.colorScheme.primaryFixed
+                : item.status == 1
+                    ? ColorPalette.approved
+                    : item.status == 2
+                        ? context.colorScheme.error
+                        : context.colorScheme.primaryFixed,
+          ),
         ),
       );
     },

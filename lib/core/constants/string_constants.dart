@@ -21,6 +21,7 @@ class StringConstants {
   static const String invalidCredential = 'Invalid email or password. Please try again.';
   static const String loginFailed = '$login failed';
   static const String passwordResetFailed = '$password Reset failed';
+  static const String somethingWentWrong = 'Something went wrong.';
   static const String wentWrong = 'Something went wrong. Pleaser try again.';
   static const String unknownError = 'The application has encountered an unknown error.\n Please try again later.';
   static const String noDescription = 'No description available';
@@ -45,6 +46,8 @@ class StringConstants {
 
   static const String leaves = 'Leaves';
   static const String applyLeaves = 'Apply Leaves';
+  static const String leaveApplicationDetails = 'Leave Application Details';
+  static const String applicationDetails = 'Application Details';
   static const String leavesHistory = 'Leaves History';
   static const String leavesStartDate = 'Leave Start Date';
   static const String leavesEndDate = 'Leave End Date';
@@ -53,6 +56,7 @@ class StringConstants {
   static const String medicalApplied = 'Medical Certificate Applied';
   static const String reasonForLeave = 'Reason for requested Leave';
   static const String notifications = 'Notifications';
+  static const String notificationsRead = 'All notifications are being set to read.';
 
   //validation texts
   static const String emptyField = 'This field cannot be empty';

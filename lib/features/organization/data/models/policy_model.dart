@@ -13,11 +13,10 @@ class PolicyModel extends Policy {
     super.files,
     required super.status,
     required super.department,
-    required super.createdBy,
+    super.createdBy,
     super.notification,
     super.updatedAt,
   });
 
-  factory PolicyModel.fromJson(Map<String, dynamic> json) =>
-      _$PolicyModelFromJson(json);
+  factory PolicyModel.fromJson(Map<String, dynamic> json) => _$PolicyModelFromJson(json);
 }
