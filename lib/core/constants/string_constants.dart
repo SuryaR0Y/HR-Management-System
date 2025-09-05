@@ -55,6 +55,10 @@ class StringConstants {
   static const String halfDay = 'Half Day';
   static const String medicalApplied = 'Medical Certificate Applied';
   static const String reasonForLeave = 'Reason for requested Leave';
+  static const String news = 'News';
+  static const String tips = 'Tips';
+  static const String organizationNews = 'Organization News';
+  static const String organizationTips = 'Organization Tips';
   static const String notifications = 'Notifications';
   static const String notificationsRead = 'All notifications are being set to read.';
 

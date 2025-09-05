@@ -35,4 +35,7 @@ class AppEndpoints {
   static String get leaveHistory => 'leaves/my-leave-history';
   static String get applyLeave => 'leaves/apply';
   static String get leaveDetails => 'leaves/application-details';
+
+  //Salary
+  static String get salaryHistory => 'salary/salary-history';
 }

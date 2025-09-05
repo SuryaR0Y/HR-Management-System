@@ -24,12 +24,10 @@ class AppLogoWidget extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            SvgPicture.asset(AssetsPath.appLogo,
-                width: context.width * 0.4, height: context.height * 0.25),
+            SvgPicture.asset(AssetsPath.appLogo, width: context.width * 0.3, height: context.height * 0.2),
             Text(
               StringConstants.hrmware,
-              style: context.textTheme.headlineMedium
-                  ?.copyWith(color: context.colorScheme.onPrimary),
+              style: context.textTheme.headlineMedium?.copyWith(color: context.colorScheme.onPrimary),
             ),
             const Gap(AppConstants.spacing20),
           ],

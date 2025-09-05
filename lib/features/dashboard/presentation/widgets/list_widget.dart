@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
 import 'package:hrmware/core/constants/string_constants.dart';
 import 'package:hrmware/core/utils/extensions.dart';
+import 'package:hrmware/core/utils/helper.dart';
 import 'package:hrmware/features/dashboard/presentation/blocs/dashboard/dashboard_bloc.dart';
 import 'package:hrmware/widget/container_title.dart';
 import 'package:hrmware/widget/custom_list_tile.dart';
@@ -13,16 +14,11 @@ class ListWidget extends StatelessWidget {
   final List<dynamic> list;
   final String title;
   final bool isNews;
-  const ListWidget(
-      {super.key,
-      required this.list,
-      required this.title,
-      required this.isNews});
+  const ListWidget({super.key, required this.list, required this.title, required this.isNews});
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<DashboardBloc, DashboardState>(
-        builder: (context, state) {
+    return BlocBuilder<DashboardBloc, DashboardState>(builder: (context, state) {
       return ContainerTitle(
         iconName: Icons.newspaper,
         title: title,
@@ -43,12 +39,9 @@ class ListWidget extends StatelessWidget {
                         month: monthShortName,
                         date: day,
                       ),
-                      title: isNews
-                          ? list[index].newsTitle ?? ''
-                          : list[index].tipsTitle ?? '',
-                      subtitle: isNews
-                          ? list[index].newsDescription ?? ''
-                          : list[index].tipsDescription,
+                      title: isNews ? list[index].newsTitle ?? '' : list[index].tipsTitle ?? '',
+                      subtitle:
+                          isNews ? Helper.removeHtmlTags(list[index].newsDescription ?? 'N/A') : Helper.removeHtmlTags(list[index].tipsDescription),
                       subTitleFontSize: 10,
                       titleFontSize: 12,
                     ),
@@ -56,8 +49,7 @@ class ListWidget extends StatelessWidget {
                 })
             : Text(
                 StringConstants.noItem,
-                style: context.textTheme.bodySmall!
-                    .copyWith(color: context.colorScheme.surface),
+                style: context.textTheme.bodySmall!.copyWith(color: context.colorScheme.surface),
               ),
       );
     });

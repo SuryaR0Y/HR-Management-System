@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
+import 'package:hrmware/core/constants/string_constants.dart';
 import 'package:hrmware/core/utils/extensions.dart';
+import 'package:hrmware/core/utils/helper.dart';
 import 'package:hrmware/features/news_and_tips/domain/entities/tips.dart';
 import 'package:hrmware/features/news_and_tips/presentation/blocs/tips/tips_bloc.dart';
+import 'package:hrmware/features/news_and_tips/presentation/widget/news_tips_details.dart';
 import 'package:hrmware/widget/custom_list_tile.dart';
 import 'package:hrmware/widget/date_box_widget.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
@@ -79,16 +82,33 @@ PagedChildBuilderDelegate<Tips> _buildDelegate() {
       final day = DateFormat('dd').format(dateTime);
 
       return Padding(
-        padding: const EdgeInsets.symmetric(horizontal: AppConstants.spacing10, vertical: AppConstants.spacing10),
-        child: CustomListTile(
-          leading: DateBoxWidget(
-            month: monthShortName,
-            date: day,
+        padding: const EdgeInsets.symmetric(horizontal: AppConstants.spacing10, vertical: AppConstants.spacing5),
+        child: GestureDetector(
+          onTap: () {
+            Navigator.of(context).push(MaterialPageRoute(
+              builder: (context) {
+                return NewsTipsDetails(
+                    appBarTitle: StringConstants.tips,
+                    pageTitle: StringConstants.organizationTips,
+                    title: item.tipsTitle ?? '',
+                    description: item.tipsDescription ?? '',
+                    date: Helper.getFormattedDate(item.createdAt ?? ''),
+                    createdBy: item.createdBy ?? '',
+                    designation: item.designation ?? '',
+                    isBack: true);
+              },
+            ));
+          },
+          child: CustomListTile(
+            leading: DateBoxWidget(
+              month: monthShortName,
+              date: day,
+            ),
+            title: item.tipsTitle ?? 'N/A',
+            subtitle: Helper.removeHtmlTags(item.tipsDescription ?? 'N/A'),
+            subTitleFontSize: 10,
+            titleFontSize: 12,
           ),
-          title: item.tipsTitle ?? 'N/A',
-          subtitle: item.tipsDescription ?? 'N/A',
-          subTitleFontSize: 10,
-          titleFontSize: 12,
         ),
       );
     },
