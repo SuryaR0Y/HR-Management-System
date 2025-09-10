@@ -69,6 +69,8 @@ import 'package:hrmware/features/root/bloc/root_bloc.dart';
 import 'package:hrmware/features/salary/data/datasources/salary_remote_datasources.dart';
 import 'package:hrmware/features/salary/data/repositories/salary_repository_impl.dart';
 import 'package:hrmware/features/salary/domain/repositories/salary_repository.dart';
+import 'package:hrmware/features/salary/domain/usecases/download_payslip_usecase.dart';
+import 'package:hrmware/features/salary/domain/usecases/salary_components_usecase.dart';
 import 'package:hrmware/features/salary/domain/usecases/salary_details_usecase.dart';
 import 'package:hrmware/features/salary/presentation/bloc/salary_bloc.dart';
 import 'package:loader_overlay/loader_overlay.dart';
@@ -166,6 +168,8 @@ void initDependencies() {
   sl.registerLazySingleton(() => ChangePasswordUsecase(sl()));
   sl.registerLazySingleton(() => GetHrSupportUsecase(sl()));
   sl.registerLazySingleton(() => SalaryDetailsUsecase(sl()));
+  sl.registerLazySingleton(() => SalaryComponentsUsecase(sl()));
+  sl.registerLazySingleton(() => DownloadPayslipUsecase(sl()));
 
   // BLoC
   sl.registerFactory(() => AuthBloc(loginUseCase: sl(), forgotPasswordUseCase: sl()));
@@ -194,7 +198,7 @@ void initDependencies() {
   sl.registerFactory(() => NewsBloc(sl()));
   sl.registerFactory(() => TipsBloc(sl()));
   sl.registerFactory(() => ProfileBloc(changePasswordUsecase: sl(), getHrSupportUsecase: sl()));
-  sl.registerFactory(() => SalaryBloc(sl()));
+  sl.registerFactory(() => SalaryBloc(sl(), sl(), sl()));
 
   SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);
 }

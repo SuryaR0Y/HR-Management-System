@@ -16,6 +16,8 @@ class SalaryLoading extends SalaryState {
   List<Object> get props => [isRefresh];
 }
 
+class SalaryDetailsLoading extends SalaryState {}
+
 class SalaryLoaded extends SalaryState {
   final List<SalaryDetails> items;
   final bool isLastPage;
@@ -23,6 +25,21 @@ class SalaryLoaded extends SalaryState {
   @override
   List<Object> get props => [items, isLastPage];
 }
+
+class SalaryDetailsLoaded extends SalaryState {
+  final List<SalaryComponents> items;
+
+  const SalaryDetailsLoaded({
+    required this.items,
+  });
+
+  @override
+  List<Object> get props => [items];
+}
+
+class DownloadPaySlipLoading extends SalaryState {}
+
+class DownloadPaySlipSuccess extends SalaryState {}
 
 class SalaryError extends SalaryState {
   final String message;

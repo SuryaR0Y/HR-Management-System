@@ -160,7 +160,7 @@ class _TimeSheetDayViewState extends State<TimeSheetDayView> {
                             item.description ?? '',
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: context.textTheme.labelSmall!.copyWith(overflow: TextOverflow.ellipsis, color: context.colorScheme.onPrimary),
+                            style: context.textTheme.labelSmall!.copyWith(overflow: TextOverflow.ellipsis, color: context.colorScheme.primary),
                           ),
                           statusBadge: item.status ?? '',
                           titleColor: context.colorScheme.primary,

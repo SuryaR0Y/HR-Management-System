@@ -22,7 +22,7 @@ class LeaveDetails {
   String? joiningDate;
   String? probationEndDate;
   String? confirmationDate;
-  int? createdBy;
+  String? createdBy;
   String? organizationEmployeeId;
   String? designationId;
   String? departmentId;

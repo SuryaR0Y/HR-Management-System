@@ -76,4 +76,6 @@ class StringConstants {
   static const String enterEndDate = 'Please enter End Date';
 
   static const String enterReasonForLeave = 'Please enter a reason for leave';
+
+  static const String paySlipDownload = 'Download Payslip';
 }
