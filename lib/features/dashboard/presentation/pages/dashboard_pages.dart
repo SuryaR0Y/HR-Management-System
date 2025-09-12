@@ -3,13 +3,17 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
+import 'package:hrmware/core/constants/color_palette.dart';
 import 'package:hrmware/core/constants/string_constants.dart';
 import 'package:hrmware/core/utils/extensions.dart';
 import 'package:hrmware/features/dashboard/presentation/blocs/dashboard/dashboard_bloc.dart';
 import 'package:hrmware/features/dashboard/presentation/blocs/notification_count/notification_count_bloc.dart';
 import 'package:hrmware/features/dashboard/presentation/blocs/user_info/user_info_bloc.dart';
-import 'package:hrmware/features/dashboard/presentation/widgets/list_widget.dart';
+import 'package:hrmware/features/dashboard/presentation/widgets/news_list_widget.dart';
 import 'package:hrmware/features/dashboard/presentation/widgets/app_bar_action_widget.dart';
+import 'package:hrmware/features/dashboard/presentation/widgets/quick_action_widget.dart';
+import 'package:hrmware/features/dashboard/presentation/widgets/tips_list_widget.dart';
+import 'package:hrmware/features/root/bloc/root_bloc.dart';
 import 'package:hrmware/widget/custom_circular_avatar.dart';
 import 'package:hrmware/widget/loader.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
@@ -35,7 +39,7 @@ class _DashboardPageState extends State<DashboardPage> {
   }
 
   AppBar dashboardAppBar() => AppBar(
-        backgroundColor: context.colorScheme.surface,
+        backgroundColor: context.colorScheme.onSecondary,
         leading: InkWell(
           onTap: () => context.push('/profile'),
           child: Padding(
@@ -44,7 +48,7 @@ class _DashboardPageState extends State<DashboardPage> {
               builder: (context, state) {
                 if (state is UserInfoLoading) {
                   return LoadingAnimationWidget.beat(
-                    color: context.colorScheme.primaryFixed,
+                    color: context.colorScheme.primary,
                     size: AppConstants.size10,
                   );
                 } else if (state is UserInfoLoaded) {
@@ -92,6 +96,7 @@ class _DashboardPageState extends State<DashboardPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       extendBodyBehindAppBar: true,
+      backgroundColor: context.colorScheme.surface,
       appBar: dashboardAppBar(),
       body: SingleChildScrollView(
         child: SafeArea(
@@ -121,23 +126,65 @@ class _DashboardPageState extends State<DashboardPage> {
                     ),
                   );
                 } else if (state is DashboardLoaded) {
-                  return Column(
-                    children: [
-                      // Align(
-                      //     alignment: Alignment.topRight,
-                      //     child: InkWell(
-                      //         onTap: () {
-                      //           GoRouter.of(context).push(AppRoute.newsAndTips);
-                      //         },
-                      //         child: Text(
-                      //           'View more',
-                      //           style: context.textTheme.labelLarge?.copyWith(color: context.colorScheme.primaryFixed, fontWeight: FontWeight.bold),
-                      //         ))),
-                      // const Gap(AppConstants.spacing10),
-                      ListWidget(list: state.newsList, title: 'Organization News', isNews: true),
-                      const Gap(AppConstants.spacing30),
-                      ListWidget(list: state.tipsList, title: 'Tips For You', isNews: false),
-                    ],
+                  return Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 5),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          StringConstants.quickActions,
+                          style: context.textTheme.titleMedium
+                              ?.copyWith(fontSize: 18, fontWeight: FontWeight.bold, color: context.colorScheme.onPrimary),
+                        ),
+                        const Gap(AppConstants.spacing10),
+                        BlocBuilder<RootBloc, RootState>(builder: (context, state) {
+                          final RootBloc rootBloc = context.read<RootBloc>();
+                          return Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              QuickActionWidget(
+                                actionTitle: 'Request Leave',
+                                iconContainerColor: ColorPalette.iconContainer,
+                                icon: Icon(
+                                  Icons.calendar_month_outlined,
+                                  color: context.colorScheme.primary,
+                                ),
+                                action: () {
+                                  rootBloc.add(OnBottomTapChangeEvent(3));
+                                },
+                              ),
+                              QuickActionWidget(
+                                actionTitle: 'My Attendance',
+                                iconContainerColor: ColorPalette.greenContainer,
+                                icon: const Icon(
+                                  Icons.query_builder,
+                                  color: ColorPalette.approved,
+                                ),
+                                action: () {
+                                  rootBloc.add(OnBottomTapChangeEvent(2));
+                                },
+                              )
+                            ],
+                          );
+                        }),
+                        const Gap(AppConstants.spacing20),
+                        Text(
+                          StringConstants.companyNews,
+                          style: context.textTheme.titleMedium
+                              ?.copyWith(fontSize: 18, fontWeight: FontWeight.bold, color: context.colorScheme.onPrimary),
+                        ),
+                        const Gap(AppConstants.spacing10),
+                        NewsListWidget(list: state.newsList),
+                        const Gap(AppConstants.spacing10),
+                        Text(
+                          StringConstants.helpfulTips,
+                          style: context.textTheme.titleMedium
+                              ?.copyWith(fontSize: 18, fontWeight: FontWeight.bold, color: context.colorScheme.onPrimary),
+                        ),
+                        const Gap(AppConstants.spacing10),
+                        TipsListWidget(list: state.tipsList),
+                      ],
+                    ),
                   );
                 } else {
                   return SizedBox(

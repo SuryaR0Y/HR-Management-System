@@ -13,8 +13,18 @@ class OrganizationScreen extends StatefulWidget {
 class _OrganizationScreenState extends State<OrganizationScreen> with SingleTickerProviderStateMixin {
   late TabController _tabController;
   final List<Tab> myTabs = const [
-    Tab(text: 'Terms & Conditions'),
-    Tab(text: 'Holiday List'),
+    Tab(
+      child: Text(
+        'Terms & Conditions',
+        style: TextStyle(fontWeight: FontWeight.bold),
+      ),
+    ),
+    Tab(
+      child: Text(
+        'Holiday List',
+        style: TextStyle(fontWeight: FontWeight.bold),
+      ),
+    ),
   ];
 
   @override
@@ -32,14 +42,19 @@ class _OrganizationScreenState extends State<OrganizationScreen> with SingleTick
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: context.colorScheme.surface,
       appBar: AppBar(
+        backgroundColor: context.colorScheme.onSecondary,
         centerTitle: true,
         leading: const SizedBox(),
         title: Text(
           "Organization",
-          style: context.textTheme.titleMedium!.copyWith(color: context.colorScheme.onPrimary),
+          style: context.textTheme.titleMedium!.copyWith(color: context.colorScheme.onPrimary, fontWeight: FontWeight.bold),
         ),
-        bottom: TabBar(controller: _tabController, tabs: myTabs),
+        bottom: TabBar(
+          controller: _tabController,
+          tabs: myTabs,
+        ),
       ),
       body: SafeArea(
         child: TabBarView(

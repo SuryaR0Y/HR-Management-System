@@ -7,9 +7,8 @@ import 'package:hrmware/core/constants/app_constants.dart';
 import 'package:hrmware/core/constants/string_constants.dart';
 import 'package:hrmware/config/routes/app_route.dart';
 import 'package:hrmware/core/utils/extensions.dart';
-import 'package:hrmware/core/utils/helper.dart';
 import 'package:hrmware/features/authentication/presentation/bloc/auth_bloc.dart';
-import 'package:hrmware/features/authentication/presentation/widgets/forgot_password_widget.dart';
+import 'package:hrmware/features/authentication/presentation/pages/forgot_password_screen.dart';
 import 'package:hrmware/widget/custom_button.dart';
 import 'package:hrmware/widget/custom_text_field.dart';
 
@@ -47,10 +46,16 @@ class _LoginFormWidgetState extends State<LoginFormWidget> {
 
   void _onForgotPassword() {
     // UI for forgot password section
-    Helper.showBottomModal(
-      context,
-      ForgotPasswordWidget(email: _emailController.text),
-    );
+    // Helper.showBottomModal(
+    //   context,
+    //   ForgotPasswordWidget(email: _emailController.text),
+    // );
+
+    Navigator.of(context).push(MaterialPageRoute(
+      builder: (context) {
+        return ForgotPasswordScreen(email: _emailController.text);
+      },
+    ));
   }
 
   @override
@@ -67,11 +72,10 @@ class _LoginFormWidgetState extends State<LoginFormWidget> {
       },
       builder: (context, state) {
         return Container(
-          color: context.colorScheme.primary,
+          color: context.colorScheme.surface,
           child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: AppConstants.radius10),
             decoration: BoxDecoration(
-              color: context.colorScheme.onPrimary,
+              color: context.colorScheme.surface,
               borderRadius: const BorderRadius.only(
                 topLeft: Radius.circular(AppConstants.radius50),
               ),
@@ -82,7 +86,8 @@ class _LoginFormWidgetState extends State<LoginFormWidget> {
                 //Email
                 CustomTextField(
                   textEditingController: _emailController,
-                  label: StringConstants.email,
+                  label: StringConstants.emailOrUsername,
+                  showDisableColor: true,
                   formKey: _emailFormKey,
                   maxLines: 1,
                   validation: (value) {
@@ -97,6 +102,7 @@ class _LoginFormWidgetState extends State<LoginFormWidget> {
                 CustomTextField(
                   textEditingController: _passwordController,
                   isObscureText: isPasswordVisible,
+                  showDisableColor: true,
                   formKey: _passwordFormKey,
                   validation: (value) {
                     if (_passwordController.text.isEmpty) {
@@ -122,12 +128,12 @@ class _LoginFormWidgetState extends State<LoginFormWidget> {
                       onTap: _onForgotPassword,
                       child: Text(
                         "${StringConstants.forgot} ${StringConstants.password}?",
-                        style: context.textTheme.labelMedium?.copyWith(color: Colors.blue),
+                        style: context.textTheme.labelMedium?.copyWith(color: context.colorScheme.primary, fontWeight: FontWeight.bold),
                       ),
                     ),
                   ],
                 ),
-                const Gap(AppConstants.spacing40),
+                const Gap(AppConstants.spacing30),
                 CustomButton(
                   isLoading: state is AuthLoading,
                   title: StringConstants.login,

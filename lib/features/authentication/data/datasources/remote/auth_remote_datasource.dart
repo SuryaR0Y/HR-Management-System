@@ -46,8 +46,8 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       } else {
         throw const ServerFailure(StringConstants.passwordResetFailed);
       }
-    } on DioException catch (e) {
-      throw ServerFailure(e.toString());
+    } on DioException catch (_) {
+      rethrow;
     }
   }
 }

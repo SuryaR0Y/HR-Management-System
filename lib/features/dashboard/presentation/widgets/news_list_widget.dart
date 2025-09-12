@@ -1,0 +1,124 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gap/gap.dart';
+import 'package:hrmware/core/constants/app_constants.dart';
+import 'package:hrmware/core/constants/color_palette.dart';
+import 'package:hrmware/core/constants/string_constants.dart';
+import 'package:hrmware/core/utils/extensions.dart';
+import 'package:hrmware/core/utils/helper.dart';
+import 'package:hrmware/features/dashboard/presentation/blocs/dashboard/dashboard_bloc.dart';
+import 'package:intl/intl.dart';
+
+class NewsListWidget extends StatelessWidget {
+  final List<dynamic> list;
+  const NewsListWidget({super.key, required this.list});
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<DashboardBloc, DashboardState>(
+      builder: (context, state) {
+        return list.isNotEmpty
+            ? ListView.builder(
+                itemCount: list.length,
+                physics: const NeverScrollableScrollPhysics(),
+                shrinkWrap: true,
+                itemBuilder: (context, index) {
+                  return NewsItemWidget(item: list[index]);
+                },
+              )
+            : Text(
+                StringConstants.noItem,
+                style: context.textTheme.bodySmall!.copyWith(
+                  color: context.colorScheme.surface,
+                ),
+              );
+      },
+    );
+  }
+}
+
+class NewsItemWidget extends StatefulWidget {
+  final dynamic item;
+  const NewsItemWidget({super.key, required this.item});
+
+  @override
+  State<NewsItemWidget> createState() => _NewsItemWidgetState();
+}
+
+class _NewsItemWidgetState extends State<NewsItemWidget> {
+  bool isExpanded = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final item = widget.item;
+
+    DateTime dateTime;
+    try {
+      dateTime = DateTime.parse(item.updatedAt);
+    } catch (_) {
+      dateTime = DateTime.now();
+    }
+    final month = DateFormat('MMMM').format(dateTime);
+    final day = DateFormat('dd').format(dateTime);
+    final year = dateTime.year;
+
+    final description = Helper.removeHtmlTags(item.newsDescription ?? 'N/A');
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: AppConstants.spacing5, vertical: 6),
+      child: Container(
+        decoration: BoxDecoration(
+          color: context.colorScheme.onSecondary,
+          borderRadius: const BorderRadius.all(Radius.circular(12)),
+          boxShadow: [
+            BoxShadow(
+              color: ColorPalette.label.withValues(alpha: 0.1),
+              spreadRadius: 1,
+              blurRadius: 5,
+              offset: const Offset(0, 0),
+            ),
+          ],
+        ),
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Text('$month ', style: context.textTheme.labelSmall?.copyWith(color: ColorPalette.label)),
+                Text('$day, ', style: context.textTheme.labelSmall?.copyWith(color: ColorPalette.label)),
+                Text('$year', style: context.textTheme.labelSmall?.copyWith(color: ColorPalette.label)),
+              ],
+            ),
+            const Gap(AppConstants.spacing5),
+            Text(
+              item.newsTitle ?? '',
+              style: context.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.bold),
+            ),
+            const Gap(AppConstants.spacing5),
+            Text(
+              description,
+              style: context.textTheme.bodyMedium?.copyWith(color: ColorPalette.label),
+              maxLines: isExpanded ? null : 1,
+              overflow: isExpanded ? TextOverflow.visible : TextOverflow.ellipsis,
+            ),
+            const Gap(AppConstants.spacing5),
+            description.length > 50
+                ? InkWell(
+                    onTap: () {
+                      setState(() {
+                        isExpanded = !isExpanded;
+                      });
+                    },
+                    child: Text(
+                      isExpanded ? (StringConstants.readLess) : StringConstants.readMore,
+                      style: context.textTheme.labelMedium?.copyWith(color: context.colorScheme.primary),
+                    ),
+                  )
+                : const SizedBox(),
+          ],
+        ),
+      ),
+    );
+  }
+}

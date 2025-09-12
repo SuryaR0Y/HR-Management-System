@@ -1,7 +1,7 @@
 class AppEndpoints {
   //SET BASE URL
-  static const String baseUrl = 'https://service-connect.hrmware.com/api/';
-  // static const String baseUrl = 'http://192.168.1.22:8000/api/';
+  // static const String baseUrl = 'https://service-connect.hrmware.com/api/';
+  static const String baseUrl = 'http://192.168.1.110:8000/api/';
 
   //Auth
   static String get login => 'authentication/login';

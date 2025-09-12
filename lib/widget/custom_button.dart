@@ -29,22 +29,19 @@ class CustomButton extends StatelessWidget {
       child: ElevatedButton(
           onPressed: (isLoading || isDisabled) ? null : onPressed,
           style: ButtonStyle(
-            backgroundColor: WidgetStatePropertyAll((isLoading || isDisabled)
-                ? context.colorScheme.secondary
-                : color),
+            backgroundColor: WidgetStatePropertyAll((isLoading || isDisabled) ? context.colorScheme.secondary : color),
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               isLoading
-                  ? LoadingAnimationWidget.inkDrop(
-                      color: context.colorScheme.onPrimary,
-                      size: AppConstants.size24)
+                  ? LoadingAnimationWidget.inkDrop(color: context.colorScheme.primary, size: AppConstants.size24)
                   : Flexible(
                       child: Text(title,
                           style: context.textTheme.bodyLarge?.copyWith(
-                            color: context.colorScheme.onPrimary,
+                            color: context.colorScheme.surface,
                             fontSize: titleSize,
+                            fontWeight: FontWeight.bold,
                           )),
                     ),
             ],

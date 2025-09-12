@@ -28,13 +28,12 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     );
   }
 
-  Future<void> _onForgotPasswordEvent(
-      ForgotPasswordEvent event, Emitter<AuthState> emit) async {
+  Future<void> _onForgotPasswordEvent(ForgotPasswordEvent event, Emitter<AuthState> emit) async {
     emit(AuthLoading());
 
     final result = await forgotPasswordUseCase.execute(event.email);
     result.fold(
-      (failure) => emit(AuthError(failure.toString())),
+      (failure) => emit(AuthError(failure.message.toString())),
       (success) => emit(ForgotPasswordSuccess()),
     );
   }

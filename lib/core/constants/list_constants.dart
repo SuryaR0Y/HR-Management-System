@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:hrmware/core/constants/color_palette.dart';
 import 'package:hrmware/core/model/menu_icon.dart';
+import 'package:hrmware/widget/icon_container.dart';
 
 class ListConstants {
   static final List<IconData> bottomNavigationBarMenu = [
-    Icons.dashboard,
-    Icons.business,
-    Icons.calendar_month,
-    Icons.perm_contact_calendar,
+    Icons.home_outlined,
+    Icons.business_outlined,
+    Icons.query_builder,
+    Icons.calendar_month_outlined,
   ];
 
   static final List<MenuIcon> mainMenu = [
@@ -18,19 +20,35 @@ class ListConstants {
     return [
       {
         'index': 0,
-        'title': "Get Free HR Expert Support",
-        'icon': Image.asset(
-          'assets/images/support.png',
-          height: 30,
-        ),
+        'title': "Logout",
+        'icon': const IconContainer(
+          icon: Icon(
+            Icons.logout,
+            size: 20,
+            color: ColorPalette.primary,
+          ),
+        )
       },
       {
         'index': 1,
-        'title': "Change Password",
-        'icon': Image.asset(
-          'assets/images/rotation-lock.png',
-          height: 30,
+        'title': "Get Free HR Expert Support",
+        'icon': const IconContainer(
+          icon: Icon(
+            Icons.help_outline,
+            size: 20,
+            color: ColorPalette.primary,
+          ),
         )
+      },
+      {
+        'index': 2,
+        'title': "Change Password",
+        'icon': IconContainer(
+            icon: Image.asset(
+          'assets/images/rotation-lock.png',
+          color: ColorPalette.primary,
+          height: 20,
+        ))
       },
     ];
   }

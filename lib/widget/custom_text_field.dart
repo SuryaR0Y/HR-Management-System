@@ -1,10 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:gap/gap.dart';
-import 'package:hrmware/core/constants/app_constants.dart';
 import 'package:hrmware/core/constants/color_palette.dart';
 
 import 'package:hrmware/core/utils/extensions.dart';
-import 'package:hrmware/widget/custom_label.dart';
 
 class CustomTextField extends StatefulWidget {
   final String label;
@@ -42,42 +39,39 @@ class CustomTextField extends StatefulWidget {
 class _CustomTextFieldState extends State<CustomTextField> {
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        CustomLabel(label: widget.label, isRequired: widget.isRequired),
-        const Gap(AppConstants.spacing5),
-        Form(
-          key: widget.formKey,
-          child: TextFormField(
-            initialValue: widget.initialValue,
-            autovalidateMode: AutovalidateMode.onUserInteraction,
-            maxLines: widget.maxLines,
-            controller: widget.textEditingController,
-            obscureText: widget.isObscureText,
-            style: context.textTheme.bodySmall,
-            cursorColor: context.colorScheme.secondary,
-            enabled: widget.enabled,
-            decoration: const InputDecoration().copyWith(
-              filled: widget.showDisableColor,
-              suffixIcon: widget.suffixIcon,
-              border: const OutlineInputBorder(),
-              enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: ColorPalette.onSurface, width: 0.5)),
-              disabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: ColorPalette.secondary, width: 0.5)),
-              focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: ColorPalette.onSurface, width: 0.5)),
-              errorBorder:
-                  OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: ColorPalette.error, width: 0.5)),
-            ),
-            validator: widget.validation,
-            onTapOutside: (event) {
-              FocusScope.of(context).unfocus();
-            },
-          ),
+    return Form(
+      key: widget.formKey,
+      child: TextFormField(
+        initialValue: widget.initialValue,
+        autovalidateMode: AutovalidateMode.onUserInteraction,
+        maxLines: widget.maxLines,
+        controller: widget.textEditingController,
+        obscureText: widget.isObscureText,
+        style: context.textTheme.bodySmall,
+        cursorColor: context.colorScheme.primary,
+        enabled: widget.enabled,
+        decoration: const InputDecoration().copyWith(
+          filled: widget.showDisableColor,
+          suffixIcon: widget.suffixIcon,
+          hintText: widget.label,
+          hintStyle: context.textTheme.bodyMedium?.copyWith(color: ColorPalette.label),
+          fillColor: context.colorScheme.secondary,
+          border: const OutlineInputBorder(),
+          contentPadding: const EdgeInsets.all(16),
+          enabledBorder:
+              OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: ColorPalette.border, width: 0.5)),
+          disabledBorder:
+              OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: ColorPalette.border, width: 0.5)),
+          focusedBorder:
+              OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: ColorPalette.primary, width: 0.5)),
+          errorBorder:
+              OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: ColorPalette.error, width: 0.5)),
         ),
-      ],
+        validator: widget.validation,
+        onTapOutside: (event) {
+          FocusScope.of(context).unfocus();
+        },
+      ),
     );
   }
 }

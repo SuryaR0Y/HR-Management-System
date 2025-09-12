@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hrmware/core/token_manager/token_manager.dart';
 import 'package:hrmware/features/attendance/presentation/page/attendance_page.dart';
+import 'package:hrmware/features/authentication/presentation/pages/forgot_password_screen.dart';
 import 'package:hrmware/features/authentication/presentation/pages/login_screen.dart';
 import 'package:hrmware/features/coming_soon_page.dart';
 import 'package:hrmware/features/dashboard/presentation/pages/dashboard_pages.dart';
@@ -28,6 +29,7 @@ class AppRoute {
   static const notifications = '/notifications';
   static const dashboard = '/dashboard';
   static const salary = '/salary';
+  static const forgotPassword = '/forgotPassword';
 }
 
 const bottomBarRouter = [
@@ -99,6 +101,11 @@ final router = GoRouter(
     GoRoute(
       path: AppRoute.salary,
       builder: (context, state) => const SalaryScreen(),
+    ),
+    GoRoute(
+      path: AppRoute.forgotPassword,
+      name: AppRoute.forgotPassword,
+      builder: (context, state) => const ForgotPasswordScreen(),
     ),
   ],
   debugLogDiagnostics: true,

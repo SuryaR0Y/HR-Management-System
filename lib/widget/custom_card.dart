@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
+import 'package:hrmware/core/constants/color_palette.dart';
 import 'package:hrmware/core/utils/extensions.dart';
 
 class CustomCard extends StatelessWidget {
@@ -11,7 +12,7 @@ class CustomCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      color: context.colorScheme.primaryFixedDim,
+      color: ColorPalette.iconContainer,
       child: SizedBox(
         height: 120,
         child: Column(
@@ -21,12 +22,10 @@ class CustomCard extends StatelessWidget {
             Icon(
               icons,
               size: AppConstants.size24,
-              color: context.colorScheme.onPrimary,
+              color: context.colorScheme.primary,
             ),
             const Gap(5),
-            Text(title,
-                style: context.textTheme.labelSmall!
-                    .copyWith(color: context.colorScheme.onPrimary)),
+            Text(title, style: context.textTheme.labelSmall!.copyWith(color: context.colorScheme.onPrimary, fontWeight: FontWeight.bold)),
           ],
         ),
       ),

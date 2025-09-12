@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hrmware/core/constants/color_palette.dart';
 import 'package:hrmware/core/utils/extensions.dart';
 import 'package:hrmware/config/routes/app_route.dart';
 import 'package:hrmware/core/utils/helper.dart';
@@ -28,10 +29,10 @@ class RootScreen extends StatelessWidget {
         floatingActionButton: context.isKeyboardOpened
             ? null
             : FloatingActionButton(
-                backgroundColor: context.colorScheme.onPrimary,
+                backgroundColor: ColorPalette.iconContainer,
                 shape: const CircleBorder(),
                 onPressed: () => _showBottomBar(context),
-                child: Icon(Icons.list, color: context.colorScheme.secondary),
+                child: Icon(Icons.list, color: context.colorScheme.primary),
               ),
         floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
         bottomNavigationBar: BottomBarWidget(activeIndex: activeIndex),
