@@ -106,4 +106,18 @@ class Helper {
     // Format into yyyy-MM-dd
     return DateFormat("yyyy-MM-dd").format(parsedDate);
   }
+
+  static String removeHtmlTags(String htmlString) {
+    final tagRegExp = RegExp(r"<[^>]*>", multiLine: true, caseSensitive: true);
+    String plainText = htmlString.replaceAll(tagRegExp, "");
+
+    plainText = plainText.replaceAll("&nbsp;", " ");
+    plainText = plainText.replaceAll("&amp;", "&");
+    plainText = plainText.replaceAll("&lt;", "<");
+    plainText = plainText.replaceAll("&gt;", ">");
+    plainText = plainText.replaceAll("&quot;", '"');
+    plainText = plainText.replaceAll("&#39;", "'");
+
+    return plainText.trim();
+  }
 }

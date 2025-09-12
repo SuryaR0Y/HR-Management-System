@@ -22,7 +22,7 @@ class BottomSheetWidget extends StatelessWidget {
           return InkWell(
             onTap: () {
               if (index == 0) {
-                GoRouter.of(context).push(AppRoute.comingsoon);
+                GoRouter.of(context).push(AppRoute.salary);
               } else {
                 GoRouter.of(context).push(AppRoute.newsAndTips);
               }

@@ -51,6 +51,7 @@ InputDecorationTheme _inputDecorationTheme = InputDecorationTheme(
 ElevatedButtonThemeData _elevatedButtonThemeData = const ElevatedButtonThemeData(
   style: ButtonStyle(
     backgroundColor: WidgetStatePropertyAll(ColorPalette.primary),
+    foregroundColor: WidgetStatePropertyAll(ColorPalette.white),
     elevation: WidgetStatePropertyAll(0),
     shape: WidgetStatePropertyAll(
       RoundedRectangleBorder(

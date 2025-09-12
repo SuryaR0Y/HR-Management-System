@@ -13,6 +13,7 @@ import 'package:hrmware/features/profile/presentation/screens/change_password_sc
 import 'package:hrmware/features/profile/presentation/screens/help_webview.dart';
 import 'package:hrmware/features/profile/presentation/screens/profile_screen.dart';
 import 'package:hrmware/features/root/screens/root_screen.dart';
+import 'package:hrmware/features/salary/presentation/screens/salary_screen.dart';
 
 final navigatorKey = GlobalKey<NavigatorState>();
 
@@ -26,6 +27,7 @@ class AppRoute {
   static const help = '/help';
   static const notifications = '/notifications';
   static const dashboard = '/dashboard';
+  static const salary = '/salary';
 }
 
 const bottomBarRouter = [
@@ -93,6 +95,10 @@ final router = GoRouter(
     GoRoute(
       path: AppRoute.dashboard,
       builder: (context, state) => const DashboardPage(),
+    ),
+    GoRoute(
+      path: AppRoute.salary,
+      builder: (context, state) => const SalaryScreen(),
     ),
   ],
   debugLogDiagnostics: true,

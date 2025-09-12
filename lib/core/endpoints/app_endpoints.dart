@@ -1,7 +1,7 @@
 class AppEndpoints {
   //SET BASE URL
-  // static const String baseUrl = 'https://service-connect.hrmware.com/api/';
-  static const String baseUrl = 'http://192.168.1.155:8000/api/';
+  static const String baseUrl = 'https://service-connect.hrmware.com/api/';
+  // static const String baseUrl = 'http://192.168.1.22:8000/api/';
 
   //Auth
   static String get login => 'authentication/login';
@@ -35,4 +35,9 @@ class AppEndpoints {
   static String get leaveHistory => 'leaves/my-leave-history';
   static String get applyLeave => 'leaves/apply';
   static String get leaveDetails => 'leaves/application-details';
+
+  //Salary
+  static String get salaryHistory => 'salary/history';
+  static String get salary => 'salary/';
+  static String get paySlip => 'salary/pay-slip/';
 }

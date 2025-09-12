@@ -66,6 +66,13 @@ import 'package:hrmware/features/profile/domain/usecases/change_password_usecase
 import 'package:hrmware/features/profile/domain/usecases/get_hr_support_usecase.dart';
 import 'package:hrmware/features/profile/presentation/bloc/profile_bloc.dart';
 import 'package:hrmware/features/root/bloc/root_bloc.dart';
+import 'package:hrmware/features/salary/data/datasources/salary_remote_datasources.dart';
+import 'package:hrmware/features/salary/data/repositories/salary_repository_impl.dart';
+import 'package:hrmware/features/salary/domain/repositories/salary_repository.dart';
+import 'package:hrmware/features/salary/domain/usecases/download_payslip_usecase.dart';
+import 'package:hrmware/features/salary/domain/usecases/salary_components_usecase.dart';
+import 'package:hrmware/features/salary/domain/usecases/salary_details_usecase.dart';
+import 'package:hrmware/features/salary/presentation/bloc/salary_bloc.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 
 final sl = GetIt.instance;
@@ -105,6 +112,9 @@ void initDependencies() {
   sl.registerLazySingleton<ProfileRemoteDatasource>(
     () => ProfileRemoteDatasourceImpl(client: sl(), tokenManager: sl()),
   );
+  sl.registerLazySingleton<SalaryRemoteDatasources>(
+    () => SalaryRemoteDatasourcesImpl(client: sl()),
+  );
 
   // Repositories
   sl.registerLazySingleton<AuthRepository>(
@@ -127,6 +137,9 @@ void initDependencies() {
   );
   sl.registerLazySingleton<ProfileRepository>(
     () => ProfileRepositoryImpl(sl()),
+  );
+  sl.registerLazySingleton<SalaryRepository>(
+    () => SalaryRepositoryImpl(sl()),
   );
 
   // Use cases
@@ -154,6 +167,9 @@ void initDependencies() {
   sl.registerLazySingleton(() => TipsListUsecase(sl()));
   sl.registerLazySingleton(() => ChangePasswordUsecase(sl()));
   sl.registerLazySingleton(() => GetHrSupportUsecase(sl()));
+  sl.registerLazySingleton(() => SalaryDetailsUsecase(sl()));
+  sl.registerLazySingleton(() => SalaryComponentsUsecase(sl()));
+  sl.registerLazySingleton(() => DownloadPayslipUsecase(sl()));
 
   // BLoC
   sl.registerFactory(() => AuthBloc(loginUseCase: sl(), forgotPasswordUseCase: sl()));
@@ -182,6 +198,7 @@ void initDependencies() {
   sl.registerFactory(() => NewsBloc(sl()));
   sl.registerFactory(() => TipsBloc(sl()));
   sl.registerFactory(() => ProfileBloc(changePasswordUsecase: sl(), getHrSupportUsecase: sl()));
+  sl.registerFactory(() => SalaryBloc(sl(), sl(), sl()));
 
   SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);
 }
@@ -232,6 +249,9 @@ class MyApp extends StatelessWidget {
         ),
         BlocProvider<ProfileBloc>(
           create: (BuildContext context) => sl<ProfileBloc>(),
+        ),
+        BlocProvider<SalaryBloc>(
+          create: (BuildContext context) => sl<SalaryBloc>(),
         ),
       ],
       child: GlobalLoaderOverlay(
