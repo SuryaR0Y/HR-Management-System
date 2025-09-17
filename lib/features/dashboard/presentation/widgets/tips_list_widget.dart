@@ -7,6 +7,7 @@ import 'package:hrmware/core/constants/string_constants.dart';
 import 'package:hrmware/core/utils/extensions.dart';
 import 'package:hrmware/core/utils/helper.dart';
 import 'package:hrmware/features/dashboard/presentation/blocs/dashboard/dashboard_bloc.dart';
+import 'package:hrmware/features/news_and_tips/presentation/widget/news_tips_details.dart';
 
 class TipsListWidget extends StatelessWidget {
   final List<dynamic> list;
@@ -45,69 +46,74 @@ class TipsItemWidget extends StatefulWidget {
 }
 
 class _TipsItemWidgetState extends State<TipsItemWidget> {
-  bool isExpanded = false;
-
   @override
   Widget build(BuildContext context) {
     final item = widget.item;
     final description = Helper.removeHtmlTags(item.tipsDescription ?? 'N/A');
 
-    return Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppConstants.spacing5,
-        vertical: 6,
-      ),
-      child: Container(
-        decoration: const BoxDecoration(
-          color: ColorPalette.iconContainer,
-          borderRadius: BorderRadius.all(Radius.circular(12)),
+    return GestureDetector(
+      onTap: () {
+        Navigator.of(context).push(MaterialPageRoute(
+          builder: (context) {
+            return NewsTipsDetails(
+                appBarTitle: StringConstants.tips,
+                pageTitle: StringConstants.organizationTips,
+                title: item.tipsTitle ?? '',
+                description: item.tipsDescription ?? '',
+                date: Helper.getFormattedDate(item.createdAt ?? ''),
+                createdBy: item.createdBy ?? '',
+                designation: item.designation ?? '',
+                isBack: true);
+          },
+        ));
+      },
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppConstants.spacing5,
+          vertical: 6,
         ),
-        padding: const EdgeInsets.all(12),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Padding(
-              padding: const EdgeInsets.only(top: 6),
-              child: Icon(
-                Icons.tips_and_updates_outlined,
-                color: context.colorScheme.primary,
+        child: Container(
+          decoration: const BoxDecoration(
+            color: ColorPalette.iconContainer,
+            borderRadius: BorderRadius.all(Radius.circular(12)),
+          ),
+          padding: const EdgeInsets.all(12),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Icon(
+                  Icons.tips_and_updates_outlined,
+                  color: context.colorScheme.primary,
+                ),
               ),
-            ),
-            const Gap(AppConstants.spacing10),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Gap(AppConstants.spacing5),
-                  Text(
-                    item.tipsTitle ?? '',
-                    style: context.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.bold),
-                  ),
-                  const Gap(AppConstants.spacing5),
-                  Text(
-                    description,
-                    style: context.textTheme.bodyMedium?.copyWith(color: ColorPalette.label),
-                    maxLines: isExpanded ? null : 2,
-                    overflow: isExpanded ? TextOverflow.visible : TextOverflow.ellipsis,
-                  ),
-                  const Gap(AppConstants.spacing5),
-                  description.length > 50
-                      ? InkWell(
-                          onTap: () {
-                            setState(() {
-                              isExpanded = !isExpanded;
-                            });
-                          },
-                          child: Text(
-                            isExpanded ? (StringConstants.readLess) : StringConstants.readMore,
-                            style: context.textTheme.labelMedium?.copyWith(color: context.colorScheme.primary),
-                          ),
-                        )
-                      : const SizedBox(),
-                ],
+              const Gap(AppConstants.spacing10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Gap(AppConstants.spacing5),
+                    Text(
+                      item.tipsTitle ?? '',
+                      style: context.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.bold),
+                    ),
+                    const Gap(AppConstants.spacing5),
+                    Text(
+                      description,
+                      style: context.textTheme.bodyMedium?.copyWith(color: ColorPalette.label),
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    const Gap(AppConstants.spacing5),
+                    Text(
+                      StringConstants.readMore,
+                      style: context.textTheme.labelMedium?.copyWith(color: context.colorScheme.primary),
+                    ),
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

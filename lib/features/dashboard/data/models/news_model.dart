@@ -15,8 +15,8 @@ class NewsModel extends News {
     super.createdAt,
     super.updatedAt,
     super.notification,
+    super.designation,
   });
 
-  factory NewsModel.fromJson(Map<String, dynamic> json) =>
-      _$NewsModelFromJson(json);
+  factory NewsModel.fromJson(Map<String, dynamic> json) => _$NewsModelFromJson(json);
 }

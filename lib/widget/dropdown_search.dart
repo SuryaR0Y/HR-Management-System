@@ -41,12 +41,12 @@ class DropdownSearch extends StatelessWidget {
             autovalidateMode: AutovalidateMode.onUserInteraction,
             textFieldDecoration: InputDecoration(
               border: const OutlineInputBorder(),
-              enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: ColorPalette.onSurface, width: 0.5)),
-              disabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: ColorPalette.secondary, width: 0.5)),
-              focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: ColorPalette.onSurface, width: 0.5)),
+              enabledBorder:
+                  OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: ColorPalette.label, width: 0.5)),
+              disabledBorder:
+                  OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: ColorPalette.border, width: 0.5)),
+              focusedBorder:
+                  OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: ColorPalette.primary, width: 0.5)),
               errorBorder:
                   OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: ColorPalette.error, width: 0.5)),
             ),

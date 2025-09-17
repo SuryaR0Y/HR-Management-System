@@ -115,28 +115,3 @@ class _TermsConditionsState extends State<TermsConditions> {
     );
   }
 }
-
-
-
-// Padding(
-//                 padding: const EdgeInsets.symmetric(horizontal: AppConstants.spacing15, vertical: AppConstants.spacing5),
-//                 child: DataCard(
-//                   cardTitle: item.name ?? 'N/A',
-//                   color: context.colorScheme.onPrimary,
-//                   titleColor: context.colorScheme.primary,
-//                   borderColor: context.colorScheme.primary,
-//                   action: Text(
-//                     Helper.getFormattedDate(item.updatedAt ?? ''),
-//                     style: context.textTheme.labelSmall,
-//                   ),
-//                   description: Text(
-//                     item.policyDescription ?? '',
-//                     maxLines: 1,
-//                     overflow: TextOverflow.ellipsis,
-//                     style: context.textTheme.labelSmall!.copyWith(overflow: TextOverflow.ellipsis, color: context.colorScheme.primary),
-//                   ),
-//                   statusBadge: item.status == 1 ? StringConstants.active : StringConstants.inactive,
-//                   extra: item.createdBy ?? 'N/A',
-//                   extraTextColor: context.colorScheme.primary,
-//                 ),
-//               ),

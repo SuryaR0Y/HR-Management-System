@@ -15,8 +15,8 @@ class TipsModel extends Tips {
     super.createdAt,
     super.updatedAt,
     super.notification,
+    super.designation,
   });
 
-  factory TipsModel.fromJson(Map<String, dynamic> json) =>
-      _$TipsModelFromJson(json);
+  factory TipsModel.fromJson(Map<String, dynamic> json) => _$TipsModelFromJson(json);
 }

@@ -98,7 +98,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                               textEditingController: _emailController,
                               label: StringConstants.emailOrUsername,
                               formKey: _forgotPasswordFormKey,
-                              showDisableColor: true,
                               maxLines: 1,
                               validation: (value) {
                                 if (_emailController.text.isEmpty) {

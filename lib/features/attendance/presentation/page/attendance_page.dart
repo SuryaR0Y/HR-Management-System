@@ -14,9 +14,24 @@ class AttendancePage extends StatefulWidget {
 class _AttendancePageState extends State<AttendancePage> with SingleTickerProviderStateMixin {
   late TabController _tabController;
   final List<Tab> myTabs = const [
-    Tab(text: 'Punch In'),
-    Tab(text: 'Punch Out'),
-    Tab(text: 'My TimeSheet'),
+    Tab(
+      child: Text(
+        'Punch In',
+        style: TextStyle(fontWeight: FontWeight.bold),
+      ),
+    ),
+    Tab(
+      child: Text(
+        'Punch Out',
+        style: TextStyle(fontWeight: FontWeight.bold),
+      ),
+    ),
+    Tab(
+      child: Text(
+        'My Timesheet',
+        style: TextStyle(fontWeight: FontWeight.bold),
+      ),
+    ),
   ];
 
   @override
@@ -37,8 +52,10 @@ class _AttendancePageState extends State<AttendancePage> with SingleTickerProvid
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: context.colorScheme.surface,
       appBar: AppBar(
-        title: Text("Attendance", style: context.textTheme.titleMedium!.copyWith(color: context.colorScheme.onPrimary)),
+        title: Text("Attendance", style: context.textTheme.titleMedium!.copyWith(color: context.colorScheme.onPrimary, fontWeight: FontWeight.bold)),
+        backgroundColor: context.colorScheme.onSecondary,
         centerTitle: true,
         leading: const SizedBox(),
         bottom: TabBar(controller: _tabController, tabs: myTabs),

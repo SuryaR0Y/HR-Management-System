@@ -120,4 +120,61 @@ class Helper {
 
     return plainText.trim();
   }
+
+  /// Extracts the time part (HH:mm) from a 12-hour format string like "03:05 PM"
+  static String extractTime(String input) {
+    final date = DateFormat("hh:mm a").parse(input);
+    return DateFormat("hh:mm").format(date);
+  }
+
+  /// Extracts the meridiem (AM/PM) from a 12-hour format string like "03:05 PM"
+  static String extractMeridiem(String input) {
+    final date = DateFormat("hh:mm a").parse(input);
+    return DateFormat("a").format(date);
+  }
+
+  /// Take inputs inTime and outTime as String and returns the difference
+  static String getTimeDifference(String inTime, String outTime) {
+    final format = DateFormat("hh:mm a");
+
+    final DateTime inDateTime = format.parse(inTime);
+    DateTime outDateTime = format.parse(outTime);
+
+    // Handle case where outTime is past midnight (next day)
+    if (outDateTime.isBefore(inDateTime)) {
+      outDateTime = outDateTime.add(const Duration(days: 1));
+    }
+
+    final duration = outDateTime.difference(inDateTime);
+
+    final hours = duration.inHours;
+    final minutes = duration.inMinutes % 60;
+
+    if (hours > 0 && minutes > 0) {
+      return "${hours}h ${minutes}m";
+    } else if (hours > 0) {
+      return "${hours}h";
+    } else {
+      return "${minutes}m";
+    }
+  }
+
+  static int monthStringToInt(String month) {
+    final months = {
+      'January': 1,
+      'February': 2,
+      'March': 3,
+      'April': 4,
+      'May': 5,
+      'June': 6,
+      'July': 7,
+      'August': 8,
+      'September': 9,
+      'October': 10,
+      'November': 11,
+      'December': 12,
+    };
+
+    return months[month] ?? 0; // returns 0 if not found
+  }
 }

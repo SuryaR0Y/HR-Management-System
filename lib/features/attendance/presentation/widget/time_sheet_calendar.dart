@@ -27,7 +27,7 @@ class _TimeSheetCalendarState extends State<TimeSheetCalendar> {
   @override
   void initState() {
     attendanceBloc = context.read<AttendanceBloc>();
-    attendanceBloc.add(GetTimeSheetEvent(DateTime.now().month));
+    attendanceBloc.add(GetTimeSheetEvent(DateTime.now().month, DateTime.now().year));
 
     super.initState();
   }
@@ -51,7 +51,7 @@ class _TimeSheetCalendarState extends State<TimeSheetCalendar> {
         onPageChanged: (focusedDay) {
           setState(() {
             _focusedDay = focusedDay;
-            attendanceBloc.add(GetTimeSheetEvent(focusedDay.month));
+            attendanceBloc.add(GetTimeSheetEvent(focusedDay.month, focusedDay.year));
           });
         },
         // calendarBuilders: CalendarBuilders(

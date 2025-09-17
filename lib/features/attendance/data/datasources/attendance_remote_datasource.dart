@@ -17,7 +17,7 @@ abstract class AttendanceRemoteDatasource {
   Future<void> saveEodTask(EodTaskModel task);
   Future<List<TaskModel>> getTask(String attendanceId);
   Future<void> deleteTask(String attendanceId, int taskId);
-  Future<List<TimeSheetData>> getTimeSheet(int month);
+  Future<List<TimeSheetData>> getTimeSheet(int month, int year);
 }
 
 class AttendanceRemoteDatasourceImpl implements AttendanceRemoteDatasource {
@@ -62,8 +62,8 @@ class AttendanceRemoteDatasourceImpl implements AttendanceRemoteDatasource {
       } else {
         throw const ServerFailure(StringConstants.wentWrong);
       }
-    } on DioException catch (err) {
-      throw ServerFailure(err.response?.data['error_message'] ?? StringConstants.wentWrong);
+    } on DioException catch (_) {
+      rethrow;
     }
   }
 
@@ -114,8 +114,8 @@ class AttendanceRemoteDatasourceImpl implements AttendanceRemoteDatasource {
   }
 
   @override
-  Future<List<TimeSheetModel>> getTimeSheet(int month) async {
-    final data = {'month': month};
+  Future<List<TimeSheetModel>> getTimeSheet(int month, int year) async {
+    final data = {'month': month, 'year': year};
 
     try {
       final response = await client.dio.get(AppEndpoints.timeSheet, queryParameters: data);

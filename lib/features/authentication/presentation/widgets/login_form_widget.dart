@@ -87,7 +87,6 @@ class _LoginFormWidgetState extends State<LoginFormWidget> {
                 CustomTextField(
                   textEditingController: _emailController,
                   label: StringConstants.emailOrUsername,
-                  showDisableColor: true,
                   formKey: _emailFormKey,
                   maxLines: 1,
                   validation: (value) {
@@ -102,7 +101,6 @@ class _LoginFormWidgetState extends State<LoginFormWidget> {
                 CustomTextField(
                   textEditingController: _passwordController,
                   isObscureText: isPasswordVisible,
-                  showDisableColor: true,
                   formKey: _passwordFormKey,
                   validation: (value) {
                     if (_passwordController.text.isEmpty) {

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
+import 'package:hrmware/core/constants/color_palette.dart';
 import 'package:hrmware/core/utils/extensions.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 
@@ -29,7 +30,7 @@ class CustomButton extends StatelessWidget {
       child: ElevatedButton(
           onPressed: (isLoading || isDisabled) ? null : onPressed,
           style: ButtonStyle(
-            backgroundColor: WidgetStatePropertyAll((isLoading || isDisabled) ? context.colorScheme.secondary : color),
+            backgroundColor: WidgetStatePropertyAll((isLoading || isDisabled) ? ColorPalette.label.withValues(alpha: 0.6) : color),
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,

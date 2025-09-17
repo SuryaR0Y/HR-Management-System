@@ -55,11 +55,11 @@ class _CustomTextFieldState extends State<CustomTextField> {
           suffixIcon: widget.suffixIcon,
           hintText: widget.label,
           hintStyle: context.textTheme.bodyMedium?.copyWith(color: ColorPalette.label),
-          fillColor: context.colorScheme.secondary,
+          fillColor: widget.showDisableColor == true ? ColorPalette.label.withValues(alpha: 0.1) : context.colorScheme.onSecondary,
           border: const OutlineInputBorder(),
           contentPadding: const EdgeInsets.all(16),
           enabledBorder:
-              OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: ColorPalette.border, width: 0.5)),
+              OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: ColorPalette.label, width: 0.5)),
           disabledBorder:
               OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: ColorPalette.border, width: 0.5)),
           focusedBorder:

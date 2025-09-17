@@ -27,7 +27,7 @@ class _TimeSheetDayViewState extends State<TimeSheetDayView> {
   @override
   void initState() {
     attendanceBloc = context.read<AttendanceBloc>();
-    attendanceBloc.add(GetTimeSheetEvent(widget.selectedDay.month));
+    attendanceBloc.add(GetTimeSheetEvent(widget.selectedDay.month, widget.selectedDay.year));
 
     super.initState();
   }
