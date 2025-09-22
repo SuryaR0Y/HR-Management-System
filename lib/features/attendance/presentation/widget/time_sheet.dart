@@ -292,7 +292,8 @@ class _TimeSheetState extends State<TimeSheet> {
                                                                     children: [
                                                                       Text(
                                                                         item.title ?? 'N/A',
-                                                                        style: context.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.bold),
+                                                                        style: context.textTheme.labelLarge
+                                                                            ?.copyWith(fontWeight: FontWeight.bold, overflow: TextOverflow.ellipsis),
                                                                       ),
                                                                       Text('${item.taskStartTime} - ${item.taskEndTime}',
                                                                           style: context.textTheme.labelMedium?.copyWith(

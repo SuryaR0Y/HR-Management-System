@@ -162,13 +162,10 @@ class _TimeSheetDayViewState extends State<TimeSheetDayView> {
                             overflow: TextOverflow.ellipsis,
                             style: context.textTheme.labelSmall!.copyWith(overflow: TextOverflow.ellipsis, color: context.colorScheme.primary),
                           ),
-                          statusBadge: item.status ?? '',
+                          // statusBadge: item.status ?? '',
                           titleColor: context.colorScheme.primary,
                           descColor: context.colorScheme.primary,
-                          // data: [
-                          //   KeyValue(key: "Assigned By", value: item['assignedBy']),
-                          //   KeyValue(key: "Hours Taken", value: item['hoursTaken']),
-                          // ],
+                          bottomWidget: Container(),
                         ),
                       )
                     ])

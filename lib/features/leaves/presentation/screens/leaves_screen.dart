@@ -14,8 +14,18 @@ class LeavesScreen extends StatefulWidget {
 class _LeavesScreenState extends State<LeavesScreen> with SingleTickerProviderStateMixin {
   late TabController _tabController;
   final List<Tab> myTabs = const [
-    Tab(text: StringConstants.applyLeaves),
-    Tab(text: StringConstants.leavesHistory),
+    Tab(
+      child: Text(
+        StringConstants.applyLeaves,
+        style: TextStyle(fontWeight: FontWeight.bold),
+      ),
+    ),
+    Tab(
+      child: Text(
+        StringConstants.leavesHistory,
+        style: TextStyle(fontWeight: FontWeight.bold),
+      ),
+    ),
   ];
 
   @override
@@ -33,12 +43,12 @@ class _LeavesScreenState extends State<LeavesScreen> with SingleTickerProviderSt
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: context.colorScheme.surface,
       appBar: AppBar(
         centerTitle: true,
-        title: Text(
-          StringConstants.leaves,
-          style: context.textTheme.titleMedium!.copyWith(color: context.colorScheme.onPrimary),
-        ),
+        backgroundColor: context.colorScheme.onSecondary,
+        title: Text(StringConstants.leaves,
+            style: context.textTheme.titleMedium!.copyWith(color: context.colorScheme.onPrimary, fontWeight: FontWeight.bold)),
         leading: const SizedBox(),
         bottom: TabBar(controller: _tabController, tabs: myTabs),
       ),

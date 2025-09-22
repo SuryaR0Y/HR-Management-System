@@ -48,14 +48,15 @@ class StringConstants {
 
   static const String leaves = 'Leaves';
   static const String applyLeaves = 'Apply Leaves';
-  static const String leaveApplicationDetails = 'Leave Application Details';
+  static const String requestDetails = 'Request Details';
   static const String applicationDetails = 'Application Details';
   static const String leavesHistory = 'Leaves History';
-  static const String leavesStartDate = 'Leave Start Date';
-  static const String leavesEndDate = 'Leave End Date';
+  static const String leavesStartDate = 'Start Date';
+  static const String leavesEndDate = 'End Date';
+  static const String selectDate = 'Select Date';
   static const String leavesType = 'Leave Type';
-  static const String halfDay = 'Half Day';
-  static const String medicalApplied = 'Medical Certificate Applied';
+  static const String halfDay = 'Half-day?';
+  static const String medicalRequired = 'Medical Certificate Required?';
   static const String reasonForLeave = 'Reason for requested Leave';
   static const String news = 'News';
   static const String tips = 'Tips';

@@ -177,4 +177,27 @@ class Helper {
 
     return months[month] ?? 0; // returns 0 if not found
   }
+
+  static String timeAgo(String dateTimeString) {
+    DateTime givenTime = DateTime.parse(dateTimeString).toLocal();
+    DateTime now = DateTime.now();
+
+    Duration diff = now.difference(givenTime);
+
+    if (diff.inSeconds < 60) {
+      return "${diff.inSeconds}s ago";
+    } else if (diff.inMinutes < 60) {
+      return "${diff.inMinutes}m ago";
+    } else if (diff.inHours < 24) {
+      return "${diff.inHours}h ago";
+    } else if (diff.inDays < 7) {
+      return "${diff.inDays}d ago";
+    } else if (diff.inDays < 30) {
+      return "${(diff.inDays / 7).floor()}w ago";
+    } else if (diff.inDays < 365) {
+      return "${(diff.inDays / 30).floor()}mo ago";
+    } else {
+      return "${(diff.inDays / 365).floor()}y ago";
+    }
+  }
 }

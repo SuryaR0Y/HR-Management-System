@@ -1,16 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gap/gap.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
+import 'package:hrmware/core/constants/color_palette.dart';
 import 'package:hrmware/core/constants/string_constants.dart';
 import 'package:hrmware/core/utils/extensions.dart';
 import 'package:hrmware/core/utils/helper.dart';
 import 'package:hrmware/features/news_and_tips/domain/entities/news.dart';
 import 'package:hrmware/features/news_and_tips/presentation/blocs/news/news_bloc.dart';
 import 'package:hrmware/features/news_and_tips/presentation/widget/news_tips_details.dart';
-import 'package:hrmware/widget/custom_list_tile.dart';
-import 'package:hrmware/widget/date_box_widget.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
-import 'package:intl/intl.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 
 class NewsList extends StatefulWidget {
@@ -60,9 +59,12 @@ class _NewsListState extends State<NewsList> {
           onRefresh: () async {
             _pagingController.refresh();
           },
-          child: PagedListView<int, News>(
-            pagingController: _pagingController,
-            builderDelegate: _buildDelegate(),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: AppConstants.spacing5),
+            child: PagedListView<int, News>(
+              pagingController: _pagingController,
+              builderDelegate: _buildDelegate(),
+            ),
           ),
         );
       },
@@ -77,10 +79,6 @@ PagedChildBuilderDelegate<News> _buildDelegate() {
       size: AppConstants.size24,
     ),
     itemBuilder: (context, item, index) {
-      final dateTime = DateTime.parse(item.updatedAt ?? '');
-      final monthShortName = DateFormat('MMM').format(dateTime);
-      final day = DateFormat('dd').format(dateTime);
-
       return Padding(
         padding: const EdgeInsets.symmetric(horizontal: AppConstants.spacing10, vertical: AppConstants.spacing5),
         child: GestureDetector(
@@ -99,16 +97,54 @@ PagedChildBuilderDelegate<News> _buildDelegate() {
               },
             ));
           },
-          child: CustomListTile(
-            background: context.colorScheme.surface,
-            leading: DateBoxWidget(
-              month: monthShortName,
-              date: day,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 2),
+            child: Container(
+              decoration: BoxDecoration(
+                color: context.colorScheme.onSecondary,
+                borderRadius: const BorderRadius.all(Radius.circular(12)),
+                boxShadow: [
+                  BoxShadow(
+                    color: ColorPalette.label.withValues(alpha: 0.1),
+                    spreadRadius: 1,
+                    blurRadius: 5,
+                    offset: const Offset(0, 0),
+                  ),
+                ],
+              ),
+              padding: const EdgeInsets.all(12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    item.newsTitle ?? '',
+                    style: context.textTheme.displaySmall?.copyWith(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  const Gap(AppConstants.spacing10),
+                  Text(
+                    Helper.removeHtmlTags(item.newsDescription ?? ''),
+                    style: context.textTheme.labelMedium?.copyWith(
+                      color: ColorPalette.label,
+                      fontSize: 14,
+                      fontWeight: FontWeight.bold,
+                    ),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  const Gap(AppConstants.spacing15),
+                  Text(
+                    'Posted ${Helper.timeAgo(item.createdAt ?? '')}',
+                    style: context.textTheme.labelMedium?.copyWith(
+                      color: ColorPalette.label,
+                      fontSize: 14,
+                    ),
+                  )
+                ],
+              ),
             ),
-            title: item.newsTitle ?? 'N/A',
-            subtitle: Helper.removeHtmlTags(item.newsDescription ?? 'N/A'),
-            subTitleFontSize: 10,
-            titleFontSize: 12,
           ),
         ),
       );

@@ -13,7 +13,7 @@ import 'package:hrmware/core/utils/helper.dart';
 import 'package:hrmware/features/leaves/domain/entities/leaves.dart';
 import 'package:hrmware/features/leaves/presentation/blocs/leaves_bloc.dart';
 import 'package:hrmware/features/leaves/presentation/screens/leave_details_screen.dart';
-import 'package:hrmware/features/leaves/presentation/widget/remaining_leaves_progress_bar.dart';
+import 'package:hrmware/widget/custom_badges.dart';
 import 'package:hrmware/widget/data_card.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
@@ -94,30 +94,73 @@ class _LeavesHistoryState extends State<LeavesHistory> {
                 _pagingController.refresh();
               },
               child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const Gap(AppConstants.spacing10),
                   Text(
                     'Remaining Leaves',
-                    style: context.textTheme.bodyMedium!.copyWith(fontWeight: FontWeight.bold),
+                    style: context.textTheme.bodyLarge!.copyWith(fontWeight: FontWeight.bold),
                   ),
                   const Gap(AppConstants.spacing15),
-                  RemainingLeavesProgressBar(
-                    totalSteps: remainingLeaves['Sick Leave']?['max'] ?? 1,
-                    currentStep: remainingLeaves['Sick Leave']?['current'] ?? 1,
-                    isRequired: false,
-                    label: 'Sick Leave - (${remainingLeaves['Sick Leave']?['current'] ?? 0}/${remainingLeaves['Sick Leave']?['max'] ?? 0})',
-                  ),
-                  const Gap(AppConstants.spacing15),
-                  RemainingLeavesProgressBar(
-                    totalSteps: remainingLeaves['Casual Leave']?['max'] ?? 1,
-                    currentStep: remainingLeaves['Casual Leave']?['current'] ?? 1,
-                    isRequired: false,
-                    label: 'Casual Leave - (${remainingLeaves['Casual Leave']?['current'] ?? 0}/${remainingLeaves['Casual Leave']?['max'] ?? 0})',
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Container(
+                          decoration: BoxDecoration(
+                            color: ColorPalette.iconContainer,
+                            border: Border.all(color: ColorPalette.primary, width: 0.5),
+                            borderRadius: const BorderRadius.all(Radius.circular(8)),
+                          ),
+                          padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 30),
+                          child: Column(
+                            children: [
+                              Text(
+                                '${remainingLeaves['Sick Leave']?['current'] ?? 0}',
+                                style: context.textTheme.displaySmall?.copyWith(
+                                  color: ColorPalette.primary,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              Text(
+                                'Sick Leave (SL)',
+                                style: context.textTheme.bodyMedium?.copyWith(
+                                  color: context.colorScheme.primary,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              )
+                            ],
+                          )),
+                      Container(
+                          decoration: BoxDecoration(
+                            color: ColorPalette.purpleContainer,
+                            border: Border.all(color: ColorPalette.primaryFixed, width: 0.5),
+                            borderRadius: const BorderRadius.all(Radius.circular(8)),
+                          ),
+                          padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 20),
+                          child: Column(
+                            children: [
+                              Text(
+                                '${remainingLeaves['Casual Leave']?['current'] ?? 0}',
+                                style: context.textTheme.displaySmall?.copyWith(
+                                  color: ColorPalette.primaryFixed,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              Text(
+                                'Casual Leave (CL)',
+                                style: context.textTheme.bodyMedium?.copyWith(
+                                  color: context.colorScheme.primaryFixed,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ],
+                          ))
+                    ],
                   ),
                   const Gap(AppConstants.spacing15),
                   Text(
-                    'History',
-                    style: context.textTheme.bodyMedium!.copyWith(fontWeight: FontWeight.bold),
+                    'Leave History',
+                    style: context.textTheme.bodyLarge!.copyWith(fontWeight: FontWeight.bold),
                   ),
                   const Gap(AppConstants.spacing15),
                   Expanded(
@@ -138,7 +181,7 @@ class _LeavesHistoryState extends State<LeavesHistory> {
 PagedChildBuilderDelegate<Leaves> _buildDelegate() {
   return PagedChildBuilderDelegate(
     newPageProgressIndicatorBuilder: (context) => LoadingAnimationWidget.beat(
-      color: context.colorScheme.primaryFixed,
+      color: context.colorScheme.primary,
       size: AppConstants.size24,
     ),
     itemBuilder: (context, item, index) {
@@ -157,48 +200,86 @@ PagedChildBuilderDelegate<Leaves> _buildDelegate() {
           },
           child: DataCard(
             cardTitle: item.leaveType ?? '',
-            color: context.colorScheme.onPrimary,
-            titleColor: context.colorScheme.primary,
+            color: context.colorScheme.onSecondary,
+            titleColor: context.colorScheme.onPrimary,
             borderWidth: 0.4,
-            borderColor: context.colorScheme.primary,
-            action: Text(
-              item.paymentType == 0 ? 'Unpaid' : 'Paid',
-              style: context.textTheme.labelSmall?.copyWith(color: context.colorScheme.primary, fontWeight: FontWeight.bold),
+            borderColor: ColorPalette.label,
+            action: CustomBadges(
+              title: item.status == 0
+                  ? 'Pending'
+                  : item.status == 1
+                      ? 'Approved'
+                      : item.status == 2
+                          ? 'Rejected'
+                          : 'N/A',
+              textColor: item.status == 0
+                  ? context.colorScheme.primaryFixed
+                  : item.status == 1
+                      ? ColorPalette.approved
+                      : item.status == 2
+                          ? context.colorScheme.error
+                          : context.colorScheme.primaryFixed,
+              backGroundColor: item.status == 0
+                  ? ColorPalette.purpleContainer
+                  : item.status == 1
+                      ? ColorPalette.greenContainer
+                      : item.status == 2
+                          ? ColorPalette.redContainer
+                          : ColorPalette.purpleContainer,
+              isBold: true,
             ),
             description: Padding(
-              padding: const EdgeInsets.only(top: 5),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Start date:  ${Helper.getFormattedDate(item.startDate ?? '')}',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: context.textTheme.labelSmall!.copyWith(overflow: TextOverflow.ellipsis, color: context.colorScheme.primary),
-                  ),
-                  Text(
-                    'End date:    ${Helper.getFormattedDate(item.endDate ?? '')}',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: context.textTheme.labelSmall!.copyWith(overflow: TextOverflow.ellipsis, color: context.colorScheme.primary),
-                  ),
-                ],
+              padding: const EdgeInsets.only(top: 5, right: 10, left: 10),
+              child: Text(
+                'From: ${Helper.getFormattedDate(item.startDate ?? '')} To: ${Helper.getFormattedDate(item.endDate ?? '')}',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: context.textTheme.labelSmall!.copyWith(
+                  overflow: TextOverflow.ellipsis,
+                  color: ColorPalette.label,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ),
-            statusBadge: item.status == 0
-                ? 'Pending'
-                : item.status == 1
-                    ? 'Approved'
-                    : item.status == 2
-                        ? 'Rejected'
-                        : 'N/A',
-            statusBadgeColor: item.status == 0
-                ? context.colorScheme.primaryFixed
-                : item.status == 1
-                    ? ColorPalette.approved
-                    : item.status == 2
-                        ? context.colorScheme.error
-                        : context.colorScheme.primaryFixed,
+            bottomWidget: Row(
+              children: [
+                Row(
+                  children: [
+                    const Icon(
+                      Icons.paid_outlined,
+                      size: 16,
+                      color: ColorPalette.label,
+                    ),
+                    const Gap(5),
+                    Text(
+                      item.paymentType == 0 ? 'Unpaid' : 'paid',
+                      style: context.textTheme.labelMedium?.copyWith(
+                        color: ColorPalette.label,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    )
+                  ],
+                ),
+                const Gap(AppConstants.spacing10),
+                Row(
+                  children: [
+                    const Icon(
+                      Icons.timer_outlined,
+                      size: 16,
+                      color: ColorPalette.label,
+                    ),
+                    const Gap(AppConstants.spacing5),
+                    Text(
+                      item.halfDay == 0 ? 'Full Day' : 'Half Day',
+                      style: context.textTheme.labelMedium?.copyWith(
+                        color: ColorPalette.label,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    )
+                  ],
+                ),
+              ],
+            ),
           ),
         ),
       );

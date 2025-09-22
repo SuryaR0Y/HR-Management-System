@@ -45,16 +45,21 @@ class _NotificationPageState extends State<NotificationPage> {
   Widget build(BuildContext context) {
     final TextStyle dateTimeStyle = TextStyle(fontSize: 8, color: context.colorScheme.primaryFixed);
     return Scaffold(
+        backgroundColor: context.colorScheme.surface,
         appBar: AppBar(
           centerTitle: true,
+          backgroundColor: context.colorScheme.onSecondary,
           leading: InkWell(
               onTap: () {
                 GoRouter.of(context).push(AppRoute.root);
               },
-              child: const Icon(Icons.arrow_back)),
+              child: Icon(
+                Icons.arrow_back,
+                color: context.colorScheme.onPrimary,
+              )),
           title: Text(
             StringConstants.notifications,
-            style: context.textTheme.titleMedium!.copyWith(color: context.colorScheme.onPrimary),
+            style: context.textTheme.titleMedium!.copyWith(color: context.colorScheme.onPrimary, fontWeight: FontWeight.bold),
           ),
         ),
         body: Padding(
@@ -119,7 +124,7 @@ class _NotificationPageState extends State<NotificationPage> {
                 ),
               )),
               CustomButton(
-                color: context.colorScheme.primaryFixed,
+                color: context.colorScheme.primary,
                 onPressed: () {
                   context.loaderOverlay.show();
                   context.read<NotificationBloc>().add(MarkAllReadEvent());

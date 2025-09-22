@@ -61,7 +61,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
           enabledBorder:
               OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: ColorPalette.label, width: 0.5)),
           disabledBorder:
-              OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: ColorPalette.border, width: 0.5)),
+              OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: ColorPalette.label, width: 0.5)),
           focusedBorder:
               OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: ColorPalette.primary, width: 0.5)),
           errorBorder:

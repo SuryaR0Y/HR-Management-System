@@ -1,8 +1,10 @@
+import 'package:dotted_border/dotted_border.dart';
 import 'package:dropdown_textfield/dropdown_textfield.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
+import 'package:hrmware/core/constants/color_palette.dart';
 import 'package:hrmware/core/constants/list_constants.dart';
 import 'package:hrmware/core/constants/string_constants.dart';
 import 'package:hrmware/core/utils/extensions.dart';
@@ -83,35 +85,45 @@ class _ApplyLeavesState extends State<ApplyLeaves> {
             mainAxisSize: MainAxisSize.min,
             children: [
               const Gap(AppConstants.spacing15),
-              CustomDatePicker(
-                textEditingController: _leavesStartDateController,
-                label: StringConstants.leavesStartDate,
-                isRequired: true,
-                formKey: _startDateFormKey,
-                validation: (value) {
-                  if (_leavesStartDateController.text.isEmpty) {
-                    return StringConstants.enterStartDate;
-                  }
-                  return null;
-                },
-              ),
-              const Gap(AppConstants.spacing15),
-              CustomDatePicker(
-                textEditingController: _leavesEndDateController,
-                label: StringConstants.leavesEndDate,
-                isRequired: true,
-                formKey: _endDateFormKey,
-                validation: (value) {
-                  if (_leavesEndDateController.text.isEmpty) {
-                    return StringConstants.enterEndDate;
-                  }
-                  return null;
-                },
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Flexible(
+                    child: CustomDatePicker(
+                      textEditingController: _leavesStartDateController,
+                      label: StringConstants.leavesStartDate,
+                      isRequired: true,
+                      formKey: _startDateFormKey,
+                      validation: (value) {
+                        if (_leavesStartDateController.text.isEmpty) {
+                          return StringConstants.enterStartDate;
+                        }
+                        return null;
+                      },
+                    ),
+                  ),
+                  const Gap(AppConstants.spacing15),
+                  Flexible(
+                    child: CustomDatePicker(
+                      textEditingController: _leavesEndDateController,
+                      label: StringConstants.leavesEndDate,
+                      isRequired: true,
+                      formKey: _endDateFormKey,
+                      validation: (value) {
+                        if (_leavesEndDateController.text.isEmpty) {
+                          return StringConstants.enterEndDate;
+                        }
+                        return null;
+                      },
+                    ),
+                  ),
+                ],
               ),
               const Gap(AppConstants.spacing15),
               DropdownSearch(
-                isRequired: true,
+                isRequired: false,
                 label: StringConstants.leavesType,
+                hintText: 'Select Leave Type',
                 dropDownList: _leavesTypeList,
                 onChanged: (value) {
                   leavesTypeValue = value.name;
@@ -126,8 +138,9 @@ class _ApplyLeavesState extends State<ApplyLeaves> {
               ),
               const Gap(AppConstants.spacing15),
               DropdownSearch(
-                isRequired: true,
+                isRequired: false,
                 label: StringConstants.halfDay,
+                hintText: 'Select Half-day',
                 dropDownList: _yesOrNoList,
                 onChanged: (value) {
                   halfDayValue = value.value;
@@ -142,8 +155,9 @@ class _ApplyLeavesState extends State<ApplyLeaves> {
               ),
               const Gap(AppConstants.spacing15),
               DropdownSearch(
-                isRequired: true,
-                label: StringConstants.medicalApplied,
+                isRequired: false,
+                label: StringConstants.medicalRequired,
+                hintText: 'Select Medical Certificate',
                 dropDownList: _yesOrNoList,
                 onChanged: (value) {
                   medicalAppliedValue = value.value;
@@ -172,9 +186,34 @@ class _ApplyLeavesState extends State<ApplyLeaves> {
                 },
               ),
               const Gap(AppConstants.spacing15),
+              InkWell(
+                onTap: () {},
+                child: DottedBorder(
+                    options: const RectDottedBorderOptions(
+                      dashPattern: [5, 1],
+                      strokeWidth: 1,
+                      padding: EdgeInsets.symmetric(vertical: 14),
+                      color: ColorPalette.label,
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        const Icon(
+                          Icons.upload_file,
+                          color: ColorPalette.label,
+                        ),
+                        const Gap(AppConstants.spacing10),
+                        Text(
+                          'Upload Medical Certificate',
+                          style: context.textTheme.bodyMedium?.copyWith(color: ColorPalette.label),
+                        )
+                      ],
+                    )),
+              ),
+              const Gap(AppConstants.spacing20),
               CustomButton(
                 isDisabled: false,
-                title: StringConstants.submit,
+                title: 'Submit Request',
                 isLoading: state is ApplyLeavesLoading,
                 onPressed: () {
                   final startDateValidate = _startDateFormKey.currentState?.validate() ?? false;

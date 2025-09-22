@@ -15,9 +15,11 @@ class DropdownSearch extends StatelessWidget {
     this.onChanged,
     this.formKey,
     this.validation,
+    this.hintText = '',
   });
   final List<DropDownValueModel> dropDownList;
   final String label;
+  final String hintText;
   final bool isRequired;
   final ValueChanged<DropDownValueModel>? onChanged;
   final Key? formKey;
@@ -41,6 +43,10 @@ class DropdownSearch extends StatelessWidget {
             autovalidateMode: AutovalidateMode.onUserInteraction,
             textFieldDecoration: InputDecoration(
               border: const OutlineInputBorder(),
+              hintText: hintText,
+              hintStyle: context.textTheme.bodySmall!.copyWith(
+                color: ColorPalette.label,
+              ),
               enabledBorder:
                   OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: ColorPalette.label, width: 0.5)),
               disabledBorder:
@@ -51,15 +57,15 @@ class DropdownSearch extends StatelessWidget {
                   OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: ColorPalette.error, width: 0.5)),
             ),
             enableSearch: false,
-            clearOption: false,
+            clearOption: true,
             dropDownIconProperty: IconProperty(
               icon: Icons.keyboard_arrow_down_outlined,
-              color: context.colorScheme.primaryFixed,
+              color: ColorPalette.label,
             ),
             textStyle: context.textTheme.bodySmall!.copyWith(
-              color: context.colorScheme.primary,
+              color: context.colorScheme.onPrimary,
             ),
-            listTextStyle: context.textTheme.labelSmall!.copyWith(color: context.colorScheme.primary),
+            listTextStyle: context.textTheme.labelSmall!.copyWith(color: context.colorScheme.onPrimary),
             searchDecoration: InputDecoration(
               border: const OutlineInputBorder(),
               enabledBorder: OutlineInputBorder(

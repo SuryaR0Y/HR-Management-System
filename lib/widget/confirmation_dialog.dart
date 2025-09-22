@@ -45,7 +45,7 @@ class ConfirmationDialog extends StatelessWidget {
                   onPressed: onPressConfirmButton,
                   style: ButtonStyle(
                     backgroundColor: WidgetStatePropertyAll(context.colorScheme.primary),
-                    foregroundColor: WidgetStatePropertyAll(context.colorScheme.onPrimary),
+                    foregroundColor: WidgetStatePropertyAll(context.colorScheme.onSecondary),
                   ),
                   child: Text(confirmButtonText),
                 ),
@@ -53,7 +53,7 @@ class ConfirmationDialog extends StatelessWidget {
                   onPressed: onPressCancelButton,
                   style: ButtonStyle(
                     backgroundColor: WidgetStatePropertyAll(context.colorScheme.error),
-                    foregroundColor: WidgetStatePropertyAll(context.colorScheme.onPrimary),
+                    foregroundColor: WidgetStatePropertyAll(context.colorScheme.onSecondary),
                   ),
                   child: Text(cancelButtonText),
                 ),
