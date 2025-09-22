@@ -6,18 +6,18 @@ import 'package:hrmware/core/constants/app_constants.dart';
 import 'package:hrmware/core/constants/color_palette.dart';
 import 'package:hrmware/core/constants/string_constants.dart';
 import 'package:hrmware/core/utils/extensions.dart';
-import 'package:hrmware/features/leaves/presentation/widget/details_column.dart';
+import 'package:hrmware/features/leaves/presentation/widget/details_row.dart';
 import 'package:hrmware/features/salary/presentation/bloc/salary_bloc.dart';
-import 'package:hrmware/widget/confirmation_dialog.dart';
-import 'package:hrmware/widget/custom_button.dart';
 import 'package:hrmware/widget/custom_divider.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 
 class SalaryDetailsScreen extends StatefulWidget {
-  const SalaryDetailsScreen({super.key, required this.salaryDetailsId, required this.totalSalaryAmount});
+  const SalaryDetailsScreen({super.key, required this.salaryDetailsId, required this.totalSalaryAmount, required this.netPay, required this.ctc});
 
   final String salaryDetailsId;
   final String totalSalaryAmount;
+  final String netPay;
+  final String ctc;
 
   @override
   State<SalaryDetailsScreen> createState() => _SalaryDetailsScreenState();
@@ -25,24 +25,6 @@ class SalaryDetailsScreen extends StatefulWidget {
 
 class _SalaryDetailsScreenState extends State<SalaryDetailsScreen> {
   late final SalaryBloc _salaryBloc;
-
-  void _showDialog(BuildContext context) {
-    showDialog(
-      context: context,
-      builder: (context) {
-        return ConfirmationDialog(
-          message: 'Are you sure you want to download this File?',
-          onPressConfirmButton: () {
-            context.read<SalaryBloc>().add(DownloadPaySlipEvent(widget.salaryDetailsId, 'attachment', 'file'));
-            Navigator.of(context).pop();
-          },
-          onPressCancelButton: () {
-            Navigator.of(context).pop();
-          },
-        );
-      },
-    );
-  }
 
   @override
   void initState() {
@@ -56,16 +38,21 @@ class _SalaryDetailsScreenState extends State<SalaryDetailsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: context.colorScheme.onSecondary,
       appBar: AppBar(
+        backgroundColor: context.colorScheme.onSecondary,
         centerTitle: true,
         leading: InkWell(
             onTap: () {
               GoRouter.of(context).pop();
             },
-            child: const Icon(Icons.arrow_back)),
+            child: Icon(
+              Icons.arrow_back,
+              color: context.colorScheme.onPrimary,
+            )),
         title: Text(
           'Salary Details',
-          style: context.textTheme.titleMedium!.copyWith(color: context.colorScheme.onPrimary),
+          style: context.textTheme.titleMedium!.copyWith(color: context.colorScheme.onPrimary, fontWeight: FontWeight.bold),
         ),
       ),
       body: BlocConsumer(
@@ -97,66 +84,143 @@ class _SalaryDetailsScreenState extends State<SalaryDetailsScreen> {
               child: Column(
                 children: [
                   if (state is SalaryDetailsLoaded) ...[
-                    const Gap(AppConstants.spacing10),
                     Container(
                       decoration: BoxDecoration(
-                          border: Border.all(color: context.colorScheme.primary, width: 0.5),
+                          color: context.colorScheme.surface,
+                          border: Border.all(color: ColorPalette.border, width: 1.5),
                           borderRadius: const BorderRadius.all(Radius.circular(10))),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 15),
+                            child: Text(
+                              'Earnings',
+                              style: context.textTheme.titleMedium!.copyWith(color: context.colorScheme.onPrimary, fontWeight: FontWeight.bold),
+                            ),
+                          ),
+                          const CustomDivider(
+                            dividerColor: ColorPalette.border,
+                            thickness: 1,
+                          ),
                           if (state.items.isNotEmpty)
-                            DetailsColumn(
-                                heading: 'Basic Pay (${state.items.firstWhere(
-                                      (element) {
-                                        return element.name == 'Basic Pay';
-                                      },
-                                    ).type ?? ''}) :',
+                            DetailsRow(
+                                heading: 'Base Salary',
                                 data: state.items.firstWhere(
                                       (element) {
                                         return element.name == 'Basic Pay';
                                       },
                                     ).amount ??
                                     ''),
-                          const CustomDivider(),
-                          DetailsColumn(
-                              heading: 'House Rent Allowance (HRA) :',
+                          const CustomDivider(
+                            dividerColor: ColorPalette.border,
+                            thickness: 1,
+                          ),
+                          DetailsRow(
+                              heading: 'House Rent Allowance (HRA)',
                               data: state.items.firstWhere(
                                     (element) {
                                       return element.name == 'HRA';
                                     },
                                   ).amount ??
                                   ''),
-                          const CustomDivider(),
-                          DetailsColumn(
-                              heading: 'Incentive :',
+                          const CustomDivider(
+                            dividerColor: ColorPalette.border,
+                            thickness: 1,
+                          ),
+                          DetailsRow(
+                              heading: 'Incentive',
                               data: state.items.firstWhere(
                                     (element) {
                                       return element.name == 'Incentives';
                                     },
                                   ).amount ??
                                   ''),
-                          const Gap(AppConstants.spacing10),
+                          const CustomDivider(
+                            dividerColor: ColorPalette.border,
+                            thickness: 1.5,
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 15),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text(
+                                  'Total Earnings',
+                                  style: context.textTheme.bodyMedium?.copyWith(color: ColorPalette.approved, fontWeight: FontWeight.bold),
+                                ),
+                                Text(
+                                  '\$ ${widget.totalSalaryAmount}',
+                                  style: context.textTheme.headlineSmall
+                                      ?.copyWith(fontSize: 18, color: ColorPalette.approved, fontWeight: FontWeight.bold),
+                                ),
+                              ],
+                            ),
+                          ),
                         ],
                       ),
                     ),
                     const Gap(AppConstants.spacing20),
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: Text(
-                        'Total Amount : ${widget.totalSalaryAmount}',
-                        style: context.textTheme.bodyMedium?.copyWith(fontSize: 18, color: ColorPalette.label, fontWeight: FontWeight.bold),
+                    Container(
+                      decoration: BoxDecoration(
+                          color: ColorPalette.iconContainer,
+                          border: Border.all(color: ColorPalette.iconContainer, width: 1.5),
+                          borderRadius: const BorderRadius.all(Radius.circular(12))),
+                      padding: const EdgeInsets.symmetric(horizontal: 94, vertical: 12),
+                      child: Column(
+                        children: [
+                          Text(
+                            'Net pay',
+                            style: context.textTheme.labelMedium?.copyWith(
+                              color: context.colorScheme.primary,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          const Gap(AppConstants.spacing10),
+                          Text(
+                            widget.netPay,
+                            style: context.textTheme.headlineLarge?.copyWith(
+                              color: context.colorScheme.primary,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          )
+                        ],
                       ),
                     ),
                     const Gap(AppConstants.spacing20),
-                    Align(
-                      alignment: Alignment.centerRight,
-                      child: CustomButton(
-                        width: 200,
-                        title: StringConstants.paySlipDownload,
-                        onPressed: () {
-                          _showDialog(context);
-                        },
+                    Container(
+                      decoration: BoxDecoration(
+                          color: context.colorScheme.surface,
+                          border: Border.all(color: ColorPalette.border, width: 1.5),
+                          borderRadius: const BorderRadius.all(Radius.circular(12))),
+                      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                      child: Column(
+                        children: [
+                          Text(
+                            'Cost to Company (CTC)',
+                            style: context.textTheme.labelMedium?.copyWith(
+                              color: ColorPalette.label,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          const Gap(AppConstants.spacing10),
+                          Text(
+                            widget.ctc,
+                            style: context.textTheme.headlineLarge?.copyWith(
+                              color: context.colorScheme.onPrimary,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          const Gap(AppConstants.spacing10),
+                          Text(
+                            'Includes employer contributions and other benefits',
+                            style: context.textTheme.labelMedium?.copyWith(
+                              color: ColorPalette.label,
+                              fontWeight: FontWeight.bold,
+                            ),
+                            textAlign: TextAlign.center,
+                          ),
+                        ],
                       ),
                     ),
                   ] else if (state is SalaryError) ...[

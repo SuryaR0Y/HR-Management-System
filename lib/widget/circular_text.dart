@@ -17,14 +17,13 @@ class CircularText extends StatelessWidget {
       width: avatarWidth,
       height: avatarHeight,
       decoration: BoxDecoration(
-        color: context.colorScheme.primaryFixed,
+        color: context.colorScheme.primary,
         borderRadius: BorderRadius.circular(AppConstants.radius8),
       ),
       child: Center(
           child: Text(
         text,
-        style: context.textTheme.titleLarge?.copyWith(
-            fontWeight: FontWeight.bold, color: context.colorScheme.onPrimary),
+        style: context.textTheme.titleLarge?.copyWith(fontSize: 30, fontWeight: FontWeight.bold, color: context.colorScheme.onSecondary),
       )),
     );
   }

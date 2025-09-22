@@ -9,8 +9,9 @@ sealed class HolidayEvent extends Equatable {
 
 class FetchHolidayEvent extends HolidayEvent {
   final int pageKey;
+  final int year;
   final bool refresh;
-  const FetchHolidayEvent({required this.pageKey, this.refresh = false});
+  const FetchHolidayEvent({required this.pageKey, required this.year, this.refresh = false});
 
   @override
   List<Object> get props => [pageKey, refresh];

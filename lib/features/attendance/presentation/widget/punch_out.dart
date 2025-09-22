@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
+import 'package:hrmware/core/constants/color_palette.dart';
 import 'package:hrmware/core/constants/string_constants.dart';
 import 'package:hrmware/core/utils/extensions.dart';
 import 'package:hrmware/core/utils/helper.dart';
@@ -11,6 +12,7 @@ import 'package:hrmware/features/attendance/presentation/widget/add_tasks.dart';
 import 'package:hrmware/features/attendance/presentation/widget/eod_task_item.dart';
 import 'package:hrmware/widget/custom_button.dart';
 import 'package:hrmware/widget/custom_text_field.dart';
+import 'package:loader_overlay/loader_overlay.dart';
 
 class PunchOut extends StatefulWidget {
   const PunchOut({super.key});
@@ -20,8 +22,6 @@ class PunchOut extends StatefulWidget {
 }
 
 class _PunchOutState extends State<PunchOut> {
-  final _dateController = TextEditingController();
-  final _timeController = TextEditingController();
   final _commentsController = TextEditingController();
   late final AttendanceBloc attendanceBloc;
   bool punchOutStatus = false;
@@ -29,6 +29,9 @@ class _PunchOutState extends State<PunchOut> {
   late String attendanceId;
   late String organizationId;
   late String employeeId;
+  String inTime = '';
+  String outTime = '';
+  String totalHours = '';
   List<DropDownValueModel> employees = [];
   final GlobalKey<FormState> _commentsFormKey = GlobalKey<FormState>();
 
@@ -53,6 +56,7 @@ class _PunchOutState extends State<PunchOut> {
   }
 
   void _punchOut() {
+    context.loaderOverlay.show();
     attendanceBloc.add(PunchInOutEvent(_commentsController.text, false));
   }
 
@@ -61,25 +65,31 @@ class _PunchOutState extends State<PunchOut> {
     return BlocConsumer<AttendanceBloc, AttendanceState>(
       listener: (context, state) {
         if (state is AttendanceError) {
+          context.loaderOverlay.hide();
           context.showSnackBar(state.message);
         }
         if (state is PunchInOutSuccess) {
+          context.loaderOverlay.hide();
           context.showSnackBar(state.message);
         }
         if (state is AllUserLoaded) {
+          context.loaderOverlay.hide();
           employees = state.allUsers.entries.map((entry) => DropDownValueModel(name: entry.value, value: entry.key)).toList();
         }
 
         if (state is TaskDeleted) {
+          context.loaderOverlay.hide();
           context.showSnackBar(StringConstants.taskDeleted);
         }
         if (state is AttendanceDetails) {
+          context.loaderOverlay.hide();
+
           final timings = state.attendance.timings;
           final attendance = state.attendance.attendance;
 
-          _dateController.text = timings.date ?? Helper.currentDate;
-          _timeController.text = timings.outTime ?? Helper.currentTime;
-          _commentsController.text = attendance.outComment ?? '';
+          inTime = timings.inTime ?? '';
+          outTime = timings.outTime ?? '';
+          totalHours = Helper.getTimeDifference(inTime, outTime);
           punchOutStatus = attendance.punchOutStatus ?? false;
           punchInStatus = attendance.punchInStatus ?? false;
           employeeId = attendance.employeeId ?? '';
@@ -96,38 +106,78 @@ class _PunchOutState extends State<PunchOut> {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                const Gap(AppConstants.spacing15),
-                CustomTextField(
-                  textEditingController: _dateController,
-                  label: StringConstants.date,
-                  isRequired: true,
-                  enabled: false,
-                ),
-                const Gap(AppConstants.spacing15),
-                CustomTextField(
-                  textEditingController: _timeController,
-                  label: StringConstants.time,
-                  isRequired: true,
-                  enabled: false,
-                ),
-                const Gap(AppConstants.spacing15),
-                Align(
-                  alignment: Alignment.centerRight,
-                  child: CustomButton(
-                    titleSize: AppConstants.fontSize12,
-                    width: context.width * .30,
-                    title: StringConstants.addTask,
-                    isDisabled: !punchInStatus || punchOutStatus,
-                    isLoading: state is AllUserLoading,
-                    onPressed: () => _showBottomBar(context),
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 10),
+                  child: Container(
+                    decoration: BoxDecoration(
+                        color: context.colorScheme.onSecondary,
+                        border: Border.all(
+                          color: ColorPalette.border,
+                        ),
+                        borderRadius: const BorderRadius.all(Radius.circular(12))),
+                    padding: const EdgeInsets.all(15),
+                    child: Column(
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              'Punched in at',
+                              style: context.textTheme.labelLarge?.copyWith(color: ColorPalette.label),
+                            ),
+                            Text(
+                              'Total Hours',
+                              style: context.textTheme.labelLarge?.copyWith(color: ColorPalette.label),
+                            )
+                          ],
+                        ),
+                        const Gap(AppConstants.spacing5),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              inTime,
+                              style: context.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold),
+                            ),
+                            Text(
+                              totalHours,
+                              style: context.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold),
+                            )
+                          ],
+                        )
+                      ],
+                    ),
                   ),
                 ),
-                const Gap(AppConstants.spacing15),
+                const Gap(AppConstants.spacing10),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      'Todays Tasks',
+                      style: context.textTheme.titleMedium?.copyWith(fontSize: 18, fontWeight: FontWeight.bold, color: context.colorScheme.onPrimary),
+                    ),
+                    ElevatedButton(
+                      onPressed: () => !punchInStatus || punchOutStatus ? null : _showBottomBar(context),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: !punchInStatus || punchOutStatus ? ColorPalette.label.withValues(alpha: 0.6) : context.colorScheme.primary,
+                        foregroundColor: context.colorScheme.onSecondary,
+                        shape: const CircleBorder(),
+                        padding: const EdgeInsets.all(8),
+                      ),
+                      child: const Icon(Icons.add, size: 28),
+                    ),
+                  ],
+                ),
+                const Gap(AppConstants.spacing10),
                 if (state is TaskListLoaded) ...[
                   Column(
                     children: [
                       if (state.list.isNotEmpty) ...[
-                        ...state.list.map((item) => EodTaskItem(tasks: item))
+                        ...state.list.map((item) => EodTaskItem(
+                              tasks: item,
+                              punchOutStatus: !punchInStatus || punchOutStatus,
+                            ))
                       ] else ...[
                         Center(
                             child: Padding(
@@ -154,9 +204,9 @@ class _PunchOutState extends State<PunchOut> {
                 CustomTextField(
                   textEditingController: _commentsController,
                   label: StringConstants.comments,
-                  maxLines: 5,
-                  showDisableColor: punchOutStatus,
-                  enabled: !punchOutStatus,
+                  maxLines: 1,
+                  showDisableColor: (!punchInStatus || punchOutStatus),
+                  enabled: !(!punchInStatus || punchOutStatus),
                   formKey: _commentsFormKey,
                   validation: (value) {
                     if (_commentsController.text.isEmpty) {
@@ -165,9 +215,9 @@ class _PunchOutState extends State<PunchOut> {
                     return null;
                   },
                 ),
-                const Gap(AppConstants.spacing15),
+                const Gap(AppConstants.spacing40),
                 CustomButton(
-                  title: StringConstants.submit,
+                  title: 'Punch Out',
                   isDisabled: !punchInStatus || punchOutStatus,
                   onPressed: () {
                     final commentsValidate = _commentsFormKey.currentState?.validate() ?? false;

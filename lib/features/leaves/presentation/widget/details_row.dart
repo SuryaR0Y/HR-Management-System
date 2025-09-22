@@ -4,8 +4,8 @@ import 'package:hrmware/core/constants/app_constants.dart';
 import 'package:hrmware/core/constants/color_palette.dart';
 import 'package:hrmware/core/utils/extensions.dart';
 
-class DetailsColumn extends StatelessWidget {
-  const DetailsColumn({super.key, required this.heading, required this.data});
+class DetailsRow extends StatelessWidget {
+  const DetailsRow({super.key, required this.heading, required this.data});
 
   final String heading;
   final String data;
@@ -13,8 +13,9 @@ class DetailsColumn extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-      child: Column(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
@@ -22,7 +23,12 @@ class DetailsColumn extends StatelessWidget {
             style: context.textTheme.bodyMedium?.copyWith(color: ColorPalette.label, fontWeight: FontWeight.bold),
           ),
           const Gap(AppConstants.spacing5),
-          Text(data),
+          Flexible(
+            child: Text(
+              data,
+              style: context.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold),
+            ),
+          ),
         ],
       ),
     );

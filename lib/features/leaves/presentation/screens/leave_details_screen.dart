@@ -2,10 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
+import 'package:hrmware/core/constants/color_palette.dart';
 import 'package:hrmware/core/constants/string_constants.dart';
 import 'package:hrmware/core/utils/extensions.dart';
 import 'package:hrmware/features/leaves/presentation/blocs/leaves_bloc.dart';
-import 'package:hrmware/features/leaves/presentation/widget/details_column.dart';
+import 'package:hrmware/features/leaves/presentation/widget/details_row.dart';
 import 'package:hrmware/widget/custom_divider.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 
@@ -32,11 +33,13 @@ class _LeaveDetailsScreenState extends State<LeaveDetailsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: context.colorScheme.surface,
       appBar: AppBar(
         centerTitle: true,
+        backgroundColor: context.colorScheme.onSecondary,
         title: Text(
           StringConstants.leaves,
-          style: context.textTheme.titleMedium!.copyWith(color: context.colorScheme.onPrimary),
+          style: context.textTheme.titleMedium!.copyWith(color: context.colorScheme.onPrimary, fontWeight: FontWeight.bold),
         ),
         leading: widget.isBack
             ? GestureDetector(
@@ -46,9 +49,10 @@ class _LeaveDetailsScreenState extends State<LeaveDetailsScreen> {
                 child: Container(
                   alignment: Alignment.centerLeft,
                   padding: const EdgeInsets.only(left: 10),
-                  child: const Icon(
+                  child: Icon(
                     Icons.arrow_back,
                     size: 28,
+                    color: context.colorScheme.onPrimary,
                   ),
                 ))
             : const SizedBox(),
@@ -72,45 +76,49 @@ class _LeaveDetailsScreenState extends State<LeaveDetailsScreen> {
             padding: const EdgeInsets.all(AppConstants.size10),
             child: SingleChildScrollView(
               child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   if (state is LeavesDetailsLoaded) ...[
                     Text(
-                      StringConstants.leaveApplicationDetails,
-                      style: context.textTheme.bodyLarge!.copyWith(fontSize: 18, fontWeight: FontWeight.bold),
+                      StringConstants.requestDetails,
+                      style: context.textTheme.bodyLarge!.copyWith(fontSize: 16, fontWeight: FontWeight.bold),
                     ),
-                    const Gap(AppConstants.spacing20),
+                    const Gap(AppConstants.spacing15),
                     Container(
                       decoration: BoxDecoration(
-                          border: Border.all(color: context.colorScheme.primary, width: 0.5),
-                          borderRadius: const BorderRadius.all(Radius.circular(10))),
+                          border: Border.all(color: ColorPalette.border, width: 1.5), borderRadius: const BorderRadius.all(Radius.circular(10))),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          DetailsColumn(heading: 'Application Date :', data: state.items.leaveCreatedAt ?? 'N/A'),
-                          const CustomDivider(),
-                          DetailsColumn(heading: 'Start Date :', data: state.items.startDate ?? 'N/A'),
-                          const CustomDivider(),
-                          DetailsColumn(heading: 'End Date :', data: state.items.endDate ?? 'N/A'),
-                          const CustomDivider(),
-                          DetailsColumn(heading: 'Leave Type :', data: state.items.leaveType ?? 'N/A'),
-                          const CustomDivider(),
-                          DetailsColumn(heading: 'Half Day :', data: state.items.halfDay ?? 'N/A'),
-                          const CustomDivider(),
-                          DetailsColumn(heading: 'Days :', data: state.items.days.toString()),
-                          const CustomDivider(),
-                          DetailsColumn(heading: 'Medical Certificate :', data: state.items.medicalCertificateRequired ?? 'N/A'),
-                          const CustomDivider(),
-                          DetailsColumn(heading: 'Reason :', data: state.items.reason ?? 'N/A'),
-                          const CustomDivider(),
-                          DetailsColumn(heading: 'Status :', data: state.items.applicationStatus ?? 'N/A'),
-                          const CustomDivider(),
-                          DetailsColumn(heading: 'Payment Type :', data: state.items.paymentType ?? 'N/A'),
-                          const CustomDivider(),
-                          DetailsColumn(
-                              heading: 'Admin Comment :', data: state.items.adminComment!.isNotEmpty ? state.items.adminComment ?? 'N/A' : 'N/A'),
-                          const CustomDivider(),
-                          DetailsColumn(heading: 'Authorized By :', data: state.items.authorizedBy ?? 'N/A'),
+                          DetailsRow(heading: 'Leave Type', data: state.items.leaveType ?? 'N/A'),
+                          const CustomDivider(dividerColor: ColorPalette.border, thickness: 1.5),
+                          DetailsRow(heading: 'Start Date', data: state.items.startDate ?? 'N/A'),
+                          const CustomDivider(dividerColor: ColorPalette.border, thickness: 1.5),
+                          DetailsRow(heading: 'End Date', data: state.items.endDate ?? 'N/A'),
+                          const CustomDivider(dividerColor: ColorPalette.border, thickness: 1.5),
+                          DetailsRow(heading: 'Application Date', data: state.items.leaveCreatedAt ?? 'N/A'),
+                          const CustomDivider(dividerColor: ColorPalette.border, thickness: 1.5),
+                          DetailsRow(heading: 'Half Day', data: state.items.halfDay ?? 'N/A'),
+                          const CustomDivider(dividerColor: ColorPalette.border, thickness: 1.5),
+                          DetailsRow(heading: 'Duration :', data: state.items.days.toString()),
                           const Gap(AppConstants.spacing10),
+                        ],
+                      ),
+                    ),
+                    const Gap(AppConstants.spacing10),
+                    Text(
+                      'Approval Status',
+                      style: context.textTheme.bodyLarge!.copyWith(fontSize: 16, fontWeight: FontWeight.bold),
+                    ),
+                    const Gap(AppConstants.spacing15),
+                    Container(
+                      decoration: BoxDecoration(
+                          border: Border.all(color: ColorPalette.border, width: 1.5), borderRadius: const BorderRadius.all(Radius.circular(10))),
+                      child: Column(
+                        children: [
+                          DetailsRow(heading: 'Status', data: state.items.applicationStatus ?? 'N/A'),
+                          DetailsRow(heading: 'Approver', data: state.items.authorizedBy ?? 'N/A'),
+                          DetailsRow(heading: 'Comments', data: state.items.adminComment ?? 'N/A'),
                         ],
                       ),
                     )

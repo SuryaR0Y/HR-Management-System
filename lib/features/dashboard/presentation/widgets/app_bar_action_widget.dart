@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hrmware/config/routes/app_route.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
+import 'package:hrmware/core/constants/color_palette.dart';
 import 'package:hrmware/core/constants/image_path.dart';
 import 'package:hrmware/core/utils/extensions.dart';
 import 'package:hrmware/features/dashboard/domain/entities/notifications.dart';
@@ -46,7 +47,7 @@ class _AppBarActionWidgetState extends State<AppBarActionWidget> {
       padding: const EdgeInsets.only(left: AppConstants.spacing40, right: AppConstants.spacing15),
       child: badges.Badge(
         onTap: null,
-        badgeStyle: badges.BadgeStyle(badgeColor: context.colorScheme.primaryFixed),
+        badgeStyle: const badges.BadgeStyle(badgeColor: ColorPalette.iconContainer),
         badgeContent: BlocBuilder<NotificationCountBloc, NotificationCountState>(
           builder: (context, state) {
             if (state is NotificationCountLoading) {

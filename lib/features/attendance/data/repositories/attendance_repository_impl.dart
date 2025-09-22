@@ -75,9 +75,9 @@ class AttendanceRepositoryImpl implements AttendanceRepository {
   }
 
   @override
-  Future<Either<Failure, List<TimeSheetData>>> getTimeSheetDetails(int month) async {
+  Future<Either<Failure, List<TimeSheetData>>> getTimeSheetDetails(int month, int year) async {
     try {
-      final result = await _attendanceRemoteDatasource.getTimeSheet(month);
+      final result = await _attendanceRemoteDatasource.getTimeSheet(month, year);
       return Right(result);
     } on DioException catch (err) {
       return Left(ServerFailure(err.response?.data['error_message'] ?? StringConstants.wentWrong));

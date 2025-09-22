@@ -12,16 +12,14 @@ class HolidayBloc extends Bloc<HolidayEvent, HolidayState> {
     on<FetchHolidayEvent>(_onFetchHolidayEvent);
   }
 
-  Future<void> _onFetchHolidayEvent(
-      FetchHolidayEvent event, Emitter emit) async {
+  Future<void> _onFetchHolidayEvent(FetchHolidayEvent event, Emitter emit) async {
     try {
       if (event.pageKey == 1) {
         emit(HolidayLoading(isRefresh: event.refresh));
       }
 
-      final result = await _holidayListUseCase.execute(event.pageKey);
-      final newItems =
-          result.fold((failure) => throw failure, (success) => success);
+      final result = await _holidayListUseCase.execute(event.pageKey, event.year);
+      final newItems = result.fold((failure) => throw failure, (success) => success);
 
       final isLastPage = newItems.length < 10;
 

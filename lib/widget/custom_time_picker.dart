@@ -33,14 +33,15 @@ class _CustomTimePickerState extends State<CustomTimePicker> {
           data: ThemeData(
               colorScheme: ColorScheme.light(
                   primary: colorScheme.primary,
-                  onPrimary: context.colorScheme.onPrimary,
+                  onPrimary: context.colorScheme.onSecondary,
+                  surface: context.colorScheme.surface,
                   secondary: colorScheme.primary,
                   onSecondary: context.colorScheme.onPrimary),
               primaryColor: context.colorScheme.primary,
               buttonTheme: const ButtonThemeData(
                 textTheme: ButtonTextTheme.accent,
               ),
-              textButtonTheme: TextButtonThemeData(style: TextButton.styleFrom(foregroundColor: context.colorScheme.secondary))),
+              textButtonTheme: TextButtonThemeData(style: TextButton.styleFrom(foregroundColor: context.colorScheme.onPrimary))),
           child: child!,
         );
       },

@@ -12,7 +12,7 @@ class StringConstants {
   static const String endTime = 'End $time';
   static const String assignedBy = 'Assigned By';
   static const String status = 'Status';
-  static const String email = 'Email Address';
+  static const String emailOrUsername = 'Email or Username';
   static const String password = 'Password';
   static const String hrmware = 'HRMWare';
   static const String login = 'Login';
@@ -43,17 +43,20 @@ class StringConstants {
   static const String passwordNotMatched = 'Password doesn\'t match. Please check.';
   static const String hrSupportRequestFailed = 'Failed to request HR support. Please try again later.';
   static const String hrSupportRequest = 'Successfully sent help requests to admin, please wait for a response.';
+  static const String readMore = 'Read More';
+  static const String readLess = 'Read Less';
 
   static const String leaves = 'Leaves';
   static const String applyLeaves = 'Apply Leaves';
-  static const String leaveApplicationDetails = 'Leave Application Details';
+  static const String requestDetails = 'Request Details';
   static const String applicationDetails = 'Application Details';
   static const String leavesHistory = 'Leaves History';
-  static const String leavesStartDate = 'Leave Start Date';
-  static const String leavesEndDate = 'Leave End Date';
+  static const String leavesStartDate = 'Start Date';
+  static const String leavesEndDate = 'End Date';
+  static const String selectDate = 'Select Date';
   static const String leavesType = 'Leave Type';
-  static const String halfDay = 'Half Day';
-  static const String medicalApplied = 'Medical Certificate Applied';
+  static const String halfDay = 'Half-day?';
+  static const String medicalRequired = 'Medical Certificate Required?';
   static const String reasonForLeave = 'Reason for requested Leave';
   static const String news = 'News';
   static const String tips = 'Tips';
@@ -61,10 +64,13 @@ class StringConstants {
   static const String organizationTips = 'Organization Tips';
   static const String notifications = 'Notifications';
   static const String notificationsRead = 'All notifications are being set to read.';
+  static const String quickActions = 'Quick Actions';
+  static const String companyNews = 'Company News';
+  static const String helpfulTips = 'Helpful Tips';
 
   //validation texts
   static const String emptyField = 'This field cannot be empty';
-  static const String enterEmailId = 'Please enter Email ID';
+  static const String enterEmailId = 'Please enter Email or Username';
   static const String enterPassword = 'Please enter password';
   static const String enterComment = 'Please enter a comment';
   static const String enterTitle = 'Please enter a title';

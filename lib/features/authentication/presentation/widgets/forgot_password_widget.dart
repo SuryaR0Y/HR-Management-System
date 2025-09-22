@@ -58,7 +58,7 @@ class _ForgotPasswordWidgetState extends State<ForgotPasswordWidget> {
               const Gap(AppConstants.spacing30),
               CustomTextField(
                 textEditingController: _emailController,
-                label: StringConstants.email,
+                label: StringConstants.emailOrUsername,
                 formKey: _forgotPasswordFormKey,
                 maxLines: 1,
                 validation: (value) {

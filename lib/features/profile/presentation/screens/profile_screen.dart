@@ -4,6 +4,7 @@ import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hrmware/config/routes/app_route.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
+import 'package:hrmware/core/constants/color_palette.dart';
 import 'package:hrmware/core/constants/list_constants.dart';
 import 'package:hrmware/core/constants/string_constants.dart';
 import 'package:hrmware/core/token_manager/token_manager.dart';
@@ -21,6 +22,7 @@ class ProfileScreen extends StatelessWidget {
 
   ProfileScreen({super.key});
 
+  // ignore: unused_element
   Widget _buildUserDetailsView(List<String> list, BuildContext ctx) {
     return Expanded(
       child: Wrap(
@@ -41,17 +43,19 @@ class ProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: context.colorScheme.surface,
       appBar: AppBar(
         backgroundColor: context.colorScheme.surface,
         title: Text(
           "Profile",
-          style: context.textTheme.headlineSmall!.copyWith(color: context.colorScheme.primary),
+          style: context.textTheme.headlineSmall!.copyWith(fontSize: 20, color: context.colorScheme.onPrimary, fontWeight: FontWeight.bold),
         ),
+        centerTitle: true,
         leading: InkWell(
             onTap: () => context.pop(true),
             child: Icon(
               Icons.arrow_back_sharp,
-              color: context.colorScheme.primary,
+              color: context.colorScheme.onPrimary,
             )),
       ),
       body: Container(
@@ -67,45 +71,46 @@ class ProfileScreen extends StatelessWidget {
               if (state is UserInfoLoading) {
                 return const Loader();
               } else if (state is UserInfoLoaded) {
-                final List<String> profileDetails = [
-                  'ID - ${state.userInfo.employeeId.toString()}',
-                  'Designation - ${state.userInfo.designation.toString()}',
-                  'Department - ${state.userInfo.departments.toString()}',
-                  'Mail - ${state.userInfo.email.toString()}',
-                ];
                 return Column(
                   children: [
                     Column(
                       children: [
                         const Gap(AppConstants.size10),
-                        Container(
-                          decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: context.colorScheme.primaryFixed, width: 3)),
-                          child: CustomCircularAvatar(
-                            url: state.userInfo.profileImage,
-                            name: state.userInfo.name,
-                            size: context.height * .18,
-                          ),
+                        CustomCircularAvatar(
+                          url: state.userInfo.profileImage,
+                          name: state.userInfo.name,
                         ),
-                        const Gap(AppConstants.size10),
+                        const Gap(AppConstants.spacing15),
                         Column(
                           children: [
                             Text(
                               state.userInfo.name,
-                              style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: context.colorScheme.primary),
+                              style: context.textTheme.headlineSmall!
+                                  .copyWith(fontSize: 24, color: context.colorScheme.onPrimary, fontWeight: FontWeight.bold),
                             ),
-                            const Gap(AppConstants.spacing20),
+                            const Gap(AppConstants.spacing5),
                             IntrinsicHeight(
                               child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
+                                crossAxisAlignment: CrossAxisAlignment.center,
                                 children: [
-                                  _buildUserDetailsView(profileDetails, context),
-                                  const Gap(AppConstants.spacing15),
                                   Text(
-                                    'Skills',
-                                    style: context.textTheme.titleLarge,
+                                    'Employee ID: ${state.userInfo.employeeId.toString()}',
+                                    style: context.textTheme.labelMedium?.copyWith(color: ColorPalette.label),
                                   ),
-                                  const Gap(AppConstants.spacing10),
-                                  _buildUserDetailsView(state.userInfo.skillsList, context),
+                                  const Gap(AppConstants.spacing5),
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Text(
+                                        '${state.userInfo.departments.toString()} Department | ',
+                                        style: context.textTheme.labelMedium?.copyWith(color: ColorPalette.label),
+                                      ),
+                                      Text(
+                                        state.userInfo.designation.toString(),
+                                        style: context.textTheme.labelMedium?.copyWith(color: ColorPalette.label),
+                                      ),
+                                    ],
+                                  )
                                 ],
                               ),
                             ),
@@ -113,32 +118,28 @@ class ProfileScreen extends StatelessWidget {
                         ),
                       ],
                     ),
-                    ...ListConstants.profileOptions.map((item) => QuickAccess(
-                          title: item['title'],
-                          actionIcon: item['icon'],
-                          onTap: () {
-                            if (item['index'] == 0) {
-                              try {
-                                context.read<ProfileBloc>().add(GetHrSupportEvent());
-                                context.showSnackBar(StringConstants.hrSupportRequest);
-                              } catch (e) {
-                                context.showSnackBar(StringConstants.hrSupportRequestFailed);
-                              }
-                            } else if (item['index'] == 1) {
-                              context.push(AppRoute.changePassword);
+                    const Gap(AppConstants.spacing30),
+                    ...ListConstants.profileOptions.map((item) {
+                      return QuickAccess(
+                        title: item['title'],
+                        actionIcon: item['icon'],
+                        onTap: () async {
+                          if (item['index'] == 0) {
+                            await tokenManager.deleteToken();
+                            router.refresh();
+                          } else if (item['index'] == 1) {
+                            try {
+                              context.read<ProfileBloc>().add(GetHrSupportEvent());
+                              context.showSnackBar(StringConstants.hrSupportRequest);
+                            } catch (e) {
+                              context.showSnackBar(StringConstants.hrSupportRequestFailed);
                             }
-                          },
-                        )),
-                    const Gap(40),
-                    CustomButton(
-                      color: context.colorScheme.error,
-                      onPressed: () async {
-                        await tokenManager.deleteToken();
-                        router.refresh();
-                      },
-                      title: "Log Out",
-                    ),
-                    const Gap(20),
+                          } else if (item['index'] == 2) {
+                            context.push(AppRoute.changePassword);
+                          }
+                        },
+                      );
+                    }),
                   ],
                 );
               }
@@ -151,7 +152,7 @@ class ProfileScreen extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Text(
-                            StringConstants.wentWrong,
+                            StringConstants.somethingWentWrong,
                             style: context.textTheme.titleLarge!.copyWith(fontWeight: FontWeight.w500),
                           ),
                           const Gap(AppConstants.spacing15),

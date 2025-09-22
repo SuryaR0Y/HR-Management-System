@@ -8,7 +8,7 @@ class HolidayListUseCase {
 
   HolidayListUseCase(this.repository);
 
-  Future<Either<Failure, List<Holiday>>> execute(int pageKey) {
-    return repository.getHolidayList(pageKey);
+  Future<Either<Failure, List<Holiday>>> execute(int pageKey, int year) {
+    return repository.getHolidayList(pageKey, year);
   }
 }

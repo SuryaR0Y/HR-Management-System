@@ -1,8 +1,8 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:gap/gap.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
 import 'package:hrmware/core/constants/assets_path.dart';
+import 'package:hrmware/core/constants/color_palette.dart';
 import 'package:hrmware/core/constants/string_constants.dart';
 import 'package:hrmware/core/utils/extensions.dart';
 
@@ -12,11 +12,11 @@ class AppLogoWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: context.colorScheme.onPrimary,
+      color: context.colorScheme.surface,
       child: Container(
         width: double.infinity,
         decoration: BoxDecoration(
-          color: context.colorScheme.primary,
+          color: context.colorScheme.surface,
           borderRadius: const BorderRadius.only(
             bottomRight: Radius.circular(AppConstants.radius50),
           ),
@@ -27,9 +27,17 @@ class AppLogoWidget extends StatelessWidget {
             SvgPicture.asset(AssetsPath.appLogo, width: context.width * 0.3, height: context.height * 0.2),
             Text(
               StringConstants.hrmware,
-              style: context.textTheme.headlineMedium?.copyWith(color: context.colorScheme.onPrimary),
+              style: context.textTheme.headlineMedium?.copyWith(color: context.colorScheme.onPrimary, fontWeight: FontWeight.bold),
             ),
-            const Gap(AppConstants.spacing20),
+            Text(
+              'Sign in to manage your HR needs',
+              style: context.textTheme.bodySmall?.copyWith(
+                color: ColorPalette.label,
+                fontWeight: FontWeight.bold,
+                letterSpacing: 1,
+                wordSpacing: 2,
+              ),
+            ),
           ],
         ),
       ),

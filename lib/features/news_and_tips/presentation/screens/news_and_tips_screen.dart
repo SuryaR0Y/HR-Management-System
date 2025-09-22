@@ -13,8 +13,18 @@ class NewsAndTipsScreen extends StatefulWidget {
 class _NewsAndTipsScreenState extends State<NewsAndTipsScreen> with SingleTickerProviderStateMixin {
   late TabController _tabController;
   final List<Tab> myTabs = const [
-    Tab(text: 'News'),
-    Tab(text: 'Tips'),
+    Tab(
+      child: Text(
+        'News',
+        style: TextStyle(fontWeight: FontWeight.bold),
+      ),
+    ),
+    Tab(
+      child: Text(
+        'Tips',
+        style: TextStyle(fontWeight: FontWeight.bold),
+      ),
+    ),
   ];
 
   @override
@@ -32,11 +42,16 @@ class _NewsAndTipsScreenState extends State<NewsAndTipsScreen> with SingleTicker
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: context.colorScheme.surface,
       appBar: AppBar(
         centerTitle: true,
+        backgroundColor: context.colorScheme.onSecondary,
         title: Text(
           "News & Tips",
-          style: context.textTheme.titleMedium!.copyWith(color: context.colorScheme.onPrimary),
+          style: context.textTheme.titleMedium!.copyWith(color: context.colorScheme.onPrimary, fontWeight: FontWeight.bold),
+        ),
+        leading: BackButton(
+          color: context.colorScheme.onPrimary,
         ),
         bottom: TabBar(controller: _tabController, tabs: myTabs),
       ),

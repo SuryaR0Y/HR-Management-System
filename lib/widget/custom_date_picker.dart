@@ -36,14 +36,15 @@ class _CustomDatePickerState extends State<CustomDatePicker> {
           data: ThemeData(
               colorScheme: ColorScheme.light(
                   primary: colorScheme.primary,
-                  onPrimary: context.colorScheme.onPrimary,
+                  onPrimary: context.colorScheme.onSecondary,
+                  onSurface: context.colorScheme.onPrimary,
                   secondary: colorScheme.primary,
                   onSecondary: context.colorScheme.onPrimary),
-              primaryColor: context.colorScheme.primary,
+              primaryColor: context.colorScheme.surface,
               buttonTheme: const ButtonThemeData(
                 textTheme: ButtonTextTheme.accent,
               ),
-              textButtonTheme: TextButtonThemeData(style: TextButton.styleFrom(foregroundColor: context.colorScheme.secondary))),
+              textButtonTheme: TextButtonThemeData(style: TextButton.styleFrom(foregroundColor: context.colorScheme.onPrimary))),
           child: child!,
         );
       },
@@ -63,6 +64,10 @@ class _CustomDatePickerState extends State<CustomDatePicker> {
       child: CustomTextField(
         textEditingController: widget.textEditingController,
         label: widget.label,
+        suffixIcon: const Icon(
+          Icons.calendar_today_outlined,
+          size: 20,
+        ),
         isRequired: widget.isRequired,
         enabled: false,
         formKey: widget.formKey,

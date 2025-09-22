@@ -2,6 +2,7 @@ import 'package:animated_bottom_navigation_bar/animated_bottom_navigation_bar.da
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
+import 'package:hrmware/core/constants/color_palette.dart';
 import 'package:hrmware/core/utils/extensions.dart';
 import 'package:hrmware/core/constants/list_constants.dart';
 import 'package:hrmware/features/root/bloc/root_bloc.dart';
@@ -11,7 +12,7 @@ class BottomBarWidget extends StatelessWidget {
   final int activeIndex;
 
   Widget _tabBuilder(int index, bool isActive, BuildContext context) {
-    final Color color = isActive ? context.colorScheme.primary : context.colorScheme.secondary.withOpacity(.6);
+    final Color color = isActive ? context.colorScheme.primary : ColorPalette.unselected;
     final IconData item = ListConstants.bottomNavigationBarMenu[index];
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
@@ -26,7 +27,7 @@ class BottomBarWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final RootBloc rootBloc = context.read<RootBloc>();
     return AnimatedBottomNavigationBar.builder(
-      backgroundColor: context.colorScheme.surface,
+      backgroundColor: context.colorScheme.onSecondary,
       blurEffect: true,
       splashRadius: 0,
       activeIndex: activeIndex,

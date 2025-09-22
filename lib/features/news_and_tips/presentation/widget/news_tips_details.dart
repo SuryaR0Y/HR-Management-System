@@ -54,11 +54,13 @@ class _NewsTipsDetailsState extends State<NewsTipsDetails> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: context.colorScheme.surface,
       appBar: AppBar(
         centerTitle: true,
+        backgroundColor: context.colorScheme.onSecondary,
         title: Text(
           widget.appBarTitle,
-          style: context.textTheme.titleMedium!.copyWith(color: context.colorScheme.onPrimary),
+          style: context.textTheme.titleMedium!.copyWith(color: context.colorScheme.onPrimary, fontWeight: FontWeight.bold),
         ),
         leading: widget.isBack
             ? GestureDetector(
@@ -68,9 +70,10 @@ class _NewsTipsDetailsState extends State<NewsTipsDetails> {
                 child: Container(
                   alignment: Alignment.centerLeft,
                   padding: const EdgeInsets.only(left: 10),
-                  child: const Icon(
+                  child: Icon(
                     Icons.arrow_back,
                     size: 28,
+                    color: context.colorScheme.onPrimary,
                   ),
                 ))
             : const SizedBox(),
@@ -86,7 +89,6 @@ class _NewsTipsDetailsState extends State<NewsTipsDetails> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(widget.pageTitle, style: context.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold)),
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -98,75 +100,46 @@ class _NewsTipsDetailsState extends State<NewsTipsDetails> {
                                   Column(
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
-                                      Row(
-                                        mainAxisSize: MainAxisSize.min,
-                                        children: [
-                                          Text(
-                                            'Date : ',
-                                            style: context.textTheme.titleSmall
-                                                ?.copyWith(color: context.colorScheme.primary, fontWeight: FontWeight.bold),
-                                          ),
-                                          Text(
-                                            ' ${widget.date}',
-                                            style: context.textTheme.titleSmall
-                                                ?.copyWith(color: context.colorScheme.primary, fontWeight: FontWeight.bold),
-                                          ),
-                                        ],
+                                      SelectableText(
+                                        widget.title,
+                                        style:
+                                            context.textTheme.titleLarge?.copyWith(color: context.colorScheme.onPrimary, fontWeight: FontWeight.bold),
                                       ),
                                       const Gap(5),
-                                      Row(
-                                        children: [
-                                          Flexible(
-                                            child: SelectableText(
-                                              'Title  :  ${widget.title}',
-                                              style: context.textTheme.titleSmall
-                                                  ?.copyWith(color: context.colorScheme.primary, fontWeight: FontWeight.bold),
-                                            ),
-                                          ),
-                                        ],
+                                      SelectableText(
+                                        'Posted on : ${widget.date}',
+                                        style: context.textTheme.titleSmall?.copyWith(color: ColorPalette.label),
                                       ),
                                       const Gap(10),
-                                      const Divider(
-                                        thickness: 0.5,
-                                        color: ColorPalette.label,
-                                      ),
-                                      const Gap(5),
-                                      Padding(
-                                        padding: const EdgeInsets.only(left: 8),
-                                        child: Container(
-                                            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-                                            decoration: const BoxDecoration(border: Border(left: BorderSide(color: ColorPalette.label, width: 5))),
-                                            child: _isLoading
-                                                ? Center(
-                                                    child: LoadingAnimationWidget.staggeredDotsWave(color: context.colorScheme.primary, size: 30))
-                                                : SizedBox(
-                                                    height: MediaQuery.of(context).size.height / 5, child: WebViewWidget(controller: webController))),
-                                      ),
+                                      _isLoading
+                                          ? Center(child: LoadingAnimationWidget.staggeredDotsWave(color: context.colorScheme.primary, size: 30))
+                                          : Container(
+                                              color: context.colorScheme.surface,
+                                              height: MediaQuery.of(context).size.height / 5,
+                                              child: WebViewWidget(controller: webController)),
                                     ],
                                   ),
                                   Padding(
-                                    padding: const EdgeInsets.symmetric(horizontal: 10),
-                                    child: Container(
-                                      padding: const EdgeInsets.symmetric(horizontal: 38, vertical: 14),
-                                      decoration: const BoxDecoration(border: Border(top: BorderSide(color: ColorPalette.label, width: 0.6))),
-                                      child: Column(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                            '- ${widget.createdBy}',
-                                            style: context.textTheme.labelSmall!.copyWith(
-                                              fontSize: 12,
-                                              fontWeight: FontWeight.normal,
-                                              fontStyle: FontStyle.italic,
-                                              color: context.colorScheme.primary,
-                                            ),
+                                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          '- ${widget.createdBy}',
+                                          style: context.textTheme.labelSmall?.copyWith(
+                                            fontSize: 12,
+                                            fontWeight: FontWeight.bold,
+                                            fontStyle: FontStyle.italic,
+                                            color: context.colorScheme.onPrimary,
                                           ),
-                                          Text(
-                                            '(${widget.designation})',
-                                            style: context.textTheme.labelMedium,
-                                          )
-                                        ],
-                                      ),
+                                        ),
+                                        Text(
+                                          '(${widget.designation})',
+                                          style: context.textTheme.labelMedium?.copyWith(
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                        )
+                                      ],
                                     ),
                                   )
                                 ],

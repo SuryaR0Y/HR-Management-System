@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
+import 'package:hrmware/core/constants/color_palette.dart';
 import 'package:hrmware/core/utils/extensions.dart';
 
 class QuickAccess extends StatelessWidget {
@@ -16,9 +17,23 @@ class QuickAccess extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        InkWell(
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 20),
+      child: Container(
+        decoration: BoxDecoration(
+          color: context.colorScheme.onSecondary,
+          borderRadius: const BorderRadius.all(Radius.circular(6)),
+          boxShadow: [
+            BoxShadow(
+              color: ColorPalette.label.withValues(alpha: 0.1),
+              spreadRadius: 1,
+              blurRadius: 5,
+              offset: const Offset(0, 0),
+            ),
+          ],
+        ),
+        padding: const EdgeInsets.all(10),
+        child: InkWell(
           onTap: onTap,
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: 8),
@@ -28,19 +43,19 @@ class QuickAccess extends StatelessWidget {
                 const Gap(AppConstants.spacing30),
                 Text(
                   title,
-                  style: TextStyle(color: context.colorScheme.primary),
+                  style: TextStyle(color: context.colorScheme.onPrimary),
                 ),
                 const Spacer(),
                 Image.asset(
                   'assets/images/right-arrow.png',
-                  height: 20,
+                  height: 14,
+                  color: ColorPalette.label,
                 ),
               ],
             ),
           ),
         ),
-        const Divider(),
-      ],
+      ),
     );
   }
 }

@@ -76,7 +76,7 @@ class AttendanceBloc extends Bloc<AttendanceEvent, AttendanceState> {
 
   Future<void> _onGetTimeSheetEvent(GetTimeSheetEvent event, Emitter<AttendanceState> emit) async {
     emit(TimeSheetLoading());
-    final result = await timeSheetUsecase.execute(event.month);
+    final result = await timeSheetUsecase.execute(event.month, event.year);
 
     result.fold((failure) {
       emit(AttendanceError(failure.message.toString()));
