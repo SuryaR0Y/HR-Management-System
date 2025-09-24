@@ -65,35 +65,6 @@ class SalaryRemoteDatasourcesImpl extends SalaryRemoteDatasources {
     }
   }
 
-  // @override
-  // Future<void> downloadPaySlip(String salaryDetailsId, fileResponseType, response) async {
-  //   try {
-  //     final result = await client.dio.get('${AppEndpoints.paySlip + salaryDetailsId}/generate',
-  //         options: Options(responseType: ResponseType.bytes, followRedirects: false),
-  //         queryParameters: {'file_response_type': fileResponseType, 'response': response});
-  //     if (result.statusCode == 200) {
-  //       // Extract filename from Content-Disposition
-  //       String? contentDisposition = result.headers.value('content-disposition');
-  //       String filename = "downloaded_file";
-  //       if (contentDisposition != null && contentDisposition.contains("filename=")) {
-  //         filename = contentDisposition.split("filename=")[1].replaceAll('"', '');
-  //       }
-
-  //       // Save to app's documents directory
-  //       final dir = await getApplicationDocumentsDirectory();
-  //       final file = File("${dir.path}/$filename");
-  //       await file.writeAsBytes(result.data);
-
-  //       print("File saved at: ${file.path}");
-  //       return;
-  //     } else {
-  //       throw const ServerFailure(StringConstants.wentWrong);
-  //     }
-  //   } on DioException catch (err) {
-  //     throw ServerFailure(err.response?.data['error_message'] ?? StringConstants.wentWrong);
-  //   }
-  // }
-
   @override
   Future<void> downloadPaySlip(String salaryDetailsId, fileResponseType, response) async {
     try {
@@ -130,7 +101,6 @@ class SalaryRemoteDatasourcesImpl extends SalaryRemoteDatasources {
             }
             //creating file path
             File file = File('${appDirectory.path}$fileName');
-            print('working - ${appDirectory.path}$fileName');
 
             if (!await file.exists()) {
               await file.create();

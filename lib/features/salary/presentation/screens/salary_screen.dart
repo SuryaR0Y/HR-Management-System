@@ -99,15 +99,10 @@ class _SalaryScreenState extends State<SalaryScreen> {
               context.loaderOverlay.hide();
             }
 
-            if (state is SalaryDetailsLoading) {
-              context.loaderOverlay.show();
-            }
             if (state is DownloadPaySlipLoading) {
               context.loaderOverlay.show();
             }
-            if (state is SalaryDetailsLoaded) {
-              context.loaderOverlay.hide();
-            }
+
             if (state is DownloadPaySlipSuccess) {
               context.showSnackBar('Pay Slip downloaded successfully.');
               context.loaderOverlay.hide();
