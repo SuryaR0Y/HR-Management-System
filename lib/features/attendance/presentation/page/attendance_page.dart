@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hrmware/core/utils/extensions.dart';
+import 'package:hrmware/features/attendance/presentation/bloc/attendance_bloc.dart';
 import 'package:hrmware/features/attendance/presentation/widget/punch_in.dart';
 import 'package:hrmware/features/attendance/presentation/widget/punch_out.dart';
 import 'package:hrmware/features/attendance/presentation/widget/time_sheet.dart';
@@ -13,20 +15,18 @@ class AttendancePage extends StatefulWidget {
 
 class _AttendancePageState extends State<AttendancePage> with SingleTickerProviderStateMixin {
   late TabController _tabController;
-  final List<Tab> myTabs = const [
-    Tab(
+
+  bool punchInStatus = false;
+  bool punchOutStatus = false;
+
+  final List<Tab> myTabs = [
+    const Tab(
       child: Text(
-        'Punch In',
+        'Punch In / Out',
         style: TextStyle(fontWeight: FontWeight.bold),
       ),
     ),
-    Tab(
-      child: Text(
-        'Punch Out',
-        style: TextStyle(fontWeight: FontWeight.bold),
-      ),
-    ),
-    Tab(
+    const Tab(
       child: Text(
         'My Timesheet',
         style: TextStyle(fontWeight: FontWeight.bold),
@@ -40,6 +40,8 @@ class _AttendancePageState extends State<AttendancePage> with SingleTickerProvid
     _tabController.addListener(() {
       FocusScope.of(context).unfocus();
     });
+    context.read<AttendanceBloc>().add(GetAttendanceDetailsEvent());
+
     super.initState();
   }
 
@@ -60,15 +62,29 @@ class _AttendancePageState extends State<AttendancePage> with SingleTickerProvid
         leading: const SizedBox(),
         bottom: TabBar(controller: _tabController, tabs: myTabs),
       ),
-      body: SafeArea(
-          child: TabBarView(
-        controller: _tabController,
-        children: const [
-          PunchIn(),
-          PunchOut(),
-          TimeSheet(),
-        ],
-      )),
+      body: BlocConsumer<AttendanceBloc, AttendanceState>(
+        listener: (context, state) {
+          if (state is AttendanceDetails) {
+            punchInStatus = state.attendance.attendance.punchInStatus ?? false;
+            punchOutStatus = state.attendance.attendance.punchOutStatus ?? false;
+          }
+        },
+        builder: (context, state) {
+          return SafeArea(
+              child: TabBarView(
+            controller: _tabController,
+            children: [
+              punchInStatus
+                  ? PunchOut(
+                      punchInStatus: punchInStatus,
+                      punchOutStatus: punchOutStatus,
+                    )
+                  : PunchIn(punchInStatus: punchInStatus),
+              const TimeSheet(),
+            ],
+          ));
+        },
+      ),
     );
   }
 }

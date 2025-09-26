@@ -15,7 +15,10 @@ import 'package:hrmware/widget/custom_text_field.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 
 class PunchOut extends StatefulWidget {
-  const PunchOut({super.key});
+  const PunchOut({super.key, required this.punchInStatus, required this.punchOutStatus});
+
+  final bool punchOutStatus;
+  final bool punchInStatus;
 
   @override
   State<PunchOut> createState() => _PunchOutState();
@@ -24,8 +27,6 @@ class PunchOut extends StatefulWidget {
 class _PunchOutState extends State<PunchOut> {
   final _commentsController = TextEditingController();
   late final AttendanceBloc attendanceBloc;
-  bool punchOutStatus = false;
-  bool punchInStatus = false;
   late String attendanceId;
   late String organizationId;
   late String employeeId;
@@ -90,11 +91,10 @@ class _PunchOutState extends State<PunchOut> {
           inTime = timings.inTime ?? '';
           outTime = timings.outTime ?? '';
           totalHours = Helper.getTimeDifference(inTime, outTime);
-          punchOutStatus = attendance.punchOutStatus ?? false;
-          punchInStatus = attendance.punchInStatus ?? false;
           employeeId = attendance.employeeId ?? '';
           organizationId = attendance.organizationId ?? '';
           attendanceId = attendance.attendanceId ?? '';
+          _commentsController.text = attendance.outComment ?? '';
           context.read<AttendanceBloc>().add(GetTaskListEvent(attendanceId));
         }
       },
@@ -158,9 +158,10 @@ class _PunchOutState extends State<PunchOut> {
                       style: context.textTheme.titleMedium?.copyWith(fontSize: 18, fontWeight: FontWeight.bold, color: context.colorScheme.onPrimary),
                     ),
                     ElevatedButton(
-                      onPressed: () => !punchInStatus || punchOutStatus ? null : _showBottomBar(context),
+                      onPressed: () => !widget.punchInStatus || widget.punchOutStatus ? null : _showBottomBar(context),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: !punchInStatus || punchOutStatus ? ColorPalette.label.withValues(alpha: 0.6) : context.colorScheme.primary,
+                        backgroundColor:
+                            !widget.punchInStatus || widget.punchOutStatus ? ColorPalette.label.withValues(alpha: 0.6) : context.colorScheme.primary,
                         foregroundColor: context.colorScheme.onSecondary,
                         shape: const CircleBorder(),
                         padding: const EdgeInsets.all(8),
@@ -176,7 +177,7 @@ class _PunchOutState extends State<PunchOut> {
                       if (state.list.isNotEmpty) ...[
                         ...state.list.map((item) => EodTaskItem(
                               tasks: item,
-                              punchOutStatus: !punchInStatus || punchOutStatus,
+                              punchOutStatus: !widget.punchInStatus || widget.punchOutStatus,
                             ))
                       ] else ...[
                         Center(
@@ -205,8 +206,8 @@ class _PunchOutState extends State<PunchOut> {
                   textEditingController: _commentsController,
                   label: StringConstants.comments,
                   maxLines: 1,
-                  showDisableColor: (!punchInStatus || punchOutStatus),
-                  enabled: !(!punchInStatus || punchOutStatus),
+                  showDisableColor: (!widget.punchInStatus || widget.punchOutStatus),
+                  enabled: !(!widget.punchInStatus || widget.punchOutStatus),
                   formKey: _commentsFormKey,
                   validation: (value) {
                     if (_commentsController.text.isEmpty) {
@@ -218,7 +219,7 @@ class _PunchOutState extends State<PunchOut> {
                 const Gap(AppConstants.spacing40),
                 CustomButton(
                   title: 'Punch Out',
-                  isDisabled: !punchInStatus || punchOutStatus,
+                  isDisabled: !widget.punchInStatus || widget.punchOutStatus,
                   onPressed: () {
                     final commentsValidate = _commentsFormKey.currentState?.validate() ?? false;
                     if (commentsValidate) {

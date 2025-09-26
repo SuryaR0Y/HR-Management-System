@@ -3,12 +3,14 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
 import 'package:hrmware/core/constants/color_palette.dart';
+import 'package:hrmware/core/constants/string_constants.dart';
 import 'package:hrmware/core/utils/extensions.dart';
 import 'package:hrmware/core/utils/helper.dart';
 import 'package:hrmware/features/attendance/data/models/task_model.dart';
 import 'package:hrmware/features/attendance/domain/entities/time_sheet_data.dart';
 import 'package:hrmware/features/attendance/presentation/bloc/attendance_bloc.dart';
 import 'package:hrmware/widget/custom_divider.dart';
+import 'package:hrmware/widget/loader.dart';
 import 'package:hrmware/widget/month_year_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:loader_overlay/loader_overlay.dart';
@@ -71,10 +73,6 @@ class _TimeSheetState extends State<TimeSheet> {
     return BlocConsumer<AttendanceBloc, AttendanceState>(
         bloc: attendanceBloc,
         listener: (context, state) {
-          if (state is TimeSheetLoading) {
-            context.loaderOverlay.show();
-          }
-
           if (state is TimeSheetLoaded) {
             timeSheetDataList
               ..clear()
@@ -113,6 +111,29 @@ class _TimeSheetState extends State<TimeSheet> {
                     child: SingleChildScrollView(
                       child: Column(
                         children: [
+                          if (state is AttendanceError) ...[
+                            Center(
+                              child: SizedBox(
+                                height: context.height * .60,
+                                child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Text(
+                                      StringConstants.somethingWentWrong,
+                                      style: context.textTheme.titleLarge!.copyWith(fontWeight: FontWeight.w500),
+                                    ),
+                                    const Gap(AppConstants.spacing15),
+                                    Text(
+                                      StringConstants.unknownError,
+                                      style: context.textTheme.bodyMedium,
+                                      textAlign: TextAlign.center,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            )
+                          ],
+                          if (state is TimeSheetLoading) ...[const Padding(padding: EdgeInsets.only(top: 200), child: Loader())],
                           ...timeSheetDataList.asMap().entries.map((item) {
                             final index = item.key;
                             final isExpanded = expandedIndexes.contains(index);

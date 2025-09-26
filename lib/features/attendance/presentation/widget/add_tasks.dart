@@ -79,6 +79,9 @@ class _AddTasksState extends State<AddTasks> {
             Navigator.of(context).pop();
             context.showSnackBar(StringConstants.taskAdded);
           }
+          if (state is AttendanceError) {
+            context.showSnackBar(state.message);
+          }
         }, builder: (context, state) {
           return Column(
             children: [
@@ -99,6 +102,7 @@ class _AddTasksState extends State<AddTasks> {
                 isRequired: true,
                 formKey: _assignedByFormKey,
                 label: StringConstants.assignedBy,
+                isSearchEnabled: true,
                 dropDownList: widget.employees,
                 onChanged: (value) {
                   assignedById = value.value;
