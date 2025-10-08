@@ -43,8 +43,11 @@ class _PunchInState extends State<PunchIn> {
   }
 
   void _punchIn() {
-    context.loaderOverlay.show();
-    context.read<AttendanceBloc>().add(PunchInOutEvent(_commentsController.text, true));
+    final commentsValidate = _commentsFormKey.currentState?.validate() ?? false;
+    if (commentsValidate) {
+      context.loaderOverlay.show();
+      context.read<AttendanceBloc>().add(PunchInOutEvent(_commentsController.text, true));
+    }
   }
 
   @override
@@ -257,10 +260,7 @@ class _PunchInState extends State<PunchIn> {
                     isDisabled: widget.punchInStatus,
                     title: 'Punch In',
                     onPressed: () {
-                      final commentsValidate = _commentsFormKey.currentState?.validate() ?? false;
-                      if (commentsValidate) {
-                        _punchIn();
-                      }
+                      _punchIn();
                     },
                   ),
                 ),

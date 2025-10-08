@@ -20,17 +20,6 @@ class ListConstants {
     return [
       {
         'index': 0,
-        'title': "Logout",
-        'icon': const IconContainer(
-          icon: Icon(
-            Icons.logout,
-            size: 20,
-            color: ColorPalette.primary,
-          ),
-        )
-      },
-      {
-        'index': 1,
         'title': "Get Free HR Expert Support",
         'icon': const IconContainer(
           icon: Icon(
@@ -41,7 +30,7 @@ class ListConstants {
         )
       },
       {
-        'index': 2,
+        'index': 1,
         'title': "Change Password",
         'icon': IconContainer(
             icon: Image.asset(
@@ -49,6 +38,17 @@ class ListConstants {
           color: ColorPalette.primary,
           height: 20,
         ))
+      },
+      {
+        'index': 2,
+        'title': "Logout",
+        'icon': const IconContainer(
+          icon: Icon(
+            Icons.logout,
+            size: 20,
+            color: ColorPalette.primary,
+          ),
+        )
       },
     ];
   }
