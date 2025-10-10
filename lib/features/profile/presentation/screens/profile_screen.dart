@@ -125,17 +125,17 @@ class ProfileScreen extends StatelessWidget {
                         actionIcon: item['icon'],
                         onTap: () async {
                           if (item['index'] == 0) {
-                            await tokenManager.deleteToken();
-                            router.refresh();
-                          } else if (item['index'] == 1) {
                             try {
                               context.read<ProfileBloc>().add(GetHrSupportEvent());
                               context.showSnackBar(StringConstants.hrSupportRequest);
                             } catch (e) {
                               context.showSnackBar(StringConstants.hrSupportRequestFailed);
                             }
-                          } else if (item['index'] == 2) {
+                          } else if (item['index'] == 1) {
                             context.push(AppRoute.changePassword);
+                          } else if (item['index'] == 2) {
+                            await tokenManager.deleteToken();
+                            router.refresh();
                           }
                         },
                       );

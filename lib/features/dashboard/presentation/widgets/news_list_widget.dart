@@ -80,7 +80,7 @@ class _NewsItemWidgetState extends State<NewsItemWidget> {
         ));
       },
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: AppConstants.spacing5, vertical: 6),
+        padding: const EdgeInsets.symmetric(vertical: 6),
         child: Container(
           decoration: BoxDecoration(
             color: context.colorScheme.onSecondary,

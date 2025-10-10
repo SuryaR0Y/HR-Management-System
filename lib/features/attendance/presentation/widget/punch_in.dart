@@ -14,7 +14,9 @@ import 'package:intl/intl.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 
 class PunchIn extends StatefulWidget {
-  const PunchIn({super.key});
+  const PunchIn({super.key, required this.punchInStatus});
+
+  final bool punchInStatus;
 
   @override
   State<PunchIn> createState() => _PunchInState();
@@ -25,7 +27,6 @@ class _PunchInState extends State<PunchIn> {
   final _timeController = TextEditingController();
   final _commentsController = TextEditingController();
   final FocusNode _commentsFocusNode = FocusNode();
-  bool punchInStatus = false;
   final GlobalKey<FormState> _commentsFormKey = GlobalKey<FormState>();
 
   @override
@@ -42,8 +43,11 @@ class _PunchInState extends State<PunchIn> {
   }
 
   void _punchIn() {
-    context.loaderOverlay.show();
-    context.read<AttendanceBloc>().add(PunchInOutEvent(_commentsController.text, true));
+    final commentsValidate = _commentsFormKey.currentState?.validate() ?? false;
+    if (commentsValidate) {
+      context.loaderOverlay.show();
+      context.read<AttendanceBloc>().add(PunchInOutEvent(_commentsController.text, true));
+    }
   }
 
   @override
@@ -68,7 +72,6 @@ class _PunchInState extends State<PunchIn> {
           _dateController.text = timings.date ?? Helper.currentDate;
           _timeController.text = timings.inTime ?? Helper.currentTime;
           _commentsController.text = attendance.inComment ?? '';
-          punchInStatus = attendance.punchInStatus ?? false;
 
           DateTime punchInDateTime;
           try {
@@ -105,7 +108,7 @@ class _PunchInState extends State<PunchIn> {
                           Container(
                             decoration: BoxDecoration(
                               border: Border.all(
-                                  color: punchInStatus ? ColorPalette.label.withValues(alpha: 0.6) : context.colorScheme.primary, width: 10),
+                                  color: widget.punchInStatus ? ColorPalette.label.withValues(alpha: 0.6) : context.colorScheme.primary, width: 10),
                               shape: BoxShape.circle,
                             ),
                             padding: const EdgeInsets.all(65),
@@ -118,7 +121,7 @@ class _PunchInState extends State<PunchIn> {
                                 Text(
                                   Helper.extractMeridiem(timings.inTime ?? Helper.currentTime),
                                   style: context.textTheme.headlineSmall?.copyWith(
-                                      color: punchInStatus ? ColorPalette.label.withValues(alpha: 0.6) : context.colorScheme.primary,
+                                      color: widget.punchInStatus ? ColorPalette.label.withValues(alpha: 0.6) : context.colorScheme.primary,
                                       fontWeight: FontWeight.bold),
                                 ),
                               ],
@@ -129,8 +132,8 @@ class _PunchInState extends State<PunchIn> {
                             textEditingController: _commentsController,
                             label: 'Add a comment',
                             maxLines: 1,
-                            showDisableColor: punchInStatus,
-                            enabled: !punchInStatus,
+                            showDisableColor: widget.punchInStatus,
+                            enabled: !widget.punchInStatus,
                             formKey: _commentsFormKey,
                             validation: (value) {
                               if (_commentsController.text.isEmpty) {
@@ -147,7 +150,7 @@ class _PunchInState extends State<PunchIn> {
                   Padding(
                     padding: const EdgeInsets.all(AppConstants.spacing15),
                     child: CustomButton(
-                      isDisabled: punchInStatus,
+                      isDisabled: widget.punchInStatus,
                       title: 'Punch In',
                       onPressed: () {
                         final commentsValidate = _commentsFormKey.currentState?.validate() ?? false;
@@ -211,8 +214,8 @@ class _PunchInState extends State<PunchIn> {
                         const Gap(AppConstants.spacing20),
                         Container(
                           decoration: BoxDecoration(
-                            border:
-                                Border.all(color: punchInStatus ? ColorPalette.label.withValues(alpha: 0.6) : context.colorScheme.primary, width: 10),
+                            border: Border.all(
+                                color: widget.punchInStatus ? ColorPalette.label.withValues(alpha: 0.6) : context.colorScheme.primary, width: 10),
                             shape: BoxShape.circle,
                           ),
                           padding: const EdgeInsets.all(65),
@@ -225,7 +228,7 @@ class _PunchInState extends State<PunchIn> {
                               Text(
                                 'AM/PM',
                                 style: context.textTheme.headlineSmall?.copyWith(
-                                    color: punchInStatus ? ColorPalette.label.withValues(alpha: 0.6) : context.colorScheme.primary,
+                                    color: widget.punchInStatus ? ColorPalette.label.withValues(alpha: 0.6) : context.colorScheme.primary,
                                     fontWeight: FontWeight.bold),
                               ),
                             ],
@@ -236,8 +239,8 @@ class _PunchInState extends State<PunchIn> {
                           textEditingController: _commentsController,
                           label: 'Add a comment',
                           maxLines: 1,
-                          showDisableColor: punchInStatus,
-                          enabled: !punchInStatus,
+                          showDisableColor: widget.punchInStatus,
+                          enabled: !widget.punchInStatus,
                           formKey: _commentsFormKey,
                           validation: (value) {
                             if (_commentsController.text.isEmpty) {
@@ -254,13 +257,10 @@ class _PunchInState extends State<PunchIn> {
                 Padding(
                   padding: const EdgeInsets.all(AppConstants.spacing15),
                   child: CustomButton(
-                    isDisabled: punchInStatus,
+                    isDisabled: widget.punchInStatus,
                     title: 'Punch In',
                     onPressed: () {
-                      final commentsValidate = _commentsFormKey.currentState?.validate() ?? false;
-                      if (commentsValidate) {
-                        _punchIn();
-                      }
+                      _punchIn();
                     },
                   ),
                 ),

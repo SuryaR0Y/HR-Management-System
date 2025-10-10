@@ -90,8 +90,8 @@ class AttendanceRemoteDatasourceImpl implements AttendanceRemoteDatasource {
       } else {
         throw const ServerFailure(StringConstants.wentWrong);
       }
-    } on DioException catch (err) {
-      throw ServerFailure(err.response?.data['error_message'] ?? StringConstants.wentWrong);
+    } on DioException catch (_) {
+      rethrow;
     }
   }
 
@@ -140,8 +140,8 @@ class AttendanceRemoteDatasourceImpl implements AttendanceRemoteDatasource {
       } else {
         throw const ServerFailure(StringConstants.wentWrong);
       }
-    } on DioException catch (err) {
-      throw ServerFailure(err.response?.data['error_message'] ?? StringConstants.wentWrong);
+    } on DioException catch (_) {
+      rethrow;
     }
   }
 }

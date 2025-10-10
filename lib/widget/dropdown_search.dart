@@ -16,6 +16,7 @@ class DropdownSearch extends StatelessWidget {
     this.formKey,
     this.validation,
     this.hintText = '',
+    this.isSearchEnabled = false,
   });
   final List<DropDownValueModel> dropDownList;
   final String label;
@@ -24,6 +25,7 @@ class DropdownSearch extends StatelessWidget {
   final ValueChanged<DropDownValueModel>? onChanged;
   final Key? formKey;
   final String? Function(String?)? validation;
+  final bool isSearchEnabled;
 
   @override
   Widget build(BuildContext context) {
@@ -56,8 +58,11 @@ class DropdownSearch extends StatelessWidget {
               errorBorder:
                   OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: ColorPalette.error, width: 0.5)),
             ),
-            enableSearch: false,
+            enableSearch: isSearchEnabled,
             clearOption: true,
+            searchTextStyle: context.textTheme.bodySmall!.copyWith(
+              color: ColorPalette.onSurface,
+            ),
             dropDownIconProperty: IconProperty(
               icon: Icons.keyboard_arrow_down_outlined,
               color: ColorPalette.label,
