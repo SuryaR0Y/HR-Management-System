@@ -18,7 +18,6 @@ workflows:
       branch_patterns:
         - pattern: "^develop$"
           include: true
-          source: true
     scripts:
       - name: Set up local.properties
         script: |
