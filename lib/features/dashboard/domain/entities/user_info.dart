@@ -4,6 +4,8 @@ class UserInfo {
   final String? departments;
   final String? email;
   final String name;
+  final String firstName;
+  final String lastName;
   final List<String> skillsList;
   final String profileImage;
 
@@ -13,6 +15,8 @@ class UserInfo {
     this.departments,
     this.email,
     this.name = '',
+    this.firstName = '',
+    this.lastName = '',
     required this.skillsList,
     this.profileImage = '',
   });

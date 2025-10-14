@@ -10,6 +10,8 @@ class UserInfoModel extends UserInfo {
     super.departments,
     super.email,
     super.name,
+    super.firstName,
+    super.lastName,
     required super.skillsList,
     super.profileImage,
   });
