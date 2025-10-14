@@ -33,13 +33,26 @@ class _TimeSheetState extends State<TimeSheet> {
   String year = '';
   final Set<int> expandedIndexes = {};
 
-  void _nextMonth() {
-    setState(() {
-      if (selectedDate.year == endYear && selectedDate.month == 12) return;
-      selectedDate = DateTime(selectedDate.year, selectedDate.month + 1);
+  // void _nextMonth() {
+  //   setState(() {
+  //     if (selectedDate.year == endYear && selectedDate.month == 12) return;
+  //     selectedDate = DateTime(selectedDate.year, selectedDate.month + 1);
 
-      _updateMonthYear();
-    });
+  //     _updateMonthYear();
+  //   });
+  // }
+
+  void _nextMonth() {
+    final now = DateTime.now();
+
+    if (selectedDate.year >= now.year && selectedDate.month >= now.month) {
+      return;
+    } else {
+      setState(() {
+        selectedDate = DateTime(selectedDate.year, selectedDate.month + 1);
+        _updateMonthYear();
+      });
+    }
   }
 
   void _previousMonth() {
@@ -74,9 +87,24 @@ class _TimeSheetState extends State<TimeSheet> {
         bloc: attendanceBloc,
         listener: (context, state) {
           if (state is TimeSheetLoaded) {
+            final now = DateTime.now();
+            final isCurrentMonth = selectedDate.month == now.month && selectedDate.year == now.year;
+
+            final filteredList = state.list.where((item) {
+              try {
+                final itemDate = DateTime.parse(item.date!);
+                if (isCurrentMonth) {
+                  return !itemDate.isAfter(DateTime(now.year, now.month, now.day));
+                }
+                return true; // allow all for past months
+              } catch (_) {
+                return false;
+              }
+            }).toList();
+
             timeSheetDataList
               ..clear()
-              ..addAll(state.list);
+              ..addAll(filteredList);
 
             context.loaderOverlay.hide();
           }
@@ -109,31 +137,35 @@ class _TimeSheetState extends State<TimeSheet> {
                   const Gap(AppConstants.spacing10),
                   Expanded(
                     child: SingleChildScrollView(
-                      child: Column(
-                        children: [
-                          if (state is AttendanceError) ...[
-                            Center(
-                              child: SizedBox(
-                                height: context.height * .60,
-                                child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Text(
-                                      StringConstants.somethingWentWrong,
-                                      style: context.textTheme.titleLarge!.copyWith(fontWeight: FontWeight.w500),
-                                    ),
-                                    const Gap(AppConstants.spacing15),
-                                    Text(
-                                      StringConstants.unknownError,
-                                      style: context.textTheme.bodyMedium,
-                                      textAlign: TextAlign.center,
-                                    ),
-                                  ],
-                                ),
+                      child: Column(children: [
+                        if (state is AttendanceError) ...[
+                          Center(
+                            child: SizedBox(
+                              height: context.height * .60,
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Text(
+                                    StringConstants.somethingWentWrong,
+                                    style: context.textTheme.titleLarge!.copyWith(fontWeight: FontWeight.w500),
+                                  ),
+                                  const Gap(AppConstants.spacing15),
+                                  Text(
+                                    StringConstants.unknownError,
+                                    style: context.textTheme.bodyMedium,
+                                    textAlign: TextAlign.center,
+                                  ),
+                                ],
                               ),
-                            )
-                          ],
-                          if (state is TimeSheetLoading) ...[const Padding(padding: EdgeInsets.only(top: 200), child: Loader())],
+                            ),
+                          )
+                        ],
+                        if (state is TimeSheetLoading) ...[
+                          const Padding(
+                            padding: EdgeInsets.only(top: 200),
+                            child: Loader(),
+                          )
+                        ] else ...[
                           ...timeSheetDataList.asMap().entries.map((item) {
                             final index = item.key;
                             final isExpanded = expandedIndexes.contains(index);
@@ -350,7 +382,7 @@ class _TimeSheetState extends State<TimeSheet> {
                             );
                           })
                         ],
-                      ),
+                      ]),
                     ),
                   )
                 ],

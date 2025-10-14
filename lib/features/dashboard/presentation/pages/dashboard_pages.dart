@@ -74,7 +74,7 @@ class _DashboardPageState extends State<DashboardPage> {
             if (state is UserInfoLoaded) {
               return RichText(
                 text: TextSpan(
-                    text: 'Hey! ${state.userInfo.name}\n',
+                    text: 'Hey! ${state.userInfo.firstName}\n',
                     style: context.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.bold),
                     children: [
                       TextSpan(
