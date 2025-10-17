@@ -1,5 +1,8 @@
 import 'package:bloc/bloc.dart';
+import 'package:dio/dio.dart';
 import 'package:equatable/equatable.dart';
+import 'package:hrmware/features/news_and_tips/domain/entities/tips_details.dart';
+import 'package:hrmware/features/news_and_tips/domain/usecases/tips_details_usecase.dart';
 import 'package:hrmware/features/news_and_tips/domain/usecases/tips_list_usecase.dart';
 
 import '../../../domain/entities/tips.dart';
@@ -9,8 +12,10 @@ part 'tips_state.dart';
 
 class TipsBloc extends Bloc<TipsEvent, TipsState> {
   final TipsListUsecase _tipsListUseCase;
-  TipsBloc(this._tipsListUseCase) : super(TipsInitial()) {
+  final TipsDetailsUsecase _tipsDetailsUsecase;
+  TipsBloc(this._tipsListUseCase, this._tipsDetailsUsecase) : super(TipsInitial()) {
     on<FetchTipsEvent>(_onFetchTipsEvent);
+    on<FetchTipsDetails>(_onFetchTipsDetails);
   }
 
   Future<void> _onFetchTipsEvent(FetchTipsEvent event, Emitter emit) async {
@@ -37,6 +42,23 @@ class TipsBloc extends Bloc<TipsEvent, TipsState> {
       }
     } catch (e) {
       emit(TipsError(message: e.toString()));
+    }
+  }
+
+  Future<void> _onFetchTipsDetails(FetchTipsDetails event, Emitter emit) async {
+    try {
+      emit(TipsDetailsLoading());
+      final result = await _tipsDetailsUsecase.execute(event.tipsId);
+
+      result.fold((failure) => emit(TipsError(message: failure.message)), (success) {
+        emit(TipsDetailsLoaded(
+          items: success,
+        ));
+      });
+    } on DioException catch (err) {
+      emit(TipsError(message: err.response?.data['error_message']));
+    } catch (err) {
+      emit(TipsError(message: err.toString()));
     }
   }
 }

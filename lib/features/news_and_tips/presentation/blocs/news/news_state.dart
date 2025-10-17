@@ -18,6 +18,8 @@ class NewsLoading extends NewsState {
   List<Object> get props => [isRefresh];
 }
 
+class NewsDetailsLoading extends NewsState {}
+
 class NewsLoaded extends NewsState {
   final List<News> items;
   final bool isLastPage;
@@ -29,6 +31,17 @@ class NewsLoaded extends NewsState {
 
   @override
   List<Object> get props => [items, isLastPage];
+}
+
+class NewsDetailsLoaded extends NewsState {
+  final NewsDetails items;
+
+  const NewsDetailsLoaded({
+    required this.items,
+  });
+
+  @override
+  List<Object> get props => [items];
 }
 
 class NewsError extends NewsState {

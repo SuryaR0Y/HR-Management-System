@@ -7,6 +7,7 @@ import 'package:hrmware/core/constants/color_palette.dart';
 import 'package:hrmware/core/constants/string_constants.dart';
 import 'package:hrmware/core/utils/extensions.dart';
 import 'package:hrmware/features/leaves/presentation/widget/details_row.dart';
+import 'package:hrmware/features/salary/domain/entities/salary_components.dart';
 import 'package:hrmware/features/salary/presentation/bloc/salary_bloc.dart';
 import 'package:hrmware/widget/custom_divider.dart';
 import 'package:loader_overlay/loader_overlay.dart';
@@ -103,43 +104,53 @@ class _SalaryDetailsScreenState extends State<SalaryDetailsScreen> {
                             dividerColor: ColorPalette.border,
                             thickness: 1,
                           ),
-                          if (state.items.isNotEmpty)
+                          if (state.items.isNotEmpty) ...[
                             DetailsRow(
                                 heading: 'Base Salary',
                                 data: state.items.firstWhere(
                                       (element) {
                                         return element.name == 'Basic Pay';
                                       },
+                                      orElse: () {
+                                        return SalaryComponents();
+                                      },
                                     ).amount ??
-                                    ''),
-                          const CustomDivider(
-                            dividerColor: ColorPalette.border,
-                            thickness: 1,
-                          ),
-                          DetailsRow(
-                              heading: 'House Rent Allowance (HRA)',
-                              data: state.items.firstWhere(
-                                    (element) {
-                                      return element.name == 'HRA';
-                                    },
-                                  ).amount ??
-                                  ''),
-                          const CustomDivider(
-                            dividerColor: ColorPalette.border,
-                            thickness: 1,
-                          ),
-                          DetailsRow(
-                              heading: 'Incentive',
-                              data: state.items.firstWhere(
-                                    (element) {
-                                      return element.name == 'Incentives';
-                                    },
-                                  ).amount ??
-                                  ''),
-                          const CustomDivider(
-                            dividerColor: ColorPalette.border,
-                            thickness: 1.5,
-                          ),
+                                    'N/A'),
+                            const CustomDivider(
+                              dividerColor: ColorPalette.border,
+                              thickness: 1,
+                            ),
+                            DetailsRow(
+                                heading: 'House Rent Allowance (HRA)',
+                                data: state.items.firstWhere(
+                                      (element) {
+                                        return element.name == 'HRA';
+                                      },
+                                      orElse: () {
+                                        return SalaryComponents();
+                                      },
+                                    ).amount ??
+                                    'N/A'),
+                            const CustomDivider(
+                              dividerColor: ColorPalette.border,
+                              thickness: 1,
+                            ),
+                            DetailsRow(
+                                heading: 'Incentive',
+                                data: state.items.firstWhere(
+                                      (element) {
+                                        return element.name == 'Incentives';
+                                      },
+                                      orElse: () {
+                                        return SalaryComponents();
+                                      },
+                                    ).amount ??
+                                    'N/A'),
+                            const CustomDivider(
+                              dividerColor: ColorPalette.border,
+                              thickness: 1.5,
+                            ),
+                          ],
                           Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 15),
                             child: Row(

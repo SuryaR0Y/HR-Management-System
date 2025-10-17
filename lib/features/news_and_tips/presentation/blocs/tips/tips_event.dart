@@ -15,3 +15,12 @@ class FetchTipsEvent extends TipsEvent {
   @override
   List<Object> get props => [pageKey, refresh];
 }
+
+class FetchTipsDetails extends TipsEvent {
+  final String tipsId;
+
+  const FetchTipsDetails({required this.tipsId});
+
+  @override
+  List<Object> get props => [tipsId];
+}

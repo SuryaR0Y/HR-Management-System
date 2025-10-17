@@ -15,3 +15,12 @@ class FetchNewsEvent extends NewsEvent {
   @override
   List<Object> get props => [pageKey, refresh];
 }
+
+class FetchNewsDetails extends NewsEvent {
+  final String newsId;
+
+  const FetchNewsDetails({required this.newsId});
+
+  @override
+  List<Object> get props => [newsId];
+}

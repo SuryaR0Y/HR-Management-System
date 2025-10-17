@@ -86,13 +86,14 @@ PagedChildBuilderDelegate<Tips> _buildDelegate() {
             Navigator.of(context).push(MaterialPageRoute(
               builder: (context) {
                 return NewsTipsDetails(
+                    id: item.tipsId ?? '',
+                    isNews: false,
                     appBarTitle: StringConstants.tips,
                     pageTitle: StringConstants.organizationTips,
                     title: item.tipsTitle ?? '',
                     description: item.tipsDescription ?? '',
                     date: Helper.getFormattedDate(item.createdAt ?? ''),
                     createdBy: item.createdBy ?? '',
-                    designation: item.designation ?? '',
                     isBack: true);
               },
             ));

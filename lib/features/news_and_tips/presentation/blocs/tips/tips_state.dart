@@ -18,6 +18,8 @@ class TipsLoading extends TipsState {
   List<Object> get props => [isRefresh];
 }
 
+class TipsDetailsLoading extends TipsState {}
+
 class TipsLoaded extends TipsState {
   final List<Tips> items;
   final bool isLastPage;
@@ -29,6 +31,17 @@ class TipsLoaded extends TipsState {
 
   @override
   List<Object> get props => [items, isLastPage];
+}
+
+class TipsDetailsLoaded extends TipsState {
+  final TipsDetails items;
+
+  const TipsDetailsLoaded({
+    required this.items,
+  });
+
+  @override
+  List<Object> get props => [items];
 }
 
 class TipsError extends TipsState {

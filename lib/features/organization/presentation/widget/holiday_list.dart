@@ -60,58 +60,56 @@ class _HolidayListState extends State<HolidayList> {
           onRefresh: () async {
             _pagingController.refresh();
           },
-          child: Expanded(
-            child: Column(
-              children: [
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: AppConstants.spacing15, vertical: AppConstants.spacing15),
-                  child: Row(
-                    children: [
-                      InkWell(
-                        onTap: () {
-                          setState(() {
-                            currentYear--;
-                            context.read<HolidayBloc>().add(FetchHolidayEvent(pageKey: -1, year: currentYear));
-                            _pagingController.refresh();
-                          });
-                        },
-                        child: const Icon(
-                          Icons.arrow_left,
-                          color: ColorPalette.label,
-                          size: 35,
-                        ),
+          child: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: AppConstants.spacing15, vertical: AppConstants.spacing15),
+                child: Row(
+                  children: [
+                    InkWell(
+                      onTap: () {
+                        setState(() {
+                          currentYear--;
+                          context.read<HolidayBloc>().add(FetchHolidayEvent(pageKey: -1, year: currentYear));
+                          _pagingController.refresh();
+                        });
+                      },
+                      child: const Icon(
+                        Icons.arrow_left,
+                        color: ColorPalette.label,
+                        size: 35,
                       ),
-                      const Spacer(),
-                      Text(
-                        currentYear.toString(),
-                        style: context.textTheme.headlineSmall?.copyWith(fontSize: 25, fontWeight: FontWeight.bold),
+                    ),
+                    const Spacer(),
+                    Text(
+                      currentYear.toString(),
+                      style: context.textTheme.headlineSmall?.copyWith(fontSize: 25, fontWeight: FontWeight.bold),
+                    ),
+                    const Spacer(),
+                    InkWell(
+                      onTap: () {
+                        setState(() {
+                          currentYear++;
+                          context.read<HolidayBloc>().add(FetchHolidayEvent(pageKey: -1, year: currentYear));
+                          _pagingController.refresh();
+                        });
+                      },
+                      child: const Icon(
+                        Icons.arrow_right,
+                        color: ColorPalette.label,
+                        size: 35,
                       ),
-                      const Spacer(),
-                      InkWell(
-                        onTap: () {
-                          setState(() {
-                            currentYear++;
-                            context.read<HolidayBloc>().add(FetchHolidayEvent(pageKey: -1, year: currentYear));
-                            _pagingController.refresh();
-                          });
-                        },
-                        child: const Icon(
-                          Icons.arrow_right,
-                          color: ColorPalette.label,
-                          size: 35,
-                        ),
-                      )
-                    ],
-                  ),
+                    )
+                  ],
                 ),
-                Expanded(
-                  child: PagedListView<int, Holiday>(
-                    pagingController: _pagingController,
-                    builderDelegate: _buildDelegate(),
-                  ),
+              ),
+              Expanded(
+                child: PagedListView<int, Holiday>(
+                  pagingController: _pagingController,
+                  builderDelegate: _buildDelegate(),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         );
       },
