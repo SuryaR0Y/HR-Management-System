@@ -12,6 +12,7 @@ class Policy extends Equatable {
   final String? createdBy;
   final bool? notification;
   final String? updatedAt;
+  final String? fileUrl;
 
   const Policy({
     this.id,
@@ -25,6 +26,7 @@ class Policy extends Equatable {
     this.createdBy,
     this.notification,
     this.updatedAt,
+    this.fileUrl,
   });
 
   @override

@@ -48,7 +48,9 @@ import 'package:hrmware/features/leaves/presentation/blocs/leaves_bloc.dart';
 import 'package:hrmware/features/news_and_tips/data/datasources/news_and_tips_remote_datasource.dart';
 import 'package:hrmware/features/news_and_tips/data/repositories/news_and_tips_repository_impl.dart';
 import 'package:hrmware/features/news_and_tips/domain/repositories/news_and_tips_repository.dart';
+import 'package:hrmware/features/news_and_tips/domain/usecases/news_details_usecase.dart';
 import 'package:hrmware/features/news_and_tips/domain/usecases/news_list_usecase.dart';
+import 'package:hrmware/features/news_and_tips/domain/usecases/tips_details_usecase.dart';
 import 'package:hrmware/features/news_and_tips/domain/usecases/tips_list_usecase.dart';
 import 'package:hrmware/features/news_and_tips/presentation/blocs/news/news_bloc.dart';
 import 'package:hrmware/features/news_and_tips/presentation/blocs/tips/tips_bloc.dart';
@@ -170,6 +172,8 @@ void initDependencies() {
   sl.registerLazySingleton(() => SalaryDetailsUsecase(sl()));
   sl.registerLazySingleton(() => SalaryComponentsUsecase(sl()));
   sl.registerLazySingleton(() => DownloadPayslipUsecase(sl()));
+  sl.registerLazySingleton(() => NewsDetailsUsecase(sl()));
+  sl.registerLazySingleton(() => TipsDetailsUsecase(sl()));
 
   // BLoC
   sl.registerFactory(() => AuthBloc(loginUseCase: sl(), forgotPasswordUseCase: sl()));
@@ -195,8 +199,8 @@ void initDependencies() {
   sl.registerFactory(() => NotificationBloc(sl(), sl()));
   sl.registerFactory(() => UserInfoBloc(userInfoUseCase: sl()));
   sl.registerFactory(() => LeavesBloc(sl(), sl(), sl()));
-  sl.registerFactory(() => NewsBloc(sl()));
-  sl.registerFactory(() => TipsBloc(sl()));
+  sl.registerFactory(() => NewsBloc(sl(), sl()));
+  sl.registerFactory(() => TipsBloc(sl(), sl()));
   sl.registerFactory(() => ProfileBloc(changePasswordUsecase: sl(), getHrSupportUsecase: sl()));
   sl.registerFactory(() => SalaryBloc(sl(), sl(), sl()));
 

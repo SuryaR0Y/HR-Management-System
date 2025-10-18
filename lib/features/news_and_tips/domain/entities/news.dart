@@ -11,23 +11,24 @@ class News extends Equatable {
   int? status;
   String? createdAt;
   String? updatedAt;
+  String? deletedAt;
   int? notification;
-  String? designation;
 
-  News(
-      {this.id,
-      this.createdBy,
-      this.organizationId,
-      this.newsId,
-      this.newsTitle,
-      this.newsDescription,
-      this.status,
-      this.createdAt,
-      this.updatedAt,
-      this.notification,
-      this.designation});
+  News({
+    this.id,
+    this.createdBy,
+    this.organizationId,
+    this.newsId,
+    this.newsTitle,
+    this.newsDescription,
+    this.status,
+    this.createdAt,
+    this.updatedAt,
+    this.deletedAt,
+    this.notification,
+  });
 
   @override
   List<Object?> get props =>
-      [id, organizationId, createdBy, newsId, newsTitle, newsDescription, status, createdAt, updatedAt, notification, designation];
+      [id, organizationId, createdBy, newsId, newsTitle, newsDescription, status, createdAt, updatedAt, deletedAt, notification];
 }

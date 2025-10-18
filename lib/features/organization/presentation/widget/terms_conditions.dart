@@ -84,9 +84,11 @@ class _TermsConditionsState extends State<TermsConditions> {
                               Row(
                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                 children: [
-                                  Text(
-                                    item.name ?? 'N/A',
-                                    style: context.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.bold),
+                                  Flexible(
+                                    child: Text(
+                                      item.name ?? 'N/A',
+                                      style: context.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.bold),
+                                    ),
                                   ),
                                   CustomBadges(
                                     title: item.status == 1 ? StringConstants.active : StringConstants.inactive,

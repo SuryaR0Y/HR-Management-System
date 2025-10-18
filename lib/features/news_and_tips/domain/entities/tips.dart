@@ -11,23 +11,24 @@ class Tips extends Equatable {
   int? status;
   String? createdAt;
   String? updatedAt;
+  String? deletedAt;
   int? notification;
-  String? designation;
 
-  Tips(
-      {this.id,
-      this.createdBy,
-      this.organizationId,
-      this.tipsId,
-      this.tipsTitle,
-      this.tipsDescription,
-      this.status,
-      this.createdAt,
-      this.updatedAt,
-      this.notification,
-      this.designation});
+  Tips({
+    this.id,
+    this.createdBy,
+    this.organizationId,
+    this.tipsId,
+    this.tipsTitle,
+    this.tipsDescription,
+    this.status,
+    this.createdAt,
+    this.updatedAt,
+    this.deletedAt,
+    this.notification,
+  });
 
   @override
   List<Object?> get props =>
-      [id, organizationId, createdBy, tipsId, tipsTitle, tipsDescription, status, createdAt, updatedAt, notification, designation];
+      [id, organizationId, createdBy, tipsId, tipsTitle, tipsDescription, status, createdAt, updatedAt, deletedAt, notification];
 }

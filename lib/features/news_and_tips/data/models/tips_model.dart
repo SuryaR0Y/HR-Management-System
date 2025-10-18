@@ -16,6 +16,7 @@ class TipsModel extends Tips {
       super.status,
       super.createdAt,
       super.updatedAt,
+      super.deletedAt,
       super.notification});
 
   factory TipsModel.fromJson(Map<String, dynamic> json) => _$TipsModelFromJson(json);

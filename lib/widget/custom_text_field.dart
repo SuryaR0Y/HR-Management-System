@@ -50,6 +50,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
         style: context.textTheme.bodySmall,
         cursorColor: context.colorScheme.primary,
         enabled: widget.enabled,
+        enableInteractiveSelection: true,
         decoration: const InputDecoration().copyWith(
           filled: widget.showDisableColor,
           suffixIcon: widget.suffixIcon,
