@@ -16,6 +16,7 @@ class PolicyModel extends Policy {
     super.createdBy,
     super.notification,
     super.updatedAt,
+    super.fileUrl,
   });
 
   factory PolicyModel.fromJson(Map<String, dynamic> json) => _$PolicyModelFromJson(json);

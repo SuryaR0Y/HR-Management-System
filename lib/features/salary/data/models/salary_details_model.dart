@@ -21,6 +21,13 @@ class SalaryDetailsModel extends SalaryDetails {
     super.excludedAmountFromDeduction,
     super.totalLeaves,
     super.daysPayable,
+    super.endDate,
+    super.startDate,
+    super.grossSalary,
+    super.lopTotal,
+    super.lopDeduction,
+    super.lopDays,
+    super.reimbursements,
   });
 
   factory SalaryDetailsModel.fromJson(Map<String, dynamic> json) => _$SalaryDetailsModelFromJson(json);

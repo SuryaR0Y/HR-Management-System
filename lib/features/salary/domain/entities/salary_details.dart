@@ -15,6 +15,13 @@ class SalaryDetails {
   String? excludedAmountFromDeduction;
   int? totalLeaves;
   String? daysPayable;
+  String? endDate;
+  String? startDate;
+  String? grossSalary;
+  String? lopTotal;
+  String? lopDeduction;
+  String? lopDays;
+  Map<String, dynamic>? reimbursements;
 
   SalaryDetails(
       {this.salaryDetailsId,
@@ -32,5 +39,12 @@ class SalaryDetails {
       this.totalSalary,
       this.excludedAmountFromDeduction,
       this.totalLeaves,
-      this.daysPayable});
+      this.daysPayable,
+      this.endDate,
+      this.startDate,
+      this.grossSalary,
+      this.lopTotal,
+      this.lopDeduction,
+      this.lopDays,
+      this.reimbursements});
 }

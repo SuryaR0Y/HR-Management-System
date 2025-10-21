@@ -96,6 +96,7 @@ class _SalaryScreenState extends State<SalaryScreen> {
             if (state is SalaryError) {
               _pagingController.error = state.message;
               context.showSnackBar(state.message);
+
               context.loaderOverlay.hide();
             }
 
@@ -235,7 +236,7 @@ class _SalaryScreenState extends State<SalaryScreen> {
                                   )
                                 ],
                               ),
-                              extra: 'Leaves - ${item.totalLeaves.toString()}',
+                              extra: 'Leaves - ${item.totalLeaves}',
                               extraTextColor: context.colorScheme.primary,
                             ),
                           ),
