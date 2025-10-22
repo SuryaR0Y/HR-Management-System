@@ -10,6 +10,7 @@ import 'package:hrmware/features/organization/domain/entities/policy.dart';
 import 'package:hrmware/features/organization/presentation/blocs/terms_conditions/terms_conditions_bloc.dart';
 import 'package:hrmware/widget/custom_badges.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
+import 'package:webview_flutter/webview_flutter.dart';
 
 class TermsConditions extends StatefulWidget {
   const TermsConditions({super.key});
@@ -21,6 +22,7 @@ class TermsConditions extends StatefulWidget {
 class _TermsConditionsState extends State<TermsConditions> {
   final PagingController<int, Policy> _pagingController = PagingController(firstPageKey: 1);
   late final TermsConditionsBloc _bloc;
+  final webController = WebViewController();
 
   @override
   void initState() {
@@ -62,54 +64,63 @@ class _TermsConditionsState extends State<TermsConditions> {
           child: PagedListView<int, Policy>(
             pagingController: _pagingController,
             builderDelegate: PagedChildBuilderDelegate(
-                itemBuilder: (context, item, index) => Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 10),
-                      child: Container(
-                          decoration: BoxDecoration(
-                            color: context.colorScheme.onSecondary,
-                            borderRadius: const BorderRadius.all(Radius.circular(12)),
-                            boxShadow: [
-                              BoxShadow(
-                                color: ColorPalette.label.withValues(alpha: 0.1),
-                                spreadRadius: 1,
-                                blurRadius: 5,
-                                offset: const Offset(0, 0),
-                              ),
-                            ],
-                          ),
-                          padding: const EdgeInsets.all(10),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Flexible(
-                                    child: Text(
-                                      item.name ?? 'N/A',
-                                      style: context.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.bold),
+                itemBuilder: (context, item, index) => GestureDetector(
+                      onTap: () {
+                        if (item.fileUrl != null) {
+                          webController.loadRequest(Uri.parse(item.fileUrl ?? ''));
+                        } else {
+                          context.showSnackBar('File cannot be accessed.');
+                        }
+                      },
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 10),
+                        child: Container(
+                            decoration: BoxDecoration(
+                              color: context.colorScheme.onSecondary,
+                              borderRadius: const BorderRadius.all(Radius.circular(12)),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: ColorPalette.label.withValues(alpha: 0.1),
+                                  spreadRadius: 1,
+                                  blurRadius: 5,
+                                  offset: const Offset(0, 0),
+                                ),
+                              ],
+                            ),
+                            padding: const EdgeInsets.all(10),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Flexible(
+                                      child: Text(
+                                        item.name ?? 'N/A',
+                                        style: context.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.bold),
+                                      ),
                                     ),
-                                  ),
-                                  CustomBadges(
-                                    title: item.status == 1 ? StringConstants.active : StringConstants.inactive,
-                                    borderRadius: AppConstants.radius8,
-                                    textColor: item.status == 1 ? ColorPalette.approved : ColorPalette.error,
-                                    backGroundColor: item.status == 1 ? ColorPalette.greenContainer : ColorPalette.redContainer,
-                                  ),
-                                ],
-                              ),
-                              const Gap(AppConstants.spacing5),
-                              Text(
-                                item.policyDescription ?? '',
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: context.textTheme.bodyMedium?.copyWith(color: ColorPalette.label),
-                              ),
-                              const Gap(AppConstants.spacing10),
-                              Text('Posted on: ${Helper.getFormattedDate(item.updatedAt ?? '')}',
-                                  style: context.textTheme.labelSmall?.copyWith(color: ColorPalette.label)),
-                            ],
-                          )),
+                                    CustomBadges(
+                                      title: item.status == 1 ? StringConstants.active : StringConstants.inactive,
+                                      borderRadius: AppConstants.radius8,
+                                      textColor: item.status == 1 ? ColorPalette.approved : ColorPalette.error,
+                                      backGroundColor: item.status == 1 ? ColorPalette.greenContainer : ColorPalette.redContainer,
+                                    ),
+                                  ],
+                                ),
+                                const Gap(AppConstants.spacing5),
+                                Text(
+                                  item.policyDescription ?? '',
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: context.textTheme.bodyMedium?.copyWith(color: ColorPalette.label),
+                                ),
+                                const Gap(AppConstants.spacing10),
+                                Text('Posted on: ${Helper.getFormattedDate(item.updatedAt ?? '')}',
+                                    style: context.textTheme.labelSmall?.copyWith(color: ColorPalette.label)),
+                              ],
+                            )),
+                      ),
                     )),
           ),
         );

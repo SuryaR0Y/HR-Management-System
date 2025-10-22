@@ -86,7 +86,7 @@ class _NewsTipsDetailsState extends State<NewsTipsDetails> {
             final parsedHeight = double.tryParse(heightStr.toString());
             if (parsedHeight != null && mounted) {
               setState(() {
-                _webViewHeight = parsedHeight + 20; // padding buffer
+                _webViewHeight = parsedHeight;
               });
             }
           }
@@ -191,7 +191,7 @@ class _NewsTipsDetailsState extends State<NewsTipsDetails> {
                                         ? Center(child: LoadingAnimationWidget.staggeredDotsWave(color: context.colorScheme.primary, size: 30))
                                         : Container(
                                             color: context.colorScheme.surface,
-                                            height: _webViewHeight,
+                                            height: _webViewHeight / 3,
                                             width: double.infinity,
                                             child: WebViewWidget(controller: webController)),
                                   ],
