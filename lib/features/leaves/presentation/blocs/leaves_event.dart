@@ -18,6 +18,13 @@ class FetchLeavesEvent extends LeavesEvent {
   List<Object> get props => [pageKey, refresh];
 }
 
+class FetchLeavesType extends LeavesEvent {
+  const FetchLeavesType();
+
+  @override
+  List<Object> get props => [];
+}
+
 class FetchLeaveDetails extends LeavesEvent {
   final String leaveApplicationId;
 

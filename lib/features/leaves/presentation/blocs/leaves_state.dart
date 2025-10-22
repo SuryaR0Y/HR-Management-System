@@ -24,6 +24,8 @@ class ApplyLeavesSuccess extends LeavesState {}
 
 class LeavesDetailsLoading extends LeavesState {}
 
+class LeavesTypeLoading extends LeavesState {}
+
 class LeavesLoaded extends LeavesState {
   final List<Leaves> items;
   final bool isLastPage;
@@ -35,6 +37,17 @@ class LeavesLoaded extends LeavesState {
 
   @override
   List<Object> get props => [items, isLastPage];
+}
+
+class LeavesTypeLoaded extends LeavesState {
+  final List<LeaveType> items;
+
+  const LeavesTypeLoaded({
+    required this.items,
+  });
+
+  @override
+  List<Object> get props => [items];
 }
 
 class LeavesDetailsLoaded extends LeavesState {
