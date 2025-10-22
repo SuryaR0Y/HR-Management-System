@@ -15,6 +15,7 @@ import 'package:hrmware/features/leaves/presentation/blocs/leaves_bloc.dart';
 import 'package:hrmware/features/leaves/presentation/screens/leave_details_screen.dart';
 import 'package:hrmware/widget/custom_badges.dart';
 import 'package:hrmware/widget/data_card.dart';
+import 'package:hrmware/widget/loader.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 
@@ -32,10 +33,13 @@ class _LeavesHistoryState extends State<LeavesHistory> {
   final Dio dio = Dio();
   final TokenManager tokenManager = TokenManager();
 
-  Map<String, dynamic> remainingLeaves = {};
+  List<dynamic> remainingLeaves = [];
+
+  bool remainingLeavesLoading = false;
 
   Future<void> getRemainingLeaves() async {
     try {
+      remainingLeavesLoading = true;
       final String? token = await tokenManager.token;
 
       final response = await dio.get(AppEndpoints.baseUrl + AppEndpoints.leaveHistory,
@@ -43,12 +47,16 @@ class _LeavesHistoryState extends State<LeavesHistory> {
 
       if (response.statusCode == 200) {
         remainingLeaves.clear();
-        final Map<String, dynamic> result = response.data['data']['remaining_leaves'];
+        final List<dynamic> result = response.data['data']['remaining_leaves'];
         remainingLeaves = result;
+        remainingLeavesLoading = false;
+        _pagingController.refresh();
       } else {
+        remainingLeavesLoading = false;
         throw ServerFailure(response.statusMessage ?? StringConstants.wentWrong);
       }
     } on DioException catch (e) {
+      remainingLeavesLoading = false;
       throw ServerFailure(e.toString());
     }
   }
@@ -57,9 +65,9 @@ class _LeavesHistoryState extends State<LeavesHistory> {
   void initState() {
     _leavesBloc = context.read<LeavesBloc>();
     _pagingController.addPageRequestListener((pageKey) {
+      getRemainingLeaves();
       _leavesBloc.add(FetchLeavesEvent(pageKey: pageKey));
     });
-    getRemainingLeaves();
     super.initState();
   }
 
@@ -102,61 +110,45 @@ class _LeavesHistoryState extends State<LeavesHistory> {
                     style: context.textTheme.bodyLarge!.copyWith(fontWeight: FontWeight.bold),
                   ),
                   const Gap(AppConstants.spacing15),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Container(
-                          decoration: BoxDecoration(
-                            color: ColorPalette.iconContainer,
-                            border: Border.all(color: ColorPalette.primary, width: 0.5),
-                            borderRadius: const BorderRadius.all(Radius.circular(8)),
-                          ),
-                          padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 30),
-                          child: Column(
+                  remainingLeavesLoading
+                      ? const Loader()
+                      : SingleChildScrollView(
+                          scrollDirection: Axis.horizontal,
+                          child: Row(
+                            spacing: 10,
                             children: [
-                              Text(
-                                '${remainingLeaves['Sick Leave']?['current'] ?? 0}',
-                                style: context.textTheme.displaySmall?.copyWith(
-                                  color: ColorPalette.primary,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                              Text(
-                                'Sick Leave (SL)',
-                                style: context.textTheme.bodyMedium?.copyWith(
-                                  color: context.colorScheme.primary,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              )
+                              for (int index = 0; index < remainingLeaves.length; index++) ...[
+                                Container(
+                                    height: 100,
+                                    width: 160,
+                                    decoration: BoxDecoration(
+                                      color: ColorPalette.iconContainer,
+                                      border: Border.all(color: ColorPalette.primary, width: 0.5),
+                                      borderRadius: const BorderRadius.all(Radius.circular(8)),
+                                    ),
+                                    padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 30),
+                                    child: Column(
+                                      children: [
+                                        Text(
+                                          '${remainingLeaves[index]['current'] ?? 0}',
+                                          style: context.textTheme.displaySmall?.copyWith(
+                                            color: ColorPalette.primary,
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                        ),
+                                        Text(
+                                          remainingLeaves[index]['leave_type_name'],
+                                          style: context.textTheme.bodyMedium?.copyWith(
+                                            color: context.colorScheme.primary,
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                        )
+                                      ],
+                                    )),
+                              ]
                             ],
-                          )),
-                      Container(
-                          decoration: BoxDecoration(
-                            color: ColorPalette.purpleContainer,
-                            border: Border.all(color: ColorPalette.primaryFixed, width: 0.5),
-                            borderRadius: const BorderRadius.all(Radius.circular(8)),
                           ),
-                          padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 20),
-                          child: Column(
-                            children: [
-                              Text(
-                                '${remainingLeaves['Casual Leave']?['current'] ?? 0}',
-                                style: context.textTheme.displaySmall?.copyWith(
-                                  color: ColorPalette.primaryFixed,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                              Text(
-                                'Casual Leave (CL)',
-                                style: context.textTheme.bodyMedium?.copyWith(
-                                  color: context.colorScheme.primaryFixed,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                            ],
-                          ))
-                    ],
-                  ),
+                        ),
                   const Gap(AppConstants.spacing15),
                   Text(
                     'Leave History',

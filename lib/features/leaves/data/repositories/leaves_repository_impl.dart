@@ -3,6 +3,7 @@ import 'package:hrmware/core/error/failures.dart';
 import 'package:hrmware/features/leaves/data/datasources/leaves_remote_datasource.dart';
 import 'package:hrmware/features/leaves/data/models/apply_leaves_model.dart';
 import 'package:hrmware/features/leaves/domain/entities/leave_details.dart';
+import 'package:hrmware/features/leaves/domain/entities/leave_type.dart';
 import 'package:hrmware/features/leaves/domain/entities/leaves.dart';
 import 'package:hrmware/features/leaves/domain/repositories/leaves_repository.dart';
 
@@ -37,6 +38,17 @@ class LeavesRepositoryImpl implements LeavesRepository {
       final LeaveDetails leaveDetails = await _leavesRemoteDatasource.getLeaveDetails(leaveApplicationId);
 
       return Right(leaveDetails);
+    } catch (err) {
+      return Left(ServerFailure(err.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, List<LeaveType>>> getLeaveType() async {
+    try {
+      final List<LeaveType> leaveType = await _leavesRemoteDatasource.getLeaveType();
+
+      return Right(leaveType);
     } catch (err) {
       return Left(ServerFailure(err.toString()));
     }

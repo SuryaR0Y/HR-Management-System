@@ -10,6 +10,7 @@ import 'package:hrmware/core/constants/string_constants.dart';
 import 'package:hrmware/core/utils/extensions.dart';
 import 'package:hrmware/core/utils/helper.dart';
 import 'package:hrmware/features/leaves/data/models/apply_leaves_model.dart';
+import 'package:hrmware/features/leaves/domain/entities/leave_type.dart';
 import 'package:hrmware/features/leaves/presentation/blocs/leaves_bloc.dart';
 import 'package:hrmware/widget/custom_button.dart';
 import 'package:hrmware/widget/custom_date_picker.dart';
@@ -35,12 +36,16 @@ class _ApplyLeavesState extends State<ApplyLeaves> {
   final GlobalKey<FormState> _medicalAppliedFormKey = GlobalKey<FormState>();
   final GlobalKey<FormState> _reasonForLeaveFormKey = GlobalKey<FormState>();
 
+  late final LeavesBloc _leavesBloc;
+
   String leavesTypeValue = '';
   int halfDayValue = -1;
   int medicalAppliedValue = -1;
 
+  List<LeaveType> leavesType = [];
+
   List<DropDownValueModel> get _leavesTypeList =>
-      ListConstants.leavesType.map((item) => DropDownValueModel(name: item['type'], value: item['id'])).toList();
+      leavesType.map((item) => DropDownValueModel(name: item.leaveType ?? '', value: item.leaveTypeId)).toList();
 
   List<DropDownValueModel> get _yesOrNoList =>
       ListConstants.yesOrNo.map((item) => DropDownValueModel(name: item['type'], value: item['id'])).toList();
@@ -66,6 +71,13 @@ class _ApplyLeavesState extends State<ApplyLeaves> {
   }
 
   @override
+  void initState() {
+    _leavesBloc = context.read<LeavesBloc>();
+    _leavesBloc.add(const FetchLeavesType());
+    super.initState();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       child: Padding(
@@ -79,6 +91,10 @@ class _ApplyLeavesState extends State<ApplyLeaves> {
             medicalAppliedValue = -1;
             _reasonForLeaveController.clear();
             context.showSnackBar(StringConstants.leaveApplied);
+          }
+
+          if (state is LeavesTypeLoaded) {
+            leavesType = state.items;
           }
         }, builder: (context, state) {
           return Column(
@@ -126,7 +142,7 @@ class _ApplyLeavesState extends State<ApplyLeaves> {
                 hintText: 'Select Leave Type',
                 dropDownList: _leavesTypeList,
                 onChanged: (value) {
-                  leavesTypeValue = value.name;
+                  leavesTypeValue = value.value;
                 },
                 formKey: _leaveTypeFormKey,
                 validation: (value) {
