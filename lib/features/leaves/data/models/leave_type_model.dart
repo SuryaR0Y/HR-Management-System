@@ -8,6 +8,8 @@ class LeaveTypeModel extends LeaveType {
   LeaveTypeModel({
     super.leaveType,
     super.leaveTypeId,
+    super.organizationId,
+    super.employeeId,
   });
 
   factory LeaveTypeModel.fromJson(Map<String, dynamic> json) => _$LeaveTypeModelFromJson(json);

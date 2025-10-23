@@ -13,6 +13,7 @@ class ApplyLeavesModel extends ApplyLeaves {
     required super.halfDay,
     required super.medicalCertificateRequired,
     required super.reason,
+    super.medicalCertificate,
   });
 
   factory ApplyLeavesModel.fromJson(Map<String, dynamic> json) => _$ApplyLeavesModelFromJson(json);

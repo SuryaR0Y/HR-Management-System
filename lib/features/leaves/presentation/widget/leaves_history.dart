@@ -63,9 +63,10 @@ class _LeavesHistoryState extends State<LeavesHistory> {
 
   @override
   void initState() {
+    getRemainingLeaves();
+
     _leavesBloc = context.read<LeavesBloc>();
     _pagingController.addPageRequestListener((pageKey) {
-      getRemainingLeaves();
       _leavesBloc.add(FetchLeavesEvent(pageKey: pageKey));
     });
     super.initState();
