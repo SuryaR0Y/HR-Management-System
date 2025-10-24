@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
@@ -199,5 +200,17 @@ class Helper {
     } else {
       return "${(diff.inDays / 365).floor()}y ago";
     }
+  }
+
+  static String encodeFromImageToBase4(List<int> imageByte) {
+    String base64String = base64Encode(imageByte);
+
+    return base64String;
+  }
+
+  static List<int> decodeFromBase64toImage(String base64String) {
+    List<int> imageByte = base64.decode(base64String);
+
+    return imageByte;
   }
 }

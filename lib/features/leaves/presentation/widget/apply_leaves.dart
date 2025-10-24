@@ -1,5 +1,8 @@
+import 'dart:io';
+
 import 'package:dotted_border/dotted_border.dart';
 import 'package:dropdown_textfield/dropdown_textfield.dart';
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
@@ -43,6 +46,11 @@ class _ApplyLeavesState extends State<ApplyLeaves> {
   int medicalAppliedValue = -1;
 
   List<LeaveType> leavesType = [];
+  String employeeId = '';
+
+  List<int>? _medicalCertificateBytes;
+  String? _base64String;
+  String? _medicalCertificateName;
 
   List<DropDownValueModel> get _leavesTypeList =>
       leavesType.map((item) => DropDownValueModel(name: item.leaveType ?? '', value: item.leaveTypeId)).toList();
@@ -58,15 +66,38 @@ class _ApplyLeavesState extends State<ApplyLeaves> {
         leavesTypeValue.isNotEmpty &&
         _reasonForLeaveController.text.isNotEmpty) {
       context.read<LeavesBloc>().add(ApplyLeavesEvent(ApplyLeavesModel(
-          employeeId: '580d928987b35',
+          employeeId: employeeId,
           startDate: Helper.convertToYYYYMMDD(_leavesStartDateController.text),
           endDate: Helper.convertToYYYYMMDD(_leavesEndDateController.text),
           leaveType: leavesTypeValue,
           halfDay: halfDayValue,
           medicalCertificateRequired: medicalAppliedValue,
-          reason: _reasonForLeaveController.text)));
+          reason: _reasonForLeaveController.text,
+          medicalCertificate: _base64String)));
     } else {
       context.showSnackBar(StringConstants.fillAllFields);
+    }
+  }
+
+  void _pickFiles() async {
+    FilePickerResult? result = await FilePicker.platform.pickFiles();
+
+    if (result != null && result.files.single.path != null) {
+      File file = File(result.files.single.path!);
+      List<int> bytes = await file.readAsBytes();
+
+      setState(() {
+        _medicalCertificateBytes = bytes;
+        _base64String = Helper.encodeFromImageToBase4(_medicalCertificateBytes ?? []);
+        print(_base64String);
+        _medicalCertificateName = result.files.single.name;
+      });
+
+      // ignore: use_build_context_synchronously
+      context.showSnackBar('File selected: $_medicalCertificateName');
+    } else {
+      // ignore: use_build_context_synchronously
+      context.showSnackBar('No file selected');
     }
   }
 
@@ -74,6 +105,7 @@ class _ApplyLeavesState extends State<ApplyLeaves> {
   void initState() {
     _leavesBloc = context.read<LeavesBloc>();
     _leavesBloc.add(const FetchLeavesType());
+
     super.initState();
   }
 
@@ -94,7 +126,14 @@ class _ApplyLeavesState extends State<ApplyLeaves> {
           }
 
           if (state is LeavesTypeLoaded) {
-            leavesType = state.items;
+            if (state.items.isNotEmpty) {
+              leavesType = state.items;
+              employeeId = state.items.first.employeeId ?? '';
+            }
+          }
+
+          if (state is LeavesError) {
+            context.showSnackBar(state.message);
           }
         }, builder: (context, state) {
           return Column(
@@ -203,7 +242,9 @@ class _ApplyLeavesState extends State<ApplyLeaves> {
               ),
               const Gap(AppConstants.spacing15),
               InkWell(
-                onTap: () {},
+                onTap: () {
+                  _pickFiles();
+                },
                 child: DottedBorder(
                     options: const RectDottedBorderOptions(
                       dashPattern: [5, 1],

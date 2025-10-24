@@ -6,6 +6,7 @@ class ApplyLeaves {
   final int halfDay;
   final int medicalCertificateRequired;
   final String reason;
+  final String? medicalCertificate;
 
   ApplyLeaves({
     required this.employeeId,
@@ -15,5 +16,6 @@ class ApplyLeaves {
     required this.halfDay,
     required this.medicalCertificateRequired,
     required this.reason,
+    this.medicalCertificate,
   });
 }
