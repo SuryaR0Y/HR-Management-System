@@ -109,7 +109,9 @@ class _NotificationPageState extends State<NotificationPage> {
                                   );
                                 },
                               ));
-                            }
+                            } else if (item.entity == 'organization_tips') {
+                            } else if (item.entity == 'organization_news') {
+                            } else if (item.entity == 'policy_update') {}
                           },
                           child: Padding(
                             padding: const EdgeInsets.symmetric(vertical: 5),
