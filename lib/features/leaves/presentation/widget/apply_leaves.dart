@@ -19,6 +19,7 @@ import 'package:hrmware/widget/custom_button.dart';
 import 'package:hrmware/widget/custom_date_picker.dart';
 import 'package:hrmware/widget/custom_text_field.dart';
 import 'package:hrmware/widget/dropdown_search.dart';
+import 'package:intl/intl.dart';
 
 class ApplyLeaves extends StatefulWidget {
   const ApplyLeaves({super.key});
@@ -50,7 +51,7 @@ class _ApplyLeavesState extends State<ApplyLeaves> {
 
   List<int>? _medicalCertificateBytes;
   String? _base64String;
-  String? _medicalCertificateName;
+  String _medicalCertificateName = '';
 
   List<DropDownValueModel> get _leavesTypeList =>
       leavesType.map((item) => DropDownValueModel(name: item.leaveType ?? '', value: item.leaveTypeId)).toList();
@@ -84,12 +85,11 @@ class _ApplyLeavesState extends State<ApplyLeaves> {
 
     if (result != null && result.files.single.path != null) {
       File file = File(result.files.single.path!);
-      List<int> bytes = await file.readAsBytes();
+      List<int> bytes = file.readAsBytesSync();
 
       setState(() {
         _medicalCertificateBytes = bytes;
         _base64String = Helper.encodeFromImageToBase4(_medicalCertificateBytes ?? []);
-        print(_base64String);
         _medicalCertificateName = result.files.single.name;
       });
 
@@ -142,6 +142,7 @@ class _ApplyLeavesState extends State<ApplyLeaves> {
               const Gap(AppConstants.spacing15),
               Row(
                 mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Flexible(
                     child: CustomDatePicker(
@@ -167,6 +168,10 @@ class _ApplyLeavesState extends State<ApplyLeaves> {
                       validation: (value) {
                         if (_leavesEndDateController.text.isEmpty) {
                           return StringConstants.enterEndDate;
+                        } else if (DateFormat("dd-MM-yyyy")
+                            .parse(_leavesEndDateController.text)
+                            .isBefore(DateFormat("dd-MM-yyyy").parse(_leavesStartDateController.text))) {
+                          return 'End date cannot be greater than Start date';
                         }
                         return null;
                       },
@@ -215,7 +220,9 @@ class _ApplyLeavesState extends State<ApplyLeaves> {
                 hintText: 'Select Medical Certificate',
                 dropDownList: _yesOrNoList,
                 onChanged: (value) {
-                  medicalAppliedValue = value.value;
+                  setState(() {
+                    medicalAppliedValue = value.value;
+                  });
                 },
                 formKey: _medicalAppliedFormKey,
                 validation: (value) {
@@ -241,32 +248,54 @@ class _ApplyLeavesState extends State<ApplyLeaves> {
                 },
               ),
               const Gap(AppConstants.spacing15),
-              InkWell(
-                onTap: () {
-                  _pickFiles();
-                },
-                child: DottedBorder(
-                    options: const RectDottedBorderOptions(
-                      dashPattern: [5, 1],
-                      strokeWidth: 1,
-                      padding: EdgeInsets.symmetric(vertical: 14),
-                      color: ColorPalette.label,
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        const Icon(
-                          Icons.upload_file,
-                          color: ColorPalette.label,
-                        ),
-                        const Gap(AppConstants.spacing10),
-                        Text(
-                          'Upload Medical Certificate',
-                          style: context.textTheme.bodyMedium?.copyWith(color: ColorPalette.label),
-                        )
-                      ],
-                    )),
-              ),
+              medicalAppliedValue == 0
+                  ? InkWell(
+                      onTap: () {
+                        _pickFiles();
+                      },
+                      child: _medicalCertificateName.isEmpty
+                          ? DottedBorder(
+                              options: const RectDottedBorderOptions(
+                                dashPattern: [5, 1],
+                                strokeWidth: 1,
+                                padding: EdgeInsets.symmetric(vertical: 14),
+                                color: ColorPalette.label,
+                              ),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  const Icon(
+                                    Icons.upload_file,
+                                    color: ColorPalette.label,
+                                  ),
+                                  const Gap(AppConstants.spacing10),
+                                  Text(
+                                    'Upload Medical Certificate',
+                                    style: context.textTheme.bodyMedium?.copyWith(color: ColorPalette.label),
+                                  )
+                                ],
+                              ))
+                          : Padding(
+                              padding: const EdgeInsets.symmetric(vertical: AppConstants.spacing10),
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  const Icon(
+                                    Icons.cloud_upload,
+                                    color: ColorPalette.primary,
+                                  ),
+                                  const Gap(AppConstants.spacing10),
+                                  Flexible(
+                                    child: Text(
+                                      _medicalCertificateName,
+                                      style: context.textTheme.bodySmall?.copyWith(color: ColorPalette.primary),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                    )
+                  : const SizedBox(),
               const Gap(AppConstants.spacing20),
               CustomButton(
                 isDisabled: false,

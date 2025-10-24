@@ -10,6 +10,7 @@ import 'package:hrmware/core/utils/extensions.dart';
 import 'package:hrmware/core/utils/helper.dart';
 import 'package:hrmware/features/dashboard/domain/entities/notifications.dart';
 import 'package:hrmware/features/dashboard/presentation/blocs/notification/notification_bloc.dart';
+import 'package:hrmware/features/leaves/presentation/screens/leave_details_screen.dart';
 import 'package:hrmware/widget/custom_button.dart';
 import 'package:hrmware/widget/loader.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
@@ -97,85 +98,99 @@ class _NotificationPageState extends State<NotificationPage> {
                           padding: const EdgeInsets.symmetric(vertical: AppConstants.spacing5),
                           child: Loader(color: context.colorScheme.onPrimary),
                         ),
-                        itemBuilder: (context, item, index) => Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 5),
-                          child: Container(
-                            decoration: BoxDecoration(
-                              color: context.colorScheme.onSecondary,
-                              borderRadius: const BorderRadius.all(Radius.circular(12)),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: ColorPalette.label.withValues(alpha: 0.1),
-                                  spreadRadius: 1,
-                                  blurRadius: 5,
-                                  offset: const Offset(0, 0),
-                                ),
-                              ],
-                            ),
-                            padding: const EdgeInsets.all(12),
-                            child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Icon(
-                                  item.entity == 'leave'
-                                      ? Icons.calendar_month_outlined
-                                      : item.entity == 'organization_tips'
-                                          ? Icons.business_outlined
-                                          : item.entity == 'policy_update'
-                                              ? Icons.policy_outlined
-                                              : item.entity == 'organization_news'
-                                                  ? Icons.announcement_outlined
-                                                  : item.entity == 'birthday_wish'
-                                                      ? Icons.cake_outlined
-                                                      : item.entity == 'candidate_approval'
-                                                          ? Icons.verified_user
-                                                          : item.entity == 'candidate_added'
-                                                              ? Icons.add_task
-                                                              : Icons.notification_add,
-                                  color: context.colorScheme.primary,
-                                ),
-                                const Gap(AppConstants.spacing10),
-                                Flexible(
-                                  child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        item.notificationTitle.toString(),
-                                        style: context.textTheme.displaySmall?.copyWith(
-                                          fontSize: 18,
-                                          fontWeight: FontWeight.bold,
-                                        ),
-                                      ),
-                                      const Gap(AppConstants.spacing15),
-                                      Text(
-                                        item.notificationText.toString(),
-                                        style: context.textTheme.labelMedium?.copyWith(
-                                          color: ColorPalette.label,
-                                          fontSize: 14,
-                                          fontWeight: FontWeight.bold,
-                                        ),
-                                        maxLines: 2,
-                                        overflow: TextOverflow.ellipsis,
-                                      ),
-                                      const Gap(AppConstants.spacing10),
-                                      Text(
-                                        'Posted ${Helper.timeAgo(item.createdAt ?? '')}',
-                                        style: context.textTheme.labelMedium?.copyWith(
-                                          color: ColorPalette.label,
-                                          fontSize: 14,
-                                        ),
-                                      )
-                                    ],
+                        itemBuilder: (context, item, index) => GestureDetector(
+                          onTap: () {
+                            if (item.entity == 'leave') {
+                              Navigator.of(context).push(MaterialPageRoute(
+                                builder: (context) {
+                                  return LeaveDetailsScreen(
+                                    leaveApplicationId: item.entityId ?? '',
+                                    isBack: true,
+                                  );
+                                },
+                              ));
+                            }
+                          },
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 5),
+                            child: Container(
+                              decoration: BoxDecoration(
+                                color: context.colorScheme.onSecondary,
+                                borderRadius: const BorderRadius.all(Radius.circular(12)),
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: ColorPalette.label.withValues(alpha: 0.1),
+                                    spreadRadius: 1,
+                                    blurRadius: 5,
+                                    offset: const Offset(0, 0),
                                   ),
-                                ),
-                                item.read == 0
-                                    ? Container(
-                                        decoration: BoxDecoration(color: context.colorScheme.primary, shape: BoxShape.circle),
-                                        padding: const EdgeInsets.all(4),
-                                        child: const SizedBox(),
-                                      )
-                                    : const SizedBox()
-                              ],
+                                ],
+                              ),
+                              padding: const EdgeInsets.all(12),
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Icon(
+                                    item.entity == 'leave'
+                                        ? Icons.calendar_month_outlined
+                                        : item.entity == 'organization_tips'
+                                            ? Icons.business_outlined
+                                            : item.entity == 'policy_update'
+                                                ? Icons.policy_outlined
+                                                : item.entity == 'organization_news'
+                                                    ? Icons.announcement_outlined
+                                                    : item.entity == 'birthday_wish'
+                                                        ? Icons.cake_outlined
+                                                        : item.entity == 'candidate_approval'
+                                                            ? Icons.verified_user
+                                                            : item.entity == 'candidate_added'
+                                                                ? Icons.add_task
+                                                                : Icons.notification_add,
+                                    color: context.colorScheme.primary,
+                                  ),
+                                  const Gap(AppConstants.spacing10),
+                                  Flexible(
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          item.notificationTitle.toString(),
+                                          style: context.textTheme.displaySmall?.copyWith(
+                                            fontSize: 18,
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                        ),
+                                        const Gap(AppConstants.spacing15),
+                                        Text(
+                                          item.notificationText.toString(),
+                                          style: context.textTheme.labelMedium?.copyWith(
+                                            color: ColorPalette.label,
+                                            fontSize: 14,
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                          maxLines: 2,
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
+                                        const Gap(AppConstants.spacing10),
+                                        Text(
+                                          'Posted ${Helper.timeAgo(item.createdAt ?? '')}',
+                                          style: context.textTheme.labelMedium?.copyWith(
+                                            color: ColorPalette.label,
+                                            fontSize: 14,
+                                          ),
+                                        )
+                                      ],
+                                    ),
+                                  ),
+                                  item.read == 0
+                                      ? Container(
+                                          decoration: BoxDecoration(color: context.colorScheme.primary, shape: BoxShape.circle),
+                                          padding: const EdgeInsets.all(4),
+                                          child: const SizedBox(),
+                                        )
+                                      : const SizedBox()
+                                ],
+                              ),
                             ),
                           ),
                         ),
