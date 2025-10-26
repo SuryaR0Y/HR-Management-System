@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:hrmware/core/utils/extensions.dart';
 import 'package:hrmware/features/organization/presentation/widget/holiday_list.dart';
 import 'package:hrmware/features/organization/presentation/widget/terms_conditions.dart';
@@ -46,7 +47,14 @@ class _OrganizationScreenState extends State<OrganizationScreen> with SingleTick
       appBar: AppBar(
         backgroundColor: context.colorScheme.onSecondary,
         centerTitle: true,
-        leading: const SizedBox(),
+        leading: InkWell(
+            onTap: () {
+              GoRouter.of(context).pop();
+            },
+            child: Icon(
+              Icons.arrow_back,
+              color: context.colorScheme.onPrimary,
+            )),
         title: Text(
           "Organization",
           style: context.textTheme.titleMedium!.copyWith(color: context.colorScheme.onPrimary, fontWeight: FontWeight.bold),

@@ -30,11 +30,12 @@ class AppRoute {
   static const dashboard = '/dashboard';
   static const salary = '/salary';
   static const forgotPassword = '/forgotPassword';
+  static const organization = '/organization';
 }
 
 const bottomBarRouter = [
   DashboardPage(),
-  OrganizationScreen(),
+  SalaryScreen(),
   AttendancePage(),
   LeavesScreen(),
 ];
@@ -106,6 +107,11 @@ final router = GoRouter(
       path: AppRoute.forgotPassword,
       name: AppRoute.forgotPassword,
       builder: (context, state) => const ForgotPasswordScreen(),
+    ),
+    GoRoute(
+      path: AppRoute.organization,
+      name: AppRoute.organization,
+      builder: (context, state) => const OrganizationScreen(),
     ),
   ],
   debugLogDiagnostics: true,

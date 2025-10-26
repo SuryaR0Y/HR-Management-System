@@ -6,13 +6,13 @@ import 'package:hrmware/widget/icon_container.dart';
 class ListConstants {
   static final List<IconData> bottomNavigationBarMenu = [
     Icons.home_outlined,
-    Icons.business_outlined,
+    Icons.currency_rupee_outlined,
     Icons.query_builder,
     Icons.calendar_month_outlined,
   ];
 
   static final List<MenuIcon> mainMenu = [
-    MenuIcon(title: "Salary", icon: Icons.currency_rupee_outlined),
+    MenuIcon(title: "Organization", icon: Icons.business_outlined),
     MenuIcon(title: "News & Tips", icon: Icons.newspaper),
   ];
 

@@ -59,6 +59,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
           fillColor: widget.showDisableColor == true ? ColorPalette.label.withValues(alpha: 0.1) : context.colorScheme.onSecondary,
           border: const OutlineInputBorder(),
           contentPadding: const EdgeInsets.all(16),
+          errorMaxLines: 3,
           enabledBorder:
               OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: ColorPalette.label, width: 0.5)),
           disabledBorder:
