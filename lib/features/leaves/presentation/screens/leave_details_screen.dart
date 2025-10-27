@@ -6,6 +6,7 @@ import 'package:hrmware/core/constants/color_palette.dart';
 import 'package:hrmware/core/constants/string_constants.dart';
 import 'package:hrmware/core/utils/extensions.dart';
 import 'package:hrmware/features/leaves/presentation/blocs/leaves_bloc.dart';
+import 'package:hrmware/features/leaves/presentation/screens/medical_certificate_webview.dart';
 import 'package:hrmware/features/leaves/presentation/widget/details_row.dart';
 import 'package:hrmware/widget/custom_divider.dart';
 import 'package:loader_overlay/loader_overlay.dart';
@@ -105,7 +106,22 @@ class _LeaveDetailsScreenState extends State<LeaveDetailsScreen> {
                               ? const CustomDivider(dividerColor: ColorPalette.border, thickness: 1.5)
                               : const SizedBox(),
                           state.items.medicalCertificate!.isNotEmpty
-                              ? DetailsRow(heading: 'Medical certificate', data: state.items.medicalCertificate.toString())
+                              ? GestureDetector(
+                                  onTap: () {
+                                    Navigator.of(context).push(MaterialPageRoute(
+                                      builder: (context) {
+                                        return MedicalCertificateWebview(
+                                          url: state.items.medicalCertificate.toString(),
+                                        );
+                                      },
+                                    ));
+                                  },
+                                  child: DetailsRow(
+                                    heading: 'Medical certificate :',
+                                    data: state.items.medicalCertificate.toString(),
+                                    isMedicalCertificate: true,
+                                  ),
+                                )
                               : const SizedBox(),
                           const Gap(AppConstants.spacing10),
                         ],

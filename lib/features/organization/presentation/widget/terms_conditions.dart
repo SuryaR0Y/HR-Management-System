@@ -8,6 +8,7 @@ import 'package:hrmware/core/utils/extensions.dart';
 import 'package:hrmware/core/utils/helper.dart';
 import 'package:hrmware/features/organization/domain/entities/policy.dart';
 import 'package:hrmware/features/organization/presentation/blocs/terms_conditions/terms_conditions_bloc.dart';
+import 'package:hrmware/features/organization/presentation/widget/policy_webview.dart';
 import 'package:hrmware/widget/custom_badges.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:webview_flutter/webview_flutter.dart';
@@ -67,7 +68,13 @@ class _TermsConditionsState extends State<TermsConditions> {
                 itemBuilder: (context, item, index) => GestureDetector(
                       onTap: () {
                         if (item.fileUrl != null) {
-                          webController.loadRequest(Uri.parse(item.fileUrl ?? ''));
+                          Navigator.of(context).push(MaterialPageRoute(
+                            builder: (context) {
+                              return PolicyWebview(
+                                url: item.fileUrl.toString(),
+                              );
+                            },
+                          ));
                         } else {
                           context.showSnackBar('File cannot be accessed.');
                         }

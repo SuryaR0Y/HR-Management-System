@@ -68,6 +68,7 @@ class _SalaryScreenState extends State<SalaryScreen> {
           appBar: AppBar(
             centerTitle: true,
             backgroundColor: context.colorScheme.onSecondary,
+            leading: const SizedBox(),
             title: Text(
               'Salary History',
               style: context.textTheme.titleMedium!.copyWith(color: context.colorScheme.onPrimary, fontWeight: FontWeight.bold),
@@ -176,6 +177,10 @@ class _SalaryScreenState extends State<SalaryScreen> {
                                               totalSalaryAmount: item.totalSalary ?? '',
                                               netPay: item.netSalary ?? 'N/A',
                                               ctc: item.ctc ?? 'N/A',
+                                              totalDeductions: item.deductions.toString(),
+                                              pTax: item.employeePtaxContribution.toString(),
+                                              pf: item.employeePfContribution.toString(),
+                                              esi: item.employeeEsiContribution.toString(),
                                             );
                                           },
                                         ));
