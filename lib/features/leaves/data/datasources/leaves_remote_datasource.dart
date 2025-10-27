@@ -32,8 +32,8 @@ class LeavesRemoteDatasourceImpl implements LeavesRemoteDatasource {
       } else {
         throw ServerFailure(response.statusMessage ?? StringConstants.wentWrong);
       }
-    } on DioException catch (e) {
-      throw ServerFailure(e.response?.data['error_message']);
+    } on DioException catch (_) {
+      rethrow;
     }
   }
 

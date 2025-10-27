@@ -15,7 +15,7 @@ class Helper {
     if (parsedDate != null) {
       return DateFormat('dd-MM-yyyy').format(parsedDate);
     } else {
-      return 'Invalid Date';
+      return '';
     }
   }
 

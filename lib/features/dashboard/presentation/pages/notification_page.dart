@@ -11,6 +11,7 @@ import 'package:hrmware/core/utils/helper.dart';
 import 'package:hrmware/features/dashboard/domain/entities/notifications.dart';
 import 'package:hrmware/features/dashboard/presentation/blocs/notification/notification_bloc.dart';
 import 'package:hrmware/features/leaves/presentation/screens/leave_details_screen.dart';
+import 'package:hrmware/features/news_and_tips/presentation/widget/news_tips_details.dart';
 import 'package:hrmware/widget/custom_button.dart';
 import 'package:hrmware/widget/loader.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
@@ -110,7 +111,27 @@ class _NotificationPageState extends State<NotificationPage> {
                                 },
                               ));
                             } else if (item.entity == 'organization_tips') {
+                              Navigator.of(context).push(MaterialPageRoute(
+                                builder: (context) {
+                                  return NewsTipsDetails(
+                                      id: item.entityId ?? '',
+                                      isNews: item.entity == 'organization_news' ? true : false,
+                                      appBarTitle: StringConstants.tips,
+                                      pageTitle: StringConstants.organizationTips,
+                                      isBack: true);
+                                },
+                              ));
                             } else if (item.entity == 'organization_news') {
+                              Navigator.of(context).push(MaterialPageRoute(
+                                builder: (context) {
+                                  return NewsTipsDetails(
+                                      id: item.entityId ?? '',
+                                      isNews: item.entity == 'organization_news' ? true : false,
+                                      appBarTitle: StringConstants.news,
+                                      pageTitle: StringConstants.organizationNews,
+                                      isBack: true);
+                                },
+                              ));
                             } else if (item.entity == 'policy_update') {}
                           },
                           child: Padding(
@@ -136,7 +157,7 @@ class _NotificationPageState extends State<NotificationPage> {
                                     item.entity == 'leave'
                                         ? Icons.calendar_month_outlined
                                         : item.entity == 'organization_tips'
-                                            ? Icons.business_outlined
+                                            ? Icons.tips_and_updates_outlined
                                             : item.entity == 'policy_update'
                                                 ? Icons.policy_outlined
                                                 : item.entity == 'organization_news'
@@ -146,8 +167,8 @@ class _NotificationPageState extends State<NotificationPage> {
                                                         : item.entity == 'candidate_approval'
                                                             ? Icons.verified_user
                                                             : item.entity == 'candidate_added'
-                                                                ? Icons.add_task
-                                                                : Icons.notification_add,
+                                                                ? Icons.group_add
+                                                                : Icons.group,
                                     color: context.colorScheme.primary,
                                   ),
                                   const Gap(AppConstants.spacing10),

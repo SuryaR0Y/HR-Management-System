@@ -13,12 +13,25 @@ import 'package:hrmware/widget/custom_divider.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 
 class SalaryDetailsScreen extends StatefulWidget {
-  const SalaryDetailsScreen({super.key, required this.salaryDetailsId, required this.totalSalaryAmount, required this.netPay, required this.ctc});
+  const SalaryDetailsScreen(
+      {super.key,
+      required this.salaryDetailsId,
+      required this.totalSalaryAmount,
+      required this.netPay,
+      required this.ctc,
+      required this.totalDeductions,
+      required this.pTax,
+      required this.pf,
+      required this.esi});
 
   final String salaryDetailsId;
   final String totalSalaryAmount;
   final String netPay;
   final String ctc;
+  final String totalDeductions;
+  final String pTax;
+  final String pf;
+  final String esi;
 
   @override
   State<SalaryDetailsScreen> createState() => _SalaryDetailsScreenState();
@@ -174,6 +187,61 @@ class _SalaryDetailsScreenState extends State<SalaryDetailsScreen> {
                     const Gap(AppConstants.spacing20),
                     Container(
                       decoration: BoxDecoration(
+                          color: context.colorScheme.surface,
+                          border: Border.all(color: ColorPalette.border, width: 1.5),
+                          borderRadius: const BorderRadius.all(Radius.circular(10))),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 15),
+                            child: Text(
+                              'Deductions',
+                              style: context.textTheme.titleMedium!.copyWith(color: context.colorScheme.onPrimary, fontWeight: FontWeight.bold),
+                            ),
+                          ),
+                          const CustomDivider(
+                            dividerColor: ColorPalette.border,
+                            thickness: 1,
+                          ),
+                          DetailsRow(heading: 'Professional Tax', data: widget.pTax),
+                          const CustomDivider(
+                            dividerColor: ColorPalette.border,
+                            thickness: 1,
+                          ),
+                          DetailsRow(heading: 'Provident Fund (PF)', data: widget.pf),
+                          const CustomDivider(
+                            dividerColor: ColorPalette.border,
+                            thickness: 1,
+                          ),
+                          DetailsRow(heading: 'Employee State Insurance (ESI)', data: widget.esi),
+                          const CustomDivider(
+                            dividerColor: ColorPalette.border,
+                            thickness: 1.5,
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 15),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text(
+                                  'Total Deductions',
+                                  style: context.textTheme.bodyMedium?.copyWith(color: ColorPalette.error, fontWeight: FontWeight.bold),
+                                ),
+                                Text(
+                                  '\$ ${widget.totalDeductions}',
+                                  style:
+                                      context.textTheme.headlineSmall?.copyWith(fontSize: 18, color: ColorPalette.error, fontWeight: FontWeight.bold),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const Gap(AppConstants.spacing20),
+                    Container(
+                      decoration: BoxDecoration(
                           color: ColorPalette.iconContainer,
                           border: Border.all(color: ColorPalette.iconContainer, width: 1.5),
                           borderRadius: const BorderRadius.all(Radius.circular(12))),
@@ -234,6 +302,7 @@ class _SalaryDetailsScreenState extends State<SalaryDetailsScreen> {
                         ],
                       ),
                     ),
+                    const Gap(AppConstants.spacing20),
                   ] else if (state is SalaryError) ...[
                     Center(
                       child: SizedBox(

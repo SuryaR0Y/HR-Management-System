@@ -129,6 +129,8 @@ class _ApplyLeavesState extends State<ApplyLeaves> {
             if (state.items.isNotEmpty) {
               leavesType = state.items;
               employeeId = state.items.first.employeeId ?? '';
+            } else {
+              context.showSnackBar('There are no specified leave types');
             }
           }
 

@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:hrmware/core/constants/color_palette.dart';
 import 'package:hrmware/core/utils/extensions.dart';
+import 'package:hrmware/core/utils/helper.dart';
 import 'package:hrmware/features/news_and_tips/presentation/blocs/news/news_bloc.dart';
 import 'package:hrmware/features/news_and_tips/presentation/blocs/tips/tips_bloc.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
@@ -13,21 +14,21 @@ class NewsTipsDetails extends StatefulWidget {
     super.key,
     required this.id,
     required this.isNews,
-    required this.title,
-    required this.description,
-    required this.date,
+    this.title,
+    this.description,
+    this.date,
     required this.isBack,
     required this.pageTitle,
-    required this.createdBy,
+    this.createdBy,
     required this.appBarTitle,
   });
 
   final String id;
   final bool isNews;
-  final String title;
-  final String description;
-  final String date;
-  final String createdBy;
+  final String? title;
+  final String? description;
+  final String? date;
+  final String? createdBy;
   final bool isBack;
   final String pageTitle;
   final String appBarTitle;
@@ -43,56 +44,17 @@ class _NewsTipsDetailsState extends State<NewsTipsDetails> {
   late final NewsBloc _newsBloc;
   late final TipsBloc _tipsBloc;
 
+  String title = '';
+  String createdAt = '';
+  String description = '';
   String createdBy = '';
   String designation = '';
-
-  // @override
-  // void initState() {
-  //   webController
-  //     ..loadHtmlString(widget.description)
-  //     ..setJavaScriptMode(JavaScriptMode.unrestricted)
-  //     ..setNavigationDelegate(NavigationDelegate(
-  //       onPageStarted: (url) {
-  //         setState(() => _isLoading = true);
-  //       },
-  //       onPageFinished: (url) {
-  //         setState(() => _isLoading = false);
-  //       },
-  //     ));
-
-  //   _newsBloc = context.read<NewsBloc>();
-  //   _tipsBloc = context.read<TipsBloc>();
-
-  //   widget.isNews ? _newsBloc.add(FetchNewsDetails(newsId: widget.id)) : _tipsBloc.add(FetchTipsDetails(tipsId: widget.id));
-
-  //   super.initState();
-  // }
 
   double _webViewHeight = 100; // default height
 
   @override
   void initState() {
     super.initState();
-
-    webController
-      ..setJavaScriptMode(JavaScriptMode.unrestricted)
-      ..setNavigationDelegate(NavigationDelegate(
-        onPageStarted: (url) => setState(() => _isLoading = true),
-        onPageFinished: (url) async {
-          setState(() => _isLoading = false);
-          // Run JS to get content height in pixels
-          final heightStr = await webController.runJavaScriptReturningResult("document.documentElement.scrollHeight");
-          if (heightStr != null) {
-            final parsedHeight = double.tryParse(heightStr.toString());
-            if (parsedHeight != null && mounted) {
-              setState(() {
-                _webViewHeight = parsedHeight;
-              });
-            }
-          }
-        },
-      ))
-      ..loadHtmlString(widget.description);
 
     _newsBloc = context.read<NewsBloc>();
     _tipsBloc = context.read<TipsBloc>();
@@ -131,8 +93,30 @@ class _NewsTipsDetailsState extends State<NewsTipsDetails> {
           ? BlocConsumer<NewsBloc, NewsState>(
               listener: (context, state) {
                 if (state is NewsDetailsLoaded) {
+                  title = state.items.newsTitle ?? '';
+                  createdAt = state.items.createdAt ?? '';
+                  description = state.items.newsDescription ?? '';
                   createdBy = state.items.createdBy ?? '';
                   designation = state.items.designation ?? '';
+
+                  webController
+                    ..setJavaScriptMode(JavaScriptMode.unrestricted)
+                    ..setNavigationDelegate(NavigationDelegate(
+                      onPageStarted: (url) => setState(() => _isLoading = true),
+                      onPageFinished: (url) async {
+                        setState(() => _isLoading = false);
+                        // Run JS to get content height in pixels
+                        final heightStr = await webController.runJavaScriptReturningResult("document.documentElement.scrollHeight");
+
+                        final parsedHeight = double.tryParse(heightStr.toString());
+                        if (parsedHeight != null && mounted) {
+                          setState(() {
+                            _webViewHeight = parsedHeight;
+                          });
+                        }
+                      },
+                    ))
+                    ..loadHtmlString(description);
                 }
               },
               builder: (context, state) {
@@ -142,8 +126,30 @@ class _NewsTipsDetailsState extends State<NewsTipsDetails> {
           : BlocConsumer<TipsBloc, TipsState>(
               listener: (context, state) {
                 if (state is TipsDetailsLoaded) {
+                  title = state.items.tipsTitle ?? '';
+                  createdAt = state.items.createdAt ?? '';
+                  description = state.items.tipsDescription ?? '';
                   createdBy = state.items.createdBy ?? '';
                   designation = state.items.designation ?? '';
+
+                  webController
+                    ..setJavaScriptMode(JavaScriptMode.unrestricted)
+                    ..setNavigationDelegate(NavigationDelegate(
+                      onPageStarted: (url) => setState(() => _isLoading = true),
+                      onPageFinished: (url) async {
+                        setState(() => _isLoading = false);
+                        // Run JS to get content height in pixels
+                        final heightStr = await webController.runJavaScriptReturningResult("document.documentElement.scrollHeight");
+
+                        final parsedHeight = double.tryParse(heightStr.toString());
+                        if (parsedHeight != null && mounted) {
+                          setState(() {
+                            _webViewHeight = parsedHeight;
+                          });
+                        }
+                      },
+                    ))
+                    ..loadHtmlString(description);
                 }
               },
               builder: (context, state) {
@@ -177,13 +183,13 @@ class _NewsTipsDetailsState extends State<NewsTipsDetails> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     SelectableText(
-                                      widget.title,
+                                      title,
                                       style:
                                           context.textTheme.titleLarge?.copyWith(color: context.colorScheme.onPrimary, fontWeight: FontWeight.bold),
                                     ),
                                     const Gap(5),
                                     SelectableText(
-                                      'Posted on : ${widget.date}',
+                                      'Posted on : ${Helper.getFormattedDate(createdAt)}',
                                       style: context.textTheme.titleSmall?.copyWith(color: ColorPalette.label),
                                     ),
                                     const Gap(10),

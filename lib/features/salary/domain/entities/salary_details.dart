@@ -22,29 +22,50 @@ class SalaryDetails {
   String? lopDeduction;
   String? lopDays;
   Map<String, dynamic>? reimbursements;
+  int? earnings;
+  int? deductions;
+  int? statutoryEarning;
+  int? statutoryDeductions;
+  int? employeePfContribution;
+  int? employerPfContribution;
+  int? employeeEsiContribution;
+  int? employerEsiContribution;
+  int? employeePtaxContribution;
+  int? employeeTdsContribution;
 
-  SalaryDetails(
-      {this.salaryDetailsId,
-      this.ctc,
-      this.netSalary,
-      this.name,
-      this.organizationEmployeeId,
-      this.salaryMonth,
-      this.salaryYear,
-      this.employeeId,
-      this.departmentId,
-      this.department,
-      this.designationId,
-      this.designation,
-      this.totalSalary,
-      this.excludedAmountFromDeduction,
-      this.totalLeaves,
-      this.daysPayable,
-      this.endDate,
-      this.startDate,
-      this.grossSalary,
-      this.lopTotal,
-      this.lopDeduction,
-      this.lopDays,
-      this.reimbursements});
+  SalaryDetails({
+    this.salaryDetailsId,
+    this.ctc,
+    this.netSalary,
+    this.name,
+    this.organizationEmployeeId,
+    this.salaryMonth,
+    this.salaryYear,
+    this.employeeId,
+    this.departmentId,
+    this.department,
+    this.designationId,
+    this.designation,
+    this.totalSalary,
+    this.excludedAmountFromDeduction,
+    this.totalLeaves,
+    this.daysPayable,
+    this.endDate,
+    this.startDate,
+    this.grossSalary,
+    this.lopTotal,
+    this.lopDeduction,
+    this.lopDays,
+    this.reimbursements,
+    this.deductions,
+    this.earnings,
+    this.statutoryDeductions,
+    this.statutoryEarning,
+    this.employeePfContribution,
+    this.employerPfContribution,
+    this.employeeEsiContribution,
+    this.employerEsiContribution,
+    this.employeePtaxContribution,
+    this.employeeTdsContribution,
+  });
 }
