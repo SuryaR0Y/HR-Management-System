@@ -174,13 +174,13 @@ class _SalaryScreenState extends State<SalaryScreen> {
                                           builder: (context) {
                                             return SalaryDetailsScreen(
                                               salaryDetailsId: item.salaryDetailsId ?? '',
-                                              totalSalaryAmount: item.totalSalary ?? '',
+                                              totalEarnings: item.earnings ?? '',
                                               netPay: item.netSalary ?? 'N/A',
                                               ctc: item.ctc ?? 'N/A',
-                                              totalDeductions: item.deductions.toString(),
-                                              pTax: item.employeePtaxContribution.toString(),
-                                              pf: item.employeePfContribution.toString(),
-                                              esi: item.employeeEsiContribution.toString(),
+                                              totalDeductions: item.deductions ?? '',
+                                              pTax: item.employeePtaxContribution ?? '',
+                                              pf: item.employeePfContribution ?? '',
+                                              esi: item.employeeEsiContribution ?? '',
                                             );
                                           },
                                         ));

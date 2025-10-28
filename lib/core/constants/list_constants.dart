@@ -65,7 +65,7 @@ class ListConstants {
   ];
 
   static List<Map<String, dynamic>> yesOrNo = [
-    {'id': 0, 'type': 'Yes'},
-    {'id': 1, 'type': 'No'},
+    {'id': 1, 'type': 'Yes'},
+    {'id': 0, 'type': 'No'},
   ];
 }
