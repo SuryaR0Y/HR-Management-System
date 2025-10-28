@@ -16,7 +16,7 @@ class SalaryDetailsScreen extends StatefulWidget {
   const SalaryDetailsScreen(
       {super.key,
       required this.salaryDetailsId,
-      required this.totalSalaryAmount,
+      required this.totalEarnings,
       required this.netPay,
       required this.ctc,
       required this.totalDeductions,
@@ -25,7 +25,7 @@ class SalaryDetailsScreen extends StatefulWidget {
       required this.esi});
 
   final String salaryDetailsId;
-  final String totalSalaryAmount;
+  final String totalEarnings;
   final String netPay;
   final String ctc;
   final String totalDeductions;
@@ -174,7 +174,7 @@ class _SalaryDetailsScreenState extends State<SalaryDetailsScreen> {
                                   style: context.textTheme.bodyMedium?.copyWith(color: ColorPalette.approved, fontWeight: FontWeight.bold),
                                 ),
                                 Text(
-                                  '\$ ${widget.totalSalaryAmount}',
+                                  '\$ ${widget.totalEarnings}',
                                   style: context.textTheme.headlineSmall
                                       ?.copyWith(fontSize: 18, color: ColorPalette.approved, fontWeight: FontWeight.bold),
                                 ),

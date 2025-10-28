@@ -250,7 +250,7 @@ class _ApplyLeavesState extends State<ApplyLeaves> {
                 },
               ),
               const Gap(AppConstants.spacing15),
-              medicalAppliedValue == 0
+              medicalAppliedValue == 1
                   ? InkWell(
                       onTap: () {
                         _pickFiles();

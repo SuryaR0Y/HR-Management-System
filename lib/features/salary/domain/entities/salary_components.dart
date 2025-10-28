@@ -4,8 +4,8 @@ class SalaryComponents {
   String? salaryInformationId;
   String? mode;
   String? type;
-  int? percent;
-  int? excludedFromLeaveDeduction;
+  String? percent;
+  String? excludedFromLeaveDeduction;
   String? amount;
 
   SalaryComponents(

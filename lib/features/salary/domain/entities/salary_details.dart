@@ -13,7 +13,7 @@ class SalaryDetails {
   String? designation;
   String? totalSalary;
   String? excludedAmountFromDeduction;
-  int? totalLeaves;
+  String? totalLeaves;
   String? daysPayable;
   String? endDate;
   String? startDate;
@@ -22,16 +22,16 @@ class SalaryDetails {
   String? lopDeduction;
   String? lopDays;
   Map<String, dynamic>? reimbursements;
-  int? earnings;
-  int? deductions;
-  int? statutoryEarning;
-  int? statutoryDeductions;
-  int? employeePfContribution;
-  int? employerPfContribution;
-  int? employeeEsiContribution;
-  int? employerEsiContribution;
-  int? employeePtaxContribution;
-  int? employeeTdsContribution;
+  String? earnings;
+  String? deductions;
+  String? statutoryEarning;
+  String? statutoryDeductions;
+  String? employeePfContribution;
+  String? employerPfContribution;
+  String? employeeEsiContribution;
+  String? employerEsiContribution;
+  String? employeePtaxContribution;
+  String? employeeTdsContribution;
 
   SalaryDetails({
     this.salaryDetailsId,
