@@ -32,6 +32,8 @@ class SalaryDetails {
   String? employerEsiContribution;
   String? employeePtaxContribution;
   String? employeeTdsContribution;
+  String? unpaidLeavesDays;
+  String? unpaidLeavesDeductionAmount;
 
   SalaryDetails({
     this.salaryDetailsId,
@@ -67,5 +69,7 @@ class SalaryDetails {
     this.employerEsiContribution,
     this.employeePtaxContribution,
     this.employeeTdsContribution,
+    this.unpaidLeavesDays,
+    this.unpaidLeavesDeductionAmount,
   });
 }

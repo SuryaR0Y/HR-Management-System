@@ -19,9 +19,11 @@ class DetailsRow extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            heading,
-            style: context.textTheme.bodyMedium?.copyWith(color: ColorPalette.label, fontWeight: FontWeight.bold),
+          Flexible(
+            child: Text(
+              heading,
+              style: context.textTheme.bodyMedium?.copyWith(color: ColorPalette.label, fontWeight: FontWeight.bold),
+            ),
           ),
           const Gap(AppConstants.spacing5),
           Flexible(

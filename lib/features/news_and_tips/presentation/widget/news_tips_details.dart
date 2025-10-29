@@ -111,7 +111,7 @@ class _NewsTipsDetailsState extends State<NewsTipsDetails> {
                         final parsedHeight = double.tryParse(heightStr.toString());
                         if (parsedHeight != null && mounted) {
                           setState(() {
-                            _webViewHeight = parsedHeight;
+                            _webViewHeight = parsedHeight / 4;
                           });
                         }
                       },
@@ -187,44 +187,49 @@ class _NewsTipsDetailsState extends State<NewsTipsDetails> {
                                       style:
                                           context.textTheme.titleLarge?.copyWith(color: context.colorScheme.onPrimary, fontWeight: FontWeight.bold),
                                     ),
-                                    const Gap(5),
+                                    const Gap(10),
                                     SelectableText(
                                       'Posted on : ${Helper.getFormattedDate(createdAt)}',
                                       style: context.textTheme.titleSmall?.copyWith(color: ColorPalette.label),
                                     ),
-                                    const Gap(10),
+                                    const Gap(5),
+                                    SelectableText(
+                                      'Posted by : $createdBy ($designation)',
+                                      style: context.textTheme.titleSmall?.copyWith(color: ColorPalette.label),
+                                      maxLines: 2,
+                                    ),
                                     _isLoading
                                         ? Center(child: LoadingAnimationWidget.staggeredDotsWave(color: context.colorScheme.primary, size: 30))
                                         : Container(
                                             color: context.colorScheme.surface,
-                                            height: _webViewHeight / 3,
+                                            height: _webViewHeight,
                                             width: double.infinity,
                                             child: WebViewWidget(controller: webController)),
                                   ],
                                 ),
-                                Padding(
-                                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-                                  child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        '- $createdBy',
-                                        style: context.textTheme.labelSmall?.copyWith(
-                                          fontSize: 12,
-                                          fontWeight: FontWeight.bold,
-                                          fontStyle: FontStyle.italic,
-                                          color: context.colorScheme.onPrimary,
-                                        ),
-                                      ),
-                                      Text(
-                                        '($designation)',
-                                        style: context.textTheme.labelMedium?.copyWith(
-                                          fontWeight: FontWeight.bold,
-                                        ),
-                                      )
-                                    ],
-                                  ),
-                                )
+                                // Padding(
+                                //   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+                                //   child: Column(
+                                //     crossAxisAlignment: CrossAxisAlignment.start,
+                                //     children: [
+                                //       Text(
+                                //         '- $createdBy',
+                                //         style: context.textTheme.labelSmall?.copyWith(
+                                //           fontSize: 12,
+                                //           fontWeight: FontWeight.bold,
+                                //           fontStyle: FontStyle.italic,
+                                //           color: context.colorScheme.onPrimary,
+                                //         ),
+                                //       ),
+                                //       Text(
+                                //         '($designation)',
+                                //         style: context.textTheme.labelMedium?.copyWith(
+                                //           fontWeight: FontWeight.bold,
+                                //         ),
+                                //       )
+                                //     ],
+                                //   ),
+                                // )
                               ],
                             ),
                           ),

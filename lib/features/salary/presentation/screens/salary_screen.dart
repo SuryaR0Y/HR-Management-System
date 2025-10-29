@@ -174,13 +174,19 @@ class _SalaryScreenState extends State<SalaryScreen> {
                                           builder: (context) {
                                             return SalaryDetailsScreen(
                                               salaryDetailsId: item.salaryDetailsId ?? '',
-                                              totalEarnings: item.earnings ?? '',
+                                              grossEarnings: item.earnings ?? '',
                                               netPay: item.netSalary ?? 'N/A',
                                               ctc: item.ctc ?? 'N/A',
-                                              totalDeductions: item.deductions ?? '',
+                                              statutoryDeductions: item.statutoryDeductions ?? '',
+                                              statutoryEarnings: item.statutoryEarning ?? '',
                                               pTax: item.employeePtaxContribution ?? '',
-                                              pf: item.employeePfContribution ?? '',
-                                              esi: item.employeeEsiContribution ?? '',
+                                              employeePf: item.employeePfContribution ?? '',
+                                              employeeEsi: item.employeeEsiContribution ?? '',
+                                              employerPf: item.employerPfContribution ?? '',
+                                              employerEsi: item.employerEsiContribution ?? '',
+                                              employeeTds: item.employeeTdsContribution ?? '',
+                                              unpaidLeaves: item.unpaidLeavesDays ?? '0',
+                                              unpaidLeavesDeduction: item.unpaidLeavesDeductionAmount ?? 'N/A',
                                             );
                                           },
                                         ));
