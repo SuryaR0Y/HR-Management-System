@@ -38,6 +38,8 @@ class SalaryDetailsModel extends SalaryDetails {
     super.employerEsiContribution,
     super.employeePtaxContribution,
     super.employeeTdsContribution,
+    super.unpaidLeavesDays,
+    super.unpaidLeavesDeductionAmount,
   });
 
   factory SalaryDetailsModel.fromJson(Map<String, dynamic> json) => _$SalaryDetailsModelFromJson(json);
