@@ -78,11 +78,14 @@ class _SalaryScreenState extends State<SalaryScreen> {
             listener: (context, state) {
               if (state is SalaryLoaded) {
                 final isLastPage = state.isLastPage;
+                if (state.pageKey == 1) {
+                  _pagingController.itemList = [];
+                }
+
                 if (isLastPage) {
                   _pagingController.appendLastPage(state.items);
                 } else {
-                  final nextPageKey = (_pagingController.nextPageKey ?? 1) + 1;
-                  _pagingController.appendPage(state.items, nextPageKey);
+                  _pagingController.appendPage(state.items, state.pageKey + 1);
                 }
               }
 
@@ -105,6 +108,7 @@ class _SalaryScreenState extends State<SalaryScreen> {
             builder: (context, state) => RefreshIndicator(
               onRefresh: () async {
                 _pagingController.refresh();
+                _bloc.add(const FetchSalaryListEvent(pageKey: 1));
               },
               child: Column(
                 children: [

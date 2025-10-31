@@ -45,6 +45,9 @@ class _HolidayListState extends State<HolidayList> {
       listener: (context, state) {
         if (state is HolidayLoaded) {
           final isLastPage = state.isLastPage;
+          if (state.pageKey == 1) {
+            _pagingController.itemList = [];
+          }
           if (isLastPage) {
             _pagingController.appendLastPage(state.items);
           } else {
@@ -59,6 +62,7 @@ class _HolidayListState extends State<HolidayList> {
         return RefreshIndicator(
           onRefresh: () async {
             _pagingController.refresh();
+            _bloc.add(FetchHolidayEvent(pageKey: 1, year: currentYear));
           },
           child: Column(
             children: [
@@ -70,7 +74,6 @@ class _HolidayListState extends State<HolidayList> {
                       onTap: () {
                         setState(() {
                           currentYear--;
-                          context.read<HolidayBloc>().add(FetchHolidayEvent(pageKey: -1, year: currentYear));
                           _pagingController.refresh();
                         });
                       },
@@ -90,7 +93,6 @@ class _HolidayListState extends State<HolidayList> {
                       onTap: () {
                         setState(() {
                           currentYear++;
-                          context.read<HolidayBloc>().add(FetchHolidayEvent(pageKey: -1, year: currentYear));
                           _pagingController.refresh();
                         });
                       },

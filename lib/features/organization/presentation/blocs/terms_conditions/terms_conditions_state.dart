@@ -21,10 +21,12 @@ class TermsConditionsLoading extends TermsConditionsState {
 class TermsConditionsLoaded extends TermsConditionsState {
   final List<Policy> items;
   final bool isLastPage;
+  final int pageKey;
 
   const TermsConditionsLoaded({
     required this.items,
     required this.isLastPage,
+    required this.pageKey,
   });
 
   @override

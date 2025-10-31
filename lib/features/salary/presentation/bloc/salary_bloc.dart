@@ -26,17 +26,17 @@ class SalaryBloc extends Bloc<SalaryEvent, SalaryState> {
       if (event.pageKey == 1) {
         emit(SalaryLoading(isRefresh: event.refresh));
       }
+
       final result = await _salaryDetailsUsecase.execute(event.pageKey);
       final items = result.fold((failure) => throw failure, (success) => success);
 
       final isLastPage = items.length < 5;
 
-      if (event.pageKey == 1) {
-        emit(SalaryLoaded(items: items, isLastPage: isLastPage));
-      } else {
-        final currentState = state as SalaryLoaded;
-        emit(SalaryLoaded(items: [...currentState.items, ...items], isLastPage: isLastPage));
-      }
+      emit(SalaryLoaded(
+        items: items,
+        isLastPage: isLastPage,
+        pageKey: event.pageKey,
+      ));
     } catch (error) {
       emit(SalaryError(error.toString()));
     }

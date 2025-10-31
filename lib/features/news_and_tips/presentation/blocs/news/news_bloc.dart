@@ -29,17 +29,11 @@ class NewsBloc extends Bloc<NewsEvent, NewsState> {
 
       final isLastPage = newItems.length < 10;
 
-      if (event.pageKey == 1) {
-        emit(NewsLoaded(items: newItems, isLastPage: isLastPage));
-      } else {
-        final currentState = state;
-        if (currentState is NewsLoaded) {
-          emit(NewsLoaded(
-            items: [...currentState.items, ...newItems],
-            isLastPage: isLastPage,
-          ));
-        }
-      }
+      emit(NewsLoaded(
+        items: newItems,
+        isLastPage: isLastPage,
+        pageKey: event.pageKey,
+      ));
     } catch (e) {
       emit(NewsError(message: e.toString()));
     }
