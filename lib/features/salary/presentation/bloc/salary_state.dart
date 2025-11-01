@@ -21,9 +21,10 @@ class SalaryDetailsLoading extends SalaryState {}
 class SalaryLoaded extends SalaryState {
   final List<SalaryDetails> items;
   final bool isLastPage;
-  const SalaryLoaded({required this.isLastPage, required this.items});
+  final int pageKey;
+  const SalaryLoaded({required this.isLastPage, required this.items, required this.pageKey});
   @override
-  List<Object> get props => [items, isLastPage];
+  List<Object> get props => [items, isLastPage, pageKey];
 }
 
 class SalaryDetailsLoaded extends SalaryState {

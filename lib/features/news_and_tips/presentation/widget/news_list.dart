@@ -44,6 +44,9 @@ class _NewsListState extends State<NewsList> {
       listener: (context, state) {
         if (state is NewsLoaded) {
           final isLastPage = state.isLastPage;
+          if (state.pageKey == 1) {
+            _pagingController.itemList = [];
+          }
           if (isLastPage) {
             _pagingController.appendLastPage(state.items);
           } else {
@@ -58,6 +61,7 @@ class _NewsListState extends State<NewsList> {
         return RefreshIndicator(
           onRefresh: () async {
             _pagingController.refresh();
+            _bloc.add(const FetchNewsEvent(pageKey: 1));
           },
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: AppConstants.spacing5),

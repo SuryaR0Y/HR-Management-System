@@ -29,14 +29,16 @@ class LeavesTypeLoading extends LeavesState {}
 class LeavesLoaded extends LeavesState {
   final List<Leaves> items;
   final bool isLastPage;
+  final int pageKey;
 
   const LeavesLoaded({
     required this.items,
     required this.isLastPage,
+    required this.pageKey,
   });
 
   @override
-  List<Object> get props => [items, isLastPage];
+  List<Object> get props => [items, isLastPage, pageKey];
 }
 
 class LeavesTypeLoaded extends LeavesState {

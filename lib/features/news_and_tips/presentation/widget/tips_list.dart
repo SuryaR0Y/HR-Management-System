@@ -44,6 +44,9 @@ class _TipsListState extends State<TipsList> {
       listener: (context, state) {
         if (state is TipsLoaded) {
           final isLastPage = state.isLastPage;
+          if (state.pageKey == 1) {
+            _pagingController.itemList = [];
+          }
           if (isLastPage) {
             _pagingController.appendLastPage(state.items);
           } else {
@@ -58,6 +61,7 @@ class _TipsListState extends State<TipsList> {
         return RefreshIndicator(
           onRefresh: () async {
             _pagingController.refresh();
+            _bloc.add(const FetchTipsEvent(pageKey: 1));
           },
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: AppConstants.spacing10),

@@ -23,10 +23,12 @@ class TipsDetailsLoading extends TipsState {}
 class TipsLoaded extends TipsState {
   final List<Tips> items;
   final bool isLastPage;
+  final int pageKey;
 
   const TipsLoaded({
     required this.items,
     required this.isLastPage,
+    required this.pageKey,
   });
 
   @override

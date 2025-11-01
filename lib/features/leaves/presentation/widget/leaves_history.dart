@@ -88,8 +88,7 @@ class _LeavesHistoryState extends State<LeavesHistory> {
             if (isLastPage) {
               _pagingController.appendLastPage(state.items);
             } else {
-              final nextPageKey = (_pagingController.nextPageKey ?? 1) + 1;
-              _pagingController.appendPage(state.items, nextPageKey);
+              _pagingController.appendPage(state.items, state.pageKey + 1);
             }
           } else if (state is LeavesError) {
             _pagingController.error = state.message;
@@ -101,6 +100,7 @@ class _LeavesHistoryState extends State<LeavesHistory> {
             child: RefreshIndicator(
               onRefresh: () async {
                 _pagingController.refresh();
+                _leavesBloc.add(const FetchLeavesEvent(pageKey: 1));
               },
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

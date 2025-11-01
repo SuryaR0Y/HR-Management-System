@@ -74,6 +74,9 @@ class _NotificationPageState extends State<NotificationPage> {
                 listener: (context, state) {
                   if (state is NotificationLoaded) {
                     final isLastPage = state.isLastPage;
+                    if (state.pageKey == 1) {
+                      _pagingController.itemList = [];
+                    }
                     if (isLastPage) {
                       _pagingController.appendLastPage(state.items);
                     } else {
@@ -90,6 +93,7 @@ class _NotificationPageState extends State<NotificationPage> {
                 builder: (context, state) => RefreshIndicator(
                   onRefresh: () async {
                     _pagingController.refresh();
+                    _bloc.add(const FetchNotificationListEvent(pageKey: 1));
                   },
                   child: PagedListView(
                       pagingController: _pagingController,

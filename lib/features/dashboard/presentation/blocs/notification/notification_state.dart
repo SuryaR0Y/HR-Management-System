@@ -19,7 +19,13 @@ class NotificationLoading extends NotificationState {
 class NotificationLoaded extends NotificationState {
   final List<Notifications> items;
   final bool isLastPage;
-  const NotificationLoaded({required this.isLastPage, required this.items});
+  final int pageKey;
+
+  const NotificationLoaded({
+    required this.isLastPage,
+    required this.items,
+    required this.pageKey,
+  });
   @override
   List<Object> get props => [items, isLastPage];
 }
