@@ -19,9 +19,13 @@ class NewsList extends StatefulWidget {
   State<NewsList> createState() => _NewsListState();
 }
 
-class _NewsListState extends State<NewsList> {
+class _NewsListState extends State<NewsList> with AutomaticKeepAliveClientMixin {
   final PagingController<int, News> _pagingController = PagingController(firstPageKey: 1);
   late final NewsBloc _bloc;
+
+  @override
+  bool get wantKeepAlive => true;
+
   @override
   void initState() {
     _bloc = context.read<NewsBloc>();
@@ -39,6 +43,7 @@ class _NewsListState extends State<NewsList> {
 
   @override
   Widget build(BuildContext context) {
+    super.build(context);
     return BlocConsumer<NewsBloc, NewsState>(
       bloc: _bloc,
       listener: (context, state) {
