@@ -18,10 +18,13 @@ class HolidayList extends StatefulWidget {
   State<HolidayList> createState() => _HolidayListState();
 }
 
-class _HolidayListState extends State<HolidayList> {
+class _HolidayListState extends State<HolidayList> with AutomaticKeepAliveClientMixin {
   final PagingController<int, Holiday> _pagingController = PagingController(firstPageKey: 1);
   late final HolidayBloc _bloc;
   int currentYear = DateTime.now().year;
+
+  @override
+  bool get wantKeepAlive => true;
 
   @override
   void initState() {
@@ -40,6 +43,7 @@ class _HolidayListState extends State<HolidayList> {
 
   @override
   Widget build(BuildContext context) {
+    super.build(context);
     return BlocConsumer<HolidayBloc, HolidayState>(
       bloc: _bloc,
       listener: (context, state) {

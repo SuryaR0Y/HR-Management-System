@@ -21,10 +21,14 @@ class SalaryScreen extends StatefulWidget {
   State<SalaryScreen> createState() => _SalaryScreenState();
 }
 
-class _SalaryScreenState extends State<SalaryScreen> {
+class _SalaryScreenState extends State<SalaryScreen> with AutomaticKeepAliveClientMixin {
   final PagingController<int, SalaryDetails> _pagingController = PagingController(firstPageKey: 1);
 
   late final SalaryBloc _bloc;
+  bool _hasLoadedInitial = false;
+
+  @override
+  bool get wantKeepAlive => true;
 
   @override
   void initState() {
@@ -34,6 +38,15 @@ class _SalaryScreenState extends State<SalaryScreen> {
       _bloc.add(FetchSalaryListEvent(pageKey: pageKey));
     });
     super.initState();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_hasLoadedInitial) {
+      _hasLoadedInitial = true;
+      _bloc.add(const FetchSalaryListEvent(pageKey: 1));
+    }
   }
 
   @override
@@ -62,6 +75,7 @@ class _SalaryScreenState extends State<SalaryScreen> {
 
   @override
   Widget build(BuildContext context) {
+    super.build(context);
     return SafeArea(
       child: Scaffold(
           backgroundColor: context.colorScheme.surface,

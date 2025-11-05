@@ -22,7 +22,7 @@ class TimeSheet extends StatefulWidget {
   State<TimeSheet> createState() => _TimeSheetState();
 }
 
-class _TimeSheetState extends State<TimeSheet> {
+class _TimeSheetState extends State<TimeSheet> with AutomaticKeepAliveClientMixin {
   late final AttendanceBloc attendanceBloc;
   final List<TimeSheetData> timeSheetDataList = <TimeSheetData>[];
   final List<TaskModel> eodTaskList = <TaskModel>[];
@@ -32,15 +32,6 @@ class _TimeSheetState extends State<TimeSheet> {
   String month = '';
   String year = '';
   final Set<int> expandedIndexes = {};
-
-  // void _nextMonth() {
-  //   setState(() {
-  //     if (selectedDate.year == endYear && selectedDate.month == 12) return;
-  //     selectedDate = DateTime(selectedDate.year, selectedDate.month + 1);
-
-  //     _updateMonthYear();
-  //   });
-  // }
 
   void _nextMonth() {
     final now = DateTime.now();
@@ -70,6 +61,9 @@ class _TimeSheetState extends State<TimeSheet> {
   }
 
   @override
+  bool get wantKeepAlive => true;
+
+  @override
   void initState() {
     attendanceBloc = context.read<AttendanceBloc>();
     attendanceBloc.add(GetTimeSheetEvent(DateTime.now().month, DateTime.now().year));
@@ -83,6 +77,7 @@ class _TimeSheetState extends State<TimeSheet> {
 
   @override
   Widget build(BuildContext context) {
+    super.build(context);
     return BlocConsumer<AttendanceBloc, AttendanceState>(
         bloc: attendanceBloc,
         listener: (context, state) {

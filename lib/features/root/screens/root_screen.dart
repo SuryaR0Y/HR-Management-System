@@ -17,26 +17,31 @@ class RootScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<RootBloc, RootState>(builder: (context, state) {
-      int activeIndex = 0;
+    return BlocBuilder<RootBloc, RootState>(
+      builder: (context, state) {
+        int activeIndex = 0;
 
-      if (state is BottomActiveIndexState) {
-        activeIndex = state.index;
-      }
+        if (state is BottomActiveIndexState) {
+          activeIndex = state.index;
+        }
 
-      return Scaffold(
-        body: bottomBarRouter[activeIndex],
-        floatingActionButton: context.isKeyboardOpened
-            ? null
-            : FloatingActionButton(
-                backgroundColor: ColorPalette.iconContainer,
-                shape: const CircleBorder(),
-                onPressed: () => _showBottomBar(context),
-                child: Icon(Icons.list, color: context.colorScheme.primary),
-              ),
-        floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-        bottomNavigationBar: BottomBarWidget(activeIndex: activeIndex),
-      );
-    });
+        return Scaffold(
+          body: IndexedStack(
+            index: activeIndex,
+            children: bottomBarRouter,
+          ),
+          floatingActionButton: context.isKeyboardOpened
+              ? null
+              : FloatingActionButton(
+                  backgroundColor: ColorPalette.iconContainer,
+                  shape: const CircleBorder(),
+                  onPressed: () => _showBottomBar(context),
+                  child: Icon(Icons.list, color: context.colorScheme.primary),
+                ),
+          floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+          bottomNavigationBar: BottomBarWidget(activeIndex: activeIndex),
+        );
+      },
+    );
   }
 }

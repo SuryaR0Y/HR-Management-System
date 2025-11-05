@@ -20,10 +20,13 @@ class TermsConditions extends StatefulWidget {
   State<TermsConditions> createState() => _TermsConditionsState();
 }
 
-class _TermsConditionsState extends State<TermsConditions> {
+class _TermsConditionsState extends State<TermsConditions> with AutomaticKeepAliveClientMixin {
   final PagingController<int, Policy> _pagingController = PagingController(firstPageKey: 1);
   late final TermsConditionsBloc _bloc;
   final webController = WebViewController();
+
+  @override
+  bool get wantKeepAlive => true;
 
   @override
   void initState() {
@@ -42,6 +45,7 @@ class _TermsConditionsState extends State<TermsConditions> {
 
   @override
   Widget build(BuildContext context) {
+    super.build(context);
     return BlocConsumer<TermsConditionsBloc, TermsConditionsState>(
       bloc: _bloc,
       listener: (context, state) {
