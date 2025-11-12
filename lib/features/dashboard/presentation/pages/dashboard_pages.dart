@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hrmware/config/routes/app_route.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
 import 'package:hrmware/core/constants/color_palette.dart';
 import 'package:hrmware/core/constants/string_constants.dart';
@@ -14,7 +15,6 @@ import 'package:hrmware/features/dashboard/presentation/widgets/app_bar_action_w
 import 'package:hrmware/features/dashboard/presentation/widgets/quick_action_widget.dart';
 import 'package:hrmware/features/dashboard/presentation/widgets/tips_list_widget.dart';
 import 'package:hrmware/features/root/bloc/root_bloc.dart';
-import 'package:hrmware/widget/custom_circular_avatar.dart';
 import 'package:hrmware/widget/loader.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 
@@ -26,6 +26,9 @@ class DashboardPage extends StatefulWidget {
 }
 
 class _DashboardPageState extends State<DashboardPage> {
+  var imageUrl = '';
+  var name = '';
+
   @override
   void initState() {
     _initialCall();
@@ -42,33 +45,34 @@ class _DashboardPageState extends State<DashboardPage> {
         backgroundColor: context.colorScheme.onSecondary,
         leading: InkWell(
           onTap: () => context.push('/profile'),
-          child: Padding(
-            padding: const EdgeInsets.only(left: AppConstants.spacing10, top: AppConstants.spacing5, bottom: AppConstants.spacing5),
-            child: BlocBuilder<UserInfoBloc, UserInfoState>(
-              builder: (context, state) {
-                if (state is UserInfoLoading) {
-                  return LoadingAnimationWidget.beat(
-                    color: context.colorScheme.primary,
-                    size: AppConstants.size10,
-                  );
-                } else if (state is UserInfoLoaded) {
-                  final imageUrl = state.userInfo.profileImage;
-                  final name = state.userInfo.name;
-                  if (imageUrl != '') {
-                    return CustomCircularAvatar(url: imageUrl, name: name);
-                  }
-                }
-                return Padding(
-                  padding: const EdgeInsets.all(3),
-                  child: Image.asset(
-                    'assets/images/profile-pic.png',
-                  ),
+          child: BlocConsumer<UserInfoBloc, UserInfoState>(
+            listener: (context, state) {
+              if (state is UserInfoLoaded) {
+                imageUrl = state.userInfo.profileImage;
+                name = state.userInfo.name;
+              }
+            },
+            builder: (context, state) {
+              if (state is UserInfoLoading) {
+                return LoadingAnimationWidget.beat(
+                  color: context.colorScheme.primary,
+                  size: AppConstants.size10,
                 );
-              },
-            ),
+              }
+
+              return Padding(
+                padding: const EdgeInsets.all(9),
+                child: CircleAvatar(
+                  backgroundColor: context.colorScheme.primary,
+                  child: Text(name.isNotEmpty ? name[0] : '',
+                      style:
+                          context.textTheme.titleLarge?.copyWith(fontSize: 20, fontWeight: FontWeight.bold, color: context.colorScheme.onSecondary)),
+                ),
+              );
+            },
           ),
         ),
-        titleSpacing: 5,
+        titleSpacing: 2,
         title: BlocBuilder<UserInfoBloc, UserInfoState>(
           builder: (context, state) {
             if (state is UserInfoLoaded) {
@@ -139,8 +143,9 @@ class _DashboardPageState extends State<DashboardPage> {
                         const Gap(AppConstants.spacing10),
                         BlocBuilder<RootBloc, RootState>(builder: (context, state) {
                           final RootBloc rootBloc = context.read<RootBloc>();
-                          return Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          return Wrap(
+                            spacing: 10,
+                            runSpacing: 10,
                             children: [
                               QuickActionWidget(
                                 actionTitle: 'Request Leave',
@@ -163,11 +168,35 @@ class _DashboardPageState extends State<DashboardPage> {
                                 action: () {
                                   rootBloc.add(OnBottomTapChangeEvent(2));
                                 },
-                              )
+                              ),
+                              QuickActionWidget(
+                                actionTitle: 'Advance Salary',
+                                iconContainerColor: ColorPalette.purpleContainer,
+                                icon: const Image(
+                                  image: AssetImage('assets/images/payday-advance.png'),
+                                  height: AppConstants.size24,
+                                  color: ColorPalette.primaryFixed,
+                                ),
+                                action: () {
+                                  GoRouter.of(context).go(AppRoute.advance);
+                                },
+                              ),
+                              QuickActionWidget(
+                                actionTitle: 'My Expense',
+                                iconContainerColor: ColorPalette.yellowContainer,
+                                icon: const Image(
+                                  image: AssetImage('assets/images/reimbursement.png'),
+                                  height: AppConstants.size24,
+                                  color: ColorPalette.inProgress,
+                                ),
+                                action: () {
+                                  GoRouter.of(context).go(AppRoute.expense);
+                                },
+                              ),
                             ],
                           );
                         }),
-                        const Gap(AppConstants.spacing20),
+                        const Gap(AppConstants.spacing10),
                         Text(
                           StringConstants.companyNews,
                           style: context.textTheme.titleMedium

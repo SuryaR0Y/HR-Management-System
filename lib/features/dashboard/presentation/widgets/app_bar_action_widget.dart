@@ -44,7 +44,7 @@ class _AppBarActionWidgetState extends State<AppBarActionWidget> {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(left: AppConstants.spacing40, right: AppConstants.spacing15),
+      padding: const EdgeInsets.only(left: AppConstants.spacing40, right: 18),
       child: badges.Badge(
         onTap: null,
         badgeStyle: const badges.BadgeStyle(badgeColor: ColorPalette.iconContainer),

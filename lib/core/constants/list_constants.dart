@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:hrmware/core/constants/app_constants.dart';
 import 'package:hrmware/core/constants/color_palette.dart';
 import 'package:hrmware/core/model/menu_icon.dart';
 import 'package:hrmware/widget/icon_container.dart';
@@ -12,8 +13,36 @@ class ListConstants {
   ];
 
   static final List<MenuIcon> mainMenu = [
-    MenuIcon(title: "Organization", icon: Icons.business_outlined),
-    MenuIcon(title: "News & Tips", icon: Icons.newspaper),
+    MenuIcon(
+        title: "Organization",
+        icon: const Image(
+          image: AssetImage('assets/images/organization.png'),
+          height: AppConstants.size24,
+          color: ColorPalette.primary,
+        )),
+    MenuIcon(
+        title: "News & Tips",
+        icon: const Image(
+          image: AssetImage('assets/images/news-tips.png'),
+          height: AppConstants.size24,
+          color: ColorPalette.primary,
+        )),
+    MenuIcon(
+      title: "My Expense",
+      icon: const Image(
+        image: AssetImage('assets/images/reimbursement.png'),
+        height: AppConstants.size24,
+        color: ColorPalette.primary,
+      ),
+    ),
+    MenuIcon(
+      title: "Advance Salary",
+      icon: const Image(
+        image: AssetImage('assets/images/payday-advance.png'),
+        height: AppConstants.size24,
+        color: ColorPalette.primary,
+      ),
+    ),
   ];
 
   static List<Map<String, dynamic>> get profileOptions {

@@ -17,4 +17,5 @@ class ColorPalette {
   static const Color purpleContainer = Color(0xfffaf5ff);
   static const Color unselected = Color(0xff6c757d);
   static const Color inProgress = Color(0xffFFBF00);
+  static const Color yellowContainer = Color(0xffffedd5);
 }
