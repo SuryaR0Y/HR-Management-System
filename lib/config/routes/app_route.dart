@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hrmware/core/token_manager/token_manager.dart';
+import 'package:hrmware/features/advance_salary/presentation/screens/advance_salary_screen.dart';
 import 'package:hrmware/features/attendance/presentation/page/attendance_page.dart';
 import 'package:hrmware/features/authentication/presentation/pages/forgot_password_screen.dart';
 import 'package:hrmware/features/authentication/presentation/pages/login_screen.dart';
 import 'package:hrmware/features/coming_soon_page.dart';
 import 'package:hrmware/features/dashboard/presentation/pages/dashboard_pages.dart';
 import 'package:hrmware/features/dashboard/presentation/pages/notification_page.dart';
+import 'package:hrmware/features/expense/presentation/screens/expense_screen.dart';
 import 'package:hrmware/features/leaves/presentation/screens/leaves_screen.dart';
 import 'package:hrmware/features/news_and_tips/presentation/screens/news_and_tips_screen.dart';
 import 'package:hrmware/features/organization/presentation/screens/organization_screen.dart';
@@ -31,6 +33,8 @@ class AppRoute {
   static const salary = '/salary';
   static const forgotPassword = '/forgotPassword';
   static const organization = '/organization';
+  static const expense = '/expense';
+  static const advance = '/advance';
 }
 
 const bottomBarRouter = [
@@ -112,6 +116,16 @@ final router = GoRouter(
       path: AppRoute.organization,
       name: AppRoute.organization,
       builder: (context, state) => const OrganizationScreen(),
+    ),
+    GoRoute(
+      path: AppRoute.expense,
+      name: AppRoute.expense,
+      builder: (context, state) => const ExpenseScreen(),
+    ),
+    GoRoute(
+      path: AppRoute.advance,
+      name: AppRoute.advance,
+      builder: (context, state) => const AdvanceSalaryScreen(),
     ),
   ],
   debugLogDiagnostics: true,
