@@ -169,30 +169,6 @@ class _DashboardPageState extends State<DashboardPage> {
                                   rootBloc.add(OnBottomTapChangeEvent(2));
                                 },
                               ),
-                              QuickActionWidget(
-                                actionTitle: 'Advance Salary',
-                                iconContainerColor: ColorPalette.purpleContainer,
-                                icon: const Image(
-                                  image: AssetImage('assets/images/payday-advance.png'),
-                                  height: AppConstants.size24,
-                                  color: ColorPalette.primaryFixed,
-                                ),
-                                action: () {
-                                  GoRouter.of(context).go(AppRoute.advance);
-                                },
-                              ),
-                              QuickActionWidget(
-                                actionTitle: 'My Expense',
-                                iconContainerColor: ColorPalette.yellowContainer,
-                                icon: const Image(
-                                  image: AssetImage('assets/images/reimbursement.png'),
-                                  height: AppConstants.size24,
-                                  color: ColorPalette.inProgress,
-                                ),
-                                action: () {
-                                  GoRouter.of(context).go(AppRoute.expense);
-                                },
-                              ),
                             ],
                           );
                         }),

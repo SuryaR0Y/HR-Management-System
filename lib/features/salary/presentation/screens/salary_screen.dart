@@ -229,32 +229,6 @@ class _SalaryScreenState extends State<SalaryScreen> with AutomaticKeepAliveClie
                                         ),
                                       ),
                                     ),
-                                    const Gap(AppConstants.spacing10),
-                                    GestureDetector(
-                                      onTap: () {
-                                        _showDialog(context, item.salaryDetailsId ?? '');
-                                      },
-                                      child: Container(
-                                        decoration: BoxDecoration(
-                                            color: context.colorScheme.primary, borderRadius: const BorderRadius.all(Radius.circular(12))),
-                                        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
-                                        child: Row(
-                                          children: [
-                                            Icon(
-                                              Icons.arrow_downward_outlined,
-                                              color: context.colorScheme.onSecondary,
-                                              size: 18,
-                                            ),
-                                            const Gap(AppConstants.spacing5),
-                                            Text(
-                                              'Payslip',
-                                              style: context.textTheme.labelMedium
-                                                  ?.copyWith(color: context.colorScheme.onSecondary, fontWeight: FontWeight.bold),
-                                            )
-                                          ],
-                                        ),
-                                      ),
-                                    )
                                   ],
                                 ),
                                 extra: 'Leaves - ${item.totalLeaves}',
