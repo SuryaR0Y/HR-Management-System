@@ -27,22 +27,6 @@ class ListConstants {
           height: AppConstants.size24,
           color: ColorPalette.primary,
         )),
-    MenuIcon(
-      title: "My Expense",
-      icon: const Image(
-        image: AssetImage('assets/images/reimbursement.png'),
-        height: AppConstants.size24,
-        color: ColorPalette.primary,
-      ),
-    ),
-    MenuIcon(
-      title: "Advance Salary",
-      icon: const Image(
-        image: AssetImage('assets/images/payday-advance.png'),
-        height: AppConstants.size24,
-        color: ColorPalette.primary,
-      ),
-    ),
   ];
 
   static List<Map<String, dynamic>> get profileOptions {

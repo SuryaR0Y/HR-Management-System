@@ -102,10 +102,10 @@ class _LeaveDetailsScreenState extends State<LeaveDetailsScreen> {
                           DetailsRow(heading: 'Half Day', data: state.items.halfDay ?? 'N/A'),
                           const CustomDivider(dividerColor: ColorPalette.border, thickness: 1.5),
                           DetailsRow(heading: 'Duration', data: state.items.days.toString()),
-                          state.items.medicalCertificate!.isNotEmpty
+                          state.items.medicalCertificate != null && state.items.medicalCertificate!.isNotEmpty
                               ? const CustomDivider(dividerColor: ColorPalette.border, thickness: 1.5)
                               : const SizedBox(),
-                          state.items.medicalCertificate!.isNotEmpty
+                          state.items.medicalCertificate != null && state.items.medicalCertificate!.isNotEmpty
                               ? GestureDetector(
                                   onTap: () {
                                     Navigator.of(context).push(MaterialPageRoute(
