@@ -18,6 +18,7 @@ class QuickActionWidget extends StatelessWidget {
     return GestureDetector(
       onTap: action,
       child: Container(
+        width: MediaQuery.of(context).size.width * 0.45,
         decoration: BoxDecoration(
           color: context.colorScheme.onSecondary,
           borderRadius: const BorderRadius.all(Radius.circular(8)),
@@ -30,7 +31,7 @@ class QuickActionWidget extends StatelessWidget {
             ),
           ],
         ),
-        padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 33),
+        padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 20),
         child: Column(
           children: [
             IconContainer(
