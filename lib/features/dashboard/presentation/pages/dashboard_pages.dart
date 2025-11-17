@@ -143,9 +143,8 @@ class _DashboardPageState extends State<DashboardPage> {
                         const Gap(AppConstants.spacing10),
                         BlocBuilder<RootBloc, RootState>(builder: (context, state) {
                           final RootBloc rootBloc = context.read<RootBloc>();
-                          return Wrap(
-                            spacing: 10,
-                            runSpacing: 10,
+                          return Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               QuickActionWidget(
                                 actionTitle: 'Request Leave',
