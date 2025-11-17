@@ -29,17 +29,11 @@ class TipsBloc extends Bloc<TipsEvent, TipsState> {
 
       final isLastPage = newItems.length < 10;
 
-      if (event.pageKey == 1) {
-        emit(TipsLoaded(items: newItems, isLastPage: isLastPage));
-      } else {
-        final currentState = state;
-        if (currentState is TipsLoaded) {
-          emit(TipsLoaded(
-            items: [...currentState.items, ...newItems],
-            isLastPage: isLastPage,
-          ));
-        }
-      }
+      emit(TipsLoaded(
+        items: newItems,
+        isLastPage: isLastPage,
+        pageKey: event.pageKey,
+      ));
     } catch (e) {
       emit(TipsError(message: e.toString()));
     }

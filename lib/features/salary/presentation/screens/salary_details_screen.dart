@@ -148,7 +148,7 @@ class _SalaryDetailsScreenState extends State<SalaryDetailsScreen> {
                                   style: context.textTheme.bodyMedium?.copyWith(color: ColorPalette.approved, fontWeight: FontWeight.bold),
                                 ),
                                 Text(
-                                  '\$ ${widget.grossEarnings}',
+                                  widget.grossEarnings,
                                   style: context.textTheme.headlineSmall
                                       ?.copyWith(fontSize: 18, color: ColorPalette.approved, fontWeight: FontWeight.bold),
                                 ),
@@ -188,11 +188,15 @@ class _SalaryDetailsScreenState extends State<SalaryDetailsScreen> {
                             dividerColor: ColorPalette.border,
                             thickness: 1,
                           ),
-                          DetailsRow(heading: 'TDS Employee\'s Contribution', data: widget.employeeTds),
-                          const CustomDivider(
-                            dividerColor: ColorPalette.border,
-                            thickness: 1,
-                          ),
+                          widget.employeeTds == '0.0'
+                              ? const SizedBox()
+                              : DetailsRow(heading: 'TDS Employee\'s Contribution', data: widget.employeeTds),
+                          widget.employeeTds == '0.0'
+                              ? const SizedBox()
+                              : const CustomDivider(
+                                  dividerColor: ColorPalette.border,
+                                  thickness: 1,
+                                ),
                           DetailsRow(heading: 'Professional Tax', data: widget.pTax),
                           const CustomDivider(
                             dividerColor: ColorPalette.border,
@@ -211,7 +215,7 @@ class _SalaryDetailsScreenState extends State<SalaryDetailsScreen> {
                                 ),
                                 Flexible(
                                   child: Text(
-                                    '\$ ${widget.statutoryDeductions}',
+                                    widget.statutoryDeductions,
                                     style: context.textTheme.headlineSmall
                                         ?.copyWith(fontSize: 18, color: ColorPalette.error, fontWeight: FontWeight.bold),
                                   ),
@@ -265,7 +269,7 @@ class _SalaryDetailsScreenState extends State<SalaryDetailsScreen> {
                                 ),
                                 Flexible(
                                   child: Text(
-                                    '\$ ${widget.statutoryEarnings}',
+                                    widget.statutoryEarnings,
                                     style: context.textTheme.headlineSmall
                                         ?.copyWith(fontSize: 18, color: ColorPalette.approved, fontWeight: FontWeight.bold),
                                   ),
@@ -277,30 +281,32 @@ class _SalaryDetailsScreenState extends State<SalaryDetailsScreen> {
                       ),
                     ),
                     const Gap(AppConstants.spacing20),
-                    Container(
-                      decoration: BoxDecoration(
-                          color: context.colorScheme.surface,
-                          border: Border.all(color: ColorPalette.border, width: 1.5),
-                          borderRadius: const BorderRadius.all(Radius.circular(10))),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 15),
-                            child: Text(
-                              'Other Deductions',
-                              style: context.textTheme.titleMedium!.copyWith(color: context.colorScheme.onPrimary, fontWeight: FontWeight.bold),
+                    widget.unpaidLeaves == '0.0'
+                        ? const SizedBox()
+                        : Container(
+                            decoration: BoxDecoration(
+                                color: context.colorScheme.surface,
+                                border: Border.all(color: ColorPalette.border, width: 1.5),
+                                borderRadius: const BorderRadius.all(Radius.circular(10))),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 15),
+                                  child: Text(
+                                    'Other Deductions',
+                                    style: context.textTheme.titleMedium!.copyWith(color: context.colorScheme.onPrimary, fontWeight: FontWeight.bold),
+                                  ),
+                                ),
+                                const CustomDivider(
+                                  dividerColor: ColorPalette.border,
+                                  thickness: 1,
+                                ),
+                                DetailsRow(heading: 'Unpaid Leaves (${widget.unpaidLeaves} Days)', data: widget.unpaidLeavesDeduction),
+                                const Gap(AppConstants.spacing5),
+                              ],
                             ),
                           ),
-                          const CustomDivider(
-                            dividerColor: ColorPalette.border,
-                            thickness: 1,
-                          ),
-                          DetailsRow(heading: 'Unpaid Leaves (${widget.unpaidLeaves} Days)', data: widget.unpaidLeavesDeduction),
-                          const Gap(AppConstants.spacing5),
-                        ],
-                      ),
-                    ),
                     const Gap(AppConstants.spacing20),
                     Container(
                       width: double.infinity,

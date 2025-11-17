@@ -43,6 +43,7 @@ class QuickActionWidget extends StatelessWidget {
             Text(
               actionTitle,
               style: context.textTheme.bodyMedium,
+              textAlign: TextAlign.center,
             ),
           ],
         ),

@@ -26,12 +26,11 @@ class NotificationBloc extends Bloc<NotificationEvent, NotificationState> {
 
       final isLastPage = items.length < 5;
 
-      if (event.pageKey == 1) {
-        emit(NotificationLoaded(items: items, isLastPage: isLastPage));
-      } else {
-        final currentState = state as NotificationLoaded;
-        emit(NotificationLoaded(items: [...currentState.items, ...items], isLastPage: isLastPage));
-      }
+      emit(NotificationLoaded(
+        items: items,
+        isLastPage: isLastPage,
+        pageKey: event.pageKey,
+      ));
     } catch (error) {
       emit(NotificationError(error.toString()));
     }

@@ -21,10 +21,14 @@ class SalaryScreen extends StatefulWidget {
   State<SalaryScreen> createState() => _SalaryScreenState();
 }
 
-class _SalaryScreenState extends State<SalaryScreen> {
+class _SalaryScreenState extends State<SalaryScreen> with AutomaticKeepAliveClientMixin {
   final PagingController<int, SalaryDetails> _pagingController = PagingController(firstPageKey: 1);
 
   late final SalaryBloc _bloc;
+  bool _hasLoadedInitial = false;
+
+  @override
+  bool get wantKeepAlive => true;
 
   @override
   void initState() {
@@ -34,6 +38,15 @@ class _SalaryScreenState extends State<SalaryScreen> {
       _bloc.add(FetchSalaryListEvent(pageKey: pageKey));
     });
     super.initState();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_hasLoadedInitial) {
+      _hasLoadedInitial = true;
+      _bloc.add(const FetchSalaryListEvent(pageKey: 1));
+    }
   }
 
   @override
@@ -62,6 +75,7 @@ class _SalaryScreenState extends State<SalaryScreen> {
 
   @override
   Widget build(BuildContext context) {
+    super.build(context);
     return SafeArea(
       child: Scaffold(
           backgroundColor: context.colorScheme.surface,
@@ -78,11 +92,14 @@ class _SalaryScreenState extends State<SalaryScreen> {
             listener: (context, state) {
               if (state is SalaryLoaded) {
                 final isLastPage = state.isLastPage;
+                if (state.pageKey == 1) {
+                  _pagingController.itemList = [];
+                }
+
                 if (isLastPage) {
                   _pagingController.appendLastPage(state.items);
                 } else {
-                  final nextPageKey = (_pagingController.nextPageKey ?? 1) + 1;
-                  _pagingController.appendPage(state.items, nextPageKey);
+                  _pagingController.appendPage(state.items, state.pageKey + 1);
                 }
               }
 
@@ -105,6 +122,7 @@ class _SalaryScreenState extends State<SalaryScreen> {
             builder: (context, state) => RefreshIndicator(
               onRefresh: () async {
                 _pagingController.refresh();
+                _bloc.add(const FetchSalaryListEvent(pageKey: 1));
               },
               child: Column(
                 children: [
@@ -211,32 +229,6 @@ class _SalaryScreenState extends State<SalaryScreen> {
                                         ),
                                       ),
                                     ),
-                                    const Gap(AppConstants.spacing10),
-                                    GestureDetector(
-                                      onTap: () {
-                                        _showDialog(context, item.salaryDetailsId ?? '');
-                                      },
-                                      child: Container(
-                                        decoration: BoxDecoration(
-                                            color: context.colorScheme.primary, borderRadius: const BorderRadius.all(Radius.circular(12))),
-                                        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
-                                        child: Row(
-                                          children: [
-                                            Icon(
-                                              Icons.arrow_downward_outlined,
-                                              color: context.colorScheme.onSecondary,
-                                              size: 18,
-                                            ),
-                                            const Gap(AppConstants.spacing5),
-                                            Text(
-                                              'Payslip',
-                                              style: context.textTheme.labelMedium
-                                                  ?.copyWith(color: context.colorScheme.onSecondary, fontWeight: FontWeight.bold),
-                                            )
-                                          ],
-                                        ),
-                                      ),
-                                    )
                                   ],
                                 ),
                                 extra: 'Leaves - ${item.totalLeaves}',

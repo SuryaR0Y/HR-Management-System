@@ -26,7 +26,7 @@ class LeavesHistory extends StatefulWidget {
   State<LeavesHistory> createState() => _LeavesHistoryState();
 }
 
-class _LeavesHistoryState extends State<LeavesHistory> {
+class _LeavesHistoryState extends State<LeavesHistory> with AutomaticKeepAliveClientMixin {
   final PagingController<int, Leaves> _pagingController = PagingController(firstPageKey: 1);
   late final LeavesBloc _leavesBloc;
 
@@ -36,6 +36,9 @@ class _LeavesHistoryState extends State<LeavesHistory> {
   List<dynamic> remainingLeaves = [];
 
   bool remainingLeavesLoading = false;
+
+  @override
+  bool get wantKeepAlive => true;
 
   Future<void> getRemainingLeaves() async {
     try {
@@ -80,6 +83,7 @@ class _LeavesHistoryState extends State<LeavesHistory> {
 
   @override
   Widget build(BuildContext context) {
+    super.build(context);
     return BlocConsumer<LeavesBloc, LeavesState>(
         bloc: _leavesBloc,
         listener: (context, state) {
@@ -88,8 +92,7 @@ class _LeavesHistoryState extends State<LeavesHistory> {
             if (isLastPage) {
               _pagingController.appendLastPage(state.items);
             } else {
-              final nextPageKey = (_pagingController.nextPageKey ?? 1) + 1;
-              _pagingController.appendPage(state.items, nextPageKey);
+              _pagingController.appendPage(state.items, state.pageKey + 1);
             }
           } else if (state is LeavesError) {
             _pagingController.error = state.message;
@@ -101,6 +104,7 @@ class _LeavesHistoryState extends State<LeavesHistory> {
             child: RefreshIndicator(
               onRefresh: () async {
                 _pagingController.refresh();
+                _leavesBloc.add(const FetchLeavesEvent(pageKey: 1));
               },
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

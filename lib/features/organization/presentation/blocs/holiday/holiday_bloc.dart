@@ -14,7 +14,9 @@ class HolidayBloc extends Bloc<HolidayEvent, HolidayState> {
 
   Future<void> _onFetchHolidayEvent(FetchHolidayEvent event, Emitter emit) async {
     try {
-      if (event.pageKey == 1) {
+      if (event.pageKey < 1) {
+        return;
+      } else if (event.pageKey == 1) {
         emit(HolidayLoading(isRefresh: event.refresh));
       }
 
@@ -23,17 +25,11 @@ class HolidayBloc extends Bloc<HolidayEvent, HolidayState> {
 
       final isLastPage = newItems.length < 10;
 
-      if (event.pageKey == 1) {
-        emit(HolidayLoaded(items: newItems, isLastPage: isLastPage));
-      } else {
-        final currentState = state;
-        if (currentState is HolidayLoaded) {
-          emit(HolidayLoaded(
-            items: [...currentState.items, ...newItems],
-            isLastPage: isLastPage,
-          ));
-        }
-      }
+      emit(HolidayLoaded(
+        items: newItems,
+        isLastPage: isLastPage,
+        pageKey: event.pageKey,
+      ));
     } catch (e) {
       emit(HolidayError(message: e.toString()));
     }

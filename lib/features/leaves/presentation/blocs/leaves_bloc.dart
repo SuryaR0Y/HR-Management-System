@@ -27,28 +27,20 @@ class LeavesBloc extends Bloc<LeavesEvent, LeavesState> {
     on<FetchLeavesType>(_onFetchLeavesType);
   }
 
-  Future<void> _onFetchLeavesEvent(FetchLeavesEvent event, Emitter emit) async {
+  Future<void> _onFetchLeavesEvent(FetchLeavesEvent event, Emitter<LeavesState> emit) async {
     try {
       if (event.pageKey == 1) {
         emit(LeavesLoading(isRefresh: event.refresh));
       }
 
       final result = await _leavesListUsecase.execute(event.pageKey);
-      final newItems = result.fold((failure) => throw failure, (success) => success);
-
-      final isLastPage = newItems.length < 10;
-
-      if (event.pageKey == 1) {
-        emit(LeavesLoaded(items: newItems, isLastPage: isLastPage));
-      } else {
-        final currentState = state;
-        if (currentState is LeavesLoaded) {
-          emit(LeavesLoaded(
-            items: [...currentState.items, ...newItems],
-            isLastPage: isLastPage,
-          ));
-        }
-      }
+      result.fold(
+        (failure) => emit(LeavesError(message: failure.message)),
+        (newItems) {
+          final isLastPage = newItems.length < 10;
+          emit(LeavesLoaded(items: newItems, isLastPage: isLastPage, pageKey: event.pageKey));
+        },
+      );
     } catch (e) {
       emit(LeavesError(message: e.toString()));
     }

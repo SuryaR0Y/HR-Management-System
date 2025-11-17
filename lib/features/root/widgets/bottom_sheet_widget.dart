@@ -23,8 +23,12 @@ class BottomSheetWidget extends StatelessWidget {
             onTap: () {
               if (index == 0) {
                 GoRouter.of(context).push(AppRoute.organization);
-              } else {
+              } else if (index == 1) {
                 GoRouter.of(context).push(AppRoute.newsAndTips);
+              } else if (index == 2) {
+                GoRouter.of(context).push(AppRoute.expense);
+              } else if (index == 3) {
+                GoRouter.of(context).push(AppRoute.advance);
               }
             },
             child: CustomCard(title: item.title, icons: item.icon),

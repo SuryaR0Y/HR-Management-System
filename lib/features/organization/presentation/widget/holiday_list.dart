@@ -18,10 +18,13 @@ class HolidayList extends StatefulWidget {
   State<HolidayList> createState() => _HolidayListState();
 }
 
-class _HolidayListState extends State<HolidayList> {
+class _HolidayListState extends State<HolidayList> with AutomaticKeepAliveClientMixin {
   final PagingController<int, Holiday> _pagingController = PagingController(firstPageKey: 1);
   late final HolidayBloc _bloc;
   int currentYear = DateTime.now().year;
+
+  @override
+  bool get wantKeepAlive => true;
 
   @override
   void initState() {
@@ -40,11 +43,15 @@ class _HolidayListState extends State<HolidayList> {
 
   @override
   Widget build(BuildContext context) {
+    super.build(context);
     return BlocConsumer<HolidayBloc, HolidayState>(
       bloc: _bloc,
       listener: (context, state) {
         if (state is HolidayLoaded) {
           final isLastPage = state.isLastPage;
+          if (state.pageKey == 1) {
+            _pagingController.itemList = [];
+          }
           if (isLastPage) {
             _pagingController.appendLastPage(state.items);
           } else {
@@ -59,6 +66,7 @@ class _HolidayListState extends State<HolidayList> {
         return RefreshIndicator(
           onRefresh: () async {
             _pagingController.refresh();
+            _bloc.add(FetchHolidayEvent(pageKey: 1, year: currentYear));
           },
           child: Column(
             children: [
@@ -70,7 +78,6 @@ class _HolidayListState extends State<HolidayList> {
                       onTap: () {
                         setState(() {
                           currentYear--;
-                          context.read<HolidayBloc>().add(FetchHolidayEvent(pageKey: -1, year: currentYear));
                           _pagingController.refresh();
                         });
                       },
@@ -90,7 +97,6 @@ class _HolidayListState extends State<HolidayList> {
                       onTap: () {
                         setState(() {
                           currentYear++;
-                          context.read<HolidayBloc>().add(FetchHolidayEvent(pageKey: -1, year: currentYear));
                           _pagingController.refresh();
                         });
                       },

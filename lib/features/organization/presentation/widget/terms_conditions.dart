@@ -20,10 +20,13 @@ class TermsConditions extends StatefulWidget {
   State<TermsConditions> createState() => _TermsConditionsState();
 }
 
-class _TermsConditionsState extends State<TermsConditions> {
+class _TermsConditionsState extends State<TermsConditions> with AutomaticKeepAliveClientMixin {
   final PagingController<int, Policy> _pagingController = PagingController(firstPageKey: 1);
   late final TermsConditionsBloc _bloc;
   final webController = WebViewController();
+
+  @override
+  bool get wantKeepAlive => true;
 
   @override
   void initState() {
@@ -42,11 +45,15 @@ class _TermsConditionsState extends State<TermsConditions> {
 
   @override
   Widget build(BuildContext context) {
+    super.build(context);
     return BlocConsumer<TermsConditionsBloc, TermsConditionsState>(
       bloc: _bloc,
       listener: (context, state) {
         if (state is TermsConditionsLoaded) {
           final isLastPage = state.isLastPage;
+          if (state.pageKey == 1) {
+            _pagingController.itemList = [];
+          }
           if (isLastPage) {
             _pagingController.appendLastPage(state.items);
           } else {
@@ -61,6 +68,7 @@ class _TermsConditionsState extends State<TermsConditions> {
         return RefreshIndicator(
           onRefresh: () async {
             _pagingController.refresh();
+            _bloc.add(const FetchTermsConditionsEvent(pageKey: 1));
           },
           child: PagedListView<int, Policy>(
             pagingController: _pagingController,

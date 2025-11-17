@@ -23,10 +23,12 @@ class NewsDetailsLoading extends NewsState {}
 class NewsLoaded extends NewsState {
   final List<News> items;
   final bool isLastPage;
+  final int pageKey;
 
   const NewsLoaded({
     required this.items,
     required this.isLastPage,
+    required this.pageKey,
   });
 
   @override

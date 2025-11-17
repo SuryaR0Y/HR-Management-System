@@ -21,10 +21,12 @@ class HolidayLoading extends HolidayState {
 class HolidayLoaded extends HolidayState {
   final List<Holiday> items;
   final bool isLastPage;
+  final int pageKey;
 
   const HolidayLoaded({
     required this.items,
     required this.isLastPage,
+    required this.pageKey,
   });
 
   @override
