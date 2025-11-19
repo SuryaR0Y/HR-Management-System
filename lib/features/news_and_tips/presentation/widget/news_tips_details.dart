@@ -64,98 +64,100 @@ class _NewsTipsDetailsState extends State<NewsTipsDetails> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: context.colorScheme.surface,
-      appBar: AppBar(
-        centerTitle: true,
-        backgroundColor: context.colorScheme.onSecondary,
-        title: Text(
-          widget.appBarTitle,
-          style: context.textTheme.titleMedium!.copyWith(color: context.colorScheme.onPrimary, fontWeight: FontWeight.bold),
+    return SafeArea(
+      child: Scaffold(
+        backgroundColor: context.colorScheme.surface,
+        appBar: AppBar(
+          centerTitle: true,
+          backgroundColor: context.colorScheme.onSecondary,
+          title: Text(
+            widget.appBarTitle,
+            style: context.textTheme.titleMedium!.copyWith(color: context.colorScheme.onPrimary, fontWeight: FontWeight.bold),
+          ),
+          leading: widget.isBack
+              ? GestureDetector(
+                  onTap: () {
+                    Navigator.of(context).pop();
+                  },
+                  child: Container(
+                    alignment: Alignment.centerLeft,
+                    padding: const EdgeInsets.only(left: 10),
+                    child: Icon(
+                      Icons.arrow_back,
+                      size: 28,
+                      color: context.colorScheme.onPrimary,
+                    ),
+                  ))
+              : const SizedBox(),
         ),
-        leading: widget.isBack
-            ? GestureDetector(
-                onTap: () {
-                  Navigator.of(context).pop();
+        body: widget.isNews
+            ? BlocConsumer<NewsBloc, NewsState>(
+                listener: (context, state) {
+                  if (state is NewsDetailsLoaded) {
+                    title = state.items.newsTitle ?? '';
+                    createdAt = state.items.createdAt ?? '';
+                    description = state.items.newsDescription ?? '';
+                    createdBy = state.items.createdBy ?? '';
+                    designation = state.items.designation ?? '';
+
+                    webController
+                      ..setJavaScriptMode(JavaScriptMode.unrestricted)
+                      ..setNavigationDelegate(NavigationDelegate(
+                        onPageStarted: (url) => setState(() => _isLoading = true),
+                        onPageFinished: (url) async {
+                          setState(() => _isLoading = false);
+                          // Run JS to get content height in pixels
+                          final heightStr = await webController.runJavaScriptReturningResult("document.documentElement.scrollHeight");
+
+                          final parsedHeight = double.tryParse(heightStr.toString());
+                          if (parsedHeight != null && mounted) {
+                            setState(() {
+                              _webViewHeight = parsedHeight / 4;
+                            });
+                          }
+                        },
+                      ))
+                      ..loadHtmlString(description);
+                  }
                 },
-                child: Container(
-                  alignment: Alignment.centerLeft,
-                  padding: const EdgeInsets.only(left: 10),
-                  child: Icon(
-                    Icons.arrow_back,
-                    size: 28,
-                    color: context.colorScheme.onPrimary,
-                  ),
-                ))
-            : const SizedBox(),
+                builder: (context, state) {
+                  return _buildDetailsBody(context);
+                },
+              )
+            : BlocConsumer<TipsBloc, TipsState>(
+                listener: (context, state) {
+                  if (state is TipsDetailsLoaded) {
+                    title = state.items.tipsTitle ?? '';
+                    createdAt = state.items.createdAt ?? '';
+                    description = state.items.tipsDescription ?? '';
+                    createdBy = state.items.createdBy ?? '';
+                    designation = state.items.designation ?? '';
+
+                    webController
+                      ..setJavaScriptMode(JavaScriptMode.unrestricted)
+                      ..setNavigationDelegate(NavigationDelegate(
+                        onPageStarted: (url) => setState(() => _isLoading = true),
+                        onPageFinished: (url) async {
+                          setState(() => _isLoading = false);
+                          // Run JS to get content height in pixels
+                          final heightStr = await webController.runJavaScriptReturningResult("document.documentElement.scrollHeight");
+
+                          final parsedHeight = double.tryParse(heightStr.toString());
+                          if (parsedHeight != null && mounted) {
+                            setState(() {
+                              _webViewHeight = parsedHeight;
+                            });
+                          }
+                        },
+                      ))
+                      ..loadHtmlString(description);
+                  }
+                },
+                builder: (context, state) {
+                  return _buildDetailsBody(context);
+                },
+              ),
       ),
-      body: widget.isNews
-          ? BlocConsumer<NewsBloc, NewsState>(
-              listener: (context, state) {
-                if (state is NewsDetailsLoaded) {
-                  title = state.items.newsTitle ?? '';
-                  createdAt = state.items.createdAt ?? '';
-                  description = state.items.newsDescription ?? '';
-                  createdBy = state.items.createdBy ?? '';
-                  designation = state.items.designation ?? '';
-
-                  webController
-                    ..setJavaScriptMode(JavaScriptMode.unrestricted)
-                    ..setNavigationDelegate(NavigationDelegate(
-                      onPageStarted: (url) => setState(() => _isLoading = true),
-                      onPageFinished: (url) async {
-                        setState(() => _isLoading = false);
-                        // Run JS to get content height in pixels
-                        final heightStr = await webController.runJavaScriptReturningResult("document.documentElement.scrollHeight");
-
-                        final parsedHeight = double.tryParse(heightStr.toString());
-                        if (parsedHeight != null && mounted) {
-                          setState(() {
-                            _webViewHeight = parsedHeight / 4;
-                          });
-                        }
-                      },
-                    ))
-                    ..loadHtmlString(description);
-                }
-              },
-              builder: (context, state) {
-                return _buildDetailsBody(context);
-              },
-            )
-          : BlocConsumer<TipsBloc, TipsState>(
-              listener: (context, state) {
-                if (state is TipsDetailsLoaded) {
-                  title = state.items.tipsTitle ?? '';
-                  createdAt = state.items.createdAt ?? '';
-                  description = state.items.tipsDescription ?? '';
-                  createdBy = state.items.createdBy ?? '';
-                  designation = state.items.designation ?? '';
-
-                  webController
-                    ..setJavaScriptMode(JavaScriptMode.unrestricted)
-                    ..setNavigationDelegate(NavigationDelegate(
-                      onPageStarted: (url) => setState(() => _isLoading = true),
-                      onPageFinished: (url) async {
-                        setState(() => _isLoading = false);
-                        // Run JS to get content height in pixels
-                        final heightStr = await webController.runJavaScriptReturningResult("document.documentElement.scrollHeight");
-
-                        final parsedHeight = double.tryParse(heightStr.toString());
-                        if (parsedHeight != null && mounted) {
-                          setState(() {
-                            _webViewHeight = parsedHeight;
-                          });
-                        }
-                      },
-                    ))
-                    ..loadHtmlString(description);
-                }
-              },
-              builder: (context, state) {
-                return _buildDetailsBody(context);
-              },
-            ),
     );
   }
 

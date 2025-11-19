@@ -48,6 +48,8 @@ class Helper {
   static showBottomModal(BuildContext ctx, Widget widget) => showMaterialModalBottomSheet(
         backgroundColor: Colors.transparent,
         useRootNavigator: true,
+        isDismissible: true,
+        enableDrag: true,
         duration: const Duration(milliseconds: 300),
         context: ctx,
         builder: (context) => BackdropFilter(

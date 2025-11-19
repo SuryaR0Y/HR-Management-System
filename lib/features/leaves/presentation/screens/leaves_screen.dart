@@ -42,23 +42,25 @@ class _LeavesScreenState extends State<LeavesScreen> with SingleTickerProviderSt
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: context.colorScheme.surface,
-      appBar: AppBar(
-        centerTitle: true,
-        backgroundColor: context.colorScheme.onSecondary,
-        title: Text(StringConstants.leaves,
-            style: context.textTheme.titleMedium!.copyWith(color: context.colorScheme.onPrimary, fontWeight: FontWeight.bold)),
-        leading: const SizedBox(),
-        bottom: TabBar(controller: _tabController, tabs: myTabs),
-      ),
-      body: SafeArea(
-        child: TabBarView(
-          controller: _tabController,
-          children: const [
-            ApplyLeaves(),
-            LeavesHistory(),
-          ],
+    return SafeArea(
+      child: Scaffold(
+        backgroundColor: context.colorScheme.surface,
+        appBar: AppBar(
+          centerTitle: true,
+          backgroundColor: context.colorScheme.onSecondary,
+          title: Text(StringConstants.leaves,
+              style: context.textTheme.titleMedium!.copyWith(color: context.colorScheme.onPrimary, fontWeight: FontWeight.bold)),
+          leading: const SizedBox(),
+          bottom: TabBar(controller: _tabController, tabs: myTabs),
+        ),
+        body: SafeArea(
+          child: TabBarView(
+            controller: _tabController,
+            children: const [
+              ApplyLeaves(),
+              LeavesHistory(),
+            ],
+          ),
         ),
       ),
     );
