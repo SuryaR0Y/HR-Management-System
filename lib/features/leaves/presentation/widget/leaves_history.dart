@@ -147,6 +147,7 @@ class _LeavesHistoryState extends State<LeavesHistory> with AutomaticKeepAliveCl
                                             color: context.colorScheme.primary,
                                             fontWeight: FontWeight.bold,
                                           ),
+                                          textAlign: TextAlign.center,
                                         )
                                       ],
                                     )),

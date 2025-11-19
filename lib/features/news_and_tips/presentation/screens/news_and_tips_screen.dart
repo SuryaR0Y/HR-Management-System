@@ -41,27 +41,29 @@ class _NewsAndTipsScreenState extends State<NewsAndTipsScreen> with SingleTicker
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: context.colorScheme.surface,
-      appBar: AppBar(
-        centerTitle: true,
-        backgroundColor: context.colorScheme.onSecondary,
-        title: Text(
-          "News & Tips",
-          style: context.textTheme.titleMedium!.copyWith(color: context.colorScheme.onPrimary, fontWeight: FontWeight.bold),
+    return SafeArea(
+      child: Scaffold(
+        backgroundColor: context.colorScheme.surface,
+        appBar: AppBar(
+          centerTitle: true,
+          backgroundColor: context.colorScheme.onSecondary,
+          title: Text(
+            "News & Tips",
+            style: context.textTheme.titleMedium!.copyWith(color: context.colorScheme.onPrimary, fontWeight: FontWeight.bold),
+          ),
+          leading: BackButton(
+            color: context.colorScheme.onPrimary,
+          ),
+          bottom: TabBar(controller: _tabController, tabs: myTabs),
         ),
-        leading: BackButton(
-          color: context.colorScheme.onPrimary,
-        ),
-        bottom: TabBar(controller: _tabController, tabs: myTabs),
-      ),
-      body: SafeArea(
-        child: TabBarView(
-          controller: _tabController,
-          children: const [
-            NewsList(),
-            TipsList(),
-          ],
+        body: SafeArea(
+          child: TabBarView(
+            controller: _tabController,
+            children: const [
+              NewsList(),
+              TipsList(),
+            ],
+          ),
         ),
       ),
     );
