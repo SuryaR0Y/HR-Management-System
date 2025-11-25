@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
-import 'package:hrmware/config/routes/app_route.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
 import 'package:hrmware/core/constants/color_palette.dart';
 import 'package:hrmware/core/constants/string_constants.dart';

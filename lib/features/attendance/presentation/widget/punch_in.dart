@@ -152,7 +152,9 @@ class _PunchInState extends State<PunchIn> {
                     child: CustomButton(
                       isDisabled: widget.punchInStatus,
                       title: 'Punch In',
-                      onPressed: () => _punchIn(),
+                      onPressed: () {
+                        _punchIn();
+                      },
                     ),
                   ),
                 ],

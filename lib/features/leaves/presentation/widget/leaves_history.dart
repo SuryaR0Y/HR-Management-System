@@ -124,8 +124,8 @@ class _LeavesHistoryState extends State<LeavesHistory> with AutomaticKeepAliveCl
                             children: [
                               for (int index = 0; index < remainingLeaves.length; index++) ...[
                                 Container(
-                                    height: 100,
-                                    width: 160,
+                                    height: MediaQuery.of(context).size.height * 0.14,
+                                    width: MediaQuery.of(context).size.width * 0.42,
                                     decoration: BoxDecoration(
                                       color: ColorPalette.iconContainer,
                                       border: Border.all(color: ColorPalette.primary, width: 0.5),
