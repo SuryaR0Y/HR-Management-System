@@ -23,7 +23,7 @@ class _ExpenseScreenState extends State<ExpenseScreen> with SingleTickerProvider
     ),
     Tab(
       child: Text(
-        'Expense List',
+        'Expense History',
         style: TextStyle(fontWeight: FontWeight.bold),
       ),
     ),
