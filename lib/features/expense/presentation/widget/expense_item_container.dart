@@ -101,12 +101,14 @@ class ExpenseItemContainer extends StatelessWidget {
               children: [
                 const Icon(Icons.attach_file_rounded),
                 const Gap(AppConstants.spacing5),
-                Text(
-                  pdf,
-                  style: context.textTheme.labelMedium?.copyWith(
-                    color: ColorPalette.primary,
-                    fontSize: 12,
-                    fontWeight: FontWeight.bold,
+                Flexible(
+                  child: Text(
+                    pdf,
+                    style: context.textTheme.labelMedium?.copyWith(
+                      color: ColorPalette.primary,
+                      fontSize: 12,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 )
               ],
