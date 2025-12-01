@@ -7,7 +7,6 @@ import 'package:hrmware/core/constants/color_palette.dart';
 import 'package:hrmware/core/utils/extensions.dart';
 import 'package:hrmware/features/attendance/data/models/task_model.dart';
 import 'package:intl/intl.dart';
-import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 
 class Helper {
   static String getFormattedDate(String date) {
@@ -45,12 +44,12 @@ class Helper {
     }
   }
 
-  static showBottomModal(BuildContext ctx, Widget widget) => showMaterialModalBottomSheet(
+  static showBottomModal(BuildContext ctx, Widget widget) => showModalBottomSheet(
         backgroundColor: Colors.transparent,
         useRootNavigator: true,
         isDismissible: true,
         enableDrag: true,
-        duration: const Duration(milliseconds: 300),
+        // duration: const Duration(milliseconds: 300),
         context: ctx,
         builder: (context) => BackdropFilter(
           filter: ImageFilter.blur(sigmaX: 1.5, sigmaY: 1.5),

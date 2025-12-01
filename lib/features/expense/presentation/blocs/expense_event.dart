@@ -26,3 +26,10 @@ class FetchExpenseDetails extends ExpenseEvent {
   @override
   List<Object> get props => [requestId];
 }
+
+class FetchExpenseType extends ExpenseEvent {
+  const FetchExpenseType();
+
+  @override
+  List<Object> get props => [];
+}

@@ -41,6 +41,7 @@ import 'package:hrmware/features/dashboard/presentation/blocs/user_info/user_inf
 import 'package:hrmware/features/expense/data/datasources/expense_remote_datasource.dart';
 import 'package:hrmware/features/expense/data/repositories/expense_repository_impl.dart';
 import 'package:hrmware/features/expense/domain/repositories/expense_repository.dart';
+import 'package:hrmware/features/expense/domain/usecases/expense_categories_usecase.dart';
 import 'package:hrmware/features/expense/domain/usecases/expense_details_usecase.dart';
 import 'package:hrmware/features/expense/domain/usecases/expense_list_usecase.dart';
 import 'package:hrmware/features/expense/presentation/blocs/expense_bloc.dart';
@@ -190,6 +191,7 @@ void initDependencies() {
   sl.registerLazySingleton(() => TipsDetailsUsecase(sl()));
   sl.registerLazySingleton(() => ExpenseListUsecase(sl()));
   sl.registerLazySingleton(() => ExpenseDetailsUsecase(sl()));
+  sl.registerLazySingleton(() => ExpenseCategoriesUsecase(sl()));
 
   // BLoC
   sl.registerFactory(() => AuthBloc(loginUseCase: sl(), forgotPasswordUseCase: sl()));
@@ -219,7 +221,7 @@ void initDependencies() {
   sl.registerFactory(() => TipsBloc(sl(), sl()));
   sl.registerFactory(() => ProfileBloc(changePasswordUsecase: sl(), getHrSupportUsecase: sl()));
   sl.registerFactory(() => SalaryBloc(sl(), sl(), sl()));
-  sl.registerFactory(() => ExpenseBloc(sl(), sl()));
+  sl.registerFactory(() => ExpenseBloc(sl(), sl(), sl()));
 
   SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);
 }

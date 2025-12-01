@@ -4,6 +4,7 @@ import 'package:gap/gap.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
 import 'package:hrmware/core/constants/color_palette.dart';
 import 'package:hrmware/core/utils/extensions.dart';
+import 'package:hrmware/core/utils/helper.dart';
 import 'package:hrmware/features/expense/domain/entities/expense_details.dart';
 import 'package:hrmware/features/expense/presentation/blocs/expense_bloc.dart';
 import 'package:hrmware/features/expense/presentation/widget/expense_item_container.dart';
@@ -167,7 +168,7 @@ class _ExpenseDetailsScreenState extends State<ExpenseDetailsScreen> {
                             ),
                             const Gap(AppConstants.spacing5),
                             Text(
-                              expenseDetails.amountApproved ?? '',
+                              expenseDetails.amount ?? '',
                               style: context.textTheme.displaySmall?.copyWith(
                                 color: ColorPalette.approved,
                                 fontSize: 18,
@@ -195,7 +196,7 @@ class _ExpenseDetailsScreenState extends State<ExpenseDetailsScreen> {
                             ),
                             const Gap(AppConstants.spacing5),
                             Text(
-                              expenseDetails.date ?? '',
+                              Helper.getFormattedDate(expenseDetails.date ?? ''),
                               style: context.textTheme.displaySmall?.copyWith(
                                 fontSize: 15,
                                 fontWeight: FontWeight.bold,
@@ -203,46 +204,52 @@ class _ExpenseDetailsScreenState extends State<ExpenseDetailsScreen> {
                             ),
                           ],
                         ),
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              'Approved By',
-                              style: context.textTheme.labelMedium?.copyWith(
-                                color: ColorPalette.label,
-                                fontSize: 12,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                            const Gap(AppConstants.spacing5),
-                            Text(
-                              expenseDetails.approvedBy ?? '',
-                              style: context.textTheme.displaySmall?.copyWith(
-                                fontSize: 15,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ],
-                        ),
+                        expenseDetails.approvedBy != null
+                            ? Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    'Approved By',
+                                    style: context.textTheme.labelMedium?.copyWith(
+                                      color: ColorPalette.label,
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                  const Gap(AppConstants.spacing5),
+                                  Text(
+                                    expenseDetails.approvedBy ?? '',
+                                    style: context.textTheme.displaySmall?.copyWith(
+                                      fontSize: 15,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                ],
+                              )
+                            : const SizedBox(),
                       ],
                     ),
-                    const Gap(AppConstants.spacing20),
-                    Text(
-                      'Approved at',
-                      style: context.textTheme.labelMedium?.copyWith(
-                        color: ColorPalette.label,
-                        fontSize: 12,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    const Gap(AppConstants.spacing5),
-                    Text(
-                      expenseDetails.approvedAt ?? '',
-                      style: context.textTheme.displaySmall?.copyWith(
-                        fontSize: 15,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
+                    expenseDetails.approvedAt != null ? const Gap(AppConstants.spacing20) : const SizedBox(),
+                    expenseDetails.approvedAt != null
+                        ? Text(
+                            'Approved at',
+                            style: context.textTheme.labelMedium?.copyWith(
+                              color: ColorPalette.label,
+                              fontSize: 12,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          )
+                        : const SizedBox(),
+                    expenseDetails.approvedAt != null ? const Gap(AppConstants.spacing5) : const SizedBox(),
+                    expenseDetails.approvedAt != null
+                        ? Text(
+                            Helper.getFormattedDate(expenseDetails.approvedAt ?? ''),
+                            style: context.textTheme.displaySmall?.copyWith(
+                              fontSize: 15,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          )
+                        : const SizedBox(),
                     const Gap(AppConstants.spacing20),
                     const CustomDivider(
                       dividerColor: ColorPalette.border,
@@ -266,6 +273,7 @@ class _ExpenseDetailsScreenState extends State<ExpenseDetailsScreen> {
                           date: expenseDetails.expenseList[index].date ?? '',
                           description: expenseDetails.expenseList[index].description ?? '',
                           pdf: expenseDetails.expenseList[index].attachment ?? '',
+                          attachmentUrl: expenseDetails.expenseList[index].expenseAttachmentUrl ?? '',
                         ),
                         const Gap(AppConstants.spacing20),
                       ]

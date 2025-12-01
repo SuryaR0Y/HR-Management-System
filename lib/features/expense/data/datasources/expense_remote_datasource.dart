@@ -3,12 +3,14 @@ import 'package:hrmware/core/constants/string_constants.dart';
 import 'package:hrmware/core/endpoints/app_endpoints.dart';
 import 'package:hrmware/core/error/failures.dart';
 import 'package:hrmware/core/network/dio_client.dart';
+import 'package:hrmware/features/expense/data/models/expense_categories_model.dart';
 import 'package:hrmware/features/expense/data/models/expense_details_model.dart';
 import 'package:hrmware/features/expense/data/models/expense_model.dart';
 
 abstract class ExpenseRemoteDatasource {
   Future<List<ExpenseModel>> getExpense(int pageKey);
   Future<ExpenseDetailsModel> getExpenseDetails(String requestId);
+  Future<List<ExpenseCategoriesModel>> getExpenseType();
 }
 
 class ExpenseRemoteDatasourceImpl implements ExpenseRemoteDatasource {
@@ -41,6 +43,24 @@ class ExpenseRemoteDatasourceImpl implements ExpenseRemoteDatasource {
       if (response.statusCode == 200) {
         final Map<String, dynamic> result = response.data['data']['reimbursement_details'];
         return ExpenseDetailsModel.fromJson(result);
+      } else {
+        throw ServerFailure(response.statusMessage ?? StringConstants.wentWrong);
+      }
+    } on DioException catch (e) {
+      throw ServerFailure(e.response?.data['error_message']);
+    } catch (e) {
+      throw ServerFailure(e.toString());
+    }
+  }
+
+  @override
+  Future<List<ExpenseCategoriesModel>> getExpenseType() async {
+    try {
+      final response = await client.dio.get(AppEndpoints.expenseCategories);
+
+      if (response.statusCode == 200) {
+        final List<dynamic> result = response.data['data']['reimbursement_categories'];
+        return List.from(result.map((item) => ExpenseCategoriesModel.fromJson(item)));
       } else {
         throw ServerFailure(response.statusMessage ?? StringConstants.wentWrong);
       }

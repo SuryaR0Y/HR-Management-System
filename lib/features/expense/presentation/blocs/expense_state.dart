@@ -9,6 +9,8 @@ sealed class ExpenseState extends Equatable {
 
 final class ExpenseInitial extends ExpenseState {}
 
+class ExpenseTypeLoading extends ExpenseState {}
+
 class ExpenseLoading extends ExpenseState {
   final bool isRefresh;
 
@@ -39,6 +41,17 @@ class ExpenseDetailsLoaded extends ExpenseState {
   final ExpenseDetails items;
 
   const ExpenseDetailsLoaded({
+    required this.items,
+  });
+
+  @override
+  List<Object> get props => [items];
+}
+
+class ExpenseTypeLoaded extends ExpenseState {
+  final List<ExpenseCategories> items;
+
+  const ExpenseTypeLoaded({
     required this.items,
   });
 
