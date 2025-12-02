@@ -22,6 +22,10 @@ class ExpenseLoading extends ExpenseState {
 
 class ExpenseDetailsLoading extends ExpenseState {}
 
+class ExpenseClaimLoading extends ExpenseState {}
+
+class ExpenseClaimSuccess extends ExpenseState {}
+
 class ExpenseLoaded extends ExpenseState {
   final List<Expense> items;
   final bool isLastPage;

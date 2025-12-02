@@ -7,14 +7,19 @@ class ExpenseCategories {
   String? categoryName;
   String? categoryDescription;
   String? organizationId;
+  String? currencySymbol;
+  String? employeeId;
 
-  ExpenseCategories(
-      {this.id,
-      this.createdAt,
-      this.updatedAt,
-      this.createdBy,
-      this.createdByName,
-      this.categoryName,
-      this.categoryDescription,
-      this.organizationId});
+  ExpenseCategories({
+    this.id,
+    this.createdAt,
+    this.updatedAt,
+    this.createdBy,
+    this.createdByName,
+    this.categoryName,
+    this.categoryDescription,
+    this.organizationId,
+    this.currencySymbol,
+    this.employeeId,
+  });
 }

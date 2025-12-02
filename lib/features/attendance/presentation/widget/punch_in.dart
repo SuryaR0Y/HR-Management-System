@@ -63,8 +63,7 @@ class _PunchInState extends State<PunchIn> {
           context.loaderOverlay.hide();
           context.showSnackBar(state.message);
         }
-      },
-      builder: (context, state) {
+
         if (state is AttendanceDetails) {
           final timings = state.attendance.timings;
           final attendance = state.attendance.attendance;
@@ -72,6 +71,11 @@ class _PunchInState extends State<PunchIn> {
           _dateController.text = timings.date ?? Helper.currentDate;
           _timeController.text = timings.inTime ?? Helper.currentTime;
           _commentsController.text = attendance.inComment ?? '';
+        }
+      },
+      builder: (context, state) {
+        if (state is AttendanceDetails) {
+          final timings = state.attendance.timings;
 
           DateTime punchInDateTime;
           try {

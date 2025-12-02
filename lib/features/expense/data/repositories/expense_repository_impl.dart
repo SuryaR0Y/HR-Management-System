@@ -1,6 +1,7 @@
 import 'package:dartz/dartz.dart';
 import 'package:hrmware/core/error/failures.dart';
 import 'package:hrmware/features/expense/data/datasources/expense_remote_datasource.dart';
+import 'package:hrmware/features/expense/data/models/expense_claim_model.dart';
 import 'package:hrmware/features/expense/domain/entities/expense.dart';
 import 'package:hrmware/features/expense/domain/entities/expense_categories.dart';
 import 'package:hrmware/features/expense/domain/entities/expense_details.dart';
@@ -38,6 +39,16 @@ class ExpenseRepositoryImpl implements ExpenseRepository {
       final List<ExpenseCategories> leaveType = await _expenseRemoteDatasource.getExpenseType();
 
       return Right(leaveType);
+    } catch (err) {
+      return Left(ServerFailure(err.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> expenseClaim(ExpenseClaimModel expense) async {
+    try {
+      await _expenseRemoteDatasource.expenseClaim(expense);
+      return const Right(null);
     } catch (err) {
       return Left(ServerFailure(err.toString()));
     }

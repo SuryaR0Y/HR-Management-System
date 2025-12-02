@@ -33,3 +33,8 @@ class FetchExpenseType extends ExpenseEvent {
   @override
   List<Object> get props => [];
 }
+
+class ExpenseClaimEvent extends ExpenseEvent {
+  final ExpenseClaimModel expense;
+  const ExpenseClaimEvent(this.expense);
+}

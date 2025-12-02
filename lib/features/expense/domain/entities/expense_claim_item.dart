@@ -1,5 +1,5 @@
 class ExpenseClaimItem {
-  String? reimbursementCategoryId;
+  int? reimbursementCategoryId;
   String? category;
   String? reimbursementAmount;
   String? description;

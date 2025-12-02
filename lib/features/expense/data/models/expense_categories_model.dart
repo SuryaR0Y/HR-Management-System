@@ -13,6 +13,8 @@ class ExpenseCategoriesModel extends ExpenseCategories {
     super.categoryName,
     super.categoryDescription,
     super.organizationId,
+    super.currencySymbol,
+    super.employeeId,
   });
 
   factory ExpenseCategoriesModel.fromJson(Map<String, dynamic> json) => _$ExpenseCategoriesModelFromJson(json);

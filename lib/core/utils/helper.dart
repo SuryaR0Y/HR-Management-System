@@ -48,8 +48,8 @@ class Helper {
         backgroundColor: Colors.transparent,
         useRootNavigator: true,
         isDismissible: true,
-        enableDrag: true,
         // duration: const Duration(milliseconds: 300),
+        isScrollControlled: true,
         context: ctx,
         builder: (context) => BackdropFilter(
           filter: ImageFilter.blur(sigmaX: 1.5, sigmaY: 1.5),

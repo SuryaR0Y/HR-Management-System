@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:hrmware/core/constants/color_palette.dart';
 
 import 'package:hrmware/core/utils/extensions.dart';
@@ -16,21 +17,26 @@ class CustomTextField extends StatefulWidget {
   final bool enabled;
   final String? Function(String?)? validation;
   final Key? formKey;
+  final TextInputType inputType;
+  final List<TextInputFormatter> inputFormatters;
 
-  const CustomTextField(
-      {super.key,
-      required this.label,
-      this.isRequired = false,
-      this.showDisableColor = false,
-      required this.textEditingController,
-      this.maxLines = 1,
-      this.fillColor,
-      this.isObscureText = false,
-      this.suffixIcon = const SizedBox(),
-      this.initialValue,
-      this.enabled = true,
-      this.validation,
-      this.formKey});
+  const CustomTextField({
+    super.key,
+    required this.label,
+    this.isRequired = false,
+    this.showDisableColor = false,
+    required this.textEditingController,
+    this.maxLines = 1,
+    this.fillColor,
+    this.isObscureText = false,
+    this.suffixIcon = const SizedBox(),
+    this.initialValue,
+    this.enabled = true,
+    this.validation,
+    this.formKey,
+    this.inputType = TextInputType.text,
+    this.inputFormatters = const [],
+  });
 
   @override
   State<CustomTextField> createState() => _CustomTextFieldState();
@@ -51,6 +57,8 @@ class _CustomTextFieldState extends State<CustomTextField> {
         cursorColor: context.colorScheme.primary,
         enabled: widget.enabled,
         enableInteractiveSelection: true,
+        keyboardType: widget.inputType,
+        inputFormatters: widget.inputFormatters,
         decoration: const InputDecoration().copyWith(
           filled: widget.showDisableColor,
           suffixIcon: widget.suffixIcon,

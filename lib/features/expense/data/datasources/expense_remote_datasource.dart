@@ -4,6 +4,7 @@ import 'package:hrmware/core/endpoints/app_endpoints.dart';
 import 'package:hrmware/core/error/failures.dart';
 import 'package:hrmware/core/network/dio_client.dart';
 import 'package:hrmware/features/expense/data/models/expense_categories_model.dart';
+import 'package:hrmware/features/expense/data/models/expense_claim_model.dart';
 import 'package:hrmware/features/expense/data/models/expense_details_model.dart';
 import 'package:hrmware/features/expense/data/models/expense_model.dart';
 
@@ -11,6 +12,7 @@ abstract class ExpenseRemoteDatasource {
   Future<List<ExpenseModel>> getExpense(int pageKey);
   Future<ExpenseDetailsModel> getExpenseDetails(String requestId);
   Future<List<ExpenseCategoriesModel>> getExpenseType();
+  Future<void> expenseClaim(ExpenseClaimModel expense);
 }
 
 class ExpenseRemoteDatasourceImpl implements ExpenseRemoteDatasource {
@@ -56,7 +58,7 @@ class ExpenseRemoteDatasourceImpl implements ExpenseRemoteDatasource {
   @override
   Future<List<ExpenseCategoriesModel>> getExpenseType() async {
     try {
-      final response = await client.dio.get(AppEndpoints.expenseCategories);
+      final response = await client.dio.get(AppEndpoints.expenseClaimDetails);
 
       if (response.statusCode == 200) {
         final List<dynamic> result = response.data['data']['reimbursement_categories'];
@@ -68,6 +70,21 @@ class ExpenseRemoteDatasourceImpl implements ExpenseRemoteDatasource {
       throw ServerFailure(e.response?.data['error_message']);
     } catch (e) {
       throw ServerFailure(e.toString());
+    }
+  }
+
+  @override
+  Future<void> expenseClaim(ExpenseClaimModel expense) async {
+    try {
+      final response = await client.dio.post(AppEndpoints.expenseClaim, data: expense.toJson());
+      print('data - $expense');
+      if (response.statusCode == 201) {
+        return;
+      } else {
+        throw const ServerFailure(StringConstants.wentWrong);
+      }
+    } on DioException catch (e) {
+      throw ServerFailure(e.response?.data['error_message']);
     }
   }
 }

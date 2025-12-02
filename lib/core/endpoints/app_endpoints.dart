@@ -44,5 +44,6 @@ class AppEndpoints {
   //Expense
   static String get expenseHistory => 'salary/reimbursement/list';
   static String get expenseDetails => 'salary/reimbursement/details';
-  static String get expenseCategories => 'salary/reimbursement/categories';
+  static String get expenseClaimDetails => 'salary/reimbursement/create';
+  static String get expenseClaim => 'salary/reimbursement/create';
 }
