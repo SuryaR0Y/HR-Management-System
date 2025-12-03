@@ -77,7 +77,6 @@ class ExpenseRemoteDatasourceImpl implements ExpenseRemoteDatasource {
   Future<void> expenseClaim(ExpenseClaimModel expense) async {
     try {
       final response = await client.dio.post(AppEndpoints.expenseClaim, data: expense.toJson());
-      print('data - $expense');
       if (response.statusCode == 201) {
         return;
       } else {

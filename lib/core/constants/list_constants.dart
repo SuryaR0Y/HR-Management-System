@@ -14,35 +14,25 @@ class ListConstants {
 
   static final List<MenuIcon> mainMenu = [
     MenuIcon(
-        title: "Organization",
-        icon: const Image(
-          image: AssetImage('assets/images/organization.png'),
-          height: AppConstants.size24,
-          color: ColorPalette.primary,
-        )),
+      title: "Organization",
+      icon: const Image(image: AssetImage('assets/images/organization.png'), height: AppConstants.size24, color: ColorPalette.primary),
+    ),
     MenuIcon(
-        title: "News & Tips",
-        icon: const Image(
-          image: AssetImage('assets/images/news-tips.png'),
-          height: AppConstants.size24,
-          color: ColorPalette.primary,
-        )),
+      title: "News & Tips",
+      icon: const Image(image: AssetImage('assets/images/news-tips.png'), height: AppConstants.size24, color: ColorPalette.primary),
+    ),
     MenuIcon(
       title: "My Expense",
-      icon: const Image(
-        image: AssetImage('assets/images/reimbursement.png'),
-        height: AppConstants.size24,
-        color: ColorPalette.primary,
-      ),
+      icon: const Image(image: AssetImage('assets/images/reimbursement.png'), height: AppConstants.size24, color: ColorPalette.primary),
     ),
-    MenuIcon(
-      title: "Advance Salary",
-      icon: const Image(
-        image: AssetImage('assets/images/payday-advance.png'),
-        height: AppConstants.size24,
-        color: ColorPalette.primary,
-      ),
-    ),
+    // MenuIcon(
+    //   title: "Advance Salary",
+    //   icon: const Image(
+    //     image: AssetImage('assets/images/payday-advance.png'),
+    //     height: AppConstants.size24,
+    //     color: ColorPalette.primary,
+    //   ),
+    // ),
   ];
 
   static List<Map<String, dynamic>> get profileOptions {
@@ -50,35 +40,14 @@ class ListConstants {
       {
         'index': 0,
         'title': "Get Free HR Expert Support",
-        'icon': const IconContainer(
-          icon: Icon(
-            Icons.help_outline,
-            size: 20,
-            color: ColorPalette.primary,
-          ),
-        )
+        'icon': const IconContainer(icon: Icon(Icons.help_outline, size: 20, color: ColorPalette.primary)),
       },
       {
         'index': 1,
         'title': "Change Password",
-        'icon': IconContainer(
-            icon: Image.asset(
-          'assets/images/rotation-lock.png',
-          color: ColorPalette.primary,
-          height: 20,
-        ))
+        'icon': IconContainer(icon: Image.asset('assets/images/rotation-lock.png', color: ColorPalette.primary, height: 20)),
       },
-      {
-        'index': 2,
-        'title': "Logout",
-        'icon': const IconContainer(
-          icon: Icon(
-            Icons.logout,
-            size: 20,
-            color: ColorPalette.primary,
-          ),
-        )
-      },
+      {'index': 2, 'title': "Logout", 'icon': const IconContainer(icon: Icon(Icons.logout, size: 20, color: ColorPalette.primary))},
     ];
   }
 
@@ -104,7 +73,7 @@ class ListConstants {
             'amount': '\$250.00',
             'date': '12-09-2025',
             'description': 'Client Meeting Lunch - Q3 planning.',
-            'pdf': 'restaurant_bill.pdf'
+            'pdf': 'restaurant_bill.pdf',
           },
           {
             'index': '02',
@@ -112,7 +81,7 @@ class ListConstants {
             'amount': '\$350.00',
             'date': '13-09-2025',
             'description': 'Taxi fare to client office and back',
-            'pdf': 'taxi_receipt.pdf'
+            'pdf': 'taxi_receipt.pdf',
           },
         ],
       },
@@ -136,7 +105,7 @@ class ListConstants {
             'amount': '\$250.00',
             'date': '14-09-2025',
             'description': 'Stay for Client Meeting',
-            'pdf': 'hotel_bill.pdf'
+            'pdf': 'hotel_bill.pdf',
           },
           {
             'index': '02',
@@ -144,7 +113,7 @@ class ListConstants {
             'amount': '\$350.00',
             'date': '15-09-2025',
             'description': 'Taxi fare to client office and back',
-            'pdf': 'taxi_receipt.pdf'
+            'pdf': 'taxi_receipt.pdf',
           },
         ],
       },

@@ -70,11 +70,13 @@ class _ExpenseClaimState extends State<ExpenseClaim> {
     super.initState();
   }
 
-  void _submitClaim() {
+  _submitClaim() {
     if (expenseClaimData.isNotEmpty) {
-      context.read<ExpenseBloc>().add(ExpenseClaimEvent(ExpenseClaimModel(employeeId: employeeId, employeeReimbursements: expenseClaimData)));
+      setState(() {
+        context.read<ExpenseBloc>().add(ExpenseClaimEvent(ExpenseClaimModel(employeeId: employeeId, employeeReimbursements: expenseClaimData)));
+      });
     } else {
-      context.showSnackBar(StringConstants.fillAllFields);
+      context.showSnackBar('Expense not added!');
     }
   }
 
@@ -100,222 +102,210 @@ class _ExpenseClaimState extends State<ExpenseClaim> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        body: BlocConsumer<ExpenseBloc, ExpenseState>(listener: (context, state) {
-      if (state is ExpenseTypeLoaded) {
-        if (state.items.isNotEmpty) {
-          expenseType = state.items;
-          currencySymbol = state.items[0].currencySymbol ?? '';
-          employeeId = state.items[0].employeeId ?? '';
-        } else {
-          context.showSnackBar('There are no specified expense types');
-        }
-      }
-    }, builder: (context, state) {
-      return Column(
-        children: [
-          Expanded(
-            child: SingleChildScrollView(
-              child: expenseItemData.isNotEmpty
-                  ? Column(
-                      children: [
-                        ...expenseItemData.asMap().entries.map((item) {
-                          final index = item.key;
-                          final isExpanded = expandedIndexes.contains(index);
+      body: BlocConsumer<ExpenseBloc, ExpenseState>(
+        listener: (context, state) {
+          if (state is ExpenseTypeLoaded) {
+            if (state.items.isNotEmpty) {
+              expenseType = state.items;
+              currencySymbol = state.items[0].currencySymbol ?? '';
+              employeeId = state.items[0].employeeId ?? '';
+            } else {
+              context.showSnackBar('There are no specified expense types');
+            }
+          }
 
-                          return Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-                            child: InkWell(
-                              onTap: () {
-                                setState(() {
-                                  if (isExpanded) {
-                                    expandedIndexes.remove(index);
-                                  } else {
-                                    expandedIndexes.add(index);
-                                  }
-                                });
-                              },
-                              child: Container(
-                                  decoration: BoxDecoration(
-                                    color: context.colorScheme.onSecondary,
-                                    borderRadius: const BorderRadius.all(Radius.circular(12)),
-                                    boxShadow: [
-                                      BoxShadow(
-                                        color: ColorPalette.label.withValues(alpha: 0.1),
-                                        spreadRadius: 1,
-                                        blurRadius: 5,
-                                        offset: const Offset(0, 0),
-                                      ),
-                                    ],
-                                  ),
-                                  padding: const EdgeInsets.all(15),
-                                  child: Column(
-                                    children: [
-                                      Row(
-                                        crossAxisAlignment: CrossAxisAlignment.center,
-                                        children: [
-                                          Column(
-                                            crossAxisAlignment: CrossAxisAlignment.start,
-                                            children: [
-                                              Text(
-                                                item.value.category ?? '',
-                                                style: context.textTheme.headlineSmall?.copyWith(fontSize: 16, fontWeight: FontWeight.bold),
-                                              ),
-                                              const Gap(AppConstants.spacing5),
-                                              Text('${item.value.date} - \$${item.value.reimbursementAmount}',
+          if (state is ExpenseClaimSuccess) {
+            expenseItemData.clear();
+            expenseClaimData.clear();
+
+            context.showSnackBar('Expense added successfully!');
+          }
+        },
+        builder: (context, state) {
+          return Column(
+            children: [
+              Expanded(
+                child: SingleChildScrollView(
+                  child: expenseItemData.isNotEmpty
+                      ? Column(
+                          children: [
+                            ...expenseItemData.asMap().entries.map((item) {
+                              final index = item.key;
+                              final isExpanded = expandedIndexes.contains(index);
+
+                              return Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                                child: InkWell(
+                                  onTap: () {
+                                    setState(() {
+                                      if (isExpanded) {
+                                        expandedIndexes.remove(index);
+                                      } else {
+                                        expandedIndexes.add(index);
+                                      }
+                                    });
+                                  },
+                                  child: Container(
+                                    decoration: BoxDecoration(
+                                      color: context.colorScheme.onSecondary,
+                                      borderRadius: const BorderRadius.all(Radius.circular(12)),
+                                      boxShadow: [
+                                        BoxShadow(
+                                          color: ColorPalette.label.withValues(alpha: 0.1),
+                                          spreadRadius: 1,
+                                          blurRadius: 5,
+                                          offset: const Offset(0, 0),
+                                        ),
+                                      ],
+                                    ),
+                                    padding: const EdgeInsets.all(15),
+                                    child: Column(
+                                      children: [
+                                        Row(
+                                          crossAxisAlignment: CrossAxisAlignment.center,
+                                          children: [
+                                            Column(
+                                              crossAxisAlignment: CrossAxisAlignment.start,
+                                              children: [
+                                                Text(
+                                                  item.value.category ?? '',
+                                                  style: context.textTheme.headlineSmall?.copyWith(fontSize: 16, fontWeight: FontWeight.bold),
+                                                ),
+                                                const Gap(AppConstants.spacing5),
+                                                Text(
+                                                  '${item.value.date} - \$${item.value.reimbursementAmount}',
                                                   style: context.textTheme.labelMedium?.copyWith(
                                                     color: ColorPalette.label,
                                                     fontWeight: FontWeight.bold,
-                                                  )),
-                                              const Gap(AppConstants.spacing5),
-                                            ],
-                                          ),
-                                          const Spacer(),
-                                          item.value.expenseAttachment == ''
-                                              ? const SizedBox()
-                                              : const Icon(
-                                                  Icons.attach_file,
-                                                  size: 22,
-                                                  color: ColorPalette.label,
+                                                  ),
                                                 ),
-                                          !isExpanded
-                                              ? const Icon(
-                                                  Icons.keyboard_arrow_down,
-                                                  color: ColorPalette.label,
-                                                  size: 26,
-                                                )
-                                              : const Icon(
-                                                  Icons.keyboard_arrow_up,
-                                                  color: ColorPalette.label,
-                                                  size: 26,
-                                                )
-                                        ],
-                                      ),
-                                      Column(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
-                                        children: [
-                                          isExpanded ? const Gap(AppConstants.spacing5) : const SizedBox(),
-                                          isExpanded
-                                              ? const CustomDivider(
-                                                  dividerColor: ColorPalette.border,
-                                                  thickness: 1,
-                                                )
-                                              : const SizedBox(),
-                                          isExpanded ? const Gap(AppConstants.spacing5) : const SizedBox(),
-                                          isExpanded
-                                              ? Text(item.value.description ?? '',
-                                                  style: context.textTheme.labelMedium?.copyWith(
-                                                    color: ColorPalette.label,
-                                                  ))
-                                              : const SizedBox(),
-                                          isExpanded ? const Gap(AppConstants.spacing20) : const SizedBox(),
-                                          isExpanded
-                                              ? item.value.expenseAttachment != ''
-                                                  ? Container(
-                                                      padding: const EdgeInsets.all(8),
-                                                      decoration: BoxDecoration(
-                                                          color: context.colorScheme.surface,
-                                                          border: Border.all(
-                                                            color: ColorPalette.label,
-                                                            width: 0.5,
+                                                const Gap(AppConstants.spacing5),
+                                              ],
+                                            ),
+                                            const Spacer(),
+                                            item.value.expenseAttachment == ''
+                                                ? const SizedBox()
+                                                : const Icon(Icons.attach_file, size: 22, color: ColorPalette.label),
+                                            !isExpanded
+                                                ? const Icon(Icons.keyboard_arrow_down, color: ColorPalette.label, size: 26)
+                                                : const Icon(Icons.keyboard_arrow_up, color: ColorPalette.label, size: 26),
+                                          ],
+                                        ),
+                                        Column(
+                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                          children: [
+                                            isExpanded ? const Gap(AppConstants.spacing5) : const SizedBox(),
+                                            isExpanded ? const CustomDivider(dividerColor: ColorPalette.border, thickness: 1) : const SizedBox(),
+                                            isExpanded ? const Gap(AppConstants.spacing5) : const SizedBox(),
+                                            isExpanded
+                                                ? Text(
+                                                    item.value.description ?? '',
+                                                    style: context.textTheme.labelMedium?.copyWith(color: ColorPalette.label),
+                                                  )
+                                                : const SizedBox(),
+                                            isExpanded ? const Gap(AppConstants.spacing20) : const SizedBox(),
+                                            isExpanded
+                                                ? item.value.expenseAttachment != ''
+                                                      ? Container(
+                                                          padding: const EdgeInsets.all(8),
+                                                          decoration: BoxDecoration(
+                                                            color: context.colorScheme.surface,
+                                                            border: Border.all(color: ColorPalette.label, width: 0.5),
+                                                            borderRadius: const BorderRadius.all(Radius.circular(12)),
                                                           ),
-                                                          borderRadius: const BorderRadius.all(Radius.circular(12))),
-                                                      child: Row(
-                                                        children: [
-                                                          const Icon(Icons.attach_file_rounded),
-                                                          const Gap(AppConstants.spacing5),
-                                                          Text(
-                                                            item.value.expenseAttachment ?? '',
-                                                            style: context.textTheme.labelMedium?.copyWith(
-                                                              color: ColorPalette.primary,
-                                                              fontSize: 12,
-                                                              fontWeight: FontWeight.bold,
-                                                            ),
-                                                          )
-                                                        ],
-                                                      ),
-                                                    )
-                                                  : const SizedBox()
-                                              : const SizedBox()
-                                        ],
-                                      )
-                                    ],
-                                  )),
-                            ),
-                          );
-                        }),
-                      ],
-                    )
-                  : Padding(
-                      padding: const EdgeInsetsGeometry.symmetric(vertical: 120),
-                      child: Text(
-                        'No Expense Item Added',
-                        style: context.textTheme.labelMedium?.copyWith(
-                          color: ColorPalette.label,
-                          fontSize: 14,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      )),
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-            child: Column(
-              children: [
-                CustomOutlinedButton(
-                  onPressed: () {
-                    showModalBottomSheet<void>(
-                      context: context,
-                      builder: (context) {
-                        return _addExpenseForm();
-                      },
-                    );
-                  },
-                  title: 'Add another item',
-                  icon: const Icon(
-                    Icons.add_circle_outline,
-                    color: ColorPalette.primary,
-                  ),
-                ),
-                expenseItemData.isNotEmpty ? const Gap(AppConstants.spacing20) : const SizedBox(),
-                expenseItemData.isNotEmpty
-                    ? Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 5),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text(
-                              'Total Claim',
-                              style: context.textTheme.labelMedium?.copyWith(
-                                color: ColorPalette.label,
-                                fontSize: 15,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                            Text(
-                              '$currencySymbol ${totalClaimAmount.toString()}',
-                              style: context.textTheme.displaySmall?.copyWith(
-                                fontSize: 25,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            )
+                                                          child: Row(
+                                                            children: [
+                                                              const Icon(Icons.attach_file_rounded),
+                                                              const Gap(AppConstants.spacing5),
+                                                              Text(
+                                                                item.value.expenseAttachment ?? '',
+                                                                style: context.textTheme.labelMedium?.copyWith(
+                                                                  color: ColorPalette.primary,
+                                                                  fontSize: 12,
+                                                                  fontWeight: FontWeight.bold,
+                                                                ),
+                                                              ),
+                                                            ],
+                                                          ),
+                                                        )
+                                                      : const SizedBox()
+                                                : const SizedBox(),
+                                          ],
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              );
+                            }),
                           ],
+                        )
+                      : Padding(
+                          padding: const EdgeInsetsGeometry.symmetric(vertical: 120),
+                          child: Text(
+                            'No Expense Item Added',
+                            style: context.textTheme.labelMedium?.copyWith(color: ColorPalette.label, fontSize: 14, fontWeight: FontWeight.bold),
+                          ),
                         ),
-                      )
-                    : const SizedBox(),
-                expenseItemData.isNotEmpty ? const Gap(AppConstants.spacing10) : const SizedBox(),
-                expenseItemData.isNotEmpty
-                    ? CustomButton(
-                        onPressed: () {
-                          _submitClaim();
-                        },
-                        title: 'Submit Claim')
-                    : const SizedBox(),
-              ],
-            ),
-          )
-        ],
-      );
-    }));
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+                child: Column(
+                  children: [
+                    CustomOutlinedButton(
+                      onPressed: () {
+                        showModalBottomSheet<void>(
+                          context: context,
+                          builder: (context) {
+                            return _addExpenseForm();
+                          },
+                        );
+                      },
+                      title: 'Add another item',
+                      icon: const Icon(Icons.add_circle_outline, color: ColorPalette.primary),
+                    ),
+                    expenseItemData.isNotEmpty ? const Gap(AppConstants.spacing20) : const SizedBox(),
+                    expenseItemData.isNotEmpty
+                        ? Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 5),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text(
+                                  'Total Claim',
+                                  style: context.textTheme.labelMedium?.copyWith(
+                                    color: ColorPalette.label,
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                                Text(
+                                  '$currencySymbol ${totalClaimAmount.toString()}',
+                                  style: context.textTheme.displaySmall?.copyWith(fontSize: 25, fontWeight: FontWeight.bold),
+                                ),
+                              ],
+                            ),
+                          )
+                        : const SizedBox(),
+                    expenseItemData.isNotEmpty ? const Gap(AppConstants.spacing10) : const SizedBox(),
+                    expenseItemData.isNotEmpty
+                        ? CustomButton(
+                            isLoading: state is ExpenseClaimLoading,
+                            onPressed: () {
+                              _submitClaim();
+                            },
+                            title: 'Submit Claim',
+                          )
+                        : const SizedBox(),
+                  ],
+                ),
+              ),
+            ],
+          );
+        },
+      ),
+    );
   }
 
   Widget _addExpenseForm() {
@@ -351,9 +341,7 @@ class _ExpenseClaimState extends State<ExpenseClaim> {
                   textEditingController: amountController,
                   formKey: amountFormKey,
                   inputType: TextInputType.number,
-                  inputFormatters: [
-                    FilteringTextInputFormatter.allow(RegExp(r'^\d+\.?\d*')),
-                  ],
+                  inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'^\d+\.?\d*'))],
                   validation: (value) {
                     if (amountController.text.isEmpty) {
                       return 'Please Enter Amount';
@@ -367,14 +355,13 @@ class _ExpenseClaimState extends State<ExpenseClaim> {
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const CustomLabel(
-                  label: 'Date',
-                ),
+                const CustomLabel(label: 'Date'),
                 const Gap(AppConstants.spacing5),
                 CustomDatePicker(
                   textEditingController: dateController,
                   label: 'mm/dd/yyyy',
                   formKey: dateFormKey,
+                  lastDate: DateTime.now(),
                   validation: (value) {
                     if (dateController.text.isEmpty) {
                       return 'Please Enter Date';
@@ -422,32 +409,21 @@ class _ExpenseClaimState extends State<ExpenseClaim> {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          const Icon(
-                            Icons.upload_file,
-                            color: ColorPalette.label,
-                          ),
+                          const Icon(Icons.upload_file, color: ColorPalette.label),
                           const Gap(AppConstants.spacing10),
-                          Text(
-                            'Click to upload a receipt',
-                            style: context.textTheme.bodyMedium?.copyWith(color: ColorPalette.label),
-                          )
+                          Text('Click to upload a receipt', style: context.textTheme.bodyMedium?.copyWith(color: ColorPalette.label)),
                         ],
-                      ))
+                      ),
+                    )
                   : Padding(
                       padding: const EdgeInsets.symmetric(vertical: AppConstants.spacing10),
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Icon(
-                            Icons.cloud_upload,
-                            color: ColorPalette.primary,
-                          ),
+                          const Icon(Icons.cloud_upload, color: ColorPalette.primary),
                           const Gap(AppConstants.spacing10),
                           Flexible(
-                            child: Text(
-                              receiptFileName,
-                              style: context.textTheme.bodySmall?.copyWith(color: ColorPalette.primary),
-                            ),
+                            child: Text(receiptFileName, style: context.textTheme.bodySmall?.copyWith(color: ColorPalette.primary)),
                           ),
                         ],
                       ),
@@ -455,50 +431,52 @@ class _ExpenseClaimState extends State<ExpenseClaim> {
             ),
             const Gap(AppConstants.spacing30),
             CustomButton(
-                onPressed: () {
-                  final expenseTypeValidate = expenseTypeFormKey.currentState?.validate() ?? false;
-                  final amountValidate = amountFormKey.currentState?.validate() ?? false;
-                  final dateValidate = dateFormKey.currentState?.validate() ?? false;
-                  final descValidate = descFormKey.currentState?.validate() ?? false;
+              onPressed: () {
+                final expenseTypeValidate = expenseTypeFormKey.currentState?.validate() ?? false;
+                final amountValidate = amountFormKey.currentState?.validate() ?? false;
+                final dateValidate = dateFormKey.currentState?.validate() ?? false;
+                final descValidate = descFormKey.currentState?.validate() ?? false;
 
-                  if (expenseTypeValidate && amountValidate && dateValidate && descValidate) {
-                    setState(() {
-                      expenseItemData.add(ExpenseClaimItem(
+                if (expenseTypeValidate && amountValidate && dateValidate && descValidate) {
+                  setState(() {
+                    expenseItemData.add(
+                      ExpenseClaimItem(
                         reimbursementCategoryId: int.parse(expenseTypeValue),
                         category: expenseTypeName,
                         date: dateController.text,
                         description: descController.text,
                         reimbursementAmount: amountController.text,
                         expenseAttachment: receiptFileName,
-                      ));
+                      ),
+                    );
 
-                      if (expenseItemData.isNotEmpty) {
-                        totalClaimAmount = expenseItemData.fold(
-                          0.0,
-                          (sum, item) => sum + double.tryParse(item.reimbursementAmount ?? '0')!,
-                        );
-                      }
+                    if (expenseItemData.isNotEmpty) {
+                      totalClaimAmount = expenseItemData.fold(0.0, (sum, item) => sum + double.tryParse(item.reimbursementAmount ?? '0')!);
+                    }
 
-                      expenseClaimData.add(ExpenseClaimDataModel(
+                    expenseClaimData.add(
+                      ExpenseClaimDataModel(
                         reimbursementCategoryId: int.parse(expenseTypeValue),
                         reimburseAmount: double.parse(amountController.text),
                         description: descController.text,
-                        expenseAttachment: base64String,
-                        date: dateController.text,
-                      ));
+                        expenseAttachment: base64String != '' ? base64String : null,
+                        date: Helper.convertToYYYYMMDD(dateController.text),
+                      ),
+                    );
 
-                      amountController.clear();
-                      descController.clear();
-                      dateController.clear();
-                      receiptFileName = '';
-                      base64String = '';
-                      receiptFileBytes = [];
+                    amountController.clear();
+                    descController.clear();
+                    dateController.clear();
+                    receiptFileName = '';
+                    base64String = '';
+                    receiptFileBytes = [];
 
-                      Navigator.of(context).pop();
-                    });
-                  }
-                },
-                title: 'Done')
+                    Navigator.of(context).pop();
+                  });
+                }
+              },
+              title: 'Done',
+            ),
           ],
         ),
       ),

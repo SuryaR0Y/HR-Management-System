@@ -13,4 +13,6 @@ class ExpenseClaimDataModel extends ExpenseClaimData {
   });
 
   factory ExpenseClaimDataModel.fromJson(Map<String, dynamic> json) => _$ExpenseClaimDataModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$ExpenseClaimDataModelToJson(this);
 }
