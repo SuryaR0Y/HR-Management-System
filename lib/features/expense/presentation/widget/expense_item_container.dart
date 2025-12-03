@@ -3,6 +3,7 @@ import 'package:gap/gap.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
 import 'package:hrmware/core/constants/color_palette.dart';
 import 'package:hrmware/core/utils/extensions.dart';
+import 'package:hrmware/features/expense/presentation/widget/expense_webview.dart';
 
 class ExpenseItemContainer extends StatelessWidget {
   const ExpenseItemContainer(
@@ -12,7 +13,8 @@ class ExpenseItemContainer extends StatelessWidget {
       required this.amount,
       required this.date,
       required this.description,
-      required this.pdf});
+      required this.pdf,
+      required this.attachmentUrl});
 
   final String itemIndex;
   final String title;
@@ -20,6 +22,7 @@ class ExpenseItemContainer extends StatelessWidget {
   final String date;
   final String description;
   final String pdf;
+  final String attachmentUrl;
 
   @override
   Widget build(BuildContext context) {
@@ -88,30 +91,45 @@ class ExpenseItemContainer extends StatelessWidget {
             ),
           ),
           const Gap(AppConstants.spacing10),
-          Container(
-            padding: const EdgeInsets.all(8),
-            decoration: BoxDecoration(
-                color: context.colorScheme.surface,
-                border: Border.all(
-                  color: ColorPalette.label,
-                  width: 0.5,
-                ),
-                borderRadius: const BorderRadius.all(Radius.circular(12))),
-            child: Row(
-              children: [
-                const Icon(Icons.attach_file_rounded),
-                const Gap(AppConstants.spacing5),
-                Text(
-                  pdf,
-                  style: context.textTheme.labelMedium?.copyWith(
-                    color: ColorPalette.primary,
-                    fontSize: 12,
-                    fontWeight: FontWeight.bold,
+          attachmentUrl.isNotEmpty
+              ? GestureDetector(
+                  onTap: () {
+                    Navigator.of(context).push(MaterialPageRoute(
+                      builder: (context) {
+                        return ExpenseWebview(
+                          url: attachmentUrl,
+                        );
+                      },
+                    ));
+                  },
+                  child: Container(
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                        color: context.colorScheme.surface,
+                        border: Border.all(
+                          color: ColorPalette.label,
+                          width: 0.5,
+                        ),
+                        borderRadius: const BorderRadius.all(Radius.circular(12))),
+                    child: Row(
+                      children: [
+                        const Icon(Icons.attach_file_rounded),
+                        const Gap(AppConstants.spacing5),
+                        Flexible(
+                          child: Text(
+                            pdf,
+                            style: context.textTheme.labelMedium?.copyWith(
+                              color: ColorPalette.primary,
+                              fontSize: 12,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        )
+                      ],
+                    ),
                   ),
                 )
-              ],
-            ),
-          )
+              : const SizedBox()
         ],
       ),
     );

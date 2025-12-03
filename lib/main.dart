@@ -38,6 +38,14 @@ import 'package:hrmware/features/dashboard/presentation/blocs/dashboard/dashboar
 import 'package:hrmware/features/dashboard/presentation/blocs/notification/notification_bloc.dart';
 import 'package:hrmware/features/dashboard/presentation/blocs/notification_count/notification_count_bloc.dart';
 import 'package:hrmware/features/dashboard/presentation/blocs/user_info/user_info_bloc.dart';
+import 'package:hrmware/features/expense/data/datasources/expense_remote_datasource.dart';
+import 'package:hrmware/features/expense/data/repositories/expense_repository_impl.dart';
+import 'package:hrmware/features/expense/domain/repositories/expense_repository.dart';
+import 'package:hrmware/features/expense/domain/usecases/expense_categories_usecase.dart';
+import 'package:hrmware/features/expense/domain/usecases/expense_claim_usecase.dart';
+import 'package:hrmware/features/expense/domain/usecases/expense_details_usecase.dart';
+import 'package:hrmware/features/expense/domain/usecases/expense_list_usecase.dart';
+import 'package:hrmware/features/expense/presentation/blocs/expense_bloc.dart';
 import 'package:hrmware/features/leaves/data/datasources/leaves_remote_datasource.dart';
 import 'package:hrmware/features/leaves/data/repositories/leaves_repository_impl.dart';
 import 'package:hrmware/features/leaves/domain/repositories/leaves_repository.dart';
@@ -118,6 +126,9 @@ void initDependencies() {
   sl.registerLazySingleton<SalaryRemoteDatasources>(
     () => SalaryRemoteDatasourcesImpl(client: sl()),
   );
+  sl.registerLazySingleton<ExpenseRemoteDatasource>(
+    () => ExpenseRemoteDatasourceImpl(client: sl()),
+  );
 
   // Repositories
   sl.registerLazySingleton<AuthRepository>(
@@ -143,6 +154,9 @@ void initDependencies() {
   );
   sl.registerLazySingleton<SalaryRepository>(
     () => SalaryRepositoryImpl(sl()),
+  );
+  sl.registerLazySingleton<ExpenseRepository>(
+    () => ExpenseRepositoryImpl(sl()),
   );
 
   // Use cases
@@ -176,6 +190,10 @@ void initDependencies() {
   sl.registerLazySingleton(() => DownloadPayslipUsecase(sl()));
   sl.registerLazySingleton(() => NewsDetailsUsecase(sl()));
   sl.registerLazySingleton(() => TipsDetailsUsecase(sl()));
+  sl.registerLazySingleton(() => ExpenseListUsecase(sl()));
+  sl.registerLazySingleton(() => ExpenseDetailsUsecase(sl()));
+  sl.registerLazySingleton(() => ExpenseCategoriesUsecase(sl()));
+  sl.registerLazySingleton(() => ExpenseClaimUsecase(sl()));
 
   // BLoC
   sl.registerFactory(() => AuthBloc(loginUseCase: sl(), forgotPasswordUseCase: sl()));
@@ -205,6 +223,7 @@ void initDependencies() {
   sl.registerFactory(() => TipsBloc(sl(), sl()));
   sl.registerFactory(() => ProfileBloc(changePasswordUsecase: sl(), getHrSupportUsecase: sl()));
   sl.registerFactory(() => SalaryBloc(sl(), sl(), sl()));
+  sl.registerFactory(() => ExpenseBloc(sl(), sl(), sl(), sl()));
 
   SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);
 }
@@ -258,6 +277,9 @@ class MyApp extends StatelessWidget {
         ),
         BlocProvider<SalaryBloc>(
           create: (BuildContext context) => sl<SalaryBloc>(),
+        ),
+        BlocProvider<ExpenseBloc>(
+          create: (BuildContext context) => sl<ExpenseBloc>(),
         ),
       ],
       child: GlobalLoaderOverlay(

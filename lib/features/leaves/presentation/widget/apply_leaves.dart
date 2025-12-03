@@ -258,7 +258,7 @@ class _ApplyLeavesState extends State<ApplyLeaves> {
                       child: _medicalCertificateName.isEmpty
                           ? DottedBorder(
                               options: const RectDottedBorderOptions(
-                                dashPattern: [5, 1],
+                                dashPattern: [7, 4],
                                 strokeWidth: 1,
                                 padding: EdgeInsets.symmetric(vertical: 14),
                                 color: ColorPalette.label,

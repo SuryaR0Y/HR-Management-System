@@ -11,12 +11,14 @@ class CustomDatePicker extends StatefulWidget {
     this.isRequired = false,
     this.formKey,
     this.validation,
+    this.lastDate,
   });
   final TextEditingController textEditingController;
   final String label;
   final bool isRequired;
   final Key? formKey;
   final String? Function(String?)? validation;
+  final DateTime? lastDate;
 
   @override
   State<CustomDatePicker> createState() => _CustomDatePickerState();
@@ -28,23 +30,23 @@ class _CustomDatePickerState extends State<CustomDatePicker> {
       context: context,
       initialDate: DateTime.now(),
       firstDate: DateTime(2010),
-      lastDate: DateTime(2100),
+      lastDate: widget.lastDate ?? DateTime(2100),
       builder: (BuildContext context, Widget? child) {
         final colorScheme = Theme.of(context).colorScheme;
 
         return Theme(
           data: ThemeData(
-              colorScheme: ColorScheme.light(
-                  primary: colorScheme.primary,
-                  onPrimary: context.colorScheme.onSecondary,
-                  onSurface: context.colorScheme.onPrimary,
-                  secondary: colorScheme.primary,
-                  onSecondary: context.colorScheme.onPrimary),
-              primaryColor: context.colorScheme.surface,
-              buttonTheme: const ButtonThemeData(
-                textTheme: ButtonTextTheme.accent,
-              ),
-              textButtonTheme: TextButtonThemeData(style: TextButton.styleFrom(foregroundColor: context.colorScheme.onPrimary))),
+            colorScheme: ColorScheme.light(
+              primary: colorScheme.primary,
+              onPrimary: context.colorScheme.onSecondary,
+              onSurface: context.colorScheme.onPrimary,
+              secondary: colorScheme.primary,
+              onSecondary: context.colorScheme.onPrimary,
+            ),
+            primaryColor: context.colorScheme.surface,
+            buttonTheme: const ButtonThemeData(textTheme: ButtonTextTheme.accent),
+            textButtonTheme: TextButtonThemeData(style: TextButton.styleFrom(foregroundColor: context.colorScheme.onPrimary)),
+          ),
           child: child!,
         );
       },
@@ -64,10 +66,7 @@ class _CustomDatePickerState extends State<CustomDatePicker> {
       child: CustomTextField(
         textEditingController: widget.textEditingController,
         label: widget.label,
-        suffixIcon: const Icon(
-          Icons.calendar_today_outlined,
-          size: 20,
-        ),
+        suffixIcon: const Icon(Icons.calendar_today_outlined, size: 20),
         isRequired: widget.isRequired,
         enabled: false,
         formKey: widget.formKey,
