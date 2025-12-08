@@ -41,59 +41,57 @@ class _DashboardPageState extends State<DashboardPage> {
   }
 
   AppBar dashboardAppBar() => AppBar(
-        backgroundColor: context.colorScheme.onSecondary,
-        leading: InkWell(
-          onTap: () => context.push('/profile'),
-          child: BlocConsumer<UserInfoBloc, UserInfoState>(
-            listener: (context, state) {
-              if (state is UserInfoLoaded) {
-                imageUrl = state.userInfo.profileImage;
-                name = state.userInfo.name;
-              }
-            },
-            builder: (context, state) {
-              if (state is UserInfoLoading) {
-                return LoadingAnimationWidget.beat(
-                  color: context.colorScheme.primary,
-                  size: AppConstants.size10,
-                );
-              }
+    backgroundColor: context.colorScheme.onSecondary,
+    leading: InkWell(
+      onTap: () => context.push('/profile'),
+      child: BlocConsumer<UserInfoBloc, UserInfoState>(
+        listener: (context, state) {
+          if (state is UserInfoLoaded) {
+            imageUrl = state.userInfo.profileImage;
+            name = state.userInfo.name;
+          }
+        },
+        builder: (context, state) {
+          if (state is UserInfoLoading) {
+            return LoadingAnimationWidget.beat(color: context.colorScheme.primary, size: AppConstants.size10);
+          }
 
-              return Padding(
-                padding: const EdgeInsets.all(9),
-                child: CircleAvatar(
-                  backgroundColor: context.colorScheme.primary,
-                  child: Text(name.isNotEmpty ? name[0] : '',
-                      style:
-                          context.textTheme.titleLarge?.copyWith(fontSize: 20, fontWeight: FontWeight.bold, color: context.colorScheme.onSecondary)),
+          return Padding(
+            padding: const EdgeInsets.all(9),
+            child: CircleAvatar(
+              backgroundColor: context.colorScheme.primary,
+              child: Text(
+                name.isNotEmpty ? name[0] : '',
+                style: context.textTheme.titleLarge?.copyWith(fontSize: 20, fontWeight: FontWeight.bold, color: context.colorScheme.onSecondary),
+              ),
+            ),
+          );
+        },
+      ),
+    ),
+    titleSpacing: 2,
+    title: BlocBuilder<UserInfoBloc, UserInfoState>(
+      builder: (context, state) {
+        if (state is UserInfoLoaded) {
+          return RichText(
+            text: TextSpan(
+              text: 'Hey! ${state.userInfo.firstName}\n',
+              style: context.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.bold),
+              children: [
+                TextSpan(
+                  text: 'ID : ${state.userInfo.employeeId}',
+                  style: context.textTheme.bodySmall?.copyWith(fontSize: AppConstants.fontSize9),
                 ),
-              );
-            },
-          ),
-        ),
-        titleSpacing: 2,
-        title: BlocBuilder<UserInfoBloc, UserInfoState>(
-          builder: (context, state) {
-            if (state is UserInfoLoaded) {
-              return RichText(
-                text: TextSpan(
-                    text: 'Hey! ${state.userInfo.firstName}\n',
-                    style: context.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.bold),
-                    children: [
-                      TextSpan(
-                          text: StringConstants.welcomeBack,
-                          style: context.textTheme.bodySmall?.copyWith(
-                            fontSize: AppConstants.fontSize9,
-                          )),
-                    ]),
-              );
-            } else {
-              return Container();
-            }
-          },
-        ),
-        actions: const [AppBarActionWidget()],
-      );
+              ],
+            ),
+          );
+        } else {
+          return Container();
+        }
+      },
+    ),
+    actions: const [AppBarActionWidget()],
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -114,16 +112,9 @@ class _DashboardPageState extends State<DashboardPage> {
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Text(
-                            StringConstants.somethingWentWrong,
-                            style: context.textTheme.titleLarge!.copyWith(fontWeight: FontWeight.w500),
-                          ),
+                          Text(StringConstants.somethingWentWrong, style: context.textTheme.titleLarge!.copyWith(fontWeight: FontWeight.w500)),
                           const Gap(AppConstants.spacing15),
-                          Text(
-                            StringConstants.unknownError,
-                            style: context.textTheme.bodyMedium,
-                            textAlign: TextAlign.center,
-                          ),
+                          Text(StringConstants.unknownError, style: context.textTheme.bodyMedium, textAlign: TextAlign.center),
                         ],
                       ),
                     ),
@@ -136,53 +127,58 @@ class _DashboardPageState extends State<DashboardPage> {
                       children: [
                         Text(
                           StringConstants.quickActions,
-                          style: context.textTheme.titleMedium
-                              ?.copyWith(fontSize: 18, fontWeight: FontWeight.bold, color: context.colorScheme.onPrimary),
+                          style: context.textTheme.titleMedium?.copyWith(
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                            color: context.colorScheme.onPrimary,
+                          ),
                         ),
                         const Gap(AppConstants.spacing10),
-                        BlocBuilder<RootBloc, RootState>(builder: (context, state) {
-                          final RootBloc rootBloc = context.read<RootBloc>();
-                          return Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              QuickActionWidget(
-                                actionTitle: 'Request Leave',
-                                iconContainerColor: ColorPalette.iconContainer,
-                                icon: Icon(
-                                  Icons.calendar_month_outlined,
-                                  color: context.colorScheme.primary,
+                        BlocBuilder<RootBloc, RootState>(
+                          builder: (context, state) {
+                            final RootBloc rootBloc = context.read<RootBloc>();
+                            return Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                QuickActionWidget(
+                                  actionTitle: 'Request Leave',
+                                  iconContainerColor: ColorPalette.iconContainer,
+                                  icon: Icon(Icons.calendar_month_outlined, color: context.colorScheme.primary),
+                                  action: () {
+                                    rootBloc.add(OnBottomTapChangeEvent(3));
+                                  },
                                 ),
-                                action: () {
-                                  rootBloc.add(OnBottomTapChangeEvent(3));
-                                },
-                              ),
-                              QuickActionWidget(
-                                actionTitle: 'My Attendance',
-                                iconContainerColor: ColorPalette.greenContainer,
-                                icon: const Icon(
-                                  Icons.query_builder,
-                                  color: ColorPalette.approved,
+                                QuickActionWidget(
+                                  actionTitle: 'My Attendance',
+                                  iconContainerColor: ColorPalette.greenContainer,
+                                  icon: const Icon(Icons.query_builder, color: ColorPalette.approved),
+                                  action: () {
+                                    rootBloc.add(OnBottomTapChangeEvent(2));
+                                  },
                                 ),
-                                action: () {
-                                  rootBloc.add(OnBottomTapChangeEvent(2));
-                                },
-                              ),
-                            ],
-                          );
-                        }),
+                              ],
+                            );
+                          },
+                        ),
                         const Gap(AppConstants.spacing10),
                         Text(
                           StringConstants.companyNews,
-                          style: context.textTheme.titleMedium
-                              ?.copyWith(fontSize: 18, fontWeight: FontWeight.bold, color: context.colorScheme.onPrimary),
+                          style: context.textTheme.titleMedium?.copyWith(
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                            color: context.colorScheme.onPrimary,
+                          ),
                         ),
                         const Gap(AppConstants.spacing10),
                         NewsListWidget(list: state.newsList),
                         const Gap(AppConstants.spacing10),
                         Text(
                           StringConstants.helpfulTips,
-                          style: context.textTheme.titleMedium
-                              ?.copyWith(fontSize: 18, fontWeight: FontWeight.bold, color: context.colorScheme.onPrimary),
+                          style: context.textTheme.titleMedium?.copyWith(
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                            color: context.colorScheme.onPrimary,
+                          ),
                         ),
                         const Gap(AppConstants.spacing10),
                         TipsListWidget(list: state.tipsList),
@@ -190,10 +186,7 @@ class _DashboardPageState extends State<DashboardPage> {
                     ),
                   );
                 } else {
-                  return SizedBox(
-                    height: context.height * .80,
-                    child: const Loader(),
-                  );
+                  return SizedBox(height: context.height * .80, child: const Loader());
                 }
               },
             ),

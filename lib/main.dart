@@ -74,7 +74,9 @@ import 'package:hrmware/features/profile/data/datasources/profile_remote_datasou
 import 'package:hrmware/features/profile/data/repositories/profile_repository_impl.dart';
 import 'package:hrmware/features/profile/domain/repositories/profile_repository.dart';
 import 'package:hrmware/features/profile/domain/usecases/change_password_usecase.dart';
+import 'package:hrmware/features/profile/domain/usecases/edit_profile_usecase.dart';
 import 'package:hrmware/features/profile/domain/usecases/get_hr_support_usecase.dart';
+import 'package:hrmware/features/profile/domain/usecases/get_profile_details_usecase.dart';
 import 'package:hrmware/features/profile/presentation/bloc/profile_bloc.dart';
 import 'package:hrmware/features/root/bloc/root_bloc.dart';
 import 'package:hrmware/features/salary/data/datasources/salary_remote_datasources.dart';
@@ -102,62 +104,26 @@ void initDependencies() {
   sl.registerLazySingleton(() => DioClient(sl()));
 
   // Data sources
-  sl.registerLazySingleton<AuthRemoteDataSource>(
-    () => AuthRemoteDataSourceImpl(client: sl(), tokenManager: sl()),
-  );
-  sl.registerLazySingleton<OrganizationRemoteDatasource>(
-    () => OrganizationRemoteDatasourceImpl(client: sl()),
-  );
-  sl.registerLazySingleton<AttendanceRemoteDatasource>(
-    () => AttendanceRemoteDatasourceImpl(client: sl()),
-  );
-  sl.registerLazySingleton<DashboardRemoteDatasources>(
-    () => DashboardRemoteDatasourcesImpl(client: sl()),
-  );
-  sl.registerLazySingleton<LeavesRemoteDatasource>(
-    () => LeavesRemoteDatasourceImpl(client: sl()),
-  );
-  sl.registerLazySingleton<NewsAndTipsRemoteDatasource>(
-    () => NewsAndTipsRemoteDatasourceImpl(client: sl()),
-  );
-  sl.registerLazySingleton<ProfileRemoteDatasource>(
-    () => ProfileRemoteDatasourceImpl(client: sl(), tokenManager: sl()),
-  );
-  sl.registerLazySingleton<SalaryRemoteDatasources>(
-    () => SalaryRemoteDatasourcesImpl(client: sl()),
-  );
-  sl.registerLazySingleton<ExpenseRemoteDatasource>(
-    () => ExpenseRemoteDatasourceImpl(client: sl()),
-  );
+  sl.registerLazySingleton<AuthRemoteDataSource>(() => AuthRemoteDataSourceImpl(client: sl(), tokenManager: sl()));
+  sl.registerLazySingleton<OrganizationRemoteDatasource>(() => OrganizationRemoteDatasourceImpl(client: sl()));
+  sl.registerLazySingleton<AttendanceRemoteDatasource>(() => AttendanceRemoteDatasourceImpl(client: sl()));
+  sl.registerLazySingleton<DashboardRemoteDatasources>(() => DashboardRemoteDatasourcesImpl(client: sl()));
+  sl.registerLazySingleton<LeavesRemoteDatasource>(() => LeavesRemoteDatasourceImpl(client: sl()));
+  sl.registerLazySingleton<NewsAndTipsRemoteDatasource>(() => NewsAndTipsRemoteDatasourceImpl(client: sl()));
+  sl.registerLazySingleton<ProfileRemoteDatasource>(() => ProfileRemoteDatasourceImpl(client: sl(), tokenManager: sl()));
+  sl.registerLazySingleton<SalaryRemoteDatasources>(() => SalaryRemoteDatasourcesImpl(client: sl()));
+  sl.registerLazySingleton<ExpenseRemoteDatasource>(() => ExpenseRemoteDatasourceImpl(client: sl()));
 
   // Repositories
-  sl.registerLazySingleton<AuthRepository>(
-    () => AuthRepositoryImpl(sl()),
-  );
-  sl.registerLazySingleton<OrganizationRepository>(
-    () => OrganizationRepositoryImpl(sl()),
-  );
-  sl.registerLazySingleton<AttendanceRepository>(
-    () => AttendanceRepositoryImpl(sl()),
-  );
-  sl.registerLazySingleton<DashboardRepository>(
-    () => DashboardRepositoryImpl(sl()),
-  );
-  sl.registerLazySingleton<LeavesRepository>(
-    () => LeavesRepositoryImpl(sl()),
-  );
-  sl.registerLazySingleton<NewsAndTipsRepository>(
-    () => NewsAndTipsRepositoryImpl(sl()),
-  );
-  sl.registerLazySingleton<ProfileRepository>(
-    () => ProfileRepositoryImpl(sl()),
-  );
-  sl.registerLazySingleton<SalaryRepository>(
-    () => SalaryRepositoryImpl(sl()),
-  );
-  sl.registerLazySingleton<ExpenseRepository>(
-    () => ExpenseRepositoryImpl(sl()),
-  );
+  sl.registerLazySingleton<AuthRepository>(() => AuthRepositoryImpl(sl()));
+  sl.registerLazySingleton<OrganizationRepository>(() => OrganizationRepositoryImpl(sl()));
+  sl.registerLazySingleton<AttendanceRepository>(() => AttendanceRepositoryImpl(sl()));
+  sl.registerLazySingleton<DashboardRepository>(() => DashboardRepositoryImpl(sl()));
+  sl.registerLazySingleton<LeavesRepository>(() => LeavesRepositoryImpl(sl()));
+  sl.registerLazySingleton<NewsAndTipsRepository>(() => NewsAndTipsRepositoryImpl(sl()));
+  sl.registerLazySingleton<ProfileRepository>(() => ProfileRepositoryImpl(sl()));
+  sl.registerLazySingleton<SalaryRepository>(() => SalaryRepositoryImpl(sl()));
+  sl.registerLazySingleton<ExpenseRepository>(() => ExpenseRepositoryImpl(sl()));
 
   // Use cases
   sl.registerLazySingleton(() => LoginUseCase(sl()));
@@ -194,6 +160,8 @@ void initDependencies() {
   sl.registerLazySingleton(() => ExpenseDetailsUsecase(sl()));
   sl.registerLazySingleton(() => ExpenseCategoriesUsecase(sl()));
   sl.registerLazySingleton(() => ExpenseClaimUsecase(sl()));
+  sl.registerLazySingleton(() => GetProfileDetailsUsecase(sl()));
+  sl.registerLazySingleton(() => EditProfileUsecase(sl()));
 
   // BLoC
   sl.registerFactory(() => AuthBloc(loginUseCase: sl(), forgotPasswordUseCase: sl()));
@@ -201,27 +169,25 @@ void initDependencies() {
   sl.registerFactory(() => TermsConditionsBloc(sl()));
   sl.registerFactory(
     () => AttendanceBloc(
-        attendanceDetailsUseCase: sl(),
-        punchInoutUseCase: sl(),
-        allUserUseCase: sl(),
-        saveEodTaskUseCase: sl(),
-        getTaskUseCase: sl(),
-        deleteTaskUseCase: sl(),
-        timeSheetUsecase: sl()),
+      attendanceDetailsUseCase: sl(),
+      punchInoutUseCase: sl(),
+      allUserUseCase: sl(),
+      saveEodTaskUseCase: sl(),
+      getTaskUseCase: sl(),
+      deleteTaskUseCase: sl(),
+      timeSheetUsecase: sl(),
+    ),
   );
-  sl.registerFactory(() => DashboardBloc(
-        newsUseCase: sl(),
-        tipsUseCase: sl(),
-        notificationCountUseCase: sl(),
-        notificationsUseCase: sl(),
-      ));
+  sl.registerFactory(() => DashboardBloc(newsUseCase: sl(), tipsUseCase: sl(), notificationCountUseCase: sl(), notificationsUseCase: sl()));
   sl.registerFactory(() => NotificationCountBloc(sl()));
   sl.registerFactory(() => NotificationBloc(sl(), sl()));
   sl.registerFactory(() => UserInfoBloc(userInfoUseCase: sl()));
   sl.registerFactory(() => LeavesBloc(sl(), sl(), sl(), sl()));
   sl.registerFactory(() => NewsBloc(sl(), sl()));
   sl.registerFactory(() => TipsBloc(sl(), sl()));
-  sl.registerFactory(() => ProfileBloc(changePasswordUsecase: sl(), getHrSupportUsecase: sl()));
+  sl.registerFactory(
+    () => ProfileBloc(changePasswordUsecase: sl(), getHrSupportUsecase: sl(), getProfileDetailsUsecase: sl(), editProfileUsecase: sl()),
+  );
   sl.registerFactory(() => SalaryBloc(sl(), sl(), sl()));
   sl.registerFactory(() => ExpenseBloc(sl(), sl(), sl(), sl()));
 
@@ -236,59 +202,24 @@ class MyApp extends StatelessWidget {
     SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(statusBarColor: Colors.transparent));
     return MultiBlocProvider(
       providers: [
-        BlocProvider<AuthBloc>(
-          create: (BuildContext context) => sl<AuthBloc>(),
-        ),
-        BlocProvider<RootBloc>(
-          create: (BuildContext context) => RootBloc(),
-        ),
-        BlocProvider<AttendanceBloc>(
-          create: (BuildContext context) => sl<AttendanceBloc>(),
-        ),
-        BlocProvider<HolidayBloc>(
-          create: (BuildContext context) => sl<HolidayBloc>(),
-        ),
-        BlocProvider<TermsConditionsBloc>(
-          create: (BuildContext context) => sl<TermsConditionsBloc>(),
-        ),
-        BlocProvider<DashboardBloc>(
-          create: (BuildContext context) => sl<DashboardBloc>(),
-        ),
-        BlocProvider<NotificationCountBloc>(
-          create: (BuildContext context) => sl<NotificationCountBloc>(),
-        ),
-        BlocProvider<NotificationBloc>(
-          create: (BuildContext context) => sl<NotificationBloc>(),
-        ),
-        BlocProvider<UserInfoBloc>(
-          create: (BuildContext context) => sl<UserInfoBloc>(),
-        ),
-        BlocProvider<LeavesBloc>(
-          create: (BuildContext context) => sl<LeavesBloc>(),
-        ),
-        BlocProvider<NewsBloc>(
-          create: (BuildContext context) => sl<NewsBloc>(),
-        ),
-        BlocProvider<TipsBloc>(
-          create: (BuildContext context) => sl<TipsBloc>(),
-        ),
-        BlocProvider<ProfileBloc>(
-          create: (BuildContext context) => sl<ProfileBloc>(),
-        ),
-        BlocProvider<SalaryBloc>(
-          create: (BuildContext context) => sl<SalaryBloc>(),
-        ),
-        BlocProvider<ExpenseBloc>(
-          create: (BuildContext context) => sl<ExpenseBloc>(),
-        ),
+        BlocProvider<AuthBloc>(create: (BuildContext context) => sl<AuthBloc>()),
+        BlocProvider<RootBloc>(create: (BuildContext context) => RootBloc()),
+        BlocProvider<AttendanceBloc>(create: (BuildContext context) => sl<AttendanceBloc>()),
+        BlocProvider<HolidayBloc>(create: (BuildContext context) => sl<HolidayBloc>()),
+        BlocProvider<TermsConditionsBloc>(create: (BuildContext context) => sl<TermsConditionsBloc>()),
+        BlocProvider<DashboardBloc>(create: (BuildContext context) => sl<DashboardBloc>()),
+        BlocProvider<NotificationCountBloc>(create: (BuildContext context) => sl<NotificationCountBloc>()),
+        BlocProvider<NotificationBloc>(create: (BuildContext context) => sl<NotificationBloc>()),
+        BlocProvider<UserInfoBloc>(create: (BuildContext context) => sl<UserInfoBloc>()),
+        BlocProvider<LeavesBloc>(create: (BuildContext context) => sl<LeavesBloc>()),
+        BlocProvider<NewsBloc>(create: (BuildContext context) => sl<NewsBloc>()),
+        BlocProvider<TipsBloc>(create: (BuildContext context) => sl<TipsBloc>()),
+        BlocProvider<ProfileBloc>(create: (BuildContext context) => sl<ProfileBloc>()),
+        BlocProvider<SalaryBloc>(create: (BuildContext context) => sl<SalaryBloc>()),
+        BlocProvider<ExpenseBloc>(create: (BuildContext context) => sl<ExpenseBloc>()),
       ],
       child: GlobalLoaderOverlay(
-        child: MaterialApp.router(
-          routerConfig: router,
-          theme: AppTheme.lightTheme,
-          themeMode: ThemeMode.light,
-          debugShowCheckedModeBanner: false,
-        ),
+        child: MaterialApp.router(routerConfig: router, theme: AppTheme.lightTheme, themeMode: ThemeMode.light, debugShowCheckedModeBanner: false),
       ),
     );
   }

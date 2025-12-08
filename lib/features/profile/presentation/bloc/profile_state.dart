@@ -9,6 +9,12 @@ sealed class ProfileState extends Equatable {
 
 class ProfileInitial extends ProfileState {}
 
+class ProfileDetailsLoading extends ProfileState {}
+
+class EditProfileLoading extends ProfileState {}
+
+class EditProfileSuccess extends ProfileState {}
+
 class ProfileError extends ProfileState {
   final String message;
 
@@ -16,6 +22,15 @@ class ProfileError extends ProfileState {
 
   @override
   List<Object> get props => [message];
+}
+
+class ProfileDetailsLoaded extends ProfileState {
+  final EmployeeProfileDetails items;
+
+  const ProfileDetailsLoaded({required this.items});
+
+  @override
+  List<Object> get props => [items];
 }
 
 class ChangePasswordSuccess extends ProfileState {}
