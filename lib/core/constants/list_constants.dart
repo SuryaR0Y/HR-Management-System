@@ -39,15 +39,22 @@ class ListConstants {
     return [
       {
         'index': 0,
+        'title': "Profile Settings",
+        'icon': const IconContainer(
+          icon: Image(image: AssetImage('assets/images/profile-edit.png'), height: 22, color: ColorPalette.primary),
+        ),
+      },
+      {
+        'index': 1,
         'title': "Get Free HR Expert Support",
         'icon': const IconContainer(icon: Icon(Icons.help_outline, size: 20, color: ColorPalette.primary)),
       },
       {
-        'index': 1,
+        'index': 2,
         'title': "Change Password",
         'icon': IconContainer(icon: Image.asset('assets/images/rotation-lock.png', color: ColorPalette.primary, height: 20)),
       },
-      {'index': 2, 'title': "Logout", 'icon': const IconContainer(icon: Icon(Icons.logout, size: 20, color: ColorPalette.primary))},
+      {'index': 3, 'title': "Logout", 'icon': const IconContainer(icon: Icon(Icons.logout, size: 20, color: ColorPalette.primary))},
     ];
   }
 

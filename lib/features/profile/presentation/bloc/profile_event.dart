@@ -17,4 +17,16 @@ class ChangePasswordEvent extends ProfileEvent {
   List<Object> get props => [currentPassword, newPassword, confirmPassword];
 }
 
+class FetchProfileDetailsEvent extends ProfileEvent {
+  const FetchProfileDetailsEvent();
+
+  @override
+  List<Object> get props => [];
+}
+
 class GetHrSupportEvent extends ProfileEvent {}
+
+class EditProfileEvent extends ProfileEvent {
+  final ProfileEditDataModel profileEdit;
+  const EditProfileEvent(this.profileEdit);
+}

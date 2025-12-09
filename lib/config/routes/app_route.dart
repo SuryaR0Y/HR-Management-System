@@ -35,14 +35,10 @@ class AppRoute {
   static const organization = '/organization';
   static const expense = '/expense';
   static const advance = '/advance';
+  static const editProfile = '/editProfile';
 }
 
-const bottomBarRouter = [
-  DashboardPage(),
-  SalaryScreen(),
-  AttendancePage(),
-  LeavesScreen(),
-];
+const bottomBarRouter = [DashboardPage(), SalaryScreen(), AttendancePage(), LeavesScreen()];
 
 final router = GoRouter(
   initialLocation: AppRoute.login,
@@ -65,68 +61,20 @@ final router = GoRouter(
     return null;
   },
   routes: [
-    GoRoute(
-      path: AppRoute.login,
-      builder: (context, state) => const LoginScreen(),
-    ),
-    GoRoute(
-      path: AppRoute.profile,
-      builder: (context, state) => ProfileScreen(),
-    ),
-    GoRoute(
-      path: AppRoute.root,
-      builder: (context, state) => const RootScreen(),
-    ),
-    GoRoute(
-      path: AppRoute.comingsoon,
-      builder: (context, state) => const ComingSoonPage(
-        isBack: true,
-      ),
-    ),
-    GoRoute(
-      path: AppRoute.newsAndTips,
-      builder: (context, state) => const NewsAndTipsScreen(),
-    ),
-    GoRoute(
-      path: AppRoute.changePassword,
-      builder: (context, state) => const ChangePasswordScreen(),
-    ),
-    GoRoute(
-      path: AppRoute.help,
-      builder: (context, state) => const HelpWebview(),
-    ),
-    GoRoute(
-      path: AppRoute.notifications,
-      builder: (context, state) => const NotificationPage(),
-    ),
-    GoRoute(
-      path: AppRoute.dashboard,
-      builder: (context, state) => const DashboardPage(),
-    ),
-    GoRoute(
-      path: AppRoute.salary,
-      builder: (context, state) => const SalaryScreen(),
-    ),
-    GoRoute(
-      path: AppRoute.forgotPassword,
-      name: AppRoute.forgotPassword,
-      builder: (context, state) => const ForgotPasswordScreen(),
-    ),
-    GoRoute(
-      path: AppRoute.organization,
-      name: AppRoute.organization,
-      builder: (context, state) => const OrganizationScreen(),
-    ),
-    GoRoute(
-      path: AppRoute.expense,
-      name: AppRoute.expense,
-      builder: (context, state) => const ExpenseScreen(),
-    ),
-    GoRoute(
-      path: AppRoute.advance,
-      name: AppRoute.advance,
-      builder: (context, state) => const AdvanceSalaryScreen(),
-    ),
+    GoRoute(path: AppRoute.login, builder: (context, state) => const LoginScreen()),
+    GoRoute(path: AppRoute.profile, builder: (context, state) => ProfileScreen()),
+    GoRoute(path: AppRoute.root, builder: (context, state) => const RootScreen()),
+    GoRoute(path: AppRoute.comingsoon, builder: (context, state) => const ComingSoonPage(isBack: true)),
+    GoRoute(path: AppRoute.newsAndTips, builder: (context, state) => const NewsAndTipsScreen()),
+    GoRoute(path: AppRoute.changePassword, builder: (context, state) => const ChangePasswordScreen()),
+    GoRoute(path: AppRoute.help, builder: (context, state) => const HelpWebview()),
+    GoRoute(path: AppRoute.notifications, builder: (context, state) => const NotificationPage()),
+    GoRoute(path: AppRoute.dashboard, builder: (context, state) => const DashboardPage()),
+    GoRoute(path: AppRoute.salary, builder: (context, state) => const SalaryScreen()),
+    GoRoute(path: AppRoute.forgotPassword, name: AppRoute.forgotPassword, builder: (context, state) => const ForgotPasswordScreen()),
+    GoRoute(path: AppRoute.organization, name: AppRoute.organization, builder: (context, state) => const OrganizationScreen()),
+    GoRoute(path: AppRoute.expense, name: AppRoute.expense, builder: (context, state) => const ExpenseScreen()),
+    GoRoute(path: AppRoute.advance, name: AppRoute.advance, builder: (context, state) => const AdvanceSalaryScreen()),
   ],
   debugLogDiagnostics: true,
 );

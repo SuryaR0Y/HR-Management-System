@@ -11,6 +11,7 @@ import 'package:hrmware/core/token_manager/token_manager.dart';
 import 'package:hrmware/core/utils/extensions.dart';
 import 'package:hrmware/features/dashboard/presentation/blocs/user_info/user_info_bloc.dart';
 import 'package:hrmware/features/profile/presentation/bloc/profile_bloc.dart';
+import 'package:hrmware/features/profile/presentation/screens/profile_edit_screen.dart';
 import 'package:hrmware/features/profile/presentation/widgets/information_badge.dart';
 import 'package:hrmware/widget/custom_button.dart';
 import 'package:hrmware/widget/custom_circular_avatar.dart';
@@ -28,14 +29,7 @@ class ProfileScreen extends StatelessWidget {
       child: Wrap(
         spacing: 4,
         runSpacing: 8,
-        children: [
-          ...list.map((item) => InformationBadge(
-                title: item,
-                titleSize: 10,
-                isBold: true,
-                isItalic: true,
-              )),
-        ],
+        children: [...list.map((item) => InformationBadge(title: item, titleSize: 10, isBold: true, isItalic: true))],
       ),
     );
   }
@@ -52,11 +46,9 @@ class ProfileScreen extends StatelessWidget {
         ),
         centerTitle: true,
         leading: InkWell(
-            onTap: () => context.pop(true),
-            child: Icon(
-              Icons.arrow_back_sharp,
-              color: context.colorScheme.onPrimary,
-            )),
+          onTap: () => context.pop(true),
+          child: Icon(Icons.arrow_back_sharp, color: context.colorScheme.onPrimary),
+        ),
       ),
       body: Container(
         padding: const EdgeInsets.symmetric(horizontal: 15),
@@ -69,24 +61,24 @@ class ProfileScreen extends StatelessWidget {
             },
             builder: (context, state) {
               if (state is UserInfoLoading) {
-                return const Loader();
+                return const Padding(padding: EdgeInsetsGeometry.only(top: 280), child: Loader());
               } else if (state is UserInfoLoaded) {
                 return Column(
                   children: [
                     Column(
                       children: [
                         const Gap(AppConstants.size10),
-                        CustomCircularAvatar(
-                          url: state.userInfo.profileImage,
-                          name: state.userInfo.name,
-                        ),
+                        CustomCircularAvatar(url: state.userInfo.profileImage, name: state.userInfo.name),
                         const Gap(AppConstants.spacing15),
                         Column(
                           children: [
                             Text(
                               state.userInfo.name,
-                              style: context.textTheme.headlineSmall!
-                                  .copyWith(fontSize: 24, color: context.colorScheme.onPrimary, fontWeight: FontWeight.bold),
+                              style: context.textTheme.headlineSmall!.copyWith(
+                                fontSize: 24,
+                                color: context.colorScheme.onPrimary,
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
                             const Gap(AppConstants.spacing5),
                             IntrinsicHeight(
@@ -110,7 +102,7 @@ class ProfileScreen extends StatelessWidget {
                                         style: context.textTheme.labelMedium?.copyWith(color: ColorPalette.label),
                                       ),
                                     ],
-                                  )
+                                  ),
                                 ],
                               ),
                             ),
@@ -125,15 +117,31 @@ class ProfileScreen extends StatelessWidget {
                         actionIcon: item['icon'],
                         onTap: () async {
                           if (item['index'] == 0) {
+                            final result = await Navigator.of(context).push<bool>(
+                              MaterialPageRoute(
+                                builder: (context) {
+                                  return ProfileEditScreen(
+                                    userName: '${state.userInfo.firstName} ${state.userInfo.lastName}',
+                                    email: state.userInfo.email ?? '',
+                                  );
+                                },
+                              ),
+                            );
+
+                            if (result == true) {
+                              // ignore: use_build_context_synchronously
+                              context.read<UserInfoBloc>().add(FetchUserInfoEvent());
+                            }
+                          } else if (item['index'] == 1) {
                             try {
                               context.read<ProfileBloc>().add(GetHrSupportEvent());
                               context.showSnackBar(StringConstants.hrSupportRequest);
                             } catch (e) {
                               context.showSnackBar(StringConstants.hrSupportRequestFailed);
                             }
-                          } else if (item['index'] == 1) {
-                            context.push(AppRoute.changePassword);
                           } else if (item['index'] == 2) {
+                            context.push(AppRoute.changePassword);
+                          } else if (item['index'] == 3) {
                             await tokenManager.deleteToken();
                             router.refresh();
                           }
@@ -151,16 +159,9 @@ class ProfileScreen extends StatelessWidget {
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Text(
-                            StringConstants.somethingWentWrong,
-                            style: context.textTheme.titleLarge!.copyWith(fontWeight: FontWeight.w500),
-                          ),
+                          Text(StringConstants.somethingWentWrong, style: context.textTheme.titleLarge!.copyWith(fontWeight: FontWeight.w500)),
                           const Gap(AppConstants.spacing15),
-                          Text(
-                            StringConstants.unknownError,
-                            style: context.textTheme.bodyMedium,
-                            textAlign: TextAlign.center,
-                          ),
+                          Text(StringConstants.unknownError, style: context.textTheme.bodyMedium, textAlign: TextAlign.center),
                         ],
                       ),
                     ),
