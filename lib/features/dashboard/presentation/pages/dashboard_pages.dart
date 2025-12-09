@@ -14,6 +14,7 @@ import 'package:hrmware/features/dashboard/presentation/widgets/app_bar_action_w
 import 'package:hrmware/features/dashboard/presentation/widgets/quick_action_widget.dart';
 import 'package:hrmware/features/dashboard/presentation/widgets/tips_list_widget.dart';
 import 'package:hrmware/features/root/bloc/root_bloc.dart';
+import 'package:hrmware/widget/custom_circular_avatar.dart';
 import 'package:hrmware/widget/loader.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 
@@ -28,17 +29,30 @@ class _DashboardPageState extends State<DashboardPage> {
   var imageUrl = '';
   var name = '';
 
+  late final DashboardBloc _dashboardBloc;
+  late final NotificationCountBloc _notificationCountBloc;
+  late final UserInfoBloc _userInfoBloc;
+
   @override
   void initState() {
-    _initialCall();
     super.initState();
+    // _initialCall();
+
+    _dashboardBloc = context.read<DashboardBloc>();
+    _dashboardBloc.add(DashboardLoadEvent());
+
+    _notificationCountBloc = context.read<NotificationCountBloc>();
+    _notificationCountBloc.add(NotificationCountLoadEvent());
+
+    _userInfoBloc = context.read<UserInfoBloc>();
+    _userInfoBloc.add(FetchUserInfoEvent());
   }
 
-  void _initialCall() {
-    context.read<DashboardBloc>().add(DashboardLoadEvent());
-    context.read<NotificationCountBloc>().add(NotificationCountLoadEvent());
-    context.read<UserInfoBloc>().add(FetchUserInfoEvent());
-  }
+  // void _initialCall() {
+  //   context.read<DashboardBloc>().add(DashboardLoadEvent());
+  //   context.read<NotificationCountBloc>().add(NotificationCountLoadEvent());
+  //   context.read<UserInfoBloc>().add(FetchUserInfoEvent());
+  // }
 
   AppBar dashboardAppBar() => AppBar(
     backgroundColor: context.colorScheme.onSecondary,
@@ -54,18 +68,17 @@ class _DashboardPageState extends State<DashboardPage> {
         builder: (context, state) {
           if (state is UserInfoLoading) {
             return LoadingAnimationWidget.beat(color: context.colorScheme.primary, size: AppConstants.size10);
+          } else if (state is UserInfoLoaded) {
+            return Padding(
+              padding: const EdgeInsets.all(9),
+              child: CustomCircularAvatar(url: imageUrl, name: name),
+            );
+          } else {
+            return Padding(
+              padding: const EdgeInsets.all(9),
+              child: CustomCircularAvatar(url: '', name: name),
+            );
           }
-
-          return Padding(
-            padding: const EdgeInsets.all(9),
-            child: CircleAvatar(
-              backgroundColor: context.colorScheme.primary,
-              child: Text(
-                name.isNotEmpty ? name[0] : '',
-                style: context.textTheme.titleLarge?.copyWith(fontSize: 20, fontWeight: FontWeight.bold, color: context.colorScheme.onSecondary),
-              ),
-            ),
-          );
         },
       ),
     ),

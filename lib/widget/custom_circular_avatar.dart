@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
@@ -21,18 +23,24 @@ class CustomCircularAvatar extends StatelessWidget {
   final Color backGroundColor;
   final Color textColor;
 
+  bool get isNetworkImage {
+    return url.startsWith('http://') || url.startsWith('https://');
+  }
+
   @override
   Widget build(BuildContext context) {
     return CircleAvatar(
       radius: size,
       backgroundColor: backGroundColor,
-      child: CachedNetworkImage(
-        imageUrl: url,
-        imageBuilder: (context, imageProvider) {
-          return Image(image: imageProvider);
-        },
-        placeholder: (context, url) => LoadingAnimationWidget.beat(color: ColorPalette.iconContainer, size: AppConstants.size10),
-        errorWidget: (context, url, error) => CircularText(text: name[0], textColor: textColor),
+      child: ClipOval(
+        child: isNetworkImage
+            ? CachedNetworkImage(
+                imageUrl: url,
+                fit: BoxFit.cover,
+                placeholder: (context, url) => LoadingAnimationWidget.beat(color: ColorPalette.iconContainer, size: AppConstants.size10),
+                errorWidget: (context, url, error) => CircularText(text: name[0], textColor: textColor),
+              )
+            : (url.isNotEmpty ? Image.file(File(url), fit: BoxFit.cover) : CircularText(text: name[0], textColor: textColor)),
       ),
     );
   }

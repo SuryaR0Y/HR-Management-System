@@ -61,7 +61,7 @@ class ProfileScreen extends StatelessWidget {
             },
             builder: (context, state) {
               if (state is UserInfoLoading) {
-                return const Loader();
+                return const Padding(padding: EdgeInsetsGeometry.only(top: 280), child: Loader());
               } else if (state is UserInfoLoaded) {
                 return Column(
                   children: [
@@ -117,7 +117,7 @@ class ProfileScreen extends StatelessWidget {
                         actionIcon: item['icon'],
                         onTap: () async {
                           if (item['index'] == 0) {
-                            Navigator.of(context).push(
+                            final result = await Navigator.of(context).push<bool>(
                               MaterialPageRoute(
                                 builder: (context) {
                                   return ProfileEditScreen(
@@ -127,6 +127,11 @@ class ProfileScreen extends StatelessWidget {
                                 },
                               ),
                             );
+
+                            if (result == true) {
+                              // ignore: use_build_context_synchronously
+                              context.read<UserInfoBloc>().add(FetchUserInfoEvent());
+                            }
                           } else if (item['index'] == 1) {
                             try {
                               context.read<ProfileBloc>().add(GetHrSupportEvent());

@@ -1,8 +1,9 @@
 class ProfileEditData {
   String? dateOfBirth;
   String? mobileNumber;
-  String? addressLine1;
-  String? addressLine2;
+  String? panNumber;
+  String? addressLineOne;
+  String? addressLineTwo;
   String? city;
   String? state;
   String? pincode;
@@ -14,8 +15,9 @@ class ProfileEditData {
   ProfileEditData({
     this.dateOfBirth,
     this.mobileNumber,
-    this.addressLine1,
-    this.addressLine2,
+    this.panNumber,
+    this.addressLineOne,
+    this.addressLineTwo,
     this.city,
     this.state,
     this.pincode,

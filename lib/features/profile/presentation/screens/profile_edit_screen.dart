@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
@@ -9,6 +10,7 @@ import 'package:hrmware/core/constants/color_palette.dart';
 import 'package:hrmware/core/constants/string_constants.dart';
 import 'package:hrmware/core/utils/extensions.dart';
 import 'package:hrmware/core/utils/helper.dart';
+import 'package:hrmware/features/dashboard/presentation/blocs/user_info/user_info_bloc.dart';
 import 'package:hrmware/features/profile/data/models/profile_edit_data_model.dart';
 import 'package:hrmware/features/profile/presentation/bloc/profile_bloc.dart';
 import 'package:hrmware/widget/custom_button.dart';
@@ -55,6 +57,9 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
   String base64String = '';
   String imagePath = '';
 
+  String genderValue = '';
+  String maritalValue = '';
+
   late final ProfileBloc _profileBloc;
 
   void getProfileImageFromGallery() async {
@@ -63,13 +68,15 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
     final image = await picker.pickImage(source: ImageSource.gallery);
 
     if (image != null) {
-      final XFile imageFile = image;
+      setState(() {
+        final XFile imageFile = image;
 
-      imagePath = imageFile.path;
+        imagePath = imageFile.path;
 
-      imageBytes = File(imageFile.path).readAsBytesSync();
+        imageBytes = File(imageFile.path).readAsBytesSync();
 
-      base64String = Helper.encodeFromImageToBase4(imageBytes);
+        base64String = Helper.encodeFromImageToBase4(imageBytes);
+      });
     }
   }
 
@@ -77,17 +84,18 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
     context.read<ProfileBloc>().add(
       EditProfileEvent(
         ProfileEditDataModel(
-          dateOfBirth: Helper.getFormattedDate(birthDateController.text),
+          dateOfBirth: Helper.convertToYYYYMMDD(birthDateController.text),
           mobileNumber: mobileController.text,
-          addressLine1: addressLine1Controller.text,
-          addressLine2: addressLine2Controller.text,
+          addressLineOne: addressLine1Controller.text,
+          addressLineTwo: addressLine2Controller.text,
+          panNumber: panController.text,
           city: cityController.text,
           state: stateController.text,
           pincode: pinCodeController.text,
-          profilePicture: '',
+          profilePicture: base64String.isNotEmpty ? base64String : null,
           country: countryController.text,
-          sex: '',
-          marital: '',
+          sex: genderValue,
+          marital: maritalValue,
         ),
       ),
     );
@@ -129,10 +137,22 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
             cityController.text = state.items.city ?? '';
             stateController.text = state.items.state ?? '';
             pinCodeController.text = state.items.pincode ?? '';
+            genderValue = state.items.sex ?? '';
+            maritalValue = state.items.marital ?? '';
+            imagePath = state.items.profilePicture ?? '';
+          }
+
+          if (state is EditProfileSuccess) {
+            try {
+              context.read<UserInfoBloc>().add(FetchUserInfoEvent());
+            } catch (_) {}
+
+            // ignore: use_build_context_synchronously
+            Future.microtask(() => Navigator.of(context).pop(true));
           }
 
           if (state is ProfileError) {
-            context.showSnackBar(StringConstants.somethingWentWrong);
+            context.showSnackBar(state.message);
           }
         },
         builder: (context, state) {
@@ -143,6 +163,8 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   if (state is ProfileDetailsLoading) ...[
+                    const Padding(padding: EdgeInsets.only(top: 280), child: Loader()),
+                  ] else if (state is EditProfileLoading) ...[
                     const Padding(padding: EdgeInsets.only(top: 280), child: Loader()),
                   ] else if (state is ProfileDetailsLoaded) ...[
                     Center(
@@ -211,7 +233,14 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
                       children: [
                         const CustomLabel(label: 'Gender', isRequired: true),
                         const Gap(AppConstants.spacing5),
-                        ValueSelector(onChanged: (value) {}, firstValue: 'Male', secondValue: "Female", initialValue: state.items.sex ?? ''),
+                        ValueSelector(
+                          onChanged: (value) {
+                            genderValue = value;
+                          },
+                          firstValue: 'Male',
+                          secondValue: "Female",
+                          initialValue: genderValue,
+                        ),
                       ],
                     ),
                     const Gap(AppConstants.spacing15),
@@ -220,7 +249,293 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
                       children: [
                         const CustomLabel(label: 'Marital Status', isRequired: true),
                         const Gap(AppConstants.spacing5),
-                        ValueSelector(onChanged: (value) {}, firstValue: 'Single', secondValue: "Married", initialValue: state.items.marital ?? ''),
+                        ValueSelector(
+                          onChanged: (value) {
+                            maritalValue = value;
+                          },
+                          firstValue: 'Single',
+                          secondValue: "Married",
+                          initialValue: maritalValue,
+                        ),
+                      ],
+                    ),
+                    const Gap(AppConstants.spacing15),
+                    Text(
+                      'CONTACT INFORMATION',
+                      style: context.textTheme.labelMedium?.copyWith(fontSize: 14, color: ColorPalette.label, fontWeight: FontWeight.bold),
+                    ),
+                    const Gap(AppConstants.spacing15),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const CustomLabel(label: 'Mobile Number', isRequired: true),
+                        const Gap(AppConstants.spacing5),
+                        CustomTextField(
+                          label: 'Mobile',
+                          textEditingController: mobileController,
+                          formKey: mobileFormKey,
+                          inputType: TextInputType.number,
+                          inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'^\d+\.?\d*'))],
+                          validation: (value) {
+                            if (mobileController.text.isEmpty) {
+                              return StringConstants.emptyField;
+                            }
+                            return null;
+                          },
+                        ),
+                      ],
+                    ),
+                    const Gap(AppConstants.spacing15),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const CustomLabel(label: 'PAN Number', isRequired: true),
+                        const Gap(AppConstants.spacing5),
+                        CustomTextField(
+                          label: 'PAN',
+                          textEditingController: panController,
+                          formKey: panFormKey,
+                          inputType: TextInputType.number,
+                          inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'^\d+\.?\d*'))],
+                          validation: (value) {
+                            if (panController.text.isEmpty) {
+                              return StringConstants.emptyField;
+                            }
+                            return null;
+                          },
+                        ),
+                      ],
+                    ),
+                    const Gap(AppConstants.spacing15),
+                    Text(
+                      'ADDRESS DETAILS',
+                      style: context.textTheme.labelMedium?.copyWith(fontSize: 14, color: ColorPalette.label, fontWeight: FontWeight.bold),
+                    ),
+                    const Gap(AppConstants.spacing15),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const CustomLabel(label: 'Address Line 1', isRequired: true),
+                        const Gap(AppConstants.spacing5),
+                        CustomTextField(
+                          label: 'Address',
+                          textEditingController: addressLine1Controller,
+                          formKey: addressLine1FormKey,
+                          validation: (value) {
+                            if (addressLine1Controller.text.isEmpty) {
+                              return StringConstants.emptyField;
+                            }
+                            return null;
+                          },
+                        ),
+                      ],
+                    ),
+                    const Gap(AppConstants.spacing15),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const CustomLabel(label: 'Address Line 2'),
+                        const Gap(AppConstants.spacing5),
+                        CustomTextField(label: 'Address', textEditingController: addressLine2Controller),
+                      ],
+                    ),
+                    const Gap(AppConstants.spacing15),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const CustomLabel(label: 'Country', isRequired: true),
+                        const Gap(AppConstants.spacing5),
+                        CustomTextField(
+                          label: 'Country',
+                          textEditingController: countryController,
+                          formKey: countryFormKey,
+                          validation: (value) {
+                            if (countryController.text.isEmpty) {
+                              return StringConstants.emptyField;
+                            }
+                            return null;
+                          },
+                        ),
+                      ],
+                    ),
+                    const Gap(AppConstants.spacing15),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const CustomLabel(label: 'City', isRequired: true),
+                        const Gap(AppConstants.spacing5),
+                        CustomTextField(
+                          label: 'City',
+                          textEditingController: cityController,
+                          formKey: cityFormKey,
+                          validation: (value) {
+                            if (cityController.text.isEmpty) {
+                              return StringConstants.emptyField;
+                            }
+                            return null;
+                          },
+                        ),
+                      ],
+                    ),
+                    const Gap(AppConstants.spacing15),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const CustomLabel(label: 'State', isRequired: true),
+                        const Gap(AppConstants.spacing5),
+                        CustomTextField(
+                          label: 'State',
+                          textEditingController: stateController,
+                          formKey: stateFormKey,
+                          validation: (value) {
+                            if (stateController.text.isEmpty) {
+                              return StringConstants.emptyField;
+                            }
+                            return null;
+                          },
+                        ),
+                      ],
+                    ),
+                    const Gap(AppConstants.spacing15),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const CustomLabel(label: 'Pin Code', isRequired: true),
+                        const Gap(AppConstants.spacing5),
+                        CustomTextField(
+                          label: 'Pin Code',
+                          textEditingController: pinCodeController,
+                          formKey: pinCodeFormKey,
+                          inputType: TextInputType.number,
+                          inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'^\d+\.?\d*'))],
+                          validation: (value) {
+                            if (pinCodeController.text.isEmpty) {
+                              return StringConstants.emptyField;
+                            }
+                            return null;
+                          },
+                        ),
+                      ],
+                    ),
+                    const Gap(AppConstants.spacing30),
+                    CustomButton(
+                      onPressed: () {
+                        final birthDateValidate = birthDateFormKey.currentState?.validate() ?? false;
+                        final mobileValidate = mobileFormKey.currentState?.validate() ?? false;
+                        final panValidate = panFormKey.currentState?.validate() ?? false;
+                        final addressLine1Validate = addressLine1FormKey.currentState?.validate() ?? false;
+                        final countryValidate = countryFormKey.currentState?.validate() ?? false;
+                        final cityValidate = cityFormKey.currentState?.validate() ?? false;
+                        final stateValidate = stateFormKey.currentState?.validate() ?? false;
+                        final pinCodeValidate = pinCodeFormKey.currentState?.validate() ?? false;
+
+                        if (birthDateValidate &&
+                            mobileValidate &&
+                            panValidate &&
+                            addressLine1Validate &&
+                            countryValidate &&
+                            cityValidate &&
+                            stateValidate &&
+                            pinCodeValidate) {
+                          _saveChanges();
+                        } else {
+                          context.showSnackBar(StringConstants.fillAllFields);
+                        }
+                      },
+                      title: 'Save Changes',
+                    ),
+                    const Gap(AppConstants.spacing30),
+                  ] else if (state is EditProfileSuccess) ...[
+                    Center(
+                      child: Column(
+                        children: [
+                          Stack(
+                            children: [
+                              CustomCircularAvatar(url: imagePath, name: widget.userName, size: 40),
+                              Positioned(
+                                bottom: 0,
+                                right: 0,
+                                child: InkWell(
+                                  onTap: () {
+                                    getProfileImageFromGallery();
+                                  },
+                                  child: Container(
+                                    padding: const EdgeInsets.all(4),
+                                    decoration: const BoxDecoration(color: ColorPalette.iconContainer, shape: BoxShape.circle),
+                                    child: const Icon(Icons.edit, size: 18, color: ColorPalette.primary),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                          const Gap(AppConstants.spacing10),
+                          Text(
+                            widget.userName,
+                            style: context.textTheme.headlineSmall!.copyWith(
+                              fontSize: 18,
+                              color: context.colorScheme.onPrimary,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          const Gap(AppConstants.spacing5),
+                          Text(widget.email, style: context.textTheme.labelMedium?.copyWith(color: ColorPalette.label)),
+                        ],
+                      ),
+                    ),
+                    const Gap(AppConstants.spacing15),
+                    Text(
+                      'PERSONAL DETAILS',
+                      style: context.textTheme.labelMedium?.copyWith(fontSize: 14, color: ColorPalette.label, fontWeight: FontWeight.bold),
+                    ),
+                    const Gap(AppConstants.spacing15),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const CustomLabel(label: 'Date of Birth', isRequired: true),
+                        const Gap(AppConstants.spacing5),
+                        CustomDatePicker(
+                          textEditingController: birthDateController,
+                          label: 'Date of Birth',
+                          formKey: birthDateFormKey,
+                          validation: (value) {
+                            if (birthDateController.text.isEmpty) {
+                              return StringConstants.emptyField;
+                            }
+                            return null;
+                          },
+                        ),
+                      ],
+                    ),
+                    const Gap(AppConstants.spacing15),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const CustomLabel(label: 'Gender', isRequired: true),
+                        const Gap(AppConstants.spacing5),
+                        ValueSelector(
+                          onChanged: (value) {
+                            genderValue = value;
+                          },
+                          firstValue: 'Male',
+                          secondValue: "Female",
+                          initialValue: genderValue,
+                        ),
+                      ],
+                    ),
+                    const Gap(AppConstants.spacing15),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const CustomLabel(label: 'Marital Status', isRequired: true),
+                        const Gap(AppConstants.spacing5),
+                        ValueSelector(
+                          onChanged: (value) {
+                            maritalValue = value;
+                          },
+                          firstValue: 'Single',
+                          secondValue: "Married",
+                          initialValue: maritalValue,
+                        ),
                       ],
                     ),
                     const Gap(AppConstants.spacing15),

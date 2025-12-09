@@ -7,8 +7,9 @@ class ProfileEditDataModel extends ProfileEditData {
   ProfileEditDataModel({
     required super.dateOfBirth,
     required super.mobileNumber,
-    required super.addressLine1,
-    required super.addressLine2,
+    required super.panNumber,
+    required super.addressLineOne,
+    required super.addressLineTwo,
     required super.city,
     required super.state,
     required super.pincode,

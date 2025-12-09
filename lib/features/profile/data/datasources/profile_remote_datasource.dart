@@ -76,7 +76,7 @@ class ProfileRemoteDatasourceImpl implements ProfileRemoteDatasource {
   Future<void> editProfile(ProfileEditDataModel profileEdit) async {
     try {
       final response = await client.dio.put(AppEndpoints.editProfile, data: profileEdit.toJson());
-      if (response.statusCode == 201) {
+      if (response.statusCode == 200) {
         return;
       } else {
         throw const ServerFailure(StringConstants.wentWrong);
