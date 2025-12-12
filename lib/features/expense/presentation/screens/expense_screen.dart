@@ -16,16 +16,10 @@ class _ExpenseScreenState extends State<ExpenseScreen> with SingleTickerProvider
   late TabController _tabController;
   final List<Tab> myTabs = const [
     Tab(
-      child: Text(
-        'Expense Claim',
-        style: TextStyle(fontWeight: FontWeight.bold),
-      ),
+      child: Text('Expense Claim', style: TextStyle(fontWeight: FontWeight.bold)),
     ),
     Tab(
-      child: Text(
-        'Expense History',
-        style: TextStyle(fontWeight: FontWeight.bold),
-      ),
+      child: Text('Expense History', style: TextStyle(fontWeight: FontWeight.bold)),
     ),
   ];
 
@@ -48,23 +42,21 @@ class _ExpenseScreenState extends State<ExpenseScreen> with SingleTickerProvider
       appBar: AppBar(
         centerTitle: true,
         backgroundColor: context.colorScheme.onSecondary,
-        title: Text('Expense', style: context.textTheme.titleMedium!.copyWith(color: context.colorScheme.onPrimary, fontWeight: FontWeight.bold)),
+        title: Text(
+          'Expense',
+          style: context.textTheme.titleMedium!.copyWith(color: context.colorScheme.onPrimary, fontWeight: FontWeight.bold),
+        ),
         leading: BackButton(
           color: context.colorScheme.onPrimary,
           onPressed: () {
+            Navigator.pop(context);
             GoRouter.of(context).go(AppRoute.root);
           },
         ),
         bottom: TabBar(controller: _tabController, tabs: myTabs),
       ),
       body: SafeArea(
-        child: TabBarView(
-          controller: _tabController,
-          children: const [
-            ExpenseClaim(),
-            ExpenseList(),
-          ],
-        ),
+        child: TabBarView(controller: _tabController, children: const [ExpenseClaim(), ExpenseList()]),
       ),
     );
   }

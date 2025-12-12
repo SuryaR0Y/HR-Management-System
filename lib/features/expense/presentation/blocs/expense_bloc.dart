@@ -21,9 +21,9 @@ class ExpenseBloc extends Bloc<ExpenseEvent, ExpenseState> {
   final ExpenseClaimUsecase _expenseClaimUsecase;
 
   ExpenseBloc(this._expenseListUsecase, this._expenseDetailsUsecase, this._expenseCategoriesUsecase, this._expenseClaimUsecase)
-      : super(ExpenseInitial()) {
+    : super(ExpenseInitial()) {
     on<FetchExpenseEvent>(_onFetchExpenseEvent);
-    on<FetchExpenseDetails>(_onFetchLeaveDetailsEvent);
+    on<FetchExpenseDetails>(_onFetchExpenseDetailsEvent);
     on<FetchExpenseType>(_onFetchExpenseType);
     on<ExpenseClaimEvent>(_onExpenseClaimEvent);
   }
@@ -35,27 +35,22 @@ class ExpenseBloc extends Bloc<ExpenseEvent, ExpenseState> {
       }
 
       final result = await _expenseListUsecase.execute(event.pageKey);
-      result.fold(
-        (failure) => emit(ExpenseError(message: failure.message)),
-        (newItems) {
-          final isLastPage = newItems.length < 10;
-          emit(ExpenseLoaded(items: newItems, isLastPage: isLastPage, pageKey: event.pageKey));
-        },
-      );
+      result.fold((failure) => emit(ExpenseError(message: failure.message)), (newItems) {
+        final isLastPage = newItems.length < 10;
+        emit(ExpenseLoaded(items: newItems, isLastPage: isLastPage, pageKey: event.pageKey));
+      });
     } catch (e) {
       emit(ExpenseError(message: e.toString()));
     }
   }
 
-  Future<void> _onFetchLeaveDetailsEvent(FetchExpenseDetails event, Emitter emit) async {
+  Future<void> _onFetchExpenseDetailsEvent(FetchExpenseDetails event, Emitter emit) async {
     try {
       emit(ExpenseDetailsLoading());
       final result = await _expenseDetailsUsecase.execute(event.requestId);
 
       result.fold((failure) => emit(ExpenseError(message: failure.message)), (success) {
-        emit(ExpenseDetailsLoaded(
-          items: success,
-        ));
+        emit(ExpenseDetailsLoaded(items: success));
       });
     } on DioException catch (err) {
       emit(ExpenseError(message: err.response?.data['error_message']));
@@ -70,9 +65,7 @@ class ExpenseBloc extends Bloc<ExpenseEvent, ExpenseState> {
       final result = await _expenseCategoriesUsecase.execute();
 
       result.fold((failure) => emit(ExpenseError(message: failure.message)), (success) {
-        emit(ExpenseTypeLoaded(
-          items: success,
-        ));
+        emit(ExpenseTypeLoaded(items: success));
       });
     } on DioException catch (err) {
       emit(ExpenseError(message: err.response?.data['error_message']));
@@ -84,11 +77,8 @@ class ExpenseBloc extends Bloc<ExpenseEvent, ExpenseState> {
   Future<void> _onExpenseClaimEvent(ExpenseClaimEvent event, Emitter<ExpenseState> emit) async {
     emit(ExpenseClaimLoading());
     final result = await _expenseClaimUsecase.execute(event.expense);
-    result.fold(
-      (failure) => emit(ExpenseError(message: failure.message)),
-      (success) {
-        emit(ExpenseClaimSuccess());
-      },
-    );
+    result.fold((failure) => emit(ExpenseError(message: failure.message)), (success) {
+      emit(ExpenseClaimSuccess());
+    });
   }
 }

@@ -21,18 +21,18 @@ class Helper {
   static String get currentTime => DateFormat('hh:mm a').format(DateTime.now());
 
   static List<Color>? generateTaskColor(List<TaskModel> data, Color defaultColor) => data.map((item) {
-        if (item.status == "In Progress") {
-          return Colors.deepOrangeAccent;
-        } else if (item.status == "Completed") {
-          return Colors.green;
-        } else if (item.status == "Not Started") {
-          return Colors.lightBlue;
-        } else if (item.status == "Started working") {
-          return Colors.amber;
-        } else {
-          return defaultColor;
-        }
-      }).toList();
+    if (item.status == "In Progress") {
+      return Colors.deepOrangeAccent;
+    } else if (item.status == "Completed") {
+      return Colors.green;
+    } else if (item.status == "Not Started") {
+      return Colors.lightBlue;
+    } else if (item.status == "Started working") {
+      return Colors.amber;
+    } else {
+      return defaultColor;
+    }
+  }).toList();
 
   static Color? statusBackgroundColor(String status) {
     if (status == "in progress") {
@@ -45,28 +45,29 @@ class Helper {
   }
 
   static showBottomModal(BuildContext ctx, Widget widget) => showModalBottomSheet(
-        backgroundColor: Colors.transparent,
-        useRootNavigator: true,
-        isDismissible: true,
-        // duration: const Duration(milliseconds: 300),
-        isScrollControlled: true,
-        context: ctx,
-        builder: (context) => BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 1.5, sigmaY: 1.5),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: [
-              Container(
-                  decoration: BoxDecoration(
-                      color: context.colorScheme.surface,
-                      borderRadius:
-                          const BorderRadius.only(topLeft: Radius.circular(AppConstants.radius8), topRight: Radius.circular(AppConstants.radius8))),
-                  constraints: BoxConstraints(maxHeight: context.height * .85),
-                  child: widget),
-            ],
+    backgroundColor: Colors.transparent,
+    useRootNavigator: true,
+    isDismissible: true,
+    // duration: const Duration(milliseconds: 300),
+    isScrollControlled: true,
+    context: ctx,
+    builder: (context) => BackdropFilter(
+      filter: ImageFilter.blur(sigmaX: 1.5, sigmaY: 1.5),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.end,
+        children: [
+          Container(
+            decoration: BoxDecoration(
+              color: context.colorScheme.surface,
+              borderRadius: const BorderRadius.only(topLeft: Radius.circular(AppConstants.radius8), topRight: Radius.circular(AppConstants.radius8)),
+            ),
+            constraints: BoxConstraints(maxHeight: context.height * .85),
+            child: widget,
           ),
-        ),
-      );
+        ],
+      ),
+    ),
+  );
 
   // Date Format Example : 28-04-2025
   static String get currentDate => getFormattedDate(DateTime.now().toString());
@@ -101,12 +102,30 @@ class Helper {
     return DateTime.utc(year, month, day);
   }
 
-  static String convertToYYYYMMDD(String dateStr) {
-    // Parse the original date string
-    DateTime parsedDate = DateFormat("dd-MM-yyyy").parse(dateStr);
+  static String convertToYYYYMMDD(String? dateStr) {
+    if (dateStr == null || dateStr.isEmpty) {
+      return "";
+    }
 
-    // Format into yyyy-MM-dd
-    return DateFormat("yyyy-MM-dd").format(parsedDate);
+    try {
+      DateTime parsedDate = DateFormat("dd-MM-yyyy").parse(dateStr);
+      return DateFormat("yyyy-MM-dd").format(parsedDate);
+    } catch (e) {
+      // In case of invalid format, also return empty string
+      return "";
+    }
+  }
+
+  // 12-12-2025 to 2025-12
+  static String convertToYYYYMM(String? dateStr) {
+    if (dateStr == null || dateStr.isEmpty) return '';
+
+    try {
+      final parsedDate = DateFormat("dd-MM-yyyy").parse(dateStr);
+      return DateFormat("yyyy-MM").format(parsedDate);
+    } catch (e) {
+      return '';
+    }
   }
 
   static String removeHtmlTags(String htmlString) {

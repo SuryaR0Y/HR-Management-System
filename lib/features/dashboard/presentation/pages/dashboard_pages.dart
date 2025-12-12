@@ -6,6 +6,7 @@ import 'package:hrmware/core/constants/app_constants.dart';
 import 'package:hrmware/core/constants/color_palette.dart';
 import 'package:hrmware/core/constants/string_constants.dart';
 import 'package:hrmware/core/utils/extensions.dart';
+import 'package:hrmware/features/advance_salary/presentation/screens/advance_salary_screen.dart';
 import 'package:hrmware/features/dashboard/presentation/blocs/dashboard/dashboard_bloc.dart';
 import 'package:hrmware/features/dashboard/presentation/blocs/notification_count/notification_count_bloc.dart';
 import 'package:hrmware/features/dashboard/presentation/blocs/user_info/user_info_bloc.dart';
@@ -13,6 +14,7 @@ import 'package:hrmware/features/dashboard/presentation/widgets/news_list_widget
 import 'package:hrmware/features/dashboard/presentation/widgets/app_bar_action_widget.dart';
 import 'package:hrmware/features/dashboard/presentation/widgets/quick_action_widget.dart';
 import 'package:hrmware/features/dashboard/presentation/widgets/tips_list_widget.dart';
+import 'package:hrmware/features/expense/presentation/screens/expense_screen.dart';
 import 'package:hrmware/features/root/bloc/root_bloc.dart';
 import 'package:hrmware/widget/custom_circular_avatar.dart';
 import 'package:hrmware/widget/loader.dart';
@@ -150,8 +152,9 @@ class _DashboardPageState extends State<DashboardPage> {
                         BlocBuilder<RootBloc, RootState>(
                           builder: (context, state) {
                             final RootBloc rootBloc = context.read<RootBloc>();
-                            return Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            return Wrap(
+                              spacing: 5,
+                              runSpacing: 10,
                               children: [
                                 QuickActionWidget(
                                   actionTitle: 'Request Leave',
@@ -167,6 +170,34 @@ class _DashboardPageState extends State<DashboardPage> {
                                   icon: const Icon(Icons.query_builder, color: ColorPalette.approved),
                                   action: () {
                                     rootBloc.add(OnBottomTapChangeEvent(2));
+                                  },
+                                ),
+                                QuickActionWidget(
+                                  actionTitle: 'Expense',
+                                  iconContainerColor: ColorPalette.yellowContainer,
+                                  icon: Image.asset('assets/images/reimbursement.png', height: 25, color: ColorPalette.inProgress),
+                                  action: () {
+                                    Navigator.of(context).push(
+                                      MaterialPageRoute(
+                                        builder: (context) {
+                                          return const ExpenseScreen();
+                                        },
+                                      ),
+                                    );
+                                  },
+                                ),
+                                QuickActionWidget(
+                                  actionTitle: 'Advance Salary',
+                                  iconContainerColor: ColorPalette.purpleContainer,
+                                  icon: Image.asset('assets/images/payday-advance.png', height: 25, color: ColorPalette.primaryFixed),
+                                  action: () {
+                                    Navigator.of(context).push(
+                                      MaterialPageRoute(
+                                        builder: (context) {
+                                          return const AdvanceSalaryScreen();
+                                        },
+                                      ),
+                                    );
                                   },
                                 ),
                               ],

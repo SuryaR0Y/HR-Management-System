@@ -8,6 +8,13 @@ import 'package:hrmware/config/routes/app_route.dart';
 import 'package:hrmware/config/theme/app_theme.dart';
 import 'package:hrmware/core/network/dio_client.dart';
 import 'package:hrmware/core/token_manager/token_manager.dart';
+import 'package:hrmware/features/advance_salary/data/datasources/advance_remote_datasource.dart';
+import 'package:hrmware/features/advance_salary/data/repositories/advance_repository_impl.dart';
+import 'package:hrmware/features/advance_salary/domain/repositories/advance_repository.dart';
+import 'package:hrmware/features/advance_salary/domain/usecases/advance_details_usecase.dart';
+import 'package:hrmware/features/advance_salary/domain/usecases/advance_list_usecase.dart';
+import 'package:hrmware/features/advance_salary/domain/usecases/advance_request_usecase.dart';
+import 'package:hrmware/features/advance_salary/presentation/blocs/advance_bloc.dart';
 import 'package:hrmware/features/attendance/data/datasources/attendance_remote_datasource.dart';
 import 'package:hrmware/features/attendance/data/repositories/attendance_repository_impl.dart';
 import 'package:hrmware/features/attendance/domain/repositories/attendance_repository.dart';
@@ -113,6 +120,7 @@ void initDependencies() {
   sl.registerLazySingleton<ProfileRemoteDatasource>(() => ProfileRemoteDatasourceImpl(client: sl(), tokenManager: sl()));
   sl.registerLazySingleton<SalaryRemoteDatasources>(() => SalaryRemoteDatasourcesImpl(client: sl()));
   sl.registerLazySingleton<ExpenseRemoteDatasource>(() => ExpenseRemoteDatasourceImpl(client: sl()));
+  sl.registerLazySingleton<AdvanceRemoteDatasource>(() => AdvanceRemoteDatasourceImpl(client: sl()));
 
   // Repositories
   sl.registerLazySingleton<AuthRepository>(() => AuthRepositoryImpl(sl()));
@@ -124,6 +132,7 @@ void initDependencies() {
   sl.registerLazySingleton<ProfileRepository>(() => ProfileRepositoryImpl(sl()));
   sl.registerLazySingleton<SalaryRepository>(() => SalaryRepositoryImpl(sl()));
   sl.registerLazySingleton<ExpenseRepository>(() => ExpenseRepositoryImpl(sl()));
+  sl.registerLazySingleton<AdvanceRepository>(() => AdvanceRepositoryImpl(sl()));
 
   // Use cases
   sl.registerLazySingleton(() => LoginUseCase(sl()));
@@ -162,6 +171,9 @@ void initDependencies() {
   sl.registerLazySingleton(() => ExpenseClaimUsecase(sl()));
   sl.registerLazySingleton(() => GetProfileDetailsUsecase(sl()));
   sl.registerLazySingleton(() => EditProfileUsecase(sl()));
+  sl.registerLazySingleton(() => AdvanceListUsecase(sl()));
+  sl.registerLazySingleton(() => AdvanceDetailsUsecase(sl()));
+  sl.registerLazySingleton(() => AdvanceRequestUsecase(sl()));
 
   // BLoC
   sl.registerFactory(() => AuthBloc(loginUseCase: sl(), forgotPasswordUseCase: sl()));
@@ -190,6 +202,7 @@ void initDependencies() {
   );
   sl.registerFactory(() => SalaryBloc(sl(), sl(), sl()));
   sl.registerFactory(() => ExpenseBloc(sl(), sl(), sl(), sl()));
+  sl.registerFactory(() => AdvanceBloc(sl(), sl(), sl()));
 
   SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);
 }
@@ -217,6 +230,7 @@ class MyApp extends StatelessWidget {
         BlocProvider<ProfileBloc>(create: (BuildContext context) => sl<ProfileBloc>()),
         BlocProvider<SalaryBloc>(create: (BuildContext context) => sl<SalaryBloc>()),
         BlocProvider<ExpenseBloc>(create: (BuildContext context) => sl<ExpenseBloc>()),
+        BlocProvider<AdvanceBloc>(create: (BuildContext context) => sl<AdvanceBloc>()),
       ],
       child: GlobalLoaderOverlay(
         child: MaterialApp.router(routerConfig: router, theme: AppTheme.lightTheme, themeMode: ThemeMode.light, debugShowCheckedModeBanner: false),
