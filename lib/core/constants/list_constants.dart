@@ -25,14 +25,10 @@ class ListConstants {
       title: "My Expense",
       icon: const Image(image: AssetImage('assets/images/reimbursement.png'), height: AppConstants.size24, color: ColorPalette.primary),
     ),
-    // MenuIcon(
-    //   title: "Advance Salary",
-    //   icon: const Image(
-    //     image: AssetImage('assets/images/payday-advance.png'),
-    //     height: AppConstants.size24,
-    //     color: ColorPalette.primary,
-    //   ),
-    // ),
+    MenuIcon(
+      title: "Advance Salary",
+      icon: const Image(image: AssetImage('assets/images/payday-advance.png'), height: AppConstants.size24, color: ColorPalette.primary),
+    ),
   ];
 
   static List<Map<String, dynamic>> get profileOptions {
@@ -255,9 +251,14 @@ class ListConstants {
     ];
   }
 
+  static List<Map<String, dynamic>> returnType = [
+    {'id': '0', 'type': 'One Time', 'value': 'one_time'},
+    {'id': '1', 'type': 'Installment', 'value': 'installments'},
+  ];
+
   static List<Map<String, dynamic>> repaymentPlan = [
-    {'id': '0', 'type': 'One Time'},
-    {'id': '1', 'type': 'Installment'},
+    {'id': '0', 'type': 'One Time', 'value': 'one_time'},
+    {'id': '1', 'type': 'Monthly', 'value': 'monthly'},
   ];
 
   static List<Map<String, dynamic>> status = [

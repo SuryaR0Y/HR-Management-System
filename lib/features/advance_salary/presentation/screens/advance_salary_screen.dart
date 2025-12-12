@@ -16,16 +16,10 @@ class _AdvanceSalaryScreenState extends State<AdvanceSalaryScreen> with SingleTi
   late TabController _tabController;
   final List<Tab> myTabs = const [
     Tab(
-      child: Text(
-        'Advance Request',
-        style: TextStyle(fontWeight: FontWeight.bold),
-      ),
+      child: Text('Advance Request', style: TextStyle(fontWeight: FontWeight.bold)),
     ),
     Tab(
-      child: Text(
-        'Advance Salary History',
-        style: TextStyle(fontWeight: FontWeight.bold),
-      ),
+      child: Text('Advance Salary History', style: TextStyle(fontWeight: FontWeight.bold)),
     ),
   ];
 
@@ -48,24 +42,21 @@ class _AdvanceSalaryScreenState extends State<AdvanceSalaryScreen> with SingleTi
       appBar: AppBar(
         centerTitle: true,
         backgroundColor: context.colorScheme.onSecondary,
-        title:
-            Text('Advance Salary', style: context.textTheme.titleMedium!.copyWith(color: context.colorScheme.onPrimary, fontWeight: FontWeight.bold)),
+        title: Text(
+          'Advance Salary',
+          style: context.textTheme.titleMedium!.copyWith(color: context.colorScheme.onPrimary, fontWeight: FontWeight.bold),
+        ),
         leading: BackButton(
           color: context.colorScheme.onPrimary,
           onPressed: () {
+            Navigator.pop(context);
             GoRouter.of(context).go(AppRoute.root);
           },
         ),
         bottom: TabBar(controller: _tabController, tabs: myTabs),
       ),
       body: SafeArea(
-        child: TabBarView(
-          controller: _tabController,
-          children: const [
-            AdvanceSalaryRequest(),
-            AdvanceSalaryHistory(),
-          ],
-        ),
+        child: TabBarView(controller: _tabController, children: const [AdvanceSalaryRequest(), AdvanceSalaryHistory()]),
       ),
     );
   }

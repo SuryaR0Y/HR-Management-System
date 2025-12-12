@@ -17,6 +17,7 @@ class DropdownSearch extends StatelessWidget {
     this.validation,
     this.hintText = '',
     this.isSearchEnabled = false,
+    this.controller,
   });
   final List<DropDownValueModel> dropDownList;
   final String label;
@@ -26,6 +27,7 @@ class DropdownSearch extends StatelessWidget {
   final Key? formKey;
   final String? Function(String?)? validation;
   final bool isSearchEnabled;
+  final SingleValueDropDownController? controller;
 
   @override
   Widget build(BuildContext context) {
@@ -42,45 +44,53 @@ class DropdownSearch extends StatelessWidget {
                 onChanged!(value);
               }
             },
+            controller: controller,
             autovalidateMode: AutovalidateMode.onUserInteraction,
             textFieldDecoration: InputDecoration(
               border: const OutlineInputBorder(),
               hintText: hintText,
-              hintStyle: context.textTheme.bodySmall!.copyWith(
-                color: ColorPalette.label,
+              hintStyle: context.textTheme.bodySmall!.copyWith(color: ColorPalette.label),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(10),
+                borderSide: const BorderSide(color: ColorPalette.label, width: 0.5),
               ),
-              enabledBorder:
-                  OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: ColorPalette.label, width: 0.5)),
-              disabledBorder:
-                  OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: ColorPalette.border, width: 0.5)),
-              focusedBorder:
-                  OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: ColorPalette.primary, width: 0.5)),
-              errorBorder:
-                  OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: ColorPalette.error, width: 0.5)),
+              disabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(10),
+                borderSide: const BorderSide(color: ColorPalette.border, width: 0.5),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(10),
+                borderSide: const BorderSide(color: ColorPalette.primary, width: 0.5),
+              ),
+              errorBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(10),
+                borderSide: const BorderSide(color: ColorPalette.error, width: 0.5),
+              ),
             ),
             enableSearch: isSearchEnabled,
             clearOption: true,
-            searchTextStyle: context.textTheme.bodySmall!.copyWith(
-              color: ColorPalette.onSurface,
-            ),
-            dropDownIconProperty: IconProperty(
-              icon: Icons.keyboard_arrow_down_outlined,
-              color: ColorPalette.label,
-            ),
-            textStyle: context.textTheme.bodySmall!.copyWith(
-              color: context.colorScheme.onPrimary,
-            ),
+            searchTextStyle: context.textTheme.bodySmall!.copyWith(color: ColorPalette.onSurface),
+            dropDownIconProperty: IconProperty(icon: Icons.keyboard_arrow_down_outlined, color: ColorPalette.label),
+            textStyle: context.textTheme.bodySmall!.copyWith(color: context.colorScheme.onPrimary),
             listTextStyle: context.textTheme.labelSmall!.copyWith(color: context.colorScheme.onPrimary),
             searchDecoration: InputDecoration(
               border: const OutlineInputBorder(),
               enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: ColorPalette.onSurface, width: 0.5)),
+                borderRadius: BorderRadius.circular(10),
+                borderSide: const BorderSide(color: ColorPalette.onSurface, width: 0.5),
+              ),
               disabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: ColorPalette.secondary, width: 0.5)),
+                borderRadius: BorderRadius.circular(10),
+                borderSide: const BorderSide(color: ColorPalette.secondary, width: 0.5),
+              ),
               focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: ColorPalette.onSurface, width: 0.5)),
-              errorBorder:
-                  OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: ColorPalette.error, width: 0.5)),
+                borderRadius: BorderRadius.circular(10),
+                borderSide: const BorderSide(color: ColorPalette.onSurface, width: 0.5),
+              ),
+              errorBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(10),
+                borderSide: const BorderSide(color: ColorPalette.error, width: 0.5),
+              ),
             ),
             dropDownList: dropDownList,
             validator: validation,
