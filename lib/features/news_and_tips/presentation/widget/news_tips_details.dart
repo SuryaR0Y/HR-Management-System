@@ -64,45 +64,42 @@ class _NewsTipsDetailsState extends State<NewsTipsDetails> {
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Scaffold(
-        backgroundColor: context.colorScheme.surface,
-        appBar: AppBar(
-          centerTitle: true,
-          backgroundColor: context.colorScheme.onSecondary,
-          title: Text(
-            widget.appBarTitle,
-            style: context.textTheme.titleMedium!.copyWith(color: context.colorScheme.onPrimary, fontWeight: FontWeight.bold),
-          ),
-          leading: widget.isBack
-              ? GestureDetector(
-                  onTap: () {
-                    Navigator.of(context).pop();
-                  },
-                  child: Container(
-                    alignment: Alignment.centerLeft,
-                    padding: const EdgeInsets.only(left: 10),
-                    child: Icon(
-                      Icons.arrow_back,
-                      size: 28,
-                      color: context.colorScheme.onPrimary,
-                    ),
-                  ))
-              : const SizedBox(),
+    return Scaffold(
+      backgroundColor: context.colorScheme.surface,
+      appBar: AppBar(
+        centerTitle: true,
+        backgroundColor: context.colorScheme.onSecondary,
+        title: Text(
+          widget.appBarTitle,
+          style: context.textTheme.titleMedium!.copyWith(color: context.colorScheme.onPrimary, fontWeight: FontWeight.bold),
         ),
-        body: widget.isNews
-            ? BlocConsumer<NewsBloc, NewsState>(
-                listener: (context, state) {
-                  if (state is NewsDetailsLoaded) {
-                    title = state.items.newsTitle ?? '';
-                    createdAt = state.items.createdAt ?? '';
-                    description = state.items.newsDescription ?? '';
-                    createdBy = state.items.createdBy ?? '';
-                    designation = state.items.designation ?? '';
+        leading: widget.isBack
+            ? GestureDetector(
+                onTap: () {
+                  Navigator.of(context).pop();
+                },
+                child: Container(
+                  alignment: Alignment.centerLeft,
+                  padding: const EdgeInsets.only(left: 10),
+                  child: Icon(Icons.arrow_back, size: 28, color: context.colorScheme.onPrimary),
+                ),
+              )
+            : const SizedBox(),
+      ),
+      body: widget.isNews
+          ? BlocConsumer<NewsBloc, NewsState>(
+              listener: (context, state) {
+                if (state is NewsDetailsLoaded) {
+                  title = state.items.newsTitle ?? '';
+                  createdAt = state.items.createdAt ?? '';
+                  description = state.items.newsDescription ?? '';
+                  createdBy = state.items.createdBy ?? '';
+                  designation = state.items.designation ?? '';
 
-                    webController
-                      ..setJavaScriptMode(JavaScriptMode.unrestricted)
-                      ..setNavigationDelegate(NavigationDelegate(
+                  webController
+                    ..setJavaScriptMode(JavaScriptMode.unrestricted)
+                    ..setNavigationDelegate(
+                      NavigationDelegate(
                         onPageStarted: (url) => setState(() => _isLoading = true),
                         onPageFinished: (url) async {
                           setState(() => _isLoading = false);
@@ -116,26 +113,28 @@ class _NewsTipsDetailsState extends State<NewsTipsDetails> {
                             });
                           }
                         },
-                      ))
-                      ..loadHtmlString(description);
-                  }
-                },
-                builder: (context, state) {
-                  return _buildDetailsBody(context);
-                },
-              )
-            : BlocConsumer<TipsBloc, TipsState>(
-                listener: (context, state) {
-                  if (state is TipsDetailsLoaded) {
-                    title = state.items.tipsTitle ?? '';
-                    createdAt = state.items.createdAt ?? '';
-                    description = state.items.tipsDescription ?? '';
-                    createdBy = state.items.createdBy ?? '';
-                    designation = state.items.designation ?? '';
+                      ),
+                    )
+                    ..loadHtmlString(description);
+                }
+              },
+              builder: (context, state) {
+                return _buildDetailsBody(context);
+              },
+            )
+          : BlocConsumer<TipsBloc, TipsState>(
+              listener: (context, state) {
+                if (state is TipsDetailsLoaded) {
+                  title = state.items.tipsTitle ?? '';
+                  createdAt = state.items.createdAt ?? '';
+                  description = state.items.tipsDescription ?? '';
+                  createdBy = state.items.createdBy ?? '';
+                  designation = state.items.designation ?? '';
 
-                    webController
-                      ..setJavaScriptMode(JavaScriptMode.unrestricted)
-                      ..setNavigationDelegate(NavigationDelegate(
+                  webController
+                    ..setJavaScriptMode(JavaScriptMode.unrestricted)
+                    ..setNavigationDelegate(
+                      NavigationDelegate(
                         onPageStarted: (url) => setState(() => _isLoading = true),
                         onPageFinished: (url) async {
                           setState(() => _isLoading = false);
@@ -149,103 +148,108 @@ class _NewsTipsDetailsState extends State<NewsTipsDetails> {
                             });
                           }
                         },
-                      ))
-                      ..loadHtmlString(description);
-                  }
-                },
-                builder: (context, state) {
-                  return _buildDetailsBody(context);
-                },
-              ),
-      ),
+                      ),
+                    )
+                    ..loadHtmlString(description);
+                }
+              },
+              builder: (context, state) {
+                return _buildDetailsBody(context);
+              },
+            ),
     );
   }
 
   Widget _buildDetailsBody(BuildContext context) {
-    return Row(
-      children: [
-        Expanded(
-          child: SingleChildScrollView(
-            child: Column(
-              children: [
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 14),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.end,
-                              children: [
-                                Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    SelectableText(
-                                      title,
-                                      style:
-                                          context.textTheme.titleLarge?.copyWith(color: context.colorScheme.onPrimary, fontWeight: FontWeight.bold),
-                                    ),
-                                    const Gap(10),
-                                    SelectableText(
-                                      'Posted on : ${Helper.getFormattedDate(createdAt)}',
-                                      style: context.textTheme.titleSmall?.copyWith(color: ColorPalette.label),
-                                    ),
-                                    const Gap(5),
-                                    SelectableText(
-                                      'Posted by : $createdBy ($designation)',
-                                      style: context.textTheme.titleSmall?.copyWith(color: ColorPalette.label),
-                                      maxLines: 2,
-                                    ),
-                                    _isLoading
-                                        ? Center(child: LoadingAnimationWidget.staggeredDotsWave(color: context.colorScheme.primary, size: 30))
-                                        : Container(
-                                            color: context.colorScheme.surface,
-                                            height: _webViewHeight,
-                                            width: double.infinity,
-                                            child: WebViewWidget(controller: webController)),
-                                  ],
-                                ),
-                                // Padding(
-                                //   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-                                //   child: Column(
-                                //     crossAxisAlignment: CrossAxisAlignment.start,
-                                //     children: [
-                                //       Text(
-                                //         '- $createdBy',
-                                //         style: context.textTheme.labelSmall?.copyWith(
-                                //           fontSize: 12,
-                                //           fontWeight: FontWeight.bold,
-                                //           fontStyle: FontStyle.italic,
-                                //           color: context.colorScheme.onPrimary,
-                                //         ),
-                                //       ),
-                                //       Text(
-                                //         '($designation)',
-                                //         style: context.textTheme.labelMedium?.copyWith(
-                                //           fontWeight: FontWeight.bold,
-                                //         ),
-                                //       )
-                                //     ],
-                                //   ),
-                                // )
-                              ],
+    return SafeArea(
+      child: Row(
+        children: [
+          Expanded(
+            child: SingleChildScrollView(
+              child: Column(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 14),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.end,
+                                children: [
+                                  Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      SelectableText(
+                                        title,
+                                        style: context.textTheme.titleLarge?.copyWith(
+                                          color: context.colorScheme.onPrimary,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                      const Gap(10),
+                                      SelectableText(
+                                        'Posted on : ${Helper.getFormattedDate(createdAt)}',
+                                        style: context.textTheme.titleSmall?.copyWith(color: ColorPalette.label),
+                                      ),
+                                      const Gap(5),
+                                      SelectableText(
+                                        'Posted by : $createdBy ($designation)',
+                                        style: context.textTheme.titleSmall?.copyWith(color: ColorPalette.label),
+                                        maxLines: 2,
+                                      ),
+                                      _isLoading
+                                          ? Center(child: LoadingAnimationWidget.staggeredDotsWave(color: context.colorScheme.primary, size: 30))
+                                          : Container(
+                                              color: context.colorScheme.surface,
+                                              height: _webViewHeight,
+                                              width: double.infinity,
+                                              child: WebViewWidget(controller: webController),
+                                            ),
+                                    ],
+                                  ),
+                                  // Padding(
+                                  //   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+                                  //   child: Column(
+                                  //     crossAxisAlignment: CrossAxisAlignment.start,
+                                  //     children: [
+                                  //       Text(
+                                  //         '- $createdBy',
+                                  //         style: context.textTheme.labelSmall?.copyWith(
+                                  //           fontSize: 12,
+                                  //           fontWeight: FontWeight.bold,
+                                  //           fontStyle: FontStyle.italic,
+                                  //           color: context.colorScheme.onPrimary,
+                                  //         ),
+                                  //       ),
+                                  //       Text(
+                                  //         '($designation)',
+                                  //         style: context.textTheme.labelMedium?.copyWith(
+                                  //           fontWeight: FontWeight.bold,
+                                  //         ),
+                                  //       )
+                                  //     ],
+                                  //   ),
+                                  // )
+                                ],
+                              ),
                             ),
-                          ),
-                        ],
-                      ),
-                    ],
+                          ],
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-                const Gap(20),
-              ],
+                  const Gap(20),
+                ],
+              ),
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

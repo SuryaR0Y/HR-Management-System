@@ -7,21 +7,14 @@ class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Scaffold(
-        backgroundColor: context.colorScheme.surface,
-        body: const Center(
-          child: SingleChildScrollView(
-            child: SafeArea(
-              child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 15),
-                child: Column(
-                  children: [
-                    AppLogoWidget(),
-                    LoginFormWidget(),
-                  ],
-                ),
-              ),
+    return Scaffold(
+      backgroundColor: context.colorScheme.surface,
+      body: const Center(
+        child: SingleChildScrollView(
+          child: SafeArea(
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 15),
+              child: Column(children: [AppLogoWidget(), LoginFormWidget()]),
             ),
           ),
         ),

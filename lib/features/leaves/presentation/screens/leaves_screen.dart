@@ -15,16 +15,10 @@ class _LeavesScreenState extends State<LeavesScreen> with SingleTickerProviderSt
   late TabController _tabController;
   final List<Tab> myTabs = const [
     Tab(
-      child: Text(
-        StringConstants.applyLeaves,
-        style: TextStyle(fontWeight: FontWeight.bold),
-      ),
+      child: Text(StringConstants.applyLeaves, style: TextStyle(fontWeight: FontWeight.bold)),
     ),
     Tab(
-      child: Text(
-        StringConstants.leavesHistory,
-        style: TextStyle(fontWeight: FontWeight.bold),
-      ),
+      child: Text(StringConstants.leavesHistory, style: TextStyle(fontWeight: FontWeight.bold)),
     ),
   ];
 
@@ -42,26 +36,20 @@ class _LeavesScreenState extends State<LeavesScreen> with SingleTickerProviderSt
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Scaffold(
-        backgroundColor: context.colorScheme.surface,
-        appBar: AppBar(
-          centerTitle: true,
-          backgroundColor: context.colorScheme.onSecondary,
-          title: Text(StringConstants.leaves,
-              style: context.textTheme.titleMedium!.copyWith(color: context.colorScheme.onPrimary, fontWeight: FontWeight.bold)),
-          leading: const SizedBox(),
-          bottom: TabBar(controller: _tabController, tabs: myTabs),
+    return Scaffold(
+      backgroundColor: context.colorScheme.surface,
+      appBar: AppBar(
+        centerTitle: true,
+        backgroundColor: context.colorScheme.onSecondary,
+        title: Text(
+          StringConstants.leaves,
+          style: context.textTheme.titleMedium!.copyWith(color: context.colorScheme.onPrimary, fontWeight: FontWeight.bold),
         ),
-        body: SafeArea(
-          child: TabBarView(
-            controller: _tabController,
-            children: const [
-              ApplyLeaves(),
-              LeavesHistory(),
-            ],
-          ),
-        ),
+        leading: const SizedBox(),
+        bottom: TabBar(controller: _tabController, tabs: myTabs),
+      ),
+      body: SafeArea(
+        child: TabBarView(controller: _tabController, children: const [ApplyLeaves(), LeavesHistory()]),
       ),
     );
   }
