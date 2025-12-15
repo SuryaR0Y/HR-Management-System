@@ -21,16 +21,10 @@ class _AttendancePageState extends State<AttendancePage> with SingleTickerProvid
 
   final List<Tab> myTabs = [
     const Tab(
-      child: Text(
-        'Punch In / Out',
-        style: TextStyle(fontWeight: FontWeight.bold),
-      ),
+      child: Text('Punch In / Out', style: TextStyle(fontWeight: FontWeight.bold)),
     ),
     const Tab(
-      child: Text(
-        'My Timesheet',
-        style: TextStyle(fontWeight: FontWeight.bold),
-      ),
+      child: Text('My Timesheet', style: TextStyle(fontWeight: FontWeight.bold)),
     ),
   ];
 
@@ -53,40 +47,36 @@ class _AttendancePageState extends State<AttendancePage> with SingleTickerProvid
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Scaffold(
-        backgroundColor: context.colorScheme.surface,
-        appBar: AppBar(
-          title:
-              Text("Attendance", style: context.textTheme.titleMedium!.copyWith(color: context.colorScheme.onPrimary, fontWeight: FontWeight.bold)),
-          backgroundColor: context.colorScheme.onSecondary,
-          centerTitle: true,
-          leading: const SizedBox(),
-          bottom: TabBar(controller: _tabController, tabs: myTabs),
+    return Scaffold(
+      backgroundColor: context.colorScheme.surface,
+      appBar: AppBar(
+        title: Text(
+          "Attendance",
+          style: context.textTheme.titleMedium!.copyWith(color: context.colorScheme.onPrimary, fontWeight: FontWeight.bold),
         ),
-        body: BlocConsumer<AttendanceBloc, AttendanceState>(
-          listener: (context, state) {
-            if (state is AttendanceDetails) {
-              punchInStatus = state.attendance.attendance.punchInStatus ?? false;
-              punchOutStatus = state.attendance.attendance.punchOutStatus ?? false;
-            }
-          },
-          builder: (context, state) {
-            return SafeArea(
-                child: TabBarView(
+        backgroundColor: context.colorScheme.onSecondary,
+        centerTitle: true,
+        leading: const SizedBox(),
+        bottom: TabBar(controller: _tabController, tabs: myTabs),
+      ),
+      body: BlocConsumer<AttendanceBloc, AttendanceState>(
+        listener: (context, state) {
+          if (state is AttendanceDetails) {
+            punchInStatus = state.attendance.attendance.punchInStatus ?? false;
+            punchOutStatus = state.attendance.attendance.punchOutStatus ?? false;
+          }
+        },
+        builder: (context, state) {
+          return SafeArea(
+            child: TabBarView(
               controller: _tabController,
               children: [
-                punchInStatus
-                    ? PunchOut(
-                        punchInStatus: punchInStatus,
-                        punchOutStatus: punchOutStatus,
-                      )
-                    : PunchIn(punchInStatus: punchInStatus),
+                punchInStatus ? PunchOut(punchInStatus: punchInStatus, punchOutStatus: punchOutStatus) : PunchIn(punchInStatus: punchInStatus),
                 const TimeSheet(),
               ],
-            ));
-          },
-        ),
+            ),
+          );
+        },
       ),
     );
   }
