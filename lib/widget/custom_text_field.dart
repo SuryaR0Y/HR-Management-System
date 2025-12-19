@@ -19,6 +19,7 @@ class CustomTextField extends StatefulWidget {
   final Key? formKey;
   final TextInputType inputType;
   final List<TextInputFormatter> inputFormatters;
+  final void Function(String)? onChanged;
 
   const CustomTextField({
     super.key,
@@ -36,6 +37,7 @@ class CustomTextField extends StatefulWidget {
     this.formKey,
     this.inputType = TextInputType.text,
     this.inputFormatters = const [],
+    this.onChanged,
   });
 
   @override
@@ -59,6 +61,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
         enableInteractiveSelection: true,
         keyboardType: widget.inputType,
         inputFormatters: widget.inputFormatters,
+        onChanged: widget.onChanged,
         decoration: const InputDecoration().copyWith(
           filled: widget.showDisableColor,
           suffixIcon: widget.suffixIcon,
@@ -68,14 +71,22 @@ class _CustomTextFieldState extends State<CustomTextField> {
           border: const OutlineInputBorder(),
           contentPadding: const EdgeInsets.all(16),
           errorMaxLines: 3,
-          enabledBorder:
-              OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: ColorPalette.label, width: 0.5)),
-          disabledBorder:
-              OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: ColorPalette.label, width: 0.5)),
-          focusedBorder:
-              OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: ColorPalette.primary, width: 0.5)),
-          errorBorder:
-              OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: ColorPalette.error, width: 0.5)),
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(10),
+            borderSide: const BorderSide(color: ColorPalette.label, width: 0.5),
+          ),
+          disabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(10),
+            borderSide: const BorderSide(color: ColorPalette.label, width: 0.5),
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(10),
+            borderSide: const BorderSide(color: ColorPalette.primary, width: 0.5),
+          ),
+          errorBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(10),
+            borderSide: const BorderSide(color: ColorPalette.error, width: 0.5),
+          ),
         ),
         validator: widget.validation,
         onTapOutside: (event) {

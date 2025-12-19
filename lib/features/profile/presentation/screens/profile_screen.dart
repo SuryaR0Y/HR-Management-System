@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hrmware/config/routes/app_route.dart';
@@ -9,6 +10,7 @@ import 'package:hrmware/core/constants/list_constants.dart';
 import 'package:hrmware/core/constants/string_constants.dart';
 import 'package:hrmware/core/token_manager/token_manager.dart';
 import 'package:hrmware/core/utils/extensions.dart';
+import 'package:hrmware/features/authentication/presentation/bloc/auth_bloc.dart';
 import 'package:hrmware/features/dashboard/presentation/blocs/user_info/user_info_bloc.dart';
 import 'package:hrmware/features/profile/presentation/bloc/profile_bloc.dart';
 import 'package:hrmware/features/profile/presentation/screens/profile_edit_screen.dart';
@@ -22,6 +24,10 @@ class ProfileScreen extends StatelessWidget {
   final tokenManager = TokenManager();
 
   ProfileScreen({super.key});
+
+  late final AuthBloc _authBloc;
+  final FlutterSecureStorage _storage = const FlutterSecureStorage();
+  static const String _deviceKey = 'device_token';
 
   // ignore: unused_element
   Widget _buildUserDetailsView(List<String> list, BuildContext ctx) {
@@ -142,8 +148,11 @@ class ProfileScreen extends StatelessWidget {
                           } else if (item['index'] == 2) {
                             context.push(AppRoute.changePassword);
                           } else if (item['index'] == 3) {
-                            await tokenManager.deleteToken();
-                            router.refresh();
+                            final deviceToken = await _storage.read(key: _deviceKey);
+
+                            // ignore: use_build_context_synchronously
+                            _authBloc = context.read<AuthBloc>();
+                            _authBloc.add(LogoutEvent(deviceToken: deviceToken ?? ''));
                           }
                         },
                       );
@@ -169,8 +178,11 @@ class ProfileScreen extends StatelessWidget {
                   CustomButton(
                     color: context.colorScheme.error,
                     onPressed: () async {
-                      await tokenManager.deleteToken();
-                      router.refresh();
+                      final deviceToken = await _storage.read(key: _deviceKey);
+
+                      // ignore: use_build_context_synchronously
+                      _authBloc = context.read<AuthBloc>();
+                      _authBloc.add(LogoutEvent(deviceToken: deviceToken ?? ''));
                     },
                     title: "Log Out",
                   ),

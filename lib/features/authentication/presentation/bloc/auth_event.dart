@@ -11,9 +11,17 @@ sealed class AuthEvent extends Equatable {
 class LoginEvent extends AuthEvent {
   final String email;
   final String password;
-  const LoginEvent({required this.email, required this.password});
+  final String deviceToken;
+  const LoginEvent({required this.email, required this.password, required this.deviceToken});
   @override
-  List<Object> get props => [email, password];
+  List<Object> get props => [email, password, deviceToken];
+}
+
+class LogoutEvent extends AuthEvent {
+  final String deviceToken;
+  const LogoutEvent({required this.deviceToken});
+  @override
+  List<Object> get props => [deviceToken];
 }
 
 class ForgotPasswordEvent extends AuthEvent {

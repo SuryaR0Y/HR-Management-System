@@ -29,3 +29,5 @@ class AuthError extends AuthState {
 }
 
 class ForgotPasswordSuccess extends AuthState {}
+
+class LogoutSuccess extends AuthState {}

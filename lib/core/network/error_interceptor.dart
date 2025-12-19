@@ -25,8 +25,6 @@ class ErrorHandlingInterceptor extends Interceptor {
       tokenManager.updateAccessToken();
       return handler.next(err);
     } else if (statusCode == 403) {
-      // await tokenManager.deleteToken();
-      // router.refresh();
       print('Forbidden');
       final customError = DioException(
         requestOptions: err.requestOptions,

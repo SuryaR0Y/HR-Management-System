@@ -30,7 +30,7 @@ class AdvanceSalaryRequest extends StatefulWidget {
 
 class _AdvanceSalaryRequestState extends State<AdvanceSalaryRequest> {
   final _amountController = TextEditingController();
-  // final _deductionAmountController = TextEditingController();
+  final _deductionAmountController = TextEditingController();
   final _deductionMonthController = TextEditingController();
   final _disbursementDateController = TextEditingController();
   final _installmentController = TextEditingController();
@@ -59,6 +59,8 @@ class _AdvanceSalaryRequestState extends State<AdvanceSalaryRequest> {
   String? base64String;
   String receiptFileName = '';
 
+  double deductionAmountValue = 0.0;
+
   late final AdvanceBloc _advanceBloc;
 
   void _pickFiles() async {
@@ -79,6 +81,34 @@ class _AdvanceSalaryRequestState extends State<AdvanceSalaryRequest> {
     } else {
       // ignore: use_build_context_synchronously
       context.showSnackBar('No file selected');
+    }
+  }
+
+  void _calculateDeductionAmount() {
+    final amountText = _amountController.text;
+    final installmentText = _installmentController.text;
+
+    if (amountText.isEmpty || installmentText.isEmpty) {
+      setState(() {
+        deductionAmountValue = 0.0;
+        _deductionAmountController.text = deductionAmountValue.toStringAsFixed(2);
+      });
+      return;
+    }
+
+    final amount = double.tryParse(amountText);
+    final installments = int.tryParse(installmentText);
+
+    if (amount != null && installments != null && installments > 0) {
+      setState(() {
+        deductionAmountValue = amount / installments;
+        _deductionAmountController.text = deductionAmountValue.toStringAsFixed(2);
+      });
+    } else {
+      setState(() {
+        deductionAmountValue = 0.0;
+        _deductionAmountController.text = deductionAmountValue.toStringAsFixed(2);
+      });
     }
   }
 
@@ -146,6 +176,9 @@ class _AdvanceSalaryRequestState extends State<AdvanceSalaryRequest> {
                         inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'^\d+\.?\d*'))],
                         showDisableColor: false,
                         enabled: true,
+                        onChanged: (value) {
+                          _calculateDeductionAmount();
+                        },
                         validation: (value) {
                           if (_amountController.text.isEmpty) {
                             return 'Please Enter Amount';
@@ -229,6 +262,9 @@ class _AdvanceSalaryRequestState extends State<AdvanceSalaryRequest> {
                               inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'^\d+\.?\d*'))],
                               showDisableColor: false,
                               enabled: true,
+                              onChanged: (value) {
+                                _calculateDeductionAmount();
+                              },
                               validation: (value) {
                                 if (_installmentController.text.isEmpty) {
                                   return 'Installment should be atleast 1';
@@ -240,24 +276,27 @@ class _AdvanceSalaryRequestState extends State<AdvanceSalaryRequest> {
                         )
                       : const SizedBox(),
                   returnTypeValue == 'installments' ? const Gap(AppConstants.spacing20) : const SizedBox(),
-                  // Column(
-                  //   crossAxisAlignment: CrossAxisAlignment.start,
-                  //   children: [
-                  //     Text(
-                  //       'Deduction Amount (per cycle)',
-                  //       style: context.textTheme.bodySmall?.copyWith(color: ColorPalette.label, fontWeight: FontWeight.bold),
-                  //     ),
-                  //     const Gap(AppConstants.spacing5),
-                  //     CustomTextField(
-                  //       textEditingController: _deductionAmountController,
-                  //       label: 'e.g. \$ 333.33',
-                  //       maxLines: 1,
-                  //       showDisableColor: false,
-                  //       enabled: true,
-                  //     ),
-                  //   ],
-                  // ),
-                  // const Gap(AppConstants.spacing20),
+
+                  returnTypeValue == 'installments'
+                      ? Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Deduction Amount (per cycle)',
+                              style: context.textTheme.bodySmall?.copyWith(color: ColorPalette.label, fontWeight: FontWeight.bold),
+                            ),
+                            const Gap(AppConstants.spacing5),
+                            CustomTextField(
+                              textEditingController: _deductionAmountController,
+                              label: 'e.g. \$ 333.33',
+                              maxLines: 1,
+                              showDisableColor: false,
+                              enabled: false,
+                            ),
+                          ],
+                        )
+                      : const SizedBox(),
+                  returnTypeValue == 'installments' ? const Gap(AppConstants.spacing20) : const SizedBox(),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
