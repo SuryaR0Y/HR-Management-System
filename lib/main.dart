@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -31,6 +32,7 @@ import 'package:hrmware/features/authentication/data/repositories/auth_repositor
 import 'package:hrmware/features/authentication/domain/repositories/auth_repository.dart';
 import 'package:hrmware/features/authentication/domain/usecases/forgot_password_usecase.dart';
 import 'package:hrmware/features/authentication/domain/usecases/login_usecase.dart';
+import 'package:hrmware/features/authentication/domain/usecases/logout_usecase.dart';
 import 'package:hrmware/features/authentication/presentation/bloc/auth_bloc.dart';
 import 'package:hrmware/features/dashboard/data/datasources/dashboard_remote_datasources.dart';
 import 'package:hrmware/features/dashboard/data/repositories/dashboard_repository_impl.dart';
@@ -93,11 +95,13 @@ import 'package:hrmware/features/salary/domain/usecases/download_payslip_usecase
 import 'package:hrmware/features/salary/domain/usecases/salary_components_usecase.dart';
 import 'package:hrmware/features/salary/domain/usecases/salary_details_usecase.dart';
 import 'package:hrmware/features/salary/presentation/bloc/salary_bloc.dart';
+import 'package:hrmware/firebase_options.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 
 final sl = GetIt.instance;
-void main() {
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   Bloc.observer = AppBlocObserver();
   initDependencies();
 
@@ -137,6 +141,7 @@ void initDependencies() {
   // Use cases
   sl.registerLazySingleton(() => LoginUseCase(sl()));
   sl.registerLazySingleton(() => ForgotPasswordUseCase(sl()));
+  sl.registerLazySingleton(() => LogoutUsecase(sl()));
   sl.registerLazySingleton(() => TermsConditionUseCase(sl()));
   sl.registerLazySingleton(() => PunchInoutUseCase(sl()));
   sl.registerLazySingleton(() => AttendanceDetailsUseCase(sl()));
@@ -176,7 +181,7 @@ void initDependencies() {
   sl.registerLazySingleton(() => AdvanceRequestUsecase(sl()));
 
   // BLoC
-  sl.registerFactory(() => AuthBloc(loginUseCase: sl(), forgotPasswordUseCase: sl()));
+  sl.registerFactory(() => AuthBloc(loginUseCase: sl(), forgotPasswordUseCase: sl(), logoutUsecase: sl()));
   sl.registerFactory(() => HolidayBloc(sl()));
   sl.registerFactory(() => TermsConditionsBloc(sl()));
   sl.registerFactory(

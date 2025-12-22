@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "98794107009",
+    "project_id": "hrmware-mobile-app-demo",
+    "storage_bucket": "hrmware-mobile-app-demo.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:98794107009:android:975c009599d07c43c15d80",
+        "android_client_info": {
+          "package_name": "com.hrmwareqaadmin"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCR8gQ5KlgKK0EcfHLG-NNgJwQ-Hwb78gA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:98794107009:android:ee9ce12adb88f355c15d80",
+        "android_client_info": {
+          "package_name": "com.vyrazu.hrmware"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCR8gQ5KlgKK0EcfHLG-NNgJwQ-Hwb78gA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

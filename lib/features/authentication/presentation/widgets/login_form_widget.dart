@@ -7,6 +7,7 @@ import 'package:hrmware/core/constants/app_constants.dart';
 import 'package:hrmware/core/constants/string_constants.dart';
 import 'package:hrmware/config/routes/app_route.dart';
 import 'package:hrmware/core/utils/extensions.dart';
+import 'package:hrmware/core/utils/helper.dart';
 import 'package:hrmware/features/authentication/presentation/bloc/auth_bloc.dart';
 import 'package:hrmware/features/authentication/presentation/pages/forgot_password_screen.dart';
 import 'package:hrmware/widget/custom_button.dart';
@@ -35,13 +36,12 @@ class _LoginFormWidgetState extends State<LoginFormWidget> {
     super.dispose();
   }
 
-  void _onLogIn() {
+  void _onLogIn() async {
+    final deviceToken = Helper.getDeviceId();
+
     context.read<AuthBloc>().add(
-          LoginEvent(
-            email: _emailController.text.trim(),
-            password: _passwordController.text.trim(),
-          ),
-        );
+      LoginEvent(email: _emailController.text.trim(), password: _passwordController.text.trim(), deviceToken: await deviceToken),
+    );
   }
 
   void _onForgotPassword() {
@@ -51,11 +51,13 @@ class _LoginFormWidgetState extends State<LoginFormWidget> {
     //   ForgotPasswordWidget(email: _emailController.text),
     // );
 
-    Navigator.of(context).push(MaterialPageRoute(
-      builder: (context) {
-        return ForgotPasswordScreen(email: _emailController.text);
-      },
-    ));
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (context) {
+          return ForgotPasswordScreen(email: _emailController.text);
+        },
+      ),
+    );
   }
 
   @override
@@ -76,9 +78,7 @@ class _LoginFormWidgetState extends State<LoginFormWidget> {
           child: Container(
             decoration: BoxDecoration(
               color: context.colorScheme.surface,
-              borderRadius: const BorderRadius.only(
-                topLeft: Radius.circular(AppConstants.radius50),
-              ),
+              borderRadius: const BorderRadius.only(topLeft: Radius.circular(AppConstants.radius50)),
             ),
             child: Column(
               children: [
@@ -109,12 +109,13 @@ class _LoginFormWidgetState extends State<LoginFormWidget> {
                     return null;
                   },
                   suffixIcon: GestureDetector(
-                      onTap: () {
-                        setState(() {
-                          isPasswordVisible = !isPasswordVisible;
-                        });
-                      },
-                      child: isPasswordVisible ? const Icon(Icons.remove_red_eye_outlined) : const Icon(Icons.cancel_outlined)),
+                    onTap: () {
+                      setState(() {
+                        isPasswordVisible = !isPasswordVisible;
+                      });
+                    },
+                    child: isPasswordVisible ? const Icon(Icons.remove_red_eye_outlined) : const Icon(Icons.cancel_outlined),
+                  ),
                   label: StringConstants.password,
                   maxLines: 1,
                 ),

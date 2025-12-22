@@ -8,7 +8,7 @@ class LoginUseCase {
 
   LoginUseCase(this.repository);
 
-  Future<Either<Failure, User>> execute(String email, String password) {
-    return repository.login(email, password);
+  Future<Either<Failure, User>> execute(String email, String password, String deviceToken) {
+    return repository.login(email, password, deviceToken);
   }
 }

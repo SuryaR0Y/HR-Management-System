@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:ui';
 
+import 'package:firebase_app_installations/firebase_app_installations.dart';
 import 'package:flutter/material.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
 import 'package:hrmware/core/constants/color_palette.dart';
@@ -232,5 +233,12 @@ class Helper {
     List<int> imageByte = base64.decode(base64String);
 
     return imageByte;
+  }
+
+  // Get Device Id or FID
+  static Future<String> getDeviceId() async {
+    final deviceId = await FirebaseInstallations.instance.getId();
+
+    return deviceId;
   }
 }
