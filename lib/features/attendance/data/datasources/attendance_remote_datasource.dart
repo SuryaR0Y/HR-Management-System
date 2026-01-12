@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:flutter_background_service/flutter_background_service.dart';
 import 'package:hrmware/core/constants/string_constants.dart';
 import 'package:hrmware/core/endpoints/app_endpoints.dart';
 import 'package:hrmware/core/error/failures.dart';
@@ -29,27 +30,36 @@ class AttendanceRemoteDatasourceImpl implements AttendanceRemoteDatasource {
   Future<void> punchInOut(String comment, bool isPunchIn) async {
     final location = await LocationService.getCurrentLocation();
 
-    if (location != null) {
-      try {
-        await client.dio.post(
-          AppEndpoints.attendance,
-          data: {
-            "in_comment": isPunchIn ? comment : '',
-            "out_comment": !isPunchIn ? comment : '',
-            "in_lat": isPunchIn ? location['lat'] : null,
-            "in_long": isPunchIn ? location['long'] : null,
-            "out_lat": !isPunchIn ? location['lat'] : null,
-            "out_long": !isPunchIn ? location['long'] : null,
-            "in_location": isPunchIn ? location['address'] : null,
-            "out_location": !isPunchIn ? location['address'] : null,
-          },
-        );
-        return;
-      } on DioException catch (_) {
-        rethrow;
-      }
-    } else {
+    if (location == null) {
       throw const PermissionFailure(StringConstants.turnOnLocation);
+    }
+
+    try {
+      await client.dio.post(
+        AppEndpoints.attendance,
+        data: {
+          "in_comment": isPunchIn ? comment : '',
+          "out_comment": !isPunchIn ? comment : '',
+          "in_lat": isPunchIn ? location['lat'] : null,
+          "in_long": isPunchIn ? location['long'] : null,
+          "out_lat": !isPunchIn ? location['lat'] : null,
+          "out_long": !isPunchIn ? location['long'] : null,
+          "in_location": isPunchIn ? location['address'] : null,
+          "out_location": !isPunchIn ? location['address'] : null,
+        },
+      );
+
+      final service = FlutterBackgroundService();
+
+      if (isPunchIn) {
+        await service.startService();
+        service.invoke('sendOnce');
+        service.invoke('startTracking');
+      } else {
+        service.invoke('sendOnceAndStop');
+      }
+    } on DioException {
+      rethrow;
     }
   }
 
@@ -99,9 +109,7 @@ class AttendanceRemoteDatasourceImpl implements AttendanceRemoteDatasource {
   Future<List<TaskModel>> getTask(String attendanceId) async {
     try {
       if (attendanceId.isEmpty) return [];
-      final response = await client.dio.get(
-        "${AppEndpoints.taskList}/$attendanceId",
-      );
+      final response = await client.dio.get("${AppEndpoints.taskList}/$attendanceId");
       if (response.statusCode == 200) {
         final List<dynamic> result = response.data['data']['tasks'];
         return List.from(result.map((item) => TaskModel.fromJson(item)));

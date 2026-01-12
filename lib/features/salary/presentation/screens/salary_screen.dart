@@ -55,6 +55,7 @@ class _SalaryScreenState extends State<SalaryScreen> with AutomaticKeepAliveClie
     super.dispose();
   }
 
+  // ignore: unused_element
   void _showDialog(BuildContext context, String salaryDetailsId) {
     showDialog(
       context: context,
