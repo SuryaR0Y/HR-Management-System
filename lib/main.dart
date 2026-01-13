@@ -2,11 +2,13 @@ import 'package:dio/dio.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_background_service/flutter_background_service.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:hrmware/app_bloc_observer.dart';
 import 'package:hrmware/config/routes/app_route.dart';
 import 'package:hrmware/config/theme/app_theme.dart';
+import 'package:hrmware/core/background/location_background_service.dart';
 import 'package:hrmware/core/network/dio_client.dart';
 import 'package:hrmware/core/token_manager/token_manager.dart';
 import 'package:hrmware/features/advance_salary/data/datasources/advance_remote_datasource.dart';
@@ -102,10 +104,27 @@ final sl = GetIt.instance;
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  await initializeBackgroundService();
   Bloc.observer = AppBlocObserver();
   initDependencies();
 
   runApp(const MyApp());
+}
+
+Future<void> initializeBackgroundService() async {
+  final service = FlutterBackgroundService();
+
+  await service.configure(
+    androidConfiguration: AndroidConfiguration(
+      onStart: locationServiceEntryPoint,
+      isForegroundMode: true,
+      autoStart: false,
+      foregroundServiceNotificationId: 999,
+      initialNotificationTitle: 'Attendance Tracking',
+      initialNotificationContent: 'Location tracking active',
+    ),
+    iosConfiguration: IosConfiguration(autoStart: false, onForeground: locationServiceEntryPoint, onBackground: (_) async => true),
+  );
 }
 
 void initDependencies() {
