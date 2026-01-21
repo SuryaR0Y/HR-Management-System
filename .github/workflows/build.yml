@@ -194,7 +194,7 @@ jobs:
             --pinentry-mode loopback \
             --decrypt \
             --passphrase "$ANDROID_KEYSTORE_GPG_PASSPHRASE" \
-            signing-secrets/android/1688451017.jks.gpg > release.jks
+            signing-secrets/android/release.gpg > release.jks
         env:
           ANDROID_KEYSTORE_GPG_PASSPHRASE: ${{ secrets.ANDROID_KEYSTORE_GPG_PASSPHRASE }}
         # Decrypts the GPG-encrypted Android keystore
