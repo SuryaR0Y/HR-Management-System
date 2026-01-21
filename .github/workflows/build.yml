@@ -238,7 +238,7 @@ jobs:
           echo "next_version_name=$(echo "$OUTPUT" | grep NEXT_VERSION_NAME | cut -d= -f2)" >> $GITHUB_OUTPUT
           echo "next_version_code=$(echo "$OUTPUT" | grep NEXT_VERSION_CODE | cut -d= -f2)" >> $GITHUB_OUTPUT
         env:
-          GPLAY_JSON_DATA: ${{ secrets.GPLAY_SERVICE_ACCOUNT_JSON }}
+          GPLAY_JSON_DATA: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
           BASE_VERSION_TAG: ${{ steps.git_tag.outputs.tag }}
         # Calls fastlane print_versions lane which:
         #   1. Fetches current version from Google Play Internal track
@@ -296,7 +296,7 @@ jobs:
         run: bundle exec fastlane deploy_internal
         env:
           # Google Play API authentication
-          GPLAY_JSON_DATA: ${{ secrets.GPLAY_SERVICE_ACCOUNT_JSON }}
+          GPLAY_JSON_DATA: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
         # Uploads AAB to Internal testing track via Fastlane
         # Internal track is used for pre-release testing before production
         # Users can be added to test from Play Console
