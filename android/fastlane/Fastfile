@@ -1,0 +1,136 @@
+default_platform(:android)
+
+platform :android do
+  # ═══════════════════════════════════════════════════════════════════════════
+  # 📦 APK BUILD LANES
+  # ═══════════════════════════════════════════════════════════════════════════
+
+  # Builds a debug APK for testing and development purposes.
+  # Output: build/app/outputs/flutter-apk/app-debug.apk
+  # Prerequisites: Flutter dependencies and code generation must be completed
+  desc "Build debug APK for testing and development"
+  lane :build_android_debug_apk do
+    sh "flutter build apk --debug --no-tree-shake-icons"
+  end
+
+  # Builds an optimized release APK suitable for distribution or Play Store uploads.
+  # Output: build/app/outputs/flutter-apk/app-release.apk
+  # Prerequisites: Flutter dependencies and code generation must be completed
+  desc "Build release APK for Play Store distribution"
+  lane :build_android_release_apk do
+    sh "flutter build apk --release --no-tree-shake-icons"
+  end
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  # 📊 VERSION MANAGEMENT LANE
+  # ═══════════════════════════════════════════════════════════════════════════
+
+  # Fetches the current version from Google Play Internal track and calculates next version.
+  # Outputs version information as environment variables for CI/CD pipelines.
+  # 
+  # Environment Variables:
+  #   - BASE_VERSION_TAG: Git tag (e.g., "v1.0.0") used as base version
+  #     Defaults to "0.0.0" if not provided
+  #
+  # Output Format:
+  #   - CURRENT_VERSION_NAME: Current version in Play Store (e.g., "1.0.5")
+  #   - CURRENT_VERSION_CODE: Current internal version code from Play Store
+  #   - NEXT_VERSION_NAME: Incremented patch version (e.g., "1.0.6")
+  #   - NEXT_VERSION_CODE: Incremented version code (Current + 1)
+  desc "Calculate and print next version for Play Store release"
+  lane :print_versions do
+    # Application package identifier
+    package_name = "com.vyrazu.hrmware"
+    
+    # Retrieve base version from environment variable (Git tag)
+    # Format: "v1.0.0" → "1.0.0"
+    tag = ENV["BASE_VERSION_TAG"]
+    if tag.nil? || tag.empty?
+      UI.important("BASE_VERSION_TAG not provided. Using 0.0.0")
+      base_version_name = "0.0.0"
+    else
+      base_version_name = tag.sub("v", "")
+    end
+
+    # Query Google Play Internal track to get the highest version code currently deployed
+    UI.message("Fetching latest Internal track versionCode...")
+
+    # Query Google Play Internal track to get the highest version code currently deployed
+    UI.message("Fetching latest Internal track versionCode...")
+
+    # Retrieve all version codes from the Internal track (API authenticates via GPLAY_JSON_DATA)
+    version_codes = google_play_track_version_codes(
+      package_name: package_name,
+      track: "internal",
+      json_key_data: ENV['GPLAY_JSON_DATA']
+    )
+
+    # Calculate next version code (increment the highest one by 1)
+    current_version_code = version_codes.empty? ? 0 : version_codes.max
+    next_version_code = current_version_code + 1
+
+    # Parse semantic versioning and increment patch version
+    # Example: "1.0.5" → "1.0.6"
+    major, minor, patch = base_version_name.split(".").map(&:to_i)
+    next_version_name = "#{major}.#{minor}.#{patch + 1}"
+
+    # Output version information for CI/CD pipeline consumption
+    # These values are captured as environment variables in the GitHub Actions workflow
+    puts "CURRENT_VERSION_NAME=#{base_version_name}"
+    puts "CURRENT_VERSION_CODE=#{current_version_code}"
+    puts "NEXT_VERSION_NAME=#{next_version_name}"
+    puts "NEXT_VERSION_CODE=#{next_version_code}"
+  end
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  # 🚀 DEPLOYMENT LANE
+  # ═══════════════════════════════════════════════════════════════════════════
+
+  # Uploads the signed AAB (Android App Bundle) to Google Play Internal track.
+  # The Internal track is used for pre-release testing before public release.
+  #
+  # Prerequisites:
+  #   - AAB file built at: build/app/outputs/bundle/release/app-release.aab
+  #   - GPLAY_JSON_DATA environment variable set (from GitHub Secrets)
+  #   - Version code and name already set in build.gradle
+  #
+  # Environment Variables:
+  #   - GPLAY_JSON_DATA: Google Play API JSON key (provides authentication)
+  desc "Deploy signed AAB to Google Play Internal testing track"
+  lane :deploy_internal do
+    # Upload AAB to Google Play Internal track
+    # Metadata and images are skipped since they're managed separately in the Google Play Console
+    upload_to_play_store(
+      track: 'internal',
+      json_key_data: ENV['GPLAY_JSON_DATA'], # Authenticates with Google Play API
+      aab: '../build/app/outputs/bundle/release/app-release.aab', # Path to signed AAB
+      skip_upload_metadata: true,   # Skip metadata (manage in Play Console UI)
+      skip_upload_images: true,     # Skip images (manage in Play Console UI)
+      skip_upload_screenshots: true # Skip screenshots (manage in Play Console UI)
+    )
+  end
+end
+
+# ═══════════════════════════════════════════════════════════════════════════
+# 🍎 iOS CONFIGURATION (Currently Disabled)
+# ═══════════════════════════════════════════════════════════════════════════
+# iOS build lanes are commented out and can be enabled when iOS automation
+# is required. The lanes below provide basic build commands for iOS development.
+# Note: iOS requires additional setup (CocoaPods, provisioning profiles, etc.)
+# platform :ios do
+#
+#   # Build unsigned debug iOS app for development and testing
+#   # Output: build/ios/iphoneos/Runner.app
+#   desc "Build debug iOS app for testing"
+#   lane :debug do
+#     sh "flutter build ios --debug --no-codesign"
+#   end
+#
+#   # Build unsigned release iOS app for TestFlight or App Store distribution
+#   # Output: build/ios/iphoneos/Runner.app
+#   desc "Build release iOS app for distribution"
+#   lane :release do
+#     sh "flutter build ios --release --no-codesign"
+#   end
+#
+# end

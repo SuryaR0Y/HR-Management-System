@@ -1,0 +1,406 @@
+# ════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+# Flutter CI/CD Workflow — Android & iOS Builds
+# ════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+# This workflow handles automated builds and deployments for both Android and iOS platforms. It triggers on pushes
+# to the CI/CD_Fastlane branch and includes:
+#   - Version management via Google Play Internal track
+#   - Secure keystore handling with GPG decryption
+#   - Fastlane-driven builds and deployments
+#   - Artifact storage for builds and releases
+# ════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+
+name: Flutter CI — Android & iOS
+
+on:
+  push:
+    branches:
+      - develop
+
+concurrency:
+  # Cancel in-progress runs of the same workflow on the same ref (branch/tag/PR)
+  # Prevents unnecessary builds when rapid commits are pushed
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # ╔════════════════════════════════════════════════════════════════════════╗
+  # ║  🟢 DEBUG APK BUILD — Fast iteration for testing and CI validation     ║
+  # ╚════════════════════════════════════════════════════════════════════════╝
+  # Builds an unsigned debug APK for quick testing and development.
+  # Uses no production secrets, making it safe for public CI environments.
+  # Output: build/app/outputs/flutter-apk/app-debug.apk
+  # ────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  android-debug:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 📦 Checkout mobile app
+        uses: actions/checkout@v4
+
+      - name: 🎯 Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.38.2
+          cache: true
+
+      - name: 💎 Setup Ruby runtime
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.2.2"
+          bundler-cache: true
+        # Required for Fastlane and bundled gem dependencies
+
+      - name: 📦 Cache Pub/Dart dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.pub-cache      # Dart package cache
+            .dart_tool        # Dart tool generated files
+          key: ${{ runner.os }}-flutter-pub-${{ hashFiles('**/pubspec.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-flutter-pub-
+        # Speeds up builds by caching Flutter packages based on pubspec.lock
+
+      - name: 📦 Cache Gradle dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches        # Gradle build cache
+            ~/.gradle/wrapper       # Gradle wrapper
+            android/.gradle         # Android project gradle files
+          key: ${{ runner.os }}-gradle-${{ hashFiles('**/gradle-wrapper.properties', '**/build.gradle*', '**/settings.gradle*') }}
+          restore-keys: |
+            ${{ runner.os }}-gradle-
+        # Speeds up Android builds by caching downloaded gradle dependencies
+
+      - name: 🧹 Clean Flutter build artifacts
+        run: flutter clean
+
+      - name: 📚 Install Flutter dependencies
+        run: flutter pub get
+
+      - name: 🔨 Run code generation
+        run: dart run build_runner build --delete-conflicting-outputs
+
+      - name: 📱 Build Android Debug APK
+        run: |
+          cd android
+          bundle install
+          bundle exec fastlane build_android_debug_apk
+
+      - name: ✅ Verify APK artifact exists
+        run: |
+          if [ ! -f "build/app/outputs/flutter-apk/app-debug.apk" ]; then
+            echo "❌ Error: APK file not found at expected path"
+            exit 1
+          fi
+          echo "✅ APK file found: $(ls -lh build/app/outputs/flutter-apk/app-debug.apk)"
+
+      - name: 📤 Upload Android Debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-debug-apk
+          path: build/app/outputs/flutter-apk/app-debug.apk
+
+  # ╔════════════════════════════════════════════════════════════════════════╗
+  # ║  🔴 ANDROID PRODUCTION RELEASE — Play Store Deployment                  ║
+  # ╚════════════════════════════════════════════════════════════════════════╝
+  # Builds a signed AAB (Android App Bundle) and deploys it to Google Play Store.
+  # This job requires production environment approval and all signing secrets.
+  #
+  # Process Flow:
+  #   1. Checkout code and signing secrets from private repository
+  #   2. Setup Flutter, Ruby, and Gradle with dependency caching
+  #   3. Decrypt GPG-encrypted Android keystore
+  #   4. Fetch version info from Google Play Internal track via Fastlane
+  #   5. Build signed AAB with incremented version code
+  #   6. Upload AAB to Google Play Internal track
+  # ────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  android-release:
+    runs-on: ubuntu-latest
+    environment: production # Requires manual approval in GitHub repository settings
+    needs: android-debug # Wait for debug build to pass first
+
+    steps:
+      # ────────────────────────────────────────────────────────────────────────────────────────────────────────────
+      # 1️⃣ CHECKOUT & DEPENDENCIES SETUP
+      # ────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+      - name: 📦 Checkout application code
+        uses: actions/checkout@v4
+        # Fetches the Flutter app source code from current branch
+
+      - name: 🔐 Checkout signing secrets (private repository)
+        uses: actions/checkout@v4
+        with:
+          repository: hrmware/mobile-signing-secrets
+          ssh-key: ${{ secrets.SECRETS_REPO_SSH_KEY }}
+          path: signing-secrets
+        # Fetches GPG-encrypted keystore from private signing-secrets repository
+        # Uses SSH key for authentication
+
+      - name: 🎯 Setup Flutter SDK
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.38.2 # Pinned version for consistency
+          cache: true
+        # Installs Flutter and caches dependencies for faster builds
+
+      - name: 💎 Setup Ruby runtime
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.2.2"
+          bundler-cache: true
+        # Required for Fastlane and bundled gem dependencies
+
+      - name: 📦 Cache Pub/Dart dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.pub-cache      # Dart package cache
+            .dart_tool        # Dart tool generated files
+          key: ${{ runner.os }}-flutter-pub-${{ hashFiles('**/pubspec.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-flutter-pub-
+        # Speeds up builds by caching Flutter packages based on pubspec.lock
+
+      - name: 📦 Cache Gradle dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches        # Gradle build cache
+            ~/.gradle/wrapper       # Gradle wrapper
+            android/.gradle         # Android project gradle files
+          key: ${{ runner.os }}-gradle-${{ hashFiles('**/gradle-wrapper.properties', '**/build.gradle*', '**/settings.gradle*') }}
+          restore-keys: |
+            ${{ runner.os }}-gradle-
+        # Speeds up Android builds by caching downloaded gradle dependencies
+
+      - name: 🧹 Clean Flutter build artifacts
+        run: flutter clean
+
+      - name: 📚 Install Flutter dependencies
+        run: flutter pub get
+
+      - name: 🔨 Run code generation
+        run: dart run build_runner build --delete-conflicting-outputs
+
+      # ────────────────────────────────────────────────────────────────────────────────────────────────────────────
+      # 3️⃣ SIGNING & BUILD TOOLS SETUP
+      # ────────────────────────────────────────────────────────────────────────────────────────────────────────────
+      - name: 🔓 Decrypt Android keystore (GPG)
+        run: |
+          gpg --quiet --batch --yes \
+            --pinentry-mode loopback \
+            --decrypt \
+            --passphrase "$ANDROID_KEYSTORE_GPG_PASSPHRASE" \
+            signing-secrets/android/1688451017.jks.gpg > release.jks
+        env:
+          ANDROID_KEYSTORE_GPG_PASSPHRASE: ${{ secrets.ANDROID_KEYSTORE_GPG_PASSPHRASE }}
+        # Decrypts the GPG-encrypted Android keystore
+        # Keystore contains the private key and certificate for signing APK/AAB
+
+      - name: ✅ Verify keystore exists
+        run: ls -l release.jks
+        # Safety check to ensure keystore was decrypted successfully
+        # Build will fail immediately if keystore is missing
+
+      - name: 📦 Install Fastlane and dependencies
+        run: |
+          cd android 
+          bundle install
+        # Installs Ruby gems via Bundler
+        # Fastlane and its dependencies are listed in android/Gemfile
+
+      # ────────────────────────────────────────────────────────────────────────────────────────────────────────────
+      # 4️⃣ VERSION MANAGEMENT
+      # ────────────────────────────────────────────────────────────────────────────────────────────────────────────
+      - name: 📌 Fetch latest Git tag
+        id: git_tag
+        run: |
+          git fetch --tags
+          TAG=$(git describe --tags --abbrev=0 2>/dev/null || echo "")
+          echo "tag=$TAG" >> $GITHUB_OUTPUT
+        # Retrieves the most recent Git tag (e.g., v1.0.5)
+        # Used as the base version for semantic versioning
+        # Falls back to empty string if no tags exist
+
+      - name: 🔢 Calculate next build version
+        id: get_version
+        working-directory: android
+        run: |
+          OUTPUT=$(bundle exec fastlane print_versions)
+
+          echo "$OUTPUT"
+
+          echo "current_version_name=$(echo "$OUTPUT" | grep CURRENT_VERSION_NAME | cut -d= -f2)" >> $GITHUB_OUTPUT
+          echo "current_version_code=$(echo "$OUTPUT" | grep CURRENT_VERSION_CODE | cut -d= -f2)" >> $GITHUB_OUTPUT
+          echo "next_version_name=$(echo "$OUTPUT" | grep NEXT_VERSION_NAME | cut -d= -f2)" >> $GITHUB_OUTPUT
+          echo "next_version_code=$(echo "$OUTPUT" | grep NEXT_VERSION_CODE | cut -d= -f2)" >> $GITHUB_OUTPUT
+        env:
+          GPLAY_JSON_DATA: ${{ secrets.GPLAY_SERVICE_ACCOUNT_JSON }}
+          BASE_VERSION_TAG: ${{ steps.git_tag.outputs.tag }}
+        # Calls fastlane print_versions lane which:
+        #   1. Fetches current version from Google Play Internal track
+        #   2. Increments patch version (semantic versioning)
+        #   3. Increments version code by 1
+        # Output:
+        #   - current_version_name: Version currently in Play Store
+        #   - current_version_code: Version code from Play Store
+        #   - next_version_name: New semantic version (patch bumped)
+        #   - next_version_code: New version code (current + 1)
+
+      # ────────────────────────────────────────────────────────────────────────────────────────────────────────────
+      # 5️⃣ BUILD SIGNED AAB (Android App Bundle)
+      # ────────────────────────────────────────────────────────────────────────────────────────────────────────────
+      - name: 🏗️ Build signed release AAB
+        run: |
+          echo ""
+          echo "🔨 Building AAB with the following versions:"
+          echo "   Version Name: ${NEXT_VERSION_NAME}"
+          echo "   Version Code: ${NEXT_VERSION_CODE}"
+          echo ""
+          flutter build appbundle --release \
+            --build-name="$NEXT_VERSION_NAME" \
+            --build-number="$NEXT_VERSION_CODE"
+        env:
+          # Version information from previous step
+          NEXT_VERSION_NAME: ${{ steps.get_version.outputs.next_version_name }}
+          NEXT_VERSION_CODE: ${{ steps.get_version.outputs.next_version_code }}
+
+          # Android signing credentials (read by android/app/build.gradle)
+          ANDROID_KEYSTORE_PATH: ../../release.jks # Path to decrypted keystore
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }} # Key alias in keystore
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }} # Key password
+        # Output: build/app/outputs/bundle/release/app-release.aab
+        # The AAB is signed with the production key and ready for Play Store
+
+      # ────────────────────────────────────────────────────────────────────────────────────────────────────────────
+      # 6️⃣ ARTIFACT MANAGEMENT & DEPLOYMENT
+      # ────────────────────────────────────────────────────────────────────────────────────────────────────────────
+      - name: 📤 Upload Release AAB to GitHub Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-release
+          path: build/app/outputs/bundle/release/app-release.aab
+          retention-days: 30
+        # Stores the signed AAB in GitHub artifacts for 30 days
+        # Useful for:
+        #   - Download and manual testing
+        #   - Backup if Play Store upload fails
+        #   - Auditing build artifacts
+
+      - name: 🚀 Deploy signed AAB to Google Play Store
+        working-directory: android
+        run: bundle exec fastlane deploy_internal
+        env:
+          # Google Play API authentication
+          GPLAY_JSON_DATA: ${{ secrets.GPLAY_SERVICE_ACCOUNT_JSON }}
+        # Uploads AAB to Internal testing track via Fastlane
+        # Internal track is used for pre-release testing before production
+        # Users can be added to test from Play Console
+
+  # ╔════════════════════════════════════════════════════════════════════════╗
+  # ║  🍎 iOS BUILD — Device IPA (Unsigned) — Currently Disabled              ║
+  # ╚════════════════════════════════════════════════════════════════════════╝
+  # iOS automation is disabled pending setup of:
+  #   - iOS signing certificates and provisioning profiles
+  #   - TestFlight deployment configuration
+  #   - Xcode build configuration
+  # Uncomment this job when iOS automation is required.
+  # build_ios_debug:
+  #   runs-on: macos-latest
+
+  #   steps:
+  #     - name: 📥 Checkout repository
+  #       uses: actions/checkout@v4
+
+  #     - name: 🎯 Setup Flutter SDK
+  #       uses: subosito/flutter-action@v2
+  #       with:
+  #         flutter-version: 3.38.2
+  #         cache: true
+
+  #     - name: 💎 Setup Ruby environment
+  #       uses: ruby/setup-ruby@v1
+  #       with:
+  #         ruby-version: "3.2.2"
+  #         bundler-cache: true
+
+  #     - name: 📦 Cache Flutter dependencies
+  #       uses: actions/cache@v4
+  #       with:
+  #         path: |
+  #           ~/.pub-cache
+  #           .dart_tool
+  #         key: ${{ runner.os }}-flutter-pub-${{ hashFiles('**/pubspec.lock') }}
+  #         restore-keys: |
+  #           ${{ runner.os }}-flutter-pub-
+
+  #     - name: 📦 Cache CocoaPods dependencies
+  #       uses: actions/cache@v4
+  #       with:
+  #         path: ios/Pods
+  #         key: ${{ runner.os }}-pods-${{ hashFiles('**/Podfile.lock') }}
+  #         restore-keys: |
+  #           ${{ runner.os }}-pods-
+
+  #     - name: ☕ Install CocoaPods
+  #       run: |
+  #         if ! command -v pod &> /dev/null; then
+  #           sudo gem install cocoapods
+  #         else
+  #           echo "CocoaPods already installed: $(pod --version)"
+  #         fi
+
+  #     - name: 🧹 Clean Flutter build artifacts
+  #       run: flutter clean
+
+  #     - name: 📚 Install Flutter dependencies
+  #       run: flutter pub get
+
+  #     - name: 🔨 Run code generation
+  #       run: dart run build_runner build --delete-conflicting-outputs
+
+  #     - name: 📱 Setup iOS dependencies
+  #       run: |
+  #         cd ios
+  #         pod deintegrate || true
+  #         pod install --repo-update
+  #         bundle install
+
+  #     - name: 🍎 Build iOS Debug Device IPA
+  #       run: |
+  #         cd ios
+  #         bundle exec fastlane build_ios_debug_device
+
+  #     # - name: ✅ Verify iOS IPA artifact exists
+  #     # run: |
+  #     #   if [ ! -f "build/ios/ipa/Runner.ipa" ]; then
+  #     #     echo "❌ Error: iOS .ipa not found at expected path"
+  #     #     ls -R build || true
+  #     #     exit 1
+  #     #   fi
+  #     #   echo "✅ iOS IPA found: $(ls -lh build/ios/ipa/Runner.ipa)"
+
+  #     - name: ✅ Verify iOS Debug App artifact exists
+  #       run: |
+  #         if [ ! -d "build/ios/iphoneos/Runner.app" ]; then
+  #           echo "❌ Error: iOS .app not found at expected path"
+  #           ls -R build || true
+  #           exit 1
+  #         fi
+  #         echo "✅ iOS Debug app found: $(ls -lh build/ios/iphoneos/Runner.app)"
+
+  #     # - name: 📤 Upload iOS Device IPA
+  #     #   uses: actions/upload-artifact@v4
+  #     #   with:
+  #     #     name: ios-debug-device-ipa
+  #     #     path: build/ios/ipa/Runner.ipa
+
+  #     - name: 📤 Upload iOS Device Debug App
+  #       uses: actions/upload-artifact@v4
+  #       with:
+  #         name: ios-debug-device-app
+  #         path: build/ios/iphoneos/Runner.app
