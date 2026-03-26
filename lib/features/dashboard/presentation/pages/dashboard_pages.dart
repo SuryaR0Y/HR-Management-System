@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
 import 'package:hrmware/core/constants/color_palette.dart';
@@ -19,6 +20,7 @@ import 'package:hrmware/features/root/bloc/root_bloc.dart';
 import 'package:hrmware/widget/custom_circular_avatar.dart';
 import 'package:hrmware/widget/loader.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 class DashboardPage extends StatefulWidget {
   const DashboardPage({super.key});
@@ -27,13 +29,16 @@ class DashboardPage extends StatefulWidget {
   State<DashboardPage> createState() => _DashboardPageState();
 }
 
-class _DashboardPageState extends State<DashboardPage> {
+class _DashboardPageState extends State<DashboardPage> with WidgetsBindingObserver {
   var imageUrl = '';
   var name = '';
 
   late final DashboardBloc _dashboardBloc;
   late final NotificationCountBloc _notificationCountBloc;
   late final UserInfoBloc _userInfoBloc;
+
+  bool isLocationPermissionDenied = false;
+  bool isLocationServiceDisabled = false;
 
   @override
   void initState() {
@@ -48,6 +53,24 @@ class _DashboardPageState extends State<DashboardPage> {
 
     _userInfoBloc = context.read<UserInfoBloc>();
     _userInfoBloc.add(FetchUserInfoEvent());
+
+    WidgetsBinding.instance.addObserver(this);
+    checkLocationPermission();
+    checkLocationService();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      checkLocationPermission();
+      checkLocationService();
+    }
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
   }
 
   // void _initialCall() {
@@ -55,6 +78,40 @@ class _DashboardPageState extends State<DashboardPage> {
   //   context.read<NotificationCountBloc>().add(NotificationCountLoadEvent());
   //   context.read<UserInfoBloc>().add(FetchUserInfoEvent());
   // }
+
+  Future<void> checkLocationPermission() async {
+    final status = await Permission.location.status;
+
+    if (status.isDenied || status.isPermanentlyDenied) {
+      isLocationPermissionDenied = true;
+    } else {
+      isLocationPermissionDenied = false;
+    }
+  }
+
+  Future<void> checkLocationService() async {
+    final serviceEnabled = await Geolocator.isLocationServiceEnabled();
+
+    setState(() {
+      isLocationServiceDisabled = !serviceEnabled;
+    });
+  }
+
+  Future<void> _handleLocationPermissionTap() async {
+    final status = await Permission.location.status;
+
+    if (status.isDenied) {
+      final result = await Permission.location.request();
+
+      if (result.isGranted) {
+        setState(() {
+          isLocationPermissionDenied = false;
+        });
+      }
+    } else if (status.isPermanentlyDenied) {
+      await openAppSettings();
+    }
+  }
 
   AppBar dashboardAppBar() => AppBar(
     backgroundColor: context.colorScheme.onSecondary,
@@ -140,6 +197,46 @@ class _DashboardPageState extends State<DashboardPage> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
+                        isLocationPermissionDenied
+                            ? Padding(
+                                padding: const EdgeInsets.symmetric(vertical: 5),
+                                child: InkWell(
+                                  onTap: () {
+                                    _handleLocationPermissionTap();
+                                  },
+                                  child: Container(
+                                    padding: const EdgeInsets.all(8),
+                                    decoration: BoxDecoration(
+                                      color: ColorPalette.redContainer,
+                                      border: Border.all(color: ColorPalette.error, width: 0.3),
+                                      borderRadius: const BorderRadius.all(Radius.circular(12)),
+                                    ),
+                                    child: const Text(
+                                      'Location permission is turned off. Tap here to turn it on.',
+                                      style: TextStyle(color: ColorPalette.error),
+                                    ),
+                                  ),
+                                ),
+                              )
+                            : isLocationServiceDisabled
+                            ? Padding(
+                                padding: const EdgeInsets.symmetric(vertical: 8),
+                                child: Container(
+                                  padding: const EdgeInsets.all(12),
+                                  decoration: BoxDecoration(
+                                    color: ColorPalette.redContainer,
+                                    border: Border.all(color: ColorPalette.error, width: 0.3),
+                                    borderRadius: const BorderRadius.all(Radius.circular(12)),
+                                  ),
+                                  child: const Row(
+                                    children: [
+                                      Text('Please turn on your device location.', style: TextStyle(color: ColorPalette.error)),
+                                      Spacer(),
+                                    ],
+                                  ),
+                                ),
+                              )
+                            : const SizedBox(),
                         Text(
                           StringConstants.quickActions,
                           style: context.textTheme.titleMedium?.copyWith(

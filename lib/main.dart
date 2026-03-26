@@ -86,6 +86,7 @@ import 'package:hrmware/features/profile/data/repositories/profile_repository_im
 import 'package:hrmware/features/profile/domain/repositories/profile_repository.dart';
 import 'package:hrmware/features/profile/domain/usecases/change_password_usecase.dart';
 import 'package:hrmware/features/profile/domain/usecases/edit_profile_usecase.dart';
+import 'package:hrmware/features/profile/domain/usecases/get_documents_usecase.dart';
 import 'package:hrmware/features/profile/domain/usecases/get_hr_support_usecase.dart';
 import 'package:hrmware/features/profile/domain/usecases/get_profile_details_usecase.dart';
 import 'package:hrmware/features/profile/presentation/bloc/profile_bloc.dart';
@@ -198,6 +199,7 @@ void initDependencies() {
   sl.registerLazySingleton(() => AdvanceListUsecase(sl()));
   sl.registerLazySingleton(() => AdvanceDetailsUsecase(sl()));
   sl.registerLazySingleton(() => AdvanceRequestUsecase(sl()));
+  sl.registerLazySingleton(() => GetDocumentsUsecase(sl()));
 
   // BLoC
   sl.registerFactory(() => AuthBloc(loginUseCase: sl(), forgotPasswordUseCase: sl(), logoutUsecase: sl()));
@@ -222,7 +224,13 @@ void initDependencies() {
   sl.registerFactory(() => NewsBloc(sl(), sl()));
   sl.registerFactory(() => TipsBloc(sl(), sl()));
   sl.registerFactory(
-    () => ProfileBloc(changePasswordUsecase: sl(), getHrSupportUsecase: sl(), getProfileDetailsUsecase: sl(), editProfileUsecase: sl()),
+    () => ProfileBloc(
+      changePasswordUsecase: sl(),
+      getHrSupportUsecase: sl(),
+      getProfileDetailsUsecase: sl(),
+      editProfileUsecase: sl(),
+      getDocumentsUsecase: sl(),
+    ),
   );
   sl.registerFactory(() => SalaryBloc(sl(), sl(), sl()));
   sl.registerFactory(() => ExpenseBloc(sl(), sl(), sl(), sl()));

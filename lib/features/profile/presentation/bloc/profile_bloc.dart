@@ -2,9 +2,11 @@ import 'package:bloc/bloc.dart';
 import 'package:dio/dio.dart';
 import 'package:equatable/equatable.dart';
 import 'package:hrmware/features/profile/data/models/profile_edit_data_model.dart';
+import 'package:hrmware/features/profile/domain/entities/documents.dart';
 import 'package:hrmware/features/profile/domain/entities/employee_profile_details.dart';
 import 'package:hrmware/features/profile/domain/usecases/change_password_usecase.dart';
 import 'package:hrmware/features/profile/domain/usecases/edit_profile_usecase.dart';
+import 'package:hrmware/features/profile/domain/usecases/get_documents_usecase.dart';
 import 'package:hrmware/features/profile/domain/usecases/get_hr_support_usecase.dart';
 import 'package:hrmware/features/profile/domain/usecases/get_profile_details_usecase.dart';
 
@@ -16,17 +18,20 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
   final GetHrSupportUsecase getHrSupportUsecase;
   final GetProfileDetailsUsecase getProfileDetailsUsecase;
   final EditProfileUsecase editProfileUsecase;
+  final GetDocumentsUsecase getDocumentsUsecase;
 
   ProfileBloc({
     required this.changePasswordUsecase,
     required this.getHrSupportUsecase,
     required this.getProfileDetailsUsecase,
     required this.editProfileUsecase,
+    required this.getDocumentsUsecase,
   }) : super(ProfileInitial()) {
     on<ChangePasswordEvent>(_onForgotPasswordEvent);
     on<GetHrSupportEvent>(_getHrSupport);
     on<FetchProfileDetailsEvent>(_onFetchProfileDetailsEvent);
     on<EditProfileEvent>(_editProfile);
+    on<FetchDocumentsEvent>(_onFetchDocumentsEvent);
   }
 
   Future<void> _onForgotPasswordEvent(ChangePasswordEvent event, Emitter<ProfileState> emit) async {
@@ -64,5 +69,21 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
     result.fold((failure) => emit(ProfileError(failure.message)), (success) {
       emit(EditProfileSuccess());
     });
+  }
+
+  Future<void> _onFetchDocumentsEvent(FetchDocumentsEvent event, Emitter<ProfileState> emit) async {
+    try {
+      if (event.pageKey == 1) {
+        emit(DocumentsLoading());
+      }
+
+      final result = await getDocumentsUsecase.execute(event.pageKey);
+      result.fold((failure) => emit(ProfileError(failure.message)), (newItems) {
+        final isLastPage = newItems.length < 10;
+        emit(DocumentsLoadedSuccess(items: newItems, isLastPage: isLastPage, pageKey: event.pageKey));
+      });
+    } catch (e) {
+      emit(ProfileError(e.toString()));
+    }
   }
 }

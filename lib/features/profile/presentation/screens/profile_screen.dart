@@ -139,15 +139,17 @@ class ProfileScreen extends StatelessWidget {
                               context.read<UserInfoBloc>().add(FetchUserInfoEvent());
                             }
                           } else if (item['index'] == 1) {
+                            context.push(AppRoute.documents);
+                          } else if (item['index'] == 2) {
                             try {
                               context.read<ProfileBloc>().add(GetHrSupportEvent());
                               context.showSnackBar(StringConstants.hrSupportRequest);
                             } catch (e) {
                               context.showSnackBar(StringConstants.hrSupportRequestFailed);
                             }
-                          } else if (item['index'] == 2) {
-                            context.push(AppRoute.changePassword);
                           } else if (item['index'] == 3) {
+                            context.push(AppRoute.changePassword);
+                          } else if (item['index'] == 4) {
                             final deviceToken = await _storage.read(key: _deviceKey);
 
                             // ignore: use_build_context_synchronously

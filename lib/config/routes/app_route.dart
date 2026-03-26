@@ -13,6 +13,7 @@ import 'package:hrmware/features/leaves/presentation/screens/leaves_screen.dart'
 import 'package:hrmware/features/news_and_tips/presentation/screens/news_and_tips_screen.dart';
 import 'package:hrmware/features/organization/presentation/screens/organization_screen.dart';
 import 'package:hrmware/features/profile/presentation/screens/change_password_screen.dart';
+import 'package:hrmware/features/profile/presentation/screens/documents_screen.dart';
 import 'package:hrmware/features/profile/presentation/screens/help_webview.dart';
 import 'package:hrmware/features/profile/presentation/screens/profile_screen.dart';
 import 'package:hrmware/features/root/screens/root_screen.dart';
@@ -36,6 +37,7 @@ class AppRoute {
   static const expense = '/expense';
   static const advance = '/advance';
   static const editProfile = '/editProfile';
+  static const documents = '/documents';
 }
 
 const bottomBarRouter = [DashboardPage(), SalaryScreen(), AttendancePage(), LeavesScreen()];
@@ -75,6 +77,7 @@ final router = GoRouter(
     GoRoute(path: AppRoute.organization, name: AppRoute.organization, builder: (context, state) => const OrganizationScreen()),
     GoRoute(path: AppRoute.expense, name: AppRoute.expense, builder: (context, state) => const ExpenseScreen()),
     GoRoute(path: AppRoute.advance, name: AppRoute.advance, builder: (context, state) => const AdvanceSalaryScreen()),
+    GoRoute(path: AppRoute.documents, name: AppRoute.documents, builder: (context, state) => const DocumentsScreen()),
   ],
   debugLogDiagnostics: true,
 );

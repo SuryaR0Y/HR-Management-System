@@ -24,6 +24,16 @@ class FetchProfileDetailsEvent extends ProfileEvent {
   List<Object> get props => [];
 }
 
+class FetchDocumentsEvent extends ProfileEvent {
+  final int pageKey;
+  final bool refresh;
+
+  const FetchDocumentsEvent({required this.pageKey, this.refresh = false});
+
+  @override
+  List<Object> get props => [pageKey, refresh];
+}
+
 class GetHrSupportEvent extends ProfileEvent {}
 
 class EditProfileEvent extends ProfileEvent {

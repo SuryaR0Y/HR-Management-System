@@ -62,8 +62,8 @@ class _AttendancePageState extends State<AttendancePage> with SingleTickerProvid
       body: BlocConsumer<AttendanceBloc, AttendanceState>(
         listener: (context, state) {
           if (state is AttendanceDetails) {
-            punchInStatus = state.attendance.attendance.punchInStatus ?? false;
-            punchOutStatus = state.attendance.attendance.punchOutStatus ?? false;
+            punchInStatus = state.attendance.attendance.date != null ? state.attendance.attendance.date!.isNotEmpty : false;
+            punchOutStatus = state.attendance.attendance.date != null ? state.attendance.attendance.date!.isEmpty : false;
           }
         },
         builder: (context, state) {

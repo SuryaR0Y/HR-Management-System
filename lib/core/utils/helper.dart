@@ -241,4 +241,10 @@ class Helper {
 
     return deviceId;
   }
+
+  // static Future<String> getDeviceId() async {
+  //   final fcmToken = await FirebaseMessaging.instance.getToken();
+
+  //   return fcmToken ?? '';
+  // }
 }
