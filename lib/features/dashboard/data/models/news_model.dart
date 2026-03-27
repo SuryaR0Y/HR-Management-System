@@ -9,6 +9,7 @@ class NewsModel extends News {
     super.createdBy,
     super.organizationId,
     super.newsId,
+    super.newsImage,
     super.newsTitle,
     super.newsDescription,
     super.status,

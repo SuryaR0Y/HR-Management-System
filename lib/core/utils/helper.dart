@@ -50,22 +50,18 @@ class Helper {
     useRootNavigator: true,
     isDismissible: true,
     // duration: const Duration(milliseconds: 300),
+    enableDrag: true,
     isScrollControlled: true,
     context: ctx,
     builder: (context) => BackdropFilter(
       filter: ImageFilter.blur(sigmaX: 1.5, sigmaY: 1.5),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.end,
-        children: [
-          Container(
-            decoration: BoxDecoration(
-              color: context.colorScheme.surface,
-              borderRadius: const BorderRadius.only(topLeft: Radius.circular(AppConstants.radius8), topRight: Radius.circular(AppConstants.radius8)),
-            ),
-            constraints: BoxConstraints(maxHeight: context.height * .85),
-            child: widget,
-          ),
-        ],
+      child: Container(
+        decoration: BoxDecoration(
+          color: context.colorScheme.surface,
+          borderRadius: const BorderRadius.only(topLeft: Radius.circular(AppConstants.radius8), topRight: Radius.circular(AppConstants.radius8)),
+        ),
+        constraints: BoxConstraints(maxHeight: context.height * .85),
+        child: widget,
       ),
     ),
   );
