@@ -207,7 +207,13 @@ class _NewsTipsDetailsState extends State<NewsTipsDetails> {
                                       if (widget.imageUrl != null)
                                         SizedBox(
                                           width: double.infinity,
-                                          child: Image.network(widget.imageUrl ?? '', fit: BoxFit.contain),
+                                          child: Image.network(
+                                            widget.imageUrl ?? '',
+                                            errorBuilder: (context, error, stackTrace) {
+                                              return Image.asset('assets/images/no-image-placeholder.jpeg', height: 200);
+                                            },
+                                            fit: BoxFit.contain,
+                                          ),
                                         ),
                                       _isLoading
                                           ? Center(child: LoadingAnimationWidget.staggeredDotsWave(color: context.colorScheme.primary, size: 30))
