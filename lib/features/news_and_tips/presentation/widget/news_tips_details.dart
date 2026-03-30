@@ -14,6 +14,7 @@ class NewsTipsDetails extends StatefulWidget {
     super.key,
     required this.id,
     required this.isNews,
+    this.imageUrl,
     this.title,
     this.description,
     this.date,
@@ -25,6 +26,7 @@ class NewsTipsDetails extends StatefulWidget {
 
   final String id;
   final bool isNews;
+  final String? imageUrl;
   final String? title;
   final String? description;
   final String? date;
@@ -202,6 +204,11 @@ class _NewsTipsDetailsState extends State<NewsTipsDetails> {
                                         style: context.textTheme.titleSmall?.copyWith(color: ColorPalette.label),
                                         maxLines: 2,
                                       ),
+                                      if (widget.imageUrl != null)
+                                        SizedBox(
+                                          width: double.infinity,
+                                          child: Image.network(widget.imageUrl ?? '', fit: BoxFit.contain),
+                                        ),
                                       _isLoading
                                           ? Center(child: LoadingAnimationWidget.staggeredDotsWave(color: context.colorScheme.primary, size: 30))
                                           : Container(
@@ -212,29 +219,6 @@ class _NewsTipsDetailsState extends State<NewsTipsDetails> {
                                             ),
                                     ],
                                   ),
-                                  // Padding(
-                                  //   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-                                  //   child: Column(
-                                  //     crossAxisAlignment: CrossAxisAlignment.start,
-                                  //     children: [
-                                  //       Text(
-                                  //         '- $createdBy',
-                                  //         style: context.textTheme.labelSmall?.copyWith(
-                                  //           fontSize: 12,
-                                  //           fontWeight: FontWeight.bold,
-                                  //           fontStyle: FontStyle.italic,
-                                  //           color: context.colorScheme.onPrimary,
-                                  //         ),
-                                  //       ),
-                                  //       Text(
-                                  //         '($designation)',
-                                  //         style: context.textTheme.labelMedium?.copyWith(
-                                  //           fontWeight: FontWeight.bold,
-                                  //         ),
-                                  //       )
-                                  //     ],
-                                  //   ),
-                                  // )
                                 ],
                               ),
                             ),

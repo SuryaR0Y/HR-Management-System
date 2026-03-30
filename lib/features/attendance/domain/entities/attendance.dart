@@ -9,6 +9,7 @@ class Attendance extends Equatable {
   final String? outComment;
   final String? inIp;
   final String? outIp;
+  final String? date;
   final String? geoLocation;
   final DateTime? createdAt;
   final DateTime? updatedAt;
@@ -27,6 +28,7 @@ class Attendance extends Equatable {
     this.outComment,
     this.inIp,
     this.outIp,
+    this.date,
     this.geoLocation,
     this.createdAt,
     this.updatedAt,
@@ -39,21 +41,21 @@ class Attendance extends Equatable {
 
   @override
   List<Object?> get props => [
-        id,
-        organizationId,
-        attendanceId,
-        employeeId,
-        inComment,
-        outComment,
-        inIp,
-        outIp,
-        geoLocation,
-        createdAt,
-        updatedAt,
-        lastUpdatedBy,
-        createdBy,
-        timeSheetEdited,
-        punchInStatus,
-        punchOutStatus,
-      ];
+    id,
+    organizationId,
+    attendanceId,
+    employeeId,
+    inComment,
+    outComment,
+    inIp,
+    outIp,
+    geoLocation,
+    createdAt,
+    updatedAt,
+    lastUpdatedBy,
+    createdBy,
+    timeSheetEdited,
+    punchInStatus,
+    punchOutStatus,
+  ];
 }

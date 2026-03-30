@@ -42,15 +42,39 @@ class ListConstants {
       },
       {
         'index': 1,
+        'title': "Documents",
+        'icon': const IconContainer(
+          icon: Image(image: AssetImage('assets/images/document.png'), height: 22, color: ColorPalette.primary),
+        ),
+      },
+      {
+        'index': 2,
         'title': "Get Free HR Expert Support",
         'icon': const IconContainer(icon: Icon(Icons.help_outline, size: 20, color: ColorPalette.primary)),
       },
       {
-        'index': 2,
+        'index': 3,
         'title': "Change Password",
         'icon': IconContainer(icon: Image.asset('assets/images/rotation-lock.png', color: ColorPalette.primary, height: 20)),
       },
-      {'index': 3, 'title': "Logout", 'icon': const IconContainer(icon: Icon(Icons.logout, size: 20, color: ColorPalette.primary))},
+      {'index': 4, 'title': "Logout", 'icon': const IconContainer(icon: Icon(Icons.logout, size: 20, color: ColorPalette.primary))},
+    ];
+  }
+
+  static List<Map<String, dynamic>> get documentsData {
+    return [
+      {'index': 0, 'title': "Aadhar Card", 'description': 'N.A.', 'date': '14-11-2025'},
+      {'index': 1, 'title': "Pan Card", 'description': 'N.A.', 'date': '16-11-2025'},
+      {'index': 2, 'title': "Voter Card", 'description': 'N.A.', 'date': '22-11-2025'},
+      {'index': 3, 'title': "E-Bill", 'description': 'N.A.', 'date': '30-11-2025'},
+      {'index': 4, 'title': "10th Registration", 'description': 'N.A.', 'date': '1-12-2025'},
+      {'index': 5, 'title': "	10th Admit Card", 'description': 'N.A.', 'date': '14-11-2025'},
+      {'index': 6, 'title': "	10th Result", 'description': 'N.A.', 'date': '14-11-2025'},
+      {'index': 7, 'title': "	10th Certificate", 'description': 'N.A.', 'date': '14-11-2025'},
+      {'index': 8, 'title': "Aadhar Card", 'description': 'N.A.', 'date': '14-11-2025'},
+      {'index': 9, 'title': "Aadhar Card", 'description': 'N.A.', 'date': '14-11-2025'},
+      {'index': 10, 'title': "Aadhar Card", 'description': 'N.A.', 'date': '14-11-2025'},
+      {'index': 11, 'title': "Aadhar Card", 'description': 'N.A.', 'date': '14-11-2025'},
     ];
   }
 

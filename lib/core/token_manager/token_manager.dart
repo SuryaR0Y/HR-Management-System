@@ -42,16 +42,9 @@ class TokenManager {
         await _storage.write(key: _accessKey, value: newAccessToken);
         await _storage.write(key: _refreshKey, value: newRefreshToken);
       } on DioException catch (err) {
-        final response = await dio.post(
-          AppEndpoints.logout,
-          data: {'device_token': deviceToken},
-          options: Options(headers: {'Authorization': 'Bearer $token'}),
-        );
+        deleteAllToken();
+        router.refresh();
 
-        if (response.statusCode == 200) {
-          deleteAllToken();
-          router.refresh();
-        }
         throw Exception("Invalid refresh token $err");
       }
     } else {

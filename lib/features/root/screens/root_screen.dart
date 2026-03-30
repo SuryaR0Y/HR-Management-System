@@ -25,21 +25,27 @@ class RootScreen extends StatelessWidget {
           activeIndex = state.index;
         }
 
-        return Scaffold(
-          body: IndexedStack(
-            index: activeIndex,
-            children: bottomBarRouter,
+        return PopScope(
+          canPop: activeIndex == 0, // allow pop only on dashboard
+          onPopInvoked: (didPop) {
+            if (didPop) return;
+
+            // If not on dashboard, switch to dashboard instead of exiting
+            context.read<RootBloc>().add(OnBottomTapChangeEvent(0));
+          },
+          child: Scaffold(
+            body: IndexedStack(index: activeIndex, children: bottomBarRouter),
+            floatingActionButton: context.isKeyboardOpened
+                ? null
+                : FloatingActionButton(
+                    backgroundColor: ColorPalette.iconContainer,
+                    shape: const CircleBorder(),
+                    onPressed: () => _showBottomBar(context),
+                    child: Icon(Icons.list, color: context.colorScheme.primary),
+                  ),
+            floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+            bottomNavigationBar: BottomBarWidget(activeIndex: activeIndex),
           ),
-          floatingActionButton: context.isKeyboardOpened
-              ? null
-              : FloatingActionButton(
-                  backgroundColor: ColorPalette.iconContainer,
-                  shape: const CircleBorder(),
-                  onPressed: () => _showBottomBar(context),
-                  child: Icon(Icons.list, color: context.colorScheme.primary),
-                ),
-          floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-          bottomNavigationBar: BottomBarWidget(activeIndex: activeIndex),
         );
       },
     );

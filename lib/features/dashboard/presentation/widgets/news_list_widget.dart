@@ -27,12 +27,7 @@ class NewsListWidget extends StatelessWidget {
                   return NewsItemWidget(item: list[index]);
                 },
               )
-            : Text(
-                StringConstants.noItem,
-                style: context.textTheme.bodySmall!.copyWith(
-                  color: context.colorScheme.surface,
-                ),
-              );
+            : Text(StringConstants.noItem, style: context.textTheme.bodySmall!.copyWith(color: context.colorScheme.surface));
       },
     );
   }
@@ -65,20 +60,24 @@ class _NewsItemWidgetState extends State<NewsItemWidget> {
 
     return GestureDetector(
       onTap: () {
-        Navigator.of(context).push(MaterialPageRoute(
-          builder: (context) {
-            return NewsTipsDetails(
+        Navigator.of(context).push(
+          MaterialPageRoute(
+            builder: (context) {
+              return NewsTipsDetails(
                 id: item.newsId,
                 isNews: true,
                 appBarTitle: StringConstants.news,
                 pageTitle: StringConstants.organizationNews,
+                imageUrl: item.newsImage,
                 title: item.newsTitle ?? '',
                 description: item.newsDescription ?? '',
                 date: Helper.getFormattedDate(item.createdAt ?? ''),
                 createdBy: item.createdBy ?? '',
-                isBack: true);
-          },
-        ));
+                isBack: true,
+              );
+            },
+          ),
+        );
       },
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 6),
@@ -86,41 +85,45 @@ class _NewsItemWidgetState extends State<NewsItemWidget> {
           decoration: BoxDecoration(
             color: context.colorScheme.onSecondary,
             borderRadius: const BorderRadius.all(Radius.circular(12)),
-            boxShadow: [
-              BoxShadow(
-                color: ColorPalette.label.withValues(alpha: 0.1),
-                spreadRadius: 1,
-                blurRadius: 5,
-                offset: const Offset(0, 0),
-              ),
-            ],
+            boxShadow: [BoxShadow(color: ColorPalette.label.withValues(alpha: 0.1), spreadRadius: 1, blurRadius: 5, offset: const Offset(0, 0))],
           ),
-          padding: const EdgeInsets.all(12),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                children: [
-                  Text('$month ', style: context.textTheme.labelSmall?.copyWith(color: ColorPalette.label)),
-                  Text('$day, ', style: context.textTheme.labelSmall?.copyWith(color: ColorPalette.label)),
-                  Text('$year', style: context.textTheme.labelSmall?.copyWith(color: ColorPalette.label)),
-                ],
-              ),
-              const Gap(AppConstants.spacing5),
-              Text(
-                item.newsTitle ?? '',
-                style: context.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.bold),
-              ),
-              const Gap(AppConstants.spacing5),
-              Text(
-                description,
-                style: context.textTheme.bodyMedium?.copyWith(color: ColorPalette.label),
-                overflow: TextOverflow.ellipsis,
-              ),
-              const Gap(AppConstants.spacing5),
-              Text(
-                StringConstants.readMore,
-                style: context.textTheme.labelMedium?.copyWith(color: context.colorScheme.primary),
+              if (item.newsImage != null)
+                ClipRRect(
+                  borderRadius: const BorderRadius.only(topLeft: Radius.circular(12), topRight: Radius.circular(12)),
+                  child: SizedBox(
+                    width: double.infinity,
+                    height: 160,
+                    child: Image.network(item.newsImage, fit: BoxFit.cover),
+                  ),
+                ),
+              Padding(
+                padding: const EdgeInsets.all(12),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Text('$month ', style: context.textTheme.labelSmall?.copyWith(color: ColorPalette.label)),
+                        Text('$day, ', style: context.textTheme.labelSmall?.copyWith(color: ColorPalette.label)),
+                        Text('$year', style: context.textTheme.labelSmall?.copyWith(color: ColorPalette.label)),
+                      ],
+                    ),
+                    const Gap(AppConstants.spacing5),
+                    Text(item.newsTitle ?? '', style: context.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.bold)),
+                    const Gap(AppConstants.spacing5),
+                    Text(
+                      description,
+                      style: context.textTheme.bodyMedium?.copyWith(color: ColorPalette.label),
+                      overflow: TextOverflow.ellipsis,
+                      maxLines: 2,
+                    ),
+                    const Gap(AppConstants.spacing5),
+                    Text(StringConstants.readMore, style: context.textTheme.labelMedium?.copyWith(color: context.colorScheme.primary)),
+                  ],
+                ),
               ),
             ],
           ),
