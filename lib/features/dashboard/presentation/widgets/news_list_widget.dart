@@ -96,7 +96,13 @@ class _NewsItemWidgetState extends State<NewsItemWidget> {
                   child: SizedBox(
                     width: double.infinity,
                     height: 160,
-                    child: Image.network(item.newsImage, fit: BoxFit.cover),
+                    child: Image.network(
+                      item.newsImage,
+                      errorBuilder: (context, error, stackTrace) {
+                        return Image.asset('assets/images/no-image-placeholder.jpeg', fit: BoxFit.fill);
+                      },
+                      fit: BoxFit.cover,
+                    ),
                   ),
                 ),
               Padding(
