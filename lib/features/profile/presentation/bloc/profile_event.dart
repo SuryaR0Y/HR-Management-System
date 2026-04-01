@@ -40,3 +40,8 @@ class EditProfileEvent extends ProfileEvent {
   final ProfileEditDataModel profileEdit;
   const EditProfileEvent(this.profileEdit);
 }
+
+class DocumentAddEvent extends ProfileEvent {
+  final DocumentAddDataModel documentAdd;
+  const DocumentAddEvent(this.documentAdd);
+}

@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:ui';
 
 import 'package:firebase_app_installations/firebase_app_installations.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
 import 'package:hrmware/core/constants/color_palette.dart';
@@ -196,6 +197,13 @@ class Helper {
     return months[month] ?? 0; // returns 0 if not found
   }
 
+  static String capitalizeFirstLetter(String input) {
+    if (input.trim().isEmpty) return input;
+
+    final trimmed = input.trim();
+    return trimmed[0].toUpperCase() + trimmed.substring(1).toLowerCase();
+  }
+
   static String timeAgo(String dateTimeString) {
     DateTime givenTime = DateTime.parse(dateTimeString).toLocal();
     DateTime now = DateTime.now();
@@ -238,9 +246,9 @@ class Helper {
     return deviceId;
   }
 
-  // static Future<String> getDeviceId() async {
-  //   final fcmToken = await FirebaseMessaging.instance.getToken();
+  static Future<String> getFcmToken() async {
+    final fcmToken = await FirebaseMessaging.instance.getToken();
 
-  //   return fcmToken ?? '';
-  // }
+    return fcmToken ?? '';
+  }
 }

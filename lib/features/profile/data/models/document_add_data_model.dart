@@ -7,4 +7,6 @@ class DocumentAddDataModel extends DocumentAddData {
   DocumentAddDataModel({required super.title, required super.description, required super.document});
 
   factory DocumentAddDataModel.fromJson(Map<String, dynamic> json) => _$DocumentAddDataModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$DocumentAddDataModelToJson(this);
 }

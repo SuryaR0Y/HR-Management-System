@@ -10,6 +10,7 @@ import 'package:hrmware/config/routes/app_route.dart';
 import 'package:hrmware/config/theme/app_theme.dart';
 import 'package:hrmware/core/background/location_background_service.dart';
 import 'package:hrmware/core/network/dio_client.dart';
+import 'package:hrmware/core/notification/notification_service.dart';
 import 'package:hrmware/core/token_manager/token_manager.dart';
 import 'package:hrmware/features/advance_salary/data/datasources/advance_remote_datasource.dart';
 import 'package:hrmware/features/advance_salary/data/repositories/advance_repository_impl.dart';
@@ -85,6 +86,7 @@ import 'package:hrmware/features/profile/data/datasources/profile_remote_datasou
 import 'package:hrmware/features/profile/data/repositories/profile_repository_impl.dart';
 import 'package:hrmware/features/profile/domain/repositories/profile_repository.dart';
 import 'package:hrmware/features/profile/domain/usecases/change_password_usecase.dart';
+import 'package:hrmware/features/profile/domain/usecases/document_add_usecase.dart';
 import 'package:hrmware/features/profile/domain/usecases/edit_profile_usecase.dart';
 import 'package:hrmware/features/profile/domain/usecases/get_documents_usecase.dart';
 import 'package:hrmware/features/profile/domain/usecases/get_hr_support_usecase.dart';
@@ -108,6 +110,7 @@ void main() async {
   await initializeBackgroundService();
   Bloc.observer = AppBlocObserver();
   initDependencies();
+  await NotificationService().initNotifications();
 
   runApp(const MyApp());
 }
@@ -200,6 +203,7 @@ void initDependencies() {
   sl.registerLazySingleton(() => AdvanceDetailsUsecase(sl()));
   sl.registerLazySingleton(() => AdvanceRequestUsecase(sl()));
   sl.registerLazySingleton(() => GetDocumentsUsecase(sl()));
+  sl.registerLazySingleton(() => DocumentAddUsecase(sl()));
 
   // BLoC
   sl.registerFactory(() => AuthBloc(loginUseCase: sl(), forgotPasswordUseCase: sl(), logoutUsecase: sl()));
@@ -230,6 +234,7 @@ void initDependencies() {
       getProfileDetailsUsecase: sl(),
       editProfileUsecase: sl(),
       getDocumentsUsecase: sl(),
+      documentAddUsecase: sl(),
     ),
   );
   sl.registerFactory(() => SalaryBloc(sl(), sl(), sl()));

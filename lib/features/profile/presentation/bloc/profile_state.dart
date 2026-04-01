@@ -28,6 +28,10 @@ class DocumentsLoadedSuccess extends ProfileState {
   List<Object> get props => [items, isLastPage, pageKey];
 }
 
+class DocumentAddLoading extends ProfileState {}
+
+class DocumentAddSuccess extends ProfileState {}
+
 class ProfileError extends ProfileState {
   final String message;
 

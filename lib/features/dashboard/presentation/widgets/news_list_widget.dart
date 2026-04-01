@@ -4,27 +4,47 @@ import 'package:gap/gap.dart';
 import 'package:hrmware/core/constants/app_constants.dart';
 import 'package:hrmware/core/constants/color_palette.dart';
 import 'package:hrmware/core/constants/string_constants.dart';
+import 'package:hrmware/core/token_manager/token_manager.dart';
 import 'package:hrmware/core/utils/extensions.dart';
 import 'package:hrmware/core/utils/helper.dart';
 import 'package:hrmware/features/dashboard/presentation/blocs/dashboard/dashboard_bloc.dart';
 import 'package:hrmware/features/news_and_tips/presentation/widget/news_tips_details.dart';
 import 'package:intl/intl.dart';
 
-class NewsListWidget extends StatelessWidget {
+class NewsListWidget extends StatefulWidget {
   final List<dynamic> list;
   const NewsListWidget({super.key, required this.list});
+
+  @override
+  State<NewsListWidget> createState() => _NewsListWidgetState();
+}
+
+class _NewsListWidgetState extends State<NewsListWidget> {
+  final tokenManager = TokenManager();
+
+  String token = '';
+
+  getAccessToken() async {
+    token = await tokenManager.token ?? '';
+  }
+
+  @override
+  void initState() {
+    getAccessToken();
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<DashboardBloc, DashboardState>(
       builder: (context, state) {
-        return list.isNotEmpty
+        return widget.list.isNotEmpty
             ? ListView.builder(
-                itemCount: list.length,
+                itemCount: widget.list.length,
                 physics: const NeverScrollableScrollPhysics(),
                 shrinkWrap: true,
                 itemBuilder: (context, index) {
-                  return NewsItemWidget(item: list[index]);
+                  return NewsItemWidget(item: widget.list[index], token: token);
                 },
               )
             : Text(StringConstants.noItem, style: context.textTheme.bodySmall!.copyWith(color: context.colorScheme.surface));
@@ -35,7 +55,8 @@ class NewsListWidget extends StatelessWidget {
 
 class NewsItemWidget extends StatefulWidget {
   final dynamic item;
-  const NewsItemWidget({super.key, required this.item});
+  final String token;
+  const NewsItemWidget({super.key, required this.item, required this.token});
 
   @override
   State<NewsItemWidget> createState() => _NewsItemWidgetState();
@@ -98,7 +119,9 @@ class _NewsItemWidgetState extends State<NewsItemWidget> {
                     height: 160,
                     child: Image.network(
                       item.newsImage,
+                      headers: {'Authorization': 'Bearer ${widget.token}'},
                       errorBuilder: (context, error, stackTrace) {
+                        print('error here - $error');
                         return Image.asset('assets/images/no-image-placeholder.jpeg', fit: BoxFit.fill);
                       },
                       fit: BoxFit.cover,

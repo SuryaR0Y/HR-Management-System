@@ -1,10 +1,12 @@
 import 'package:bloc/bloc.dart';
 import 'package:dio/dio.dart';
 import 'package:equatable/equatable.dart';
+import 'package:hrmware/features/profile/data/models/document_add_data_model.dart';
 import 'package:hrmware/features/profile/data/models/profile_edit_data_model.dart';
 import 'package:hrmware/features/profile/domain/entities/documents.dart';
 import 'package:hrmware/features/profile/domain/entities/employee_profile_details.dart';
 import 'package:hrmware/features/profile/domain/usecases/change_password_usecase.dart';
+import 'package:hrmware/features/profile/domain/usecases/document_add_usecase.dart';
 import 'package:hrmware/features/profile/domain/usecases/edit_profile_usecase.dart';
 import 'package:hrmware/features/profile/domain/usecases/get_documents_usecase.dart';
 import 'package:hrmware/features/profile/domain/usecases/get_hr_support_usecase.dart';
@@ -19,6 +21,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
   final GetProfileDetailsUsecase getProfileDetailsUsecase;
   final EditProfileUsecase editProfileUsecase;
   final GetDocumentsUsecase getDocumentsUsecase;
+  final DocumentAddUsecase documentAddUsecase;
 
   ProfileBloc({
     required this.changePasswordUsecase,
@@ -26,12 +29,14 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
     required this.getProfileDetailsUsecase,
     required this.editProfileUsecase,
     required this.getDocumentsUsecase,
+    required this.documentAddUsecase,
   }) : super(ProfileInitial()) {
     on<ChangePasswordEvent>(_onForgotPasswordEvent);
     on<GetHrSupportEvent>(_getHrSupport);
     on<FetchProfileDetailsEvent>(_onFetchProfileDetailsEvent);
     on<EditProfileEvent>(_editProfile);
     on<FetchDocumentsEvent>(_onFetchDocumentsEvent);
+    on<DocumentAddEvent>(_onDocumentAddEvent);
   }
 
   Future<void> _onForgotPasswordEvent(ChangePasswordEvent event, Emitter<ProfileState> emit) async {
@@ -85,5 +90,13 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
     } catch (e) {
       emit(ProfileError(e.toString()));
     }
+  }
+
+  Future<void> _onDocumentAddEvent(DocumentAddEvent event, Emitter<ProfileState> emit) async {
+    emit(DocumentAddLoading());
+    final result = await documentAddUsecase.execute(event.documentAdd);
+    result.fold((failure) => emit(ProfileError(failure.message)), (success) {
+      emit(DocumentAddSuccess());
+    });
   }
 }

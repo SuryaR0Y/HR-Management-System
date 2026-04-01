@@ -5,6 +5,7 @@ import 'package:hrmware/core/constants/string_constants.dart';
 import 'package:hrmware/core/error/failures.dart';
 import 'package:hrmware/core/network/dio_client.dart';
 import 'package:hrmware/core/token_manager/token_manager.dart';
+import 'package:hrmware/features/profile/data/models/document_add_data_model.dart';
 import 'package:hrmware/features/profile/data/models/documents_model.dart';
 import 'package:hrmware/features/profile/data/models/employee_profile_details_model.dart';
 import 'package:hrmware/features/profile/data/models/profile_edit_data_model.dart';
@@ -15,6 +16,7 @@ abstract class ProfileRemoteDatasource {
   Future<EmployeeProfileDetailsModel> getProfileDetails();
   Future<void> editProfile(ProfileEditDataModel profileEdit);
   Future<List<DocumentsModel>> getDocuments(int pageKey);
+  Future<void> documentAdd(DocumentAddDataModel documentAdd);
 }
 
 class ProfileRemoteDatasourceImpl implements ProfileRemoteDatasource {
@@ -102,6 +104,20 @@ class ProfileRemoteDatasourceImpl implements ProfileRemoteDatasource {
       }
     } on DioException catch (_) {
       rethrow;
+    }
+  }
+
+  @override
+  Future<void> documentAdd(DocumentAddDataModel documentAdd) async {
+    try {
+      final response = await client.dio.post(AppEndpoints.documents, data: documentAdd.toJson());
+      if (response.statusCode == 201) {
+        return;
+      } else {
+        throw const ServerFailure(StringConstants.wentWrong);
+      }
+    } on DioException catch (e) {
+      throw ServerFailure(e.response?.data['error_message']);
     }
   }
 }

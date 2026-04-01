@@ -1,6 +1,7 @@
 import 'package:dartz/dartz.dart';
 import 'package:hrmware/core/error/failures.dart';
 import 'package:hrmware/features/profile/data/datasources/profile_remote_datasource.dart';
+import 'package:hrmware/features/profile/data/models/document_add_data_model.dart';
 import 'package:hrmware/features/profile/data/models/profile_edit_data_model.dart';
 import 'package:hrmware/features/profile/domain/entities/documents.dart';
 import 'package:hrmware/features/profile/domain/entities/employee_profile_details.dart';
@@ -56,6 +57,16 @@ class ProfileRepositoryImpl implements ProfileRepository {
       final List<Documents> documents = await _profileRemoteDatasource.getDocuments(pageKey);
 
       return Right(documents);
+    } catch (err) {
+      return Left(ServerFailure(err.toString()));
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> documentAdd(DocumentAddDataModel documentAdd) async {
+    try {
+      await _profileRemoteDatasource.documentAdd(documentAdd);
+      return const Right(null);
     } catch (err) {
       return Left(ServerFailure(err.toString()));
     }

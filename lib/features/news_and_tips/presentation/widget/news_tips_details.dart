@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:hrmware/core/constants/color_palette.dart';
+import 'package:hrmware/core/token_manager/token_manager.dart';
 import 'package:hrmware/core/utils/extensions.dart';
 import 'package:hrmware/core/utils/helper.dart';
 import 'package:hrmware/features/news_and_tips/presentation/blocs/news/news_bloc.dart';
@@ -54,12 +55,22 @@ class _NewsTipsDetailsState extends State<NewsTipsDetails> {
 
   double _webViewHeight = 100; // default height
 
+  final tokenManager = TokenManager();
+
+  String token = '';
+
+  getAccessToken() async {
+    token = await tokenManager.token ?? '';
+  }
+
   @override
   void initState() {
     super.initState();
 
     _newsBloc = context.read<NewsBloc>();
     _tipsBloc = context.read<TipsBloc>();
+
+    getAccessToken();
 
     widget.isNews ? _newsBloc.add(FetchNewsDetails(newsId: widget.id)) : _tipsBloc.add(FetchTipsDetails(tipsId: widget.id));
   }
@@ -209,6 +220,7 @@ class _NewsTipsDetailsState extends State<NewsTipsDetails> {
                                           width: double.infinity,
                                           child: Image.network(
                                             widget.imageUrl ?? '',
+                                            headers: {'Authorization': 'Bearer $token'},
                                             errorBuilder: (context, error, stackTrace) {
                                               return Image.asset('assets/images/no-image-placeholder.jpeg', height: 200);
                                             },
