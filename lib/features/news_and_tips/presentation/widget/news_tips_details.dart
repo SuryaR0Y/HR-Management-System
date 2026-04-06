@@ -43,6 +43,7 @@ class NewsTipsDetails extends StatefulWidget {
 class _NewsTipsDetailsState extends State<NewsTipsDetails> {
   final webController = WebViewController();
   bool _isLoading = true;
+  bool _isImageLoading = true;
 
   late final NewsBloc _newsBloc;
   late final TipsBloc _tipsBloc;
@@ -60,7 +61,12 @@ class _NewsTipsDetailsState extends State<NewsTipsDetails> {
   String token = '';
 
   getAccessToken() async {
-    token = await tokenManager.token ?? '';
+    final t = await tokenManager.token ?? '';
+    if (mounted) {
+      setState(() {
+        token = t;
+      });
+    }
   }
 
   @override
@@ -108,6 +114,10 @@ class _NewsTipsDetailsState extends State<NewsTipsDetails> {
                   description = state.items.newsDescription ?? '';
                   createdBy = state.items.createdBy ?? '';
                   designation = state.items.designation ?? '';
+
+                  if (widget.imageUrl == null || widget.imageUrl!.isEmpty) {
+                    _isImageLoading = false;
+                  }
 
                   webController
                     ..setJavaScriptMode(JavaScriptMode.unrestricted)
@@ -215,19 +225,42 @@ class _NewsTipsDetailsState extends State<NewsTipsDetails> {
                                         style: context.textTheme.titleSmall?.copyWith(color: ColorPalette.label),
                                         maxLines: 2,
                                       ),
-                                      if (widget.imageUrl != null)
+                                      if (widget.imageUrl != null && token.isNotEmpty)
                                         SizedBox(
                                           width: double.infinity,
                                           child: Image.network(
                                             widget.imageUrl ?? '',
                                             headers: {'Authorization': 'Bearer $token'},
+                                            fit: BoxFit.contain,
+
+                                            loadingBuilder: (context, child, loadingProgress) {
+                                              if (loadingProgress == null) {
+                                                // Image fully loaded
+                                                WidgetsBinding.instance.addPostFrameCallback((_) {
+                                                  if (mounted) {
+                                                    setState(() {
+                                                      _isImageLoading = false;
+                                                    });
+                                                  }
+                                                });
+                                                return child;
+                                              }
+                                              return const SizedBox();
+                                            },
                                             errorBuilder: (context, error, stackTrace) {
+                                              WidgetsBinding.instance.addPostFrameCallback((_) {
+                                                if (mounted) {
+                                                  setState(() {
+                                                    _isImageLoading = false;
+                                                  });
+                                                }
+                                              });
+
                                               return Image.asset('assets/images/no-image-placeholder.jpeg', height: 200);
                                             },
-                                            fit: BoxFit.contain,
                                           ),
                                         ),
-                                      _isLoading
+                                      _isLoading || _isImageLoading
                                           ? Center(child: LoadingAnimationWidget.staggeredDotsWave(color: context.colorScheme.primary, size: 30))
                                           : Container(
                                               color: context.colorScheme.surface,

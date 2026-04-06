@@ -7,6 +7,7 @@ class News extends Equatable {
   String? organizationId;
   String? newsId;
   String? newsTitle;
+  String? newsImage;
   String? newsDescription;
   int? status;
   String? createdAt;
@@ -20,6 +21,7 @@ class News extends Equatable {
     this.organizationId,
     this.newsId,
     this.newsTitle,
+    this.newsImage,
     this.newsDescription,
     this.status,
     this.createdAt,
@@ -29,6 +31,17 @@ class News extends Equatable {
   });
 
   @override
-  List<Object?> get props =>
-      [id, organizationId, createdBy, newsId, newsTitle, newsDescription, status, createdAt, updatedAt, deletedAt, notification];
+  List<Object?> get props => [
+    id,
+    organizationId,
+    createdBy,
+    newsId,
+    newsTitle,
+    newsDescription,
+    status,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    notification,
+  ];
 }

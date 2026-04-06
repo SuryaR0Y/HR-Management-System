@@ -25,7 +25,12 @@ class _NewsListWidgetState extends State<NewsListWidget> {
   String token = '';
 
   getAccessToken() async {
-    token = await tokenManager.token ?? '';
+    final t = await tokenManager.token ?? '';
+    if (mounted) {
+      setState(() {
+        token = t;
+      });
+    }
   }
 
   @override
@@ -121,7 +126,6 @@ class _NewsItemWidgetState extends State<NewsItemWidget> {
                       item.newsImage,
                       headers: {'Authorization': 'Bearer ${widget.token}'},
                       errorBuilder: (context, error, stackTrace) {
-                        print('error here - $error');
                         return Image.asset('assets/images/no-image-placeholder.jpeg', fit: BoxFit.fill);
                       },
                       fit: BoxFit.cover,

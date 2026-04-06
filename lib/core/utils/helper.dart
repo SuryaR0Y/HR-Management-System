@@ -205,10 +205,16 @@ class Helper {
   }
 
   static String timeAgo(String dateTimeString) {
-    DateTime givenTime = DateTime.parse(dateTimeString).toLocal();
-    DateTime now = DateTime.now();
+    DateTime givenTime;
 
-    Duration diff = now.difference(givenTime);
+    try {
+      givenTime = DateTime.parse(dateTimeString);
+    } catch (e) {
+      givenTime = DateFormat("yyyy-MM-dd HH:mm:ss").parse(dateTimeString);
+    }
+
+    final now = DateTime.now();
+    final diff = now.difference(givenTime);
 
     if (diff.inSeconds < 60) {
       return "${diff.inSeconds}s ago";
